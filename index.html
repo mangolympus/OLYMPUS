@@ -2231,6 +2231,40 @@ html[data-mode="dark"] .trend-area-fill{ opacity:.25; }
 .lk-mb{display:block;width:100%;height:5px;border-radius:99px;background:var(--surface2);overflow:hidden}.lk-mb u{display:block;height:100%;border-radius:99px;text-decoration:none}
 @media (max-width:480px){.lk-tiles{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:360px){.lk-bars{grid-template-columns:1fr}.lk-nodur{grid-column:1}}
+/* ═══ v177 — HOME PREMIUM POLISH ═══════════════════════════════════════════════════════════════════════════
+   Root cause of the lopsided titles: .section-title is a flex row with space-between, and its ::before accent bar counted as an item, so a title
+   with no action was pushed to the RIGHT and a title with an action was pushed to the CENTRE. Titles are now left-aligned with the action at the end. */
+.section-title{justify-content:flex-start;gap:9px;margin:28px 0 12px;font-size:11px;letter-spacing:.09em;color:var(--text-muted)}
+.section-title::before{margin-right:0;width:3px;height:12px}
+.section-title>:first-child:not(:only-child){margin-right:auto}
+.hm-home{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.hm-home .home-date-hero{margin-bottom:0}
+.hm-blk{margin-top:26px}
+.home-date-hero + .hm-blk{margin-top:22px}
+.hm-blk[data-blk="partner"]{margin-top:14px}
+.hm-blk>.section-title:first-child{margin-top:0}
+.hm-blk>*:last-child{margin-bottom:0}
+.hm-blk .features-grid{margin-bottom:0}
+.hm-blk + .jy-settings-btn,.hm-home>.jy-settings-btn{margin-top:30px}
+/* cards: soft top-lit surface, hairline border, layered shadow */
+.hm-home .card,.hm-home .feature-card{border-radius:20px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--text) 3.5%,var(--surface)),var(--surface) 62%);
+  border:1px solid color-mix(in srgb,var(--text) 8%,var(--border));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 6%,transparent),0 1px 2px rgba(0,0,0,.22),0 16px 30px -18px rgba(0,0,0,.6)}
+.hm-home .card{padding:18px}
+.hm-home .feature-card{padding:16px 12px;gap:9px;border-radius:18px;letter-spacing:-.005em}
+html[data-mode="light"] .hm-home .card,html[data-mode="light"] .hm-home .feature-card{
+  background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 95%,var(--text)));
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(20,30,60,.06),0 16px 32px -20px rgba(30,50,110,.30)}
+@media (hover:hover){.hm-home .feature-card:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent),0 18px 30px -16px rgba(0,0,0,.55)}}
+.hm-home .home-date-hero{border-radius:20px}
+.hm-home .home-date-text{letter-spacing:-.015em}
+.hm-home .notif-banner{padding:10px 12px;border-radius:14px;font-size:11.5px;margin-bottom:8px;line-height:1.4}
+.hm-home .notif-banner .body b{font-size:12.5px;letter-spacing:-.005em}
+/* scrolling chip rows: room at the end + a soft fade, so nothing looks chopped off */
+.jy-chips,.jy-pills{padding-right:32px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+/* lecture KPI: empty-state line instead of a blank chart */
+.lk-empty{font-size:11.5px;color:var(--text-faint);text-align:center;padding:10px 0 2px}
 .jy-page{display:block}
 .jy-hero{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--active-accent,var(--umang)) 14%,var(--surface)),var(--surface))}
 .jy-ring{width:92px;height:92px;flex-shrink:0}
@@ -2983,6 +3017,13 @@ const BG_THEMES = {
     bgCss:'',
     engine:'snow',
   },
+  // v176: INFERNO — flames + fire flakes in one dedicated engine (see INFERNO v176 below)
+  inferno: {
+    label:'Inferno', emoji:'🔥',
+    bgCss:'radial-gradient(ellipse 120% 70% at 50% 118%, rgba(150,30,8,.50), rgba(60,8,6,.18) 45%, rgba(8,4,4,0) 75%)',
+    bgCssDay:'radial-gradient(ellipse 120% 60% at 50% 118%, rgba(255,120,40,.20), rgba(255,200,150,0) 70%)',
+    engine:'inferno',
+  },
   dark: {
     label:'Dark', emoji:'🌌',
     bgCss:'radial-gradient(ellipse 70% 50% at 50% 30%, rgba(30,32,44,.16), rgba(6,7,10,0) 70%)',
@@ -3030,12 +3071,12 @@ function teardownBgCanvas(){
   if(typeof snowDestroy==='function') snowDestroy();
   if(_bgRafId){ cancelAnimationFrame(_bgRafId); _bgRafId=null; }
   _bgParticles = [];
-  _rageFlames = []; _rageEmbers = [];
+  _rageFlames = []; _rageEmbers = []; _inf = null;
   if(_bgCtx && _bgCanvas) _bgCtx.clearRect(0,0,_bgCanvas.width,_bgCanvas.height);
 }
 function resizeBgCanvas(){
   if(!_bgCanvas || !_bgCtx) return;
-  _bgDpr = Math.min(2, window.devicePixelRatio||1);
+  _bgDpr = Math.min(_bgThemeKey==='inferno' ? 1 : 2, window.devicePixelRatio||1); // Inferno is soft light: 1x pixels keep it smooth on phones
   _bgCanvas.width = Math.round(window.innerWidth*_bgDpr);
   _bgCanvas.height = Math.round(window.innerHeight*_bgDpr);
   _bgCtx.setTransform(_bgDpr,0,0,_bgDpr,0,0);
@@ -3235,6 +3276,217 @@ function drawRageStaticFrame(){
   _bgCtx.globalCompositeOperation = 'source-over';
   _bgCtx.globalAlpha = 1;
 }
+
+// ═══════════════════════════════════════════════════════════
+// INFERNO 🔥 v176 — a cinematic firestorm: ONE engine that draws flames AND fire flakes together on the shared #bg-canvas / shared rAF loop.
+//  • Flames: hundreds of soft, tongue-shaped particles born along the bottom edge. Where a flame is born is weighted by a drifting "height field"
+//    (sines that never repeat in step) plus random BURSTS, so the fire has tall and short tongues, flicker, and sudden surges. Each particle runs
+//    white-hot → yellow → amber → orange → crimson → dark red over its life (pre-rendered sprites, additive blending), narrows and leans as it rises,
+//    and a slow shared "wind" leans the whole fire the same way, so it reads as one body of fire — not circles.
+//  • Fire flakes: sparks and embers (tiny, small, large; some white-yellow) are born INSIDE the flames, weighted by the same height field. Small ones
+//    live longer and climb higher; thermal turbulence pushes them sideways; they flicker, shrink, cool from yellow to red and fade. Every burst
+//    throws an extra fountain of sparks.
+//  • A warm glow gradient climbs the screen with the fire's height (brighter on bursts) so the whole page is lit from below.
+//  • Reuses the app's canvas + loop (startBgLoop), pauses when the tab is hidden (visibilitychange), rescales on resize/rotate, draws a still frame under
+//    reduced-motion, runs at ≤60 fps, and self-throttles (fewer particles) when a phone can't keep up or the battery is low.
+//  • Everything is pooled: fixed arrays, no per-frame allocation, sprites built once per init. Canvas is drawn at 1× pixel ratio (fire is soft).
+// ═══════════════════════════════════════════════════════════
+const INF_LEVELS = {
+  gentle: {flameH:0.20, flames:70,  sparks:120, burstEvery:[4.5,9],   burstSparks:8,  glow:0.55, bright:0.80},
+  intense:{flameH:0.34, flames:125, sparks:260, burstEvery:[2.4,5.5], burstSparks:16, glow:0.82, bright:0.96},
+  inferno:{flameH:0.52, flames:190, sparks:420, burstEvery:[1.1,2.8], burstSparks:30, glow:1.00, bright:1.14},
+};
+const INF_STAGES = { // flame colour over its life: white-hot → yellow → amber → orange → crimson → dark red
+  night:[[255,248,222],[255,216,98],[255,150,40],[255,96,24],[214,38,16],[130,16,10]],
+  day:  [[255,226,120],[255,190,60],[255,130,30],[240,80,20],[200,36,16],[130,16,10]],
+};
+function infOpts(){ const o = (S.local && S.local.inferno) || {}; return {level: INF_LEVELS[o.level] ? o.level : 'intense'}; }
+function setInfernoLevel(level){
+  if(!S.local || !INF_LEVELS[level]) return;
+  S.local.inferno = Object.assign({}, S.local.inferno || {}, {level});
+  saveLocal(); applyBgTheme(); renderApp();
+}
+let _inf = null;
+function infRgba(c, a){ return `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
+// A flame tongue drawn per-pixel: teardrop outline (round hot base, tapering tip) bent a little by `bend`, bright at the base and fading toward the tip,
+// with a hotter core line. Three bends per colour stage give the fire its variety. Built once; drawn with drawImage.
+function infFlameSprite(c, a, bend){
+  const w = 72, h = 144, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const x = cv.getContext('2d'), img = x.createImageData(w, h), D = img.data;
+  for(let py=0; py<h; py++){
+    const s = py/(h-1);                                           // 0 = tip, 1 = base
+    let W = Math.pow(s, 0.85)*0.5; if(s > 0.66){ const q = (s-0.66)/0.34; W *= Math.sqrt(Math.max(0, 1 - q*q*0.92)); }
+    const cx = 0.5 + bend*Math.pow(1 - s, 1.6);                    // the tip leans, the base stays put
+    const vert = 0.18 + 0.82*Math.pow(s, 0.7);
+    for(let px=0; px<w; px++){
+      const dx = Math.abs(px/(w-1) - cx), dH = dx/(W*1.9 + 0.03);
+      if(dH >= 1) continue;
+      const d = dx/Math.max(0.0001, W);
+      let I = (d < 1 ? Math.pow(1 - d*d, 0.95)*0.62 : 0)*vert;
+      I += Math.pow(1 - dH*dH, 2)*vert*0.42;                        // soft halo: no hard edges, tongues melt into each other
+      I *= 1 + 0.5*Math.max(0, 0.4 - d)*2.5*s;                      // hotter core
+      const o = (py*w + px)*4; D[o] = c[0]; D[o+1] = c[1]; D[o+2] = c[2]; D[o+3] = Math.max(0, Math.min(255, I*a*255));
+    }
+  }
+  x.putImageData(img, 0, 0);
+  return cv;
+}
+function infSparkSprite(c){
+  const n = 32, cv = document.createElement('canvas'); cv.width = cv.height = n;
+  const x = cv.getContext('2d'), g = x.createRadialGradient(n/2,n/2,0, n/2,n/2,n/2);
+  g.addColorStop(0, infRgba([255,252,235], 1)); g.addColorStop(.18, infRgba(c, 1)); g.addColorStop(.5, infRgba(c, .38)); g.addColorStop(1, infRgba(c, 0));
+  x.fillStyle = g; x.fillRect(0,0,n,n);
+  return cv;
+}
+function infInit(mode){
+  const day = mode === 'day', lvl = infOpts().level, cfg = INF_LEVELS[lvl], cw = window.innerWidth, ch = window.innerHeight;
+  const st = INF_STAGES[day ? 'day' : 'night'], aMul = day ? 0.7 : 1;
+  const maxF = Math.round(cfg.flames*1.8), maxS = Math.round(cfg.sparks*1.8);
+  _inf = {
+    day, lvl, cfg, t:0, acc:0, q:1, emitF:0, emitS:0, bursts:[], nextBurst:1.2, wind:0, slowN:0, fastN:0, ema:0.016, glow:null, glowFor:'',
+    sprF: st.map((c,i)=> [-0.16,0,0.16].map(bd=> infFlameSprite(c, [0.8,0.82,0.8,0.74,0.56,0.36][i]*aMul, bd))),
+    sprS: [[255,226,120],[255,150,40],[225,60,20]].map(c=> infSparkSprite(c)),
+    flames: Array.from({length:maxF}, ()=>({a:0})), sparks: Array.from({length:maxS}, ()=>({a:0})), ff:0, sf:0,
+  };
+  for(let i=0;i<40;i++) infStep(0.03); // warm-up: the fire is already burning on the first frame
+}
+function infArea(){ return Math.max(0.8, Math.min(1.8, (window.innerWidth*window.innerHeight)/(390*844))); }
+function infScale(){ return Math.max(0.85, Math.min(1.6, window.innerWidth/420)); }
+function infHeight(x, t, cw){ // fraction of the full flame height at screen x, 0.22 … ~2 (with bursts)
+  const u = x/cw;
+  let h = 0.5 + 0.28*Math.sin(u*9 + t*1.7) + 0.16*Math.sin(u*23 - t*2.9 + 1.3) + 0.10*Math.sin(u*47 + t*4.3);
+  h = Math.max(0.22, Math.min(1.05, h));
+  for(const b of _inf.bursts){ const d = (x - b.x)/b.w; h += b.amp*Math.sin(Math.PI*Math.min(1, b.age/b.dur))*Math.exp(-d*d); }
+  return h;
+}
+function infPick(cw){ // a birth x weighted toward tall parts of the fire
+  let x = Math.random()*cw, h = infHeight(x, _inf.t, cw);
+  for(let i=0;i<3 && Math.random() > h/1.1; i++){ x = Math.random()*cw; h = infHeight(x, _inf.t, cw); }
+  return {x, h};
+}
+function infFree(arr, key){
+  const n = arr.length;
+  for(let i=0;i<n;i++){ const k = (_inf[key]+i) % n; if(!arr[k].a){ _inf[key] = (k+1) % n; return arr[k]; } }
+  return null;
+}
+function infSpawnFlame(cw, ch){
+  const p = infFree(_inf.flames, 'ff'); if(!p) return false;
+  const {x, h} = infPick(cw), sz = infScale(), Hpx = ch*_inf.cfg.flameH*h;
+  p.a = 1; p.age = 0; p.life = 0.8 + Math.random()*0.75;
+  p.x0 = x; p.off = (Math.random()-0.5)*34*sz; p.y = ch + 4 - Math.random()*8;
+  p.v0 = Hpx/(0.7*p.life)*(0.8 + Math.random()*0.28);
+  p.size = (26 + Math.random()*28)*sz*(0.85 + 0.25*Math.min(1.4, h)); p.ph = Math.random()*6.283; p.f = 3 + Math.random()*4;
+  p.al = 0.5 + Math.random()*0.35; p.hd = Math.random()*0.1 - 0.03; p.v = Math.floor(Math.random()*3);
+  return true;
+}
+function infSpawnSpark(cw, ch, bx, bw, boost){
+  const p = infFree(_inf.sparks, 'sf'); if(!p) return false;
+  const r = Math.random(), kind = r < 0.08 ? 2 : (r < 0.28 ? 1 : 0), sz = Math.pow(infScale(), 0.6), hs = Math.max(0.8, Math.min(1.6, ch/844));
+  let x, h;
+  if(bx != null){ x = bx + (Math.random()-0.5)*bw; h = 1; } else { const q = infPick(cw); x = q.x; h = q.h; }
+  const Hpx = ch*_inf.cfg.flameH*h;
+  p.a = 1; p.kind = kind; p.age = 0; p.ph = Math.random()*6.283; p.tw = 6 + Math.random()*10;
+  p.x = x; p.y = ch - Math.random()*Hpx*0.55;
+  p.size = (kind===1 ? 2.8 + Math.random()*2.7 : (kind===2 ? 1.6 + Math.random()*1.6 : 1 + Math.random()*1.4))*sz;
+  p.life = kind===0 ? 1.8 + Math.random()*2.4 : (kind===1 ? 1.2 + Math.random()*1.4 : 0.9 + Math.random()*1.1);
+  p.vy = -(70 + Math.random()*190)*(kind===0 ? 1.25 : (kind===1 ? 0.8 : 1))*hs*(boost||1);
+  p.vx = (Math.random()-0.5)*44;
+  p.al = (kind===1 ? 0.7 : 0.55) + Math.random()*0.4;
+  return true;
+}
+function infStep(dt){
+  const I = _inf, cw = window.innerWidth, ch = window.innerHeight, cfg = I.cfg, area = infArea();
+  I.t += dt; I.wind = Math.sin(I.t*0.37)*0.6 + Math.sin(I.t*0.91 + 2)*0.4;
+  // bursts: a surge of tall flame + a fountain of sparks
+  I.nextBurst -= dt;
+  if(I.nextBurst <= 0){
+    I.nextBurst = cfg.burstEvery[0] + Math.random()*(cfg.burstEvery[1]-cfg.burstEvery[0]);
+    const big = I.lvl==='inferno' && Math.random() < 0.3;
+    const b = {x:Math.random()*cw, w:cw*(0.07 + Math.random()*0.1)*(big?1.5:1), amp:(0.45 + Math.random()*0.5)*(big?1.4:1)*(I.lvl==='gentle'?0.7:1), age:0, dur:0.6 + Math.random()*0.5, sp:0};
+    I.bursts.push(b);
+    const n = Math.round(cfg.burstSparks*(big?1.8:1)*I.q*Math.min(1.4, area));
+    for(let i=0;i<n;i++) infSpawnSpark(cw, ch, b.x, b.w*1.2, 1.55);
+  }
+  for(let i=I.bursts.length-1;i>=0;i--){ const b = I.bursts[i]; b.age += dt; if(b.age >= b.dur) I.bursts.splice(i,1); }
+  // emission
+  I.emitF += cfg.flames*area*I.q/1.15*dt;
+  while(I.emitF >= 1){ I.emitF -= 1; if(!infSpawnFlame(cw, ch)){ I.emitF = 0; break; } }
+  let sr = cfg.sparks*area*I.q/2.3; if(I.bursts.length) sr *= 1.5;
+  I.emitS += sr*dt;
+  while(I.emitS >= 1){ I.emitS -= 1; if(!infSpawnSpark(cw, ch)){ I.emitS = 0; break; } }
+  const sz = infScale(), w = I.wind;
+  for(const p of I.flames){
+    if(!p.a) continue;
+    p.age += dt; const t = p.age/p.life; if(t >= 1){ p.a = 0; continue; }
+    p.y -= p.v0*(1 - 0.6*t)*dt;
+    p.x = p.x0 + p.off*(1 - 0.5*t) + Math.sin(p.ph + p.age*p.f)*(5 + 14*t)*sz + w*t*28*sz;
+  }
+  const t2 = I.t;
+  for(const p of I.sparks){
+    if(!p.a) continue;
+    p.age += dt; const t = p.age/p.life; if(t >= 1 || p.y < -24){ p.a = 0; continue; }
+    p.vx += (Math.sin(p.y*0.012 + t2*1.9 + p.ph)*60 + Math.sin(p.x*0.02 - t2*1.3)*30 + w*18)*dt; // thermal turbulence
+    p.vx *= (1 - 0.8*dt); p.vy -= (p.kind===0 ? 34 : 22)*dt; p.vy *= (1 - 0.22*dt);
+    p.x += p.vx*dt; p.y += p.vy*dt;
+    if(p.x < -20) p.x = cw + 20; else if(p.x > cw + 20) p.x = -20;
+  }
+}
+function infGlowGrad(cw, ch){
+  const key = cw + 'x' + ch + _inf.lvl;
+  if(_inf.glow && _inf.glowFor === key) return _inf.glow;
+  const spread = Math.min(0.95, 0.42 + _inf.cfg.flameH*1.0);
+  const g = _bgCtx.createLinearGradient(0, ch, 0, ch*(1 - spread));
+  g.addColorStop(0, 'rgba(255,96,24,.50)'); g.addColorStop(.3, 'rgba(200,40,12,.31)'); g.addColorStop(.65, 'rgba(110,14,10,.13)'); g.addColorStop(1, 'rgba(60,6,8,0)');
+  _inf.glow = g; _inf.glowFor = key; return g;
+}
+function infDraw(){
+  const I = _inf, c = _bgCtx, d = _bgDpr, cw = window.innerWidth, ch = window.innerHeight, cfg = I.cfg, k = cfg.bright*(I.day ? 0.85 : 1);
+  c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,cw,ch);
+  const flick = 0.5 + 0.5*Math.sin(I.t*13)*Math.sin(I.t*7.3);
+  c.globalCompositeOperation = 'source-over';
+  c.globalAlpha = Math.min(1, cfg.glow*(0.82 + 0.18*flick)*(I.day ? 0.45 : 1));
+  c.fillStyle = infGlowGrad(cw, ch); c.fillRect(0,0,cw,ch);
+  c.globalCompositeOperation = 'lighter';
+  for(const b of I.bursts){ // a surge lights the screen around it
+    const e = Math.sin(Math.PI*Math.min(1, b.age/b.dur)), s = b.w*3.2;
+    c.globalAlpha = Math.min(1, 0.26*e*k); c.drawImage(I.sprS[1], b.x - s*0.6, ch - s*0.9, s*1.2, s*1.2);
+  }
+  const sprF = I.sprF, sprS = I.sprS;
+  for(const p of I.flames){
+    if(!p.a) continue;
+    const t = p.age/p.life, stage = Math.max(0, Math.min(5, Math.floor((t + p.hd)*5.6)));
+    const a = p.al*Math.min(1, t*7)*(1 - t)*k; if(a < 0.01) continue;
+    const w = p.size*(1 - 0.4*t)*(0.92 + 0.12*Math.sin(p.ph + p.age*9)), h = w*(2.4 + 1.3*t);
+    const ang = Math.cos(p.ph + p.age*p.f)*0.25*t + I.wind*0.15*t, cs = Math.cos(ang)*d, sn = Math.sin(ang)*d;
+    c.setTransform(cs, sn, -sn, cs, p.x*d, p.y*d); c.globalAlpha = a > 1 ? 1 : a;
+    c.drawImage(sprF[stage][p.v], -w/2, -h*0.62, w, h);
+  }
+  c.setTransform(d,0,0,d,0,0);
+  for(const p of I.sparks){
+    if(!p.a) continue;
+    const t = p.age/p.life;
+    const ci = p.kind===2 ? (t < 0.5 ? 0 : 1) : (p.kind===1 ? (t < 0.45 ? 1 : 2) : (t < 0.3 ? 0 : (t < 0.65 ? 1 : 2)));
+    const a = p.al*(0.55 + 0.45*Math.sin(p.ph + p.age*p.tw))*Math.pow(1 - t, 0.9)*Math.min(1, p.age*8)*k; if(a < 0.02) continue;
+    const s = p.size*(1 - 0.7*t)*(p.kind===1 ? 5.5 : 4.6); if(s < 0.8) continue;
+    c.globalAlpha = a > 1 ? 1 : a; c.drawImage(sprS[ci], p.x - s/2, p.y - s/2, s, s);
+  }
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+}
+function updateAndDrawInferno(dt){
+  if(!_inf) return;
+  const I = _inf;
+  I.ema += (dt - I.ema)*0.06; // adaptive quality: fewer particles when a device can't hold ~40 fps, creeping back when it can
+  if(I.ema > 0.027){ I.slowN += dt; I.fastN = 0; if(I.slowN > 1.5){ I.q = Math.max(0.45, I.q - 0.12); I.slowN = 0; } }
+  else if(I.ema < 0.019){ I.fastN += dt; I.slowN = 0; if(I.fastN > 4){ I.q = Math.min(1, I.q + 0.06); I.fastN = 0; } }
+  else { I.slowN = 0; I.fastN = 0; }
+  const low = (typeof _snowLowBatt !== 'undefined') && _snowLowBatt;
+  if(low) I.q = Math.min(I.q, 0.5);
+  I.acc += dt; if(I.acc < (low ? 0.032 : 0.0155)) return; // ≤60 fps on 90/120 Hz screens (30 fps on a low battery)
+  const step = Math.min(0.05, I.acc); I.acc = 0;
+  infStep(step); infDraw();
+}
+function drawInfernoStaticFrame(){ if(!_inf) return; for(let i=0;i<30;i++) infStep(0.03); infDraw(); }
+function infResize(){ if(_inf){ _inf.glow = null; if(prefersReducedMotion()) drawInfernoStaticFrame(); } }
 
 // ═══════════════════════════════════════════════════════════
 // SNOW v165 — rebuilt from scratch (replaces the single-layer glow-dot version). Its own engine, used for the Snow (night) and Snow (day) themes;
@@ -3627,12 +3879,12 @@ function startBgLoop(){
   if(_bgRafId) return; // idempotent — same convention as startTimerTick()
   _bgLastTs = performance.now();
   const themeCfg = BG_THEMES[_bgThemeKey];
-  const isRage = _bgThemeKey==='rage';
+  const isRage = _bgThemeKey==='rage', isInf = _bgThemeKey==='inferno';
   const step = (ts)=>{
     _bgRafId = requestAnimationFrame(step);
     const dt = Math.min(0.05, (ts-_bgLastTs)/1000) * _bgSlow;
     _bgLastTs = ts;
-    if(isRage) updateAndDrawRage(dt); else updateAndDrawBg(themeCfg, dt);
+    if(isInf) updateAndDrawInferno(dt); else if(isRage) updateAndDrawRage(dt); else updateAndDrawBg(themeCfg, dt);
   };
   _bgRafId = requestAnimationFrame(step);
 }
@@ -3650,10 +3902,12 @@ function startBgLoop(){
 // Night-only: motion themes (Snow included) were designed and tuned against the dark
 // palette — the same particles read as washed-out/distracting over the light palette, and no
 // Day-mode equivalent was ever requested, so Day mode simply runs with the canvas off.
-const BG_THEME_LOCKED = 'snow';
+const BG_THEME_LOCKED = null; // v176: the Snow-only lock is lifted -- the picker is back (Snow stays the default for everyone, see the bgThemeV176 migration)
 function applyBgTheme(){
   const isDark = ((S.local && S.local.dark) !== false);
-  _bgThemeKey = isDark ? (BG_THEME_LOCKED || (S.local && S.local.bgTheme) || 'off') : (BG_THEME_LOCKED === 'snow' ? 'snowday' : 'off'); // v142: Day mode gets blue snow instead of nothing
+  const pick = BG_THEME_LOCKED || (S.local && S.local.bgTheme) || 'off';
+  // v142: Day mode gets blue snow instead of nothing. v176: Inferno also runs by day (warmer, lighter-touch palette); the other motion themes stay Night-only.
+  _bgThemeKey = isDark ? pick : (pick === 'snow' ? 'snowday' : (pick === 'inferno' ? 'inferno' : 'off'));
   teardownBgCanvas();
   if(!_bgCanvas) _bgCanvas = document.getElementById('bg-canvas');
   if(!_bgCanvas) return;
@@ -3661,7 +3915,7 @@ function applyBgTheme(){
   if(!themeCfg){ _bgCanvas.style.display = 'none'; _bgCanvas.style.background = ''; return; }
   _bgCanvas.style.display = 'block';
   _bgCanvas.style.zIndex = '';
-  _bgCanvas.style.background = themeCfg.bgCss;
+  _bgCanvas.style.background = (!isDark && themeCfg.bgCssDay != null) ? themeCfg.bgCssDay : themeCfg.bgCss;
   if(!_bgCtx) _bgCtx = _bgCanvas.getContext('2d');
   if(themeCfg.engine==='snow'){
     // v165: dedicated snow engine. Fade the canvas in so switching Day/Night or changing intensity eases in instead of popping.
@@ -3670,6 +3924,17 @@ function applyBgTheme(){
     _bgCanvas.style.transition = 'none'; _bgCanvas.style.opacity = '0'; void _bgCanvas.offsetWidth;
     _bgCanvas.style.transition = 'opacity .9s ease'; _bgCanvas.style.opacity = '1';
     if(!document.hidden) snowStart();
+    return;
+  }
+  if(themeCfg.engine==='inferno'){
+    // v176: dedicated flames + fire-flakes engine on the shared canvas/loop. Fades in so a theme switch eases in instead of popping.
+    resizeBgCanvas(); if(typeof snowWatchBattery==='function') snowWatchBattery();
+    infInit(isDark ? 'night' : 'day');
+    _bgCanvas.style.transition = 'none'; _bgCanvas.style.opacity = '0'; void _bgCanvas.offsetWidth;
+    _bgCanvas.style.transition = 'opacity .9s ease'; _bgCanvas.style.opacity = '1';
+    _bgSlow = 1;
+    if(prefersReducedMotion()){ drawInfernoStaticFrame(); return; } // reduced motion: one still frame of the fire, no loop
+    if(!document.hidden) startBgLoop();
     return;
   }
   _bgCanvas.style.opacity = ''; _bgCanvas.style.transition = '';
@@ -3711,7 +3976,7 @@ document.addEventListener('visibilitychange', ()=>{
 let _bgResizeTimer = null;
 window.addEventListener('resize', ()=>{
   clearTimeout(_bgResizeTimer);
-  _bgResizeTimer = setTimeout(()=>{ if(snowIsActive()) snowResize(); else if(_bgThemeKey!=='off') resizeBgCanvas(); }, 200);
+  _bgResizeTimer = setTimeout(()=>{ if(snowIsActive()) snowResize(); else if(_bgThemeKey==='inferno'){ resizeBgCanvas(); infResize(); } else if(_bgThemeKey!=='off') resizeBgCanvas(); }, 200);
 });
 
 // ═══════════════════════════════════════════════════════════
@@ -4326,7 +4591,7 @@ function buildDefaultLocal(){
   return { myProfile:null, palette:null, dark:true, skipIntro:false,
     notifPrefs:{lectures:true, revision:true, examCountdown:true, dailyTarget:true, countdownNag:true, targets:true, diary:true, weekly:true, challenges:true},
     celebratedMilestones:{}, allowedEmails:[], dismissedNotifs:{},
-    bgTheme:'snow', lastArchiveSweepDate:null, lastTaskRolloverDate:null, pushedNotifDate:null, pushedNotifKeys:{} };
+    bgTheme:'snow', bgThemeV176:true, lastArchiveSweepDate:null, lastTaskRolloverDate:null, pushedNotifDate:null, pushedNotifKeys:{} };
 }
 
 // v150: one-time move of Paper 1 (FR) from ICAI's 17 chapter groups to the user's Ind AS-wise list (DEFAULT_CHAPTERS.fr).
@@ -4816,6 +5081,8 @@ async function loadLocal(){
       if(!parsed.allowedEmails) parsed.allowedEmails = [];
       if(!parsed.dismissedNotifs) parsed.dismissedNotifs = {};
       if(parsed.bgTheme===undefined) parsed.bgTheme = 'snow';
+      // v176: the Snow-only lock is gone and the picker is back. Everyone starts from Snow, exactly as before; an old dormant pick (Rage/Neon/Dark/Off) does not suddenly reappear.
+      if(!parsed.bgThemeV176){ parsed.bgThemeV176 = true; if(parsed.bgTheme!=='inferno') parsed.bgTheme = 'snow'; }
       if(parsed.lastArchiveSweepDate===undefined) parsed.lastArchiveSweepDate = null;
       if(parsed.lastTaskRolloverDate===undefined) parsed.lastTaskRolloverDate = null;
       if(parsed.pushedNotifDate===undefined) parsed.pushedNotifDate = null;
@@ -15248,14 +15515,14 @@ function viewHome(){
   // Which cards show, and in what order, is the VIEWER's own choice (Settings → Display), so it
   // stays the same while peeking at the partner's Home.
   const lay = homeLayoutFor(S.local.myProfile);
-  const body = lay.order.filter(k=>!lay.hidden[k]).map(k=> blocks[k] ? blocks[k]() : '').join('\n');
-  return `
+  const body = lay.order.filter(k=>!lay.hidden[k]).map(k=>{ const h = blocks[k] ? blocks[k]() : ''; return (h && String(h).trim()) ? `<section class="hm-blk" data-blk="${k}">${h}</section>` : ''; }).join('\n');
+  return `<div class="hm-home">
   ${adminAnnouncementBannerHtml()}
   ${isMe ? renderNotifBanners(vp) : ''}
   ${homeDateHeaderHtml()}
   ${body}
   ${isMe ? settingsButtonHtml() : ''}
-  `;
+  </div>`;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -16485,8 +16752,8 @@ function lecKpiSingle(r){
     <div class="lk-h"><b>Count vs duration</b>${lkStateChip(k)}</div>
     <div class="lk-bars">${lkBar('Lectures', `${k.done} of ${k.total} done`, k.pct, col)}${k.timed ? lkBar('Duration', `${lkH(k.hDone)} of ${lkH(k.hTotal)} watched`, k.hPct, col, true) : `<div class="lk-nodur">Add lecture durations on the Lectures page to see progress by hours.</div>`}</div>
     <div class="lk-tiles">${tiles}</div>
-    <div class="lk-cap">${k.timed ? 'Lecture hours finished' : 'Lectures finished'} per day · last 14 days</div>
-    ${lkTrendSvg([k], [col])}
+    ${k.sumN ? `<div class="lk-cap">${k.timed ? 'Lecture hours finished' : 'Lectures finished'} per day · last 14 days</div>
+    ${lkTrendSvg([k], [col])}` : `<div class="lk-empty">No lectures finished in the last 14 days — the daily chart appears with your next one.</div>`}
     <div class="lk-note">${lkInsight(k, r.isMe ? 'you' : r.prof.nick)}</div>
   </div>`;
 }
@@ -16516,8 +16783,8 @@ function lecKpiMerged(rows){
       <div class="lk-r"><em>Status</em><div class="lk-c">${lkStateChip(ks[0])}</div><div class="lk-c">${lkStateChip(ks[1])}</div></div>
     </div>
     ${verdict ? `<div class="lk-verdict">${verdict}</div>` : ''}
-    <div class="lk-cap">${anyTimed ? 'Lecture hours finished' : 'Lectures finished'} per day · last 14 days</div>
-    ${lkTrendSvg(ks, cols)}
+    ${ks.some(k=>k.sumN) ? `<div class="lk-cap">${anyTimed ? 'Lecture hours finished' : 'Lectures finished'} per day · last 14 days</div>
+    ${lkTrendSvg(ks, cols)}` : `<div class="lk-empty">No lectures finished by either of you in the last 14 days.</div>`}
     ${notes}
   </div>`;
 }
@@ -16626,7 +16893,7 @@ function raceTrackSVG(profileId, done, total, pct){
   const startX=12, endX=W-12, trackW=endX-startX;
   const avatarX = startX + (trackW * pct/100);
   const flagX = endX;
-  const milestones = [25,50,75,100];
+  const milestones = [25,50,75]; // the finish flag stands for 100% (a label there collided with it)
   return `
   <div style="position:relative;overflow:hidden;border-radius:10px;background:color-mix(in srgb,var(--${prof.color}) 6%,var(--surface2));padding:8px 6px 6px">
     <svg width="100%" viewBox="0 0 ${W} ${H}" style="display:block;overflow:visible">
@@ -17406,7 +17673,7 @@ function hhBody(range){
     effort.push(hhRow('Best day', A.best, B.best, hH, {eps:0.05}));
   }
   effort.push(hhRow('Current streak', A.streak, B.streak, v=>Math.round(v)+'d', {eps:0.5, diffFmt:v=>Math.round(v)+' d'}));
-  const pc = v=>Math.round(v)+'%', pts = v=>Math.round(v)+' pts';
+  const pc = v=>Math.round(v)+'%', pts = v=>{ const n = Math.round(v); return n+(n===1?' pt':' pts'); };
   syl.push(hhRow('Lectures', A.prep.lecPct, B.prep.lecPct, pc, {pctScale:true, eps:0.5, diffFmt:pts}));
   syl.push(hhRow('Revision', Math.round((A.prep.rev1Pct+A.prep.rev2Pct)/2), Math.round((B.prep.rev1Pct+B.prep.rev2Pct)/2), pc, {pctScale:true, eps:0.5, diffFmt:pts}));
   syl.push(hhRow('Practice', A.prep.practicePct, B.prep.practicePct, pc, {pctScale:true, eps:0.5, diffFmt:pts}));
@@ -17416,14 +17683,14 @@ function hhBody(range){
   const pa = A.prep.prepScore, pb = B.prep.prepScore;
   const verdict = wa===wb ? `All square · ${wa}–${wb}` : `${wa>wb?a.nick:b.nick} leads ${Math.max(wa,wb)}–${Math.min(wa,wb)}`;
   const vcol = wa===wb ? 'var(--text-muted)' : (wa>wb ? 'var(--umang)' : 'var(--chetna)');
-  const scoreLead = pa===pb ? 'Prep scores level' : `${pa>pb?a.nick:b.nick} ahead on prep by ${Math.abs(pa-pb)} pts`;
+  const dPts = Math.abs(pa-pb), scoreLead = pa===pb ? 'Prep scores level' : `${pa>pb?a.nick:b.nick} ahead on prep by ${dPts} ${dPts===1?'pt':'pts'}`;
   return `
   <div class="hh-hero">
     <div class="hh-p">${hhRingSvg(pa, 'var(--umang)')}<div class="hh-name" style="color:var(--umang)">${a.nick}${pa>pb?' 🏆':''}</div><div class="hh-sub">🔥 ${A.streak}d · ${hH(A.hours)}</div></div>
     <div class="hh-vs"><span>VS</span></div>
     <div class="hh-p">${hhRingSvg(pb, 'var(--chetna)')}<div class="hh-name" style="color:var(--chetna)">${b.nick}${pb>pa?' 🏆':''}</div><div class="hh-sub">🔥 ${B.streak}d · ${hH(B.hours)}</div></div>
   </div>
-  <div class="hh-verdict" style="color:${vcol}"><b>${verdict}</b><span>${tie} level · ${scoreLead}</span></div>
+  <div class="hh-verdict" style="color:${vcol}"><b>${verdict}</b><span>${tie} ${tie===1?'measure':'measures'} level · ${scoreLead}</span></div>
   <div class="hh-sec">Effort · ${HH_RANGES.find(r=>r.k===range).l}</div>
   ${effort.map(r=>r.html).join('')}
   <div class="hh-sec">Syllabus · overall</div>
@@ -22912,13 +23179,12 @@ function darkModeSettingsRow(){
     </div>
   </div>`;
 }
-function bgThemeSettingsRow(){
-  if(BG_THEME_LOCKED){
-    const theme = BG_THEMES[BG_THEME_LOCKED], o = snowOpts();
-    const chip = (on, label, click)=>`<span class="qb-tag" style="cursor:pointer;padding:8px 14px;font-size:12.5px;background:${on?'var(--active-accent-tint,var(--umang-tint))':'var(--surface2)'};border:1px solid ${on?'var(--active-accent,var(--umang))':'var(--border)'}" onclick="${click}">${label}</span>`;
-    return `<div style="padding:12px 14px">
-      <div class="settings-row-lbl" style="margin-bottom:4px">Motion background</div>
-      <div class="settings-row-sub" style="padding:0 0 10px">${theme.emoji} ${theme.label} — white flakes at Night, blue flakes in Day mode. It keeps falling (slowly) even if your phone is set to reduce motion.</div>
+function bgChip(on, label, click){
+  return `<span class="qb-tag" role="button" tabindex="0" style="cursor:pointer;padding:8px 14px;font-size:12.5px;background:${on?'var(--active-accent-tint,var(--umang-tint))':'var(--surface2)'};border:1px solid ${on?'var(--active-accent,var(--umang))':'var(--border)'}" onclick="${click}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${click}}">${label}</span>`;
+}
+function snowSettingsBlock(){
+  const o = snowOpts(), chip = bgChip;
+  return `<div style="margin-top:14px">
       <div style="font-size:11px;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Snowfall</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px">
         ${chip(o.level==='gentle','🌨 Gentle',"setSnowOption('level','gentle')")}${chip(o.level==='normal','❄️ Normal',"setSnowOption('level','normal')")}${chip(o.level==='heavy','🌬 Heavy',"setSnowOption('level','heavy')")}
@@ -22932,17 +23198,34 @@ function bgThemeSettingsRow(){
         <button class="chl-sw ${o.aurora?'on':''}" style="--c1:var(--active-accent,var(--umang))" role="switch" aria-checked="${o.aurora}" aria-label="Northern glow" onclick="setSnowOption('aurora',${!o.aurora})"></button>
       </div>
     </div>`;
-  }
+}
+function infernoSettingsBlock(){
+  const o = infOpts(), chip = bgChip;
+  const desc = {gentle:'Low, calm flames and a few drifting embers.', intense:'Strong flames with plenty of rising fire flakes.', inferno:'Maximum flame height, spark density and brightness.'}[o.level];
+  return `<div style="margin-top:14px">
+    <div style="font-size:11px;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Fire intensity</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      ${chip(o.level==='gentle','🕯 Gentle',"setInfernoLevel('gentle')")}${chip(o.level==='intense','🔥 Intense',"setInfernoLevel('intense')")}${chip(o.level==='inferno','🌋 Inferno',"setInfernoLevel('inferno')")}
+    </div>
+    <div class="settings-row-sub" style="padding:8px 0 0">${desc}</div>
+  </div>`;
+}
+function bgThemeSettingsRow(){
   const current = (S.local && S.local.bgTheme) || 'off';
   const options = [{key:'off',label:'Off',emoji:'⭘'}].concat(
     Object.keys(BG_THEMES).filter(k=>k!=='snowday').map(key=>({key, label:BG_THEMES[key].label, emoji:BG_THEMES[key].emoji})));
+  const sub = current==='snow' ? '❄️ Snow — white flakes at Night, blue flakes in Day mode. It keeps falling (slowly) even if your phone is set to reduce motion.'
+    : current==='inferno' ? '🔥 Inferno — a firestorm of flames and fire flakes rising from the bottom of the screen, at Night and in Day mode. Pick how fiercely it burns.'
+    : 'A subtle animated backdrop behind your data (Snow and Inferno also run in Day mode; the others show at Night). Purely decorative — never changes your Umang/Chetna accent colors.';
+  const reduced = prefersReducedMotion() && current!=='snow' && current!=='off';
   return `<div style="padding:12px 14px">
     <div class="settings-row-lbl" style="margin-bottom:4px">Motion background</div>
-    <div class="settings-row-sub" style="padding:0 0 10px">A subtle animated backdrop behind your data, shown at Night only. Purely decorative — never changes your Umang/Chetna accent colors.</div>
+    <div class="settings-row-sub" style="padding:0 0 10px">${sub}</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
-      ${options.map(o=>`<span class="qb-tag" style="cursor:pointer;padding:8px 14px;font-size:12.5px;background:${current===o.key?'var(--active-accent-tint,var(--umang-tint))':'var(--surface2)'};border:1px solid ${current===o.key?'var(--active-accent,var(--umang))':'var(--border)'}" onclick="setBgTheme('${o.key}')">${o.emoji} ${o.label}</span>`).join('')}
+      ${options.map(o=>bgChip(current===o.key, `${o.emoji} ${o.label}`, `setBgTheme('${o.key}')`)).join('')}
     </div>
-    ${prefersReducedMotion() ? `<div style="font-size:10.5px;color:var(--text-faint);margin-top:8px">Your device prefers reduced motion, so themes show as a static ambient gradient instead of animating.</div>` : ''}
+    ${current==='snow' ? snowSettingsBlock() : ''}${current==='inferno' ? infernoSettingsBlock() : ''}
+    ${reduced ? `<div style="font-size:10.5px;color:var(--text-faint);margin-top:8px">Your device prefers reduced motion, so this theme shows as a still, ambient frame instead of animating.</div>` : ''}
   </div>`;
 }
 async function togglePushNotifications(){
