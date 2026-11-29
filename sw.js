@@ -296,7 +296,10 @@
 // v175 — Home Lecture Completion gains duration-based KPIs beside the lecture-count ones: hours watched vs total, hours left, 14-day pace (hours + lectures/day), projected finish date, needed/day and on-track status against the Journey lecture deadline, a 14-day hours chart, and a plain-language count-vs-duration insight (single and both-of-you cards).
 // v176 — INFERNO background theme (flames + fire flakes, Gentle/Intense/Inferno intensity) added to the motion-background picker; the Snow-only lock is lifted (Snow stays everyone's starting theme).
 // v177 — Home audit & premium polish: section titles left-aligned (was pushed right/centre), even block spacing, refined cards/feature tiles, fade-out on scrolling chip rows, race-track 100% label fix, tidier comparison wording, empty-state for lecture KPI chart.
-const CACHE_VERSION = 'olympus-v177';
+// v178 — Timer page audit: even block spacing (titles no longer stick to cards), premium cards, bottom clearance above the + button; Study Hours comparison rebuilt as grouped bars with totals, averages, best day, who-led-more-days, target line, tap/keyboard detail and in-place refresh; 320px header overflow fixed.
+// v179 — Study Hours comparison is now a linear two-line chart: 10 days by default plus a 30-day Month view, shared scale, target line, drag/tap/arrow-key day readout, momentum and active-day stats.
+// v180 — Study Hours comparison lines are now smooth monotone curves (never dip below 0h or overshoot a real peak).
+const CACHE_VERSION = 'olympus-v180';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the

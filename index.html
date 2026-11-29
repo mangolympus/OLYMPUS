@@ -1951,6 +1951,14 @@ button, a, .btn, .ptab, .icon-btn, .bottomnav button, .profile-pill button,
 @media (max-width:380px){
   .profile-pill button{ padding:6px 8px; }
 }
+/* v178: at 320px the header was still ~5px wider than the screen (whole page gained a sideways scroll). Last squeeze for the narrowest phones. */
+@media (max-width:340px){
+  .header-actions{ gap:3px; }
+  .header-actions .icon-btn{ width:28px; height:28px; }
+  .profile-pill button{ padding:6px 7px; font-size:11px; }
+  .brand{ gap:6px; }
+  .brand-sub{ letter-spacing:.06em; }
+}
 
 /* ── 12. CARD ARCHITECTURE — card-header / card-body / card-footer shells ─── */
 .card-header{
@@ -2265,6 +2273,47 @@ html[data-mode="light"] .hm-home .card,html[data-mode="light"] .hm-home .feature
 .jy-chips,.jy-pills{padding-right:32px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
 /* lecture KPI: empty-state line instead of a blank chart */
 .lk-empty{font-size:11.5px;color:var(--text-faint);text-align:center;padding:10px 0 2px}
+/* ═══ v178 — TIMER PAGE + STUDY-HOURS COMPARISON ═════════════════════════════════════════════════════════════════ */
+.tm-page{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;padding-bottom:72px}
+.tm-blk{margin-top:26px}.tm-blk:first-child{margin-top:0}
+.tm-blk .section-title:first-child{margin-top:0}
+.tm-blk>*:last-child{margin-bottom:0}
+.tm-page .card{border-radius:20px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--text) 3.5%,var(--surface)),var(--surface) 62%);
+  border:1px solid color-mix(in srgb,var(--text) 8%,var(--border));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 6%,transparent),0 1px 2px rgba(0,0,0,.22),0 16px 30px -18px rgba(0,0,0,.6)}
+html[data-mode="light"] .tm-page .card{background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 95%,var(--text)));
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(20,30,60,.06),0 16px 32px -20px rgba(30,50,110,.30)}
+.tc-card{padding:16px 14px 14px}
+.tc-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tc-seg{display:inline-flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+.tc-seg button{border:0;background:transparent;color:var(--text-muted);font:inherit;font-size:12px;font-weight:800;padding:6px 13px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.tc-seg button.on{background:linear-gradient(135deg,var(--active-accent,var(--umang)),var(--active-accent-2,var(--umang-2)));color:#fff;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--active-accent,var(--umang)) 70%,transparent)}
+.tc-nav{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--text-muted)}
+.tc-nav span{min-width:104px;text-align:center}.tc-nav em{font-style:normal;font-size:9.5px;font-weight:800;color:var(--active-accent,var(--umang));background:color-mix(in srgb,var(--active-accent,var(--umang)) 14%,transparent);padding:2px 6px;border-radius:99px;margin-left:3px}
+.tc-arrow{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.tc-arrow:disabled{opacity:.35;cursor:default}
+.tc-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tc-stat{background:color-mix(in srgb,var(--c) 9%,var(--surface2));border:1px solid color-mix(in srgb,var(--c) 28%,var(--border));border-radius:14px;padding:11px 12px}
+.tc-who{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--c)}.tc-who i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tc-big{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:3px 0 2px;color:var(--text)}
+.tc-sub{font-size:10.5px;color:var(--text-muted);line-height:1.45}
+.tc-verdict{text-align:center;font-size:12px;margin:10px 0 4px;color:var(--text-muted)}.tc-verdict b{font-weight:800}
+.tc-svg{display:block;width:100%;height:auto;max-width:620px;margin:0 auto;overflow:visible}
+.tc-grid{stroke:var(--border);stroke-width:.7;stroke-dasharray:2 4;opacity:.8}.tc-grid.base{stroke-dasharray:none;opacity:1;stroke-width:1}
+.tc-tgt{stroke-width:1.1;stroke-dasharray:4 3;opacity:.75}
+.tc-ax{font-size:8px;fill:var(--text-faint)}.tc-ax.tgt{fill:var(--text-muted);font-weight:700}
+.tc-lbl{font-size:8.6px;font-weight:700;fill:var(--text-faint)}.tc-lbl.sm{font-size:8px;font-weight:600}.tc-lbl.on{fill:var(--text);font-weight:800}
+.tc-svg{touch-action:pan-y;-webkit-tap-highlight-color:transparent;cursor:crosshair;outline:none;border-radius:12px;user-select:none;-webkit-user-select:none}
+.tc-svg:focus-visible{box-shadow:0 0 0 2px color-mix(in srgb,var(--active-accent,var(--umang)) 60%,transparent)}
+.tc-dot{transform-box:fill-box;transform-origin:center}
+.tc-xh{stroke:color-mix(in srgb,var(--text) 38%,transparent);stroke-width:1;stroke-dasharray:2 3}
+.tc-today{stroke:color-mix(in srgb,var(--text) 14%,transparent);stroke-width:1}
+.tc-mom{font-weight:800;margin-top:1px}.tc-mom.up{color:var(--green)}.tc-mom.dn{color:var(--red,#e5584f)}
+.tc-detail{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 12px;margin:8px 0 0;padding:9px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);font-size:11.5px}
+.tc-detail>b{color:var(--text);font-weight:800}.tc-detail span b{font-weight:800}.tc-detail em{font-style:normal;color:var(--text-muted);font-weight:700;font-size:11px}
+.tc-legend{display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:11px;color:var(--text-muted)}
+.tc-legend span{display:flex;align-items:center;gap:6px}.tc-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}.tc-legend i.dash{width:14px;height:0;border-top:1.5px dashed var(--text-muted);border-radius:0}
 .jy-page{display:block}
 .jy-hero{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--active-accent,var(--umang)) 14%,var(--surface)),var(--surface))}
 .jy-ring{width:92px;height:92px;flex-shrink:0}
@@ -15331,24 +15380,26 @@ function viewTimerPage(){
   const isMe = vp === S.local.myProfile;
   // v123: every live figure below is a live region (see liveRegion()), so the clock, today's hours, KPIs, Head-to-Head,
   // sessions list and trend always agree with each other and tick without a re-render -- for YOUR page and the partner's.
+  // v178: each part sits in its own .tm-blk so the spacing between parts is one consistent rhythm (a title that is the first child of a live region
+  // used to lose its top margin and stick to the card above).
+  const blk = (k, h) => (h && String(h).trim()) ? `<section class="tm-blk" data-blk="${k}">${h}</section>` : '';
   if(!isMe){
-    return `
-    <div class="section-title">Study Timer</div>
-    ${liveRegion('partnerCard', vp)}
-    ${liveRegion('kpi', vp)}
-    <div class="section-title">Head-to-Head</div>
-    ${liveRegion('h2h')}
-    ${liveRegion('sessions', vp)}
-    ${liveRegion('trend')}`;
+    return `<div class="tm-page">
+    ${blk('card', `<div class="section-title">Study Timer</div>${liveRegion('partnerCard', vp)}`)}
+    ${blk('kpi', liveRegion('kpi', vp))}
+    ${blk('h2h', `<div class="section-title">Head-to-Head</div>${liveRegion('h2h')}`)}
+    ${blk('sessions', liveRegion('sessions', vp))}
+    ${blk('trend', liveRegion('trend'))}
+    </div>`;
   }
-  return `
-  ${timerCardHtml()}
-  ${liveRegion('kpi', vp)}
-  <div class="section-title">Head-to-Head</div>
-  ${liveRegion('h2h')}
-  ${pendingPlanSection()}
-  ${liveRegion('sessions', vp)}
-  ${liveRegion('trend')}`;
+  return `<div class="tm-page">
+  ${blk('card', timerCardHtml())}
+  ${blk('kpi', liveRegion('kpi', vp))}
+  ${blk('h2h', `<div class="section-title">Head-to-Head</div>${liveRegion('h2h')}`)}
+  ${blk('plan', pendingPlanSection())}
+  ${blk('sessions', liveRegion('sessions', vp))}
+  ${blk('trend', liveRegion('trend'))}
+  </div>`;
 }
 
 // Countdown: was WIP pending Umang describing the actual "Countdown Plan" — he's now said
@@ -17283,17 +17334,16 @@ function replayTimerChartAnimation(){
   const wrap = document.getElementById('timer-trend-chart-wrap');
   if(wrap) triggerChartAnimations(wrap);
 }
-function timerChartWindowDays(){ return S.timerChartMode==='month' ? MONTH_VIEW_WEEKS*7 : 7; } // 'month' mode now plots MONTH_VIEW_WEEKS weekly totals, but the offset math still works in days so it composes with shiftTimerChartOffset() below unchanged
+function timerChartWindowDays(){ return TC_WINDOW[tcMode()]; } // v179: 10 days, or 30 days in Month view; the old 7-day / 9-week windows are gone. Paging moves by exactly one window.
+// // 'month' mode now plots MONTH_VIEW_WEEKS weekly totals, but the offset math still works in days so it composes with shiftTimerChartOffset() below unchanged
 function setTimerChartMode(mode){
   S.timerChartMode = mode;
-  S.timerChartOffset = 0; // switching window size — jump back to the current period rather than keep an offset sized for the other window
-  renderApp();
-  replayTimerChartAnimation();
+  S.timerChartOffset = 0; S.timerChartSel = null; // switching window size — jump back to the current period rather than keep an offset sized for the other window
+  timerChartRefresh(true);
 }
 function shiftTimerChartOffset(dir){ // dir: +1 = one window earlier, -1 = one window later
-  S.timerChartOffset = Math.max(0, (S.timerChartOffset||0) + dir*timerChartWindowDays()); // never shift into the future
-  renderApp();
-  replayTimerChartAnimation();
+  S.timerChartOffset = Math.max(0, (S.timerChartOffset||0) + dir*timerChartWindowDays()); S.timerChartSel = null; // never shift into the future
+  timerChartRefresh(true);
 }
 // Habit score trend chart — same chart-animate/trend-line/trend-dot classes and animation
 // sequencing as dualTrendChartSVG above (plan explicitly asked to reuse Timer's chart
@@ -17364,32 +17414,134 @@ function shiftHabitChartOffset(dir){
 // (see timerTrendWeeklyData above) across MONTH_VIEW_WEEKS weeks, so the view covers a full
 // 2 months instead of 30 daily points. Both share the same Previous/Next navigation,
 // shifting a full window (1 week, or MONTH_VIEW_WEEKS weeks) at a time.
+// v179/v180 — STUDY HOURS COMPARISON as a two-line chart (v180: smooth monotone curves, no overshoot), 10 days by default with a 30-day Month view.
+// Smooth MONOTONE curves (v180): unlike a plain spline they never dip below zero on a rest day or overshoot a real peak.
+// Both people are plotted on one shared scale so the gap between the lines IS the performance gap. A summary strip gives totals, daily average,
+// best day, active days, momentum (second half vs first half) and who led more days; tap or drag across the chart (or use ←/→) to read any day.
+const TC_WINDOW = {ten:10, month:30};
+function tcMode(){ return S.timerChartMode==='month' ? 'month' : 'ten'; } // older saved values ('weekly') fall back to the 10-day view
+function tcDateOf(i, n, offset){
+  const end = new Date(todayStr()+'T00:00:00'); end.setDate(end.getDate() - (offset||0));
+  return new Date(end.getTime() - (n-1-i)*86400000);
+}
+function tcFmtH(h){ const t = Math.round((h||0)*60), H = Math.floor(t/60), M = t%60; return H ? (M ? `${H}h ${M}m` : `${H}h`) : (M ? `${M}m` : '0h'); }
+function tcStep(max){ for(const st of [0.5,1,2,3,4,5,10,20,25,50,100]) if(max/st <= 4) return st; return Math.ceil(max/4); }
+function tcDetailHtml(label, hA, hB, a, b){
+  const lv = Math.abs(hA-hB) < 1/120;
+  return `<b>${label}</b><span style="color:var(--umang)">${a} <b>${tcFmtH(hA)}</b></span><span style="color:var(--chetna)">${b} <b>${tcFmtH(hB)}</b></span><em>${lv ? (hA||hB ? 'Level' : 'Rest day') : (hA > hB ? a : b)+' +'+tcFmtH(Math.abs(hA-hB))}</em>`;
+}
+// Select a day. In-place DOM update (no rebuild) so dragging a finger across the chart stays smooth and never loses the pointer.
+function timerChartSelect(i, svg){
+  svg = svg || document.querySelector('.tc-svg'); if(!svg) return;
+  let pts; try{ pts = JSON.parse(svg.getAttribute('data-pts')); }catch(e){ return; }
+  i = Math.max(0, Math.min(pts.length-1, i)); if(S.timerChartSel===i && svg.getAttribute('data-sel')==String(i)) return;
+  S.timerChartSel = i; svg.setAttribute('data-sel', i);
+  const p = pts[i], q = (sel, f)=>{ const e = svg.querySelector(sel); if(e) f(e); };
+  q('.tc-xh', e=>{ e.setAttribute('x1', p[0]); e.setAttribute('x2', p[0]); });
+  q('.tc-sa', e=>{ e.setAttribute('cx', p[0]); e.setAttribute('cy', p[1]); });
+  q('.tc-sb', e=>{ e.setAttribute('cx', p[0]); e.setAttribute('cy', p[2]); });
+  svg.querySelectorAll('.tc-lbl').forEach(e=> e.classList.toggle('on', e.getAttribute('data-i')==String(i)));
+  const det = svg.parentNode.querySelector('.tc-detail'); if(det) det.innerHTML = tcDetailHtml(p[3], p[4], p[5], svg.getAttribute('data-na'), svg.getAttribute('data-nb'));
+}
+function timerChartScrub(ev){
+  const svg = ev.currentTarget; if(ev.type==='pointermove' && ev.pointerType==='mouse' && ev.buttons===0) return; // mouse: hover doesn't select, press/drag does — avoids flicker while the cursor just passes over
+  const r = svg.getBoundingClientRect(); if(!r.width) return;
+  const W = 340, L = +svg.getAttribute('data-l'), pw = +svg.getAttribute('data-pw'), n = +svg.getAttribute('data-n');
+  const vx = (ev.clientX - r.left) / r.width * W;
+  timerChartSelect(Math.round((vx - L) / pw * (n-1)), svg);
+}
+function timerChartKey(ev){
+  const k = ev.key; if(k!=='ArrowLeft' && k!=='ArrowRight' && k!=='Home' && k!=='End') return;
+  ev.preventDefault(); const svg = ev.currentTarget, n = +svg.getAttribute('data-n'), cur = S.timerChartSel!=null ? S.timerChartSel : n-1;
+  timerChartSelect(k==='Home' ? 0 : k==='End' ? n-1 : cur + (k==='ArrowRight' ? 1 : -1), svg);
+}
+function timerChartRefresh(anim){
+  const el = document.querySelector('[data-live-region="trend"]');
+  if(!el){ renderApp(); return; }
+  const y = window.scrollY, html = timerTrendSection();
+  el.innerHTML = html; _liveLast['trend|'] = liveSkeleton(html);
+  try{ window.scrollTo(0, y); }catch(e){}
+  if(anim) replayTimerChartAnimation();
+}
 function timerTrendSection(){
-  const mode = S.timerChartMode || 'weekly';
-  const offset = S.timerChartOffset || 0;
-  const days = timerChartWindowDays();
-  const a = PROFILES[0], b = PROFILES[1]; // fixed Umang/Chetna order regardless of viewing profile, so the chart doesn't flip depending on whose page you're on
-  const dataA = mode==='month' ? timerTrendWeeklyData(a.id, MONTH_VIEW_WEEKS, offset) : timerTrendData(a.id, days, offset);
-  const dataB = mode==='month' ? timerTrendWeeklyData(b.id, MONTH_VIEW_WEEKS, offset) : timerTrendData(b.id, days, offset);
-  const rangeLabel = `${dataA[0].label} – ${dataA[dataA.length-1].label}`;
-  const navUnit = mode==='month' ? '2 Months' : 'Week'; // just the aria-label — visible button text stays short so it doesn't wrap on a phone-width card
+  const mode = tcMode(), isMonth = mode==='month', offset = S.timerChartOffset || 0, n = TC_WINDOW[mode];
+  const a = PROFILES[0], b = PROFILES[1]; // fixed Umang/Chetna order regardless of whose page this is
+  const hA = timerTrendData(a.id, n, offset).map(d=>safeChartNum(d.hours)), hB = timerTrendData(b.id, n, offset).map(d=>safeChartNum(d.hours));
+  const dates = hA.map((_, i)=> tcDateOf(i, n, offset));
+  const fmtD = d => d.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+  const sel = (S.timerChartSel!=null && S.timerChartSel>=0 && S.timerChartSel<n) ? S.timerChartSel : n-1;
+  const dayName = i => dates[i].toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+  const sum = h => h.reduce((x,y)=>x+y,0), sumA = sum(hA), sumB = sum(hB);
+  const bestOf = h => { let k = 0; h.forEach((v,i)=>{ if(v > h[k]) k = i; }); return k; };
+  const bA = bestOf(hA), bB = bestOf(hB);
+  const active = h => h.filter(v=>v >= 1/60).length;
+  const half = Math.floor(n/2), mom = h => { const e = sum(h.slice(0,half))/half, l = sum(h.slice(n-half))/half; return e > 0.05 ? Math.round((l-e)/e*100) : null; };
+  let ledA = 0, ledB = 0; for(let i=0;i<n;i++){ if(Math.abs(hA[i]-hB[i]) < 1/120) continue; if(hA[i] > hB[i]) ledA++; else ledB++; }
+  const diff = sumA - sumB, lead = Math.abs(diff) < 1/60 ? null : (diff > 0 ? a : b);
+  // geometry — true aspect ratio, scales uniformly
+  const W = 340, H = isMonth ? 190 : 200, L = 30, R = 10, T = 18, B = 30, pw = W-L-R, ph = H-T-B;
+  const tgtA = S.shared.targets && S.shared.targets[a.id] || 4, tgtB = S.shared.targets && S.shared.targets[b.id] || 4;
+  const dataMax = Math.max(1, ...hA, ...hB);
+  const rawMax = Math.max(dataMax, Math.min(Math.max(tgtA, tgtB), dataMax*1.35));
+  const step = tcStep(rawMax), maxY = Math.ceil(rawMax/step - 1e-9)*step || step;
+  const X = i => L + (n===1 ? pw/2 : pw*i/(n-1)), Y = v => T + ph - (v/maxY)*ph;
+  const ptsA = hA.map((v,i)=>[X(i), Y(v)]), ptsB = hB.map((v,i)=>[X(i), Y(v)]);
+  // Smooth curve through the points using MONOTONE cubic interpolation (Fritsch–Carlson): it flows like a normal smoothed curve but can never
+  // overshoot — it won't dip below 0h on a rest day or rise above a day's real peak, so the curve never claims hours that weren't studied.
+  const segs = pts => { const n = pts.length; if(n < 2) return []; const dx = [], sl = [];
+    for(let i=0;i<n-1;i++){ dx.push(pts[i+1][0]-pts[i][0]); sl.push((pts[i+1][1]-pts[i][1])/dx[i]); }
+    const m = [sl[0]]; for(let i=1;i<n-1;i++) m.push(sl[i-1]*sl[i] <= 0 ? 0 : (sl[i-1]+sl[i])/2); m.push(sl[n-2]);
+    for(let i=0;i<n-1;i++){ if(sl[i] === 0){ m[i] = 0; m[i+1] = 0; continue; } const a1 = m[i]/sl[i], b1 = m[i+1]/sl[i], h = Math.hypot(a1,b1); if(h > 3){ const t = 3/h; m[i] = t*a1*sl[i]; m[i+1] = t*b1*sl[i]; } }
+    return pts.slice(0,-1).map((p,i)=>{ const q = pts[i+1], d = dx[i]/3; return [p, [p[0]+d, p[1]+m[i]*d], [q[0]-d, q[1]-m[i+1]*d], q]; }); };
+  const f1 = v => v.toFixed(1);
+  const path = pts => { const sg = segs(pts); return sg.length ? 'M'+f1(pts[0][0])+','+f1(pts[0][1])+sg.map(c=>' C'+f1(c[1][0])+','+f1(c[1][1])+' '+f1(c[2][0])+','+f1(c[2][1])+' '+f1(c[3][0])+','+f1(c[3][1])).join('') : 'M'+f1(pts[0][0])+','+f1(pts[0][1]); };
+  const plen = pts => { let l = 0; segs(pts).forEach(c=>{ let px = c[0][0], py = c[0][1]; for(let k=1;k<=12;k++){ const t = k/12, u = 1-t, x = u*u*u*c[0][0]+3*u*u*t*c[1][0]+3*u*t*t*c[2][0]+t*t*t*c[3][0], y = u*u*u*c[0][1]+3*u*u*t*c[1][1]+3*u*t*t*c[2][1]+t*t*t*c[3][1]; l += Math.hypot(x-px, y-py); px = x; py = y; } }); return l + 1; };
+  const area = pts => path(pts) + ` L${pts[pts.length-1][0].toFixed(1)},${T+ph} L${pts[0][0].toFixed(1)},${T+ph} Z`;
+  const gid = 'tc'+liveHash(JSON.stringify([hA.map(v=>Math.round(v*60)), hB.map(v=>Math.round(v*60)), mode, offset])); // deterministic: an unchanged chart is recognised as unchanged by the live-region patcher (selection is applied separately)
+  const todayIdx = offset===0 ? n-1 : -1;
+  const same = Math.abs(tgtA-tgtB) < 0.01;
+  let g = `<defs>
+    <linearGradient id="${gid}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--umang)" stop-opacity=".22"/><stop offset="1" stop-color="var(--umang)" stop-opacity="0"/></linearGradient>
+    <linearGradient id="${gid}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--chetna)" stop-opacity=".22"/><stop offset="1" stop-color="var(--chetna)" stop-opacity="0"/></linearGradient></defs>`;
+  for(let v=0; v<=maxY+1e-9; v+=step){ const yy = Y(v); g += `<line x1="${L}" x2="${W-R}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" class="tc-grid${v===0?' base':''}"/><text x="${L-5}" y="${(yy+2.8).toFixed(1)}" text-anchor="end" class="tc-ax">${v===0?'0':(step<1?v.toFixed(1):v)+'h'}</text>`; }
+  [[tgtA,'var(--umang)'],[tgtB,'var(--chetna)']].forEach(([t,c],k)=>{ if(t > maxY || (same && k===1)) return; g += `<line x1="${L}" x2="${W-R}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}" class="tc-tgt" style="stroke:${same?'var(--text-muted)':c}"/>`; });
+    if(todayIdx >= 0) g += `<line x1="${X(todayIdx).toFixed(1)}" x2="${X(todayIdx).toFixed(1)}" y1="${T}" y2="${T+ph}" class="tc-today"/>`;
+  g += `<path d="${area(ptsB)}" fill="url(#${gid}b)" class="chart-animate trend-area"/><path d="${area(ptsA)}" fill="url(#${gid}a)" class="chart-animate trend-area"/>`;
+  [[ptsB,'var(--chetna)'],[ptsA,'var(--umang)']].forEach(([pts,c])=>{ const len = plen(pts);
+    g += `<path d="${path(pts)}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" class="tc-line chart-animate trend-line" stroke-dasharray="${len.toFixed(1)}" style="--dash-len:${len.toFixed(1)}"/>`; });
+  const r = isMonth ? 1.9 : 3.2;
+  [[ptsB,'var(--chetna)'],[ptsA,'var(--umang)']].forEach(([pts,c],k)=>{ g += pts.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${c}" stroke="var(--surface)" stroke-width="${isMonth?.8:1.4}" class="tc-dot chart-animate trend-dot" style="animation-delay:${(0.3+i*(isMonth?0.012:0.04)).toFixed(2)}s"/>`).join(''); });
+  // x labels: every day in the 10-day view; every 5th (anchored on today) in the month view
+  for(let i=0;i<n;i++){
+    const d = dates[i], on = i===sel, tdy = i===todayIdx;
+    if(isMonth){ if((n-1-i) % 5 !== 0) continue; g += `<text x="${X(i).toFixed(1)}" y="${H-16}" text-anchor="middle" class="tc-lbl${on?' on':''}" data-i="${i}">${d.getDate()}</text><text x="${X(i).toFixed(1)}" y="${H-6}" text-anchor="middle" class="tc-lbl sm${on?' on':''}" data-i="${i}">${d.toLocaleDateString('en-IN',{month:'short'})}</text>`; }
+    else g += `<text x="${X(i).toFixed(1)}" y="${H-16}" text-anchor="middle" class="tc-lbl${on||tdy?' on':''}" data-i="${i}">${tdy?'Today':d.toLocaleDateString('en-IN',{weekday:'short'}).slice(0,2)}</text><text x="${X(i).toFixed(1)}" y="${H-6}" text-anchor="middle" class="tc-lbl sm${on?' on':''}" data-i="${i}">${d.getDate()}</text>`;
+  }
+  g += `<line class="tc-xh" x1="${X(sel).toFixed(1)}" x2="${X(sel).toFixed(1)}" y1="${T-4}" y2="${T+ph}"/><circle class="tc-sa" cx="${X(sel).toFixed(1)}" cy="${Y(hA[sel]).toFixed(1)}" r="4.6" fill="var(--umang)" stroke="var(--surface)" stroke-width="2"/><circle class="tc-sb" cx="${X(sel).toFixed(1)}" cy="${Y(hB[sel]).toFixed(1)}" r="4.6" fill="var(--chetna)" stroke="var(--surface)" stroke-width="2"/>`;
+  const data = JSON.stringify(dates.map((d,i)=>[+X(i).toFixed(1), +Y(hA[i]).toFixed(1), +Y(hB[i]).toFixed(1), dayName(i), +hA[i].toFixed(4), +hB[i].toFixed(4)])).replace(/'/g,'&#39;');
+  const rangeLabel = `${fmtD(dates[0])} – ${fmtD(dates[n-1])}`;
+  const navUnit = isMonth ? '30 days' : '10 days';
+  const momHtml = h => { const m = mom(h); return m==null ? '' : `<div class="tc-sub tc-mom ${m>=0?'up':'dn'}">${m>=0?'▲':'▼'} ${Math.abs(m)}% vs first ${half} days</div>`; };
+  const sc = (p, sm, h, bi, col) => `<div class="tc-stat" style="--c:var(--${col})">
+      <div class="tc-who"><i></i>${p.nick}${lead && lead.id===p.id ? ' <span>🏆</span>' : ''}</div>
+      <div class="tc-big">${tcFmtH(sm)}</div>
+      <div class="tc-sub">${tcFmtH(sm/n)}/day avg</div>
+      <div class="tc-sub">Active ${active(h)} of ${n} days</div>
+      <div class="tc-sub">${sm > 0 ? 'Best '+fmtD(dates[bi])+' · '+tcFmtH(h[bi]) : 'No study logged'}</div>${momHtml(h)}</div>`;
   return `
-  <div class="section-title">Study Hours — ${a.nick} vs ${b.nick}</div>
-  <div class="card" id="timer-trend-chart-wrap">
-    <div style="display:flex;gap:6px;margin-bottom:10px">
-      <button class="btn btn-sm ${mode==='weekly'?'btn-accent':''}" onclick="setTimerChartMode('weekly')">Weekly</button>
-      <button class="btn btn-sm ${mode==='month'?'btn-accent':''}" onclick="setTimerChartMode('month')">Month</button>
+  <div class="section-title"><span>Study Hours — ${a.nick} vs ${b.nick}</span></div>
+  <div class="card tc-card" id="timer-trend-chart-wrap">
+    <div class="tc-bar">
+      <div class="tc-seg" role="tablist" aria-label="Range"><button type="button" role="tab" aria-selected="${!isMonth}" class="${!isMonth?'on':''}" onclick="setTimerChartMode('ten')">10 Days</button><button type="button" role="tab" aria-selected="${isMonth}" class="${isMonth?'on':''}" onclick="setTimerChartMode('month')">Month</button></div>
+      <div class="tc-nav"><button type="button" class="tc-arrow" onclick="shiftTimerChartOffset(1)" aria-label="Previous ${navUnit}">‹</button><span>${rangeLabel}${offset===0?' <em>Now</em>':''}</span><button type="button" class="tc-arrow" onclick="shiftTimerChartOffset(-1)" ${offset===0?'disabled':''} aria-label="Next ${navUnit}">›</button></div>
     </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-      <button class="btn btn-sm" onclick="shiftTimerChartOffset(1)" aria-label="Previous ${navUnit}">‹ Earlier</button>
-      <span style="font-size:10.5px;color:var(--text-faint)">${rangeLabel}${offset===0?' · Now':''}</span>
-      <button class="btn btn-sm" onclick="shiftTimerChartOffset(-1)" ${offset===0?'disabled':''} aria-label="Next ${navUnit}">Later ›</button>
-    </div>
-    ${dualTrendChartSVG(dataA, dataB, 'var(--umang)', 'var(--chetna)', 140, 1)}
-    <div style="display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:11px">
-      <span style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:var(--umang);display:inline-block"></span>${a.nick}</span>
-      <span style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:var(--chetna);display:inline-block"></span>${b.nick}</span>
-    </div>
+    <div class="tc-stats">${sc(a, sumA, hA, bA, 'umang')}${sc(b, sumB, hB, bB, 'chetna')}</div>
+    <div class="tc-verdict" style="${lead ? 'color:var(--'+lead.color+')' : ''}">${lead ? `<b>${lead.nick} +${tcFmtH(Math.abs(diff))}</b> · led ${lead.id===a.id?ledA:ledB} of ${n} days` : `<b>Level overall</b> · ${a.nick} led ${ledA} days, ${b.nick} ${ledB}`}</div>
+    <svg class="tc-svg" viewBox="0 0 ${W} ${H}" tabindex="0" role="img" data-pts='${data}' data-sel="${sel}" data-n="${n}" data-l="${L}" data-pw="${pw}" data-na="${a.nick}" data-nb="${b.nick}"
+      aria-label="Study hours per day, ${a.nick} versus ${b.nick}, ${rangeLabel}. Use left and right arrows to read each day."
+      onpointerdown="timerChartScrub(event)" onpointermove="timerChartScrub(event)" onkeydown="timerChartKey(event)">${g}</svg>
+    <div class="tc-detail" aria-live="polite">${tcDetailHtml(dayName(sel), hA[sel], hB[sel], a.nick, b.nick)}</div>
+    <div class="tc-legend"><span><i style="background:var(--umang)"></i>${a.nick}</span><span><i style="background:var(--chetna)"></i>${b.nick}</span><span><i class="dash"></i>Daily target${same ? ' '+tcFmtH(tgtA) : ''}</span></div>
   </div>`;
 }
 
