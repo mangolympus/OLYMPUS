@@ -1,4 +1,4 @@
-// api/check-morning.js  (v172 -- adds the Road-to-1-May morning push; v139 base)
+// api/check-morning.js  (v183 -- calendar sprints; v172 added the Road-to-1-May morning push; v139 base)
 // Runs from Vercel's own cron (see vercel.json) every morning at ~08:00 IST -- no external scheduler, no extra secret: Vercel sends the
 // existing CRON_SECRET itself, exactly like check-reminders.js. It takes over the cron slot the midnight diary reminder used (the free
 // plan allows only two daily crons), and covers that job's purpose too:
@@ -6,7 +6,7 @@
 //   * any day -> if YESTERDAY's diary was never closed: "close it to unlock your timer" (pref: diaryReminder). Since v138 an unclosed
 //                yesterday blocks starting the timer, so the morning is the moment this matters, rather than midnight.
 //   * Road to 1 May (v172) -> ONE push a morning at most, in the person's own pref 'journey': a sprint's first morning, a countdown moment
-//                (150/100/75/50/30/14/7/1 days to go), sprint day 5 (check-in) and sprint day 9 ("review tomorrow"). Same stamp-and-skip
+//                (150/100/75/50/30/14/7/1 days to go), the sprint's middle day (check-in) and the day before it ends ("review tomorrow"). Same stamp-and-skip
 //                idempotency as the others (pushState.journeySent).
 // (Today's diary is now reminded in the 9 PM combined reminder -- check-reminders.js.)
 // Pushes are high urgency with a TTL so Android's Doze mode doesn't hold them back. Idempotent: each is stamped in pushState, so a
@@ -116,7 +116,25 @@ function buildChallengeMorning(items) {
 
 // Monday is `today`; the review covers last Monday..Sunday against the week before it.
 // ── v172: Road to 1 May ──────────────────────────────────────────────────────────────────────────────────────────────────────
-// Mirrors the app's sprint maths: 1 Dec 2026 is day 1; sprints 1-14 are 10 days, sprint 15 runs to the day before the exam.
+// Mirrors the app's sprint calendar (v183): sprints are 1-10, 11-20 and 21-month-end (8 to 11 days); the 10th, 20th and 30th (last day of Feb) are
+// rest days; the last sprint stops the day before the exam, and the number of sprints follows the exam date.
+function ymd(y, m, d) { return new Date(Date.UTC(y, m, d)).toISOString().slice(0, 10); }
+function sprintCalendar(exam) {
+  const y0 = +JY_START.slice(0, 4), m0 = +JY_START.slice(5, 7) - 1, list = [];
+  for (let i = 0; i < 72; i++) {
+    const mo = m0 + Math.floor(i / 3), part = i % 3, last = new Date(Date.UTC(y0, mo + 1, 0)).getUTCDate();
+    const start = ymd(y0, mo, [1, 11, 21][part]);
+    if (list.length && start >= exam) break;
+    let end = ymd(y0, mo, part === 0 ? 10 : part === 1 ? 20 : last);
+    if (end >= exam) end = addDaysStr(exam, -1);
+    if (end < start) end = start;
+    let rest = ymd(y0, mo, part === 0 ? 10 : part === 1 ? 20 : Math.min(30, last));
+    if (rest < start || rest > end) rest = null;
+    const days = dayDiff(start, end) + 1;
+    list.push({ i, start, end, days, rest, study: Math.max(1, days - (rest ? 1 : 0)) });
+  }
+  return list;
+}
 const JY_START = '2026-12-01';
 const JY_COUNTDOWNS = [150, 100, 75, 50, 30, 14, 7, 1];
 function dayDiff(a, b) { return Math.round((new Date(b + 'T00:00:00Z') - new Date(a + 'T00:00:00Z')) / 86400000); }
@@ -124,34 +142,34 @@ function buildJourneyMorning(data, profileId, today) {
   const exam = data.examDate || '2027-05-01';
   const d = dayDiff(JY_START, today), total = dayDiff(JY_START, exam), left = dayDiff(today, exam);
   if (d < 0 || left < 0) return null;
-  const idx = Math.min(14, Math.floor(d / 10)), n = idx + 1, dayIn = d - idx * 10 + 1;
-  const start = addDaysStr(JY_START, idx * 10), end = idx === 14 ? addDaysStr(exam, -1) : addDaysStr(start, 9);
-  const days = dayDiff(start, end) + 1;
+  const cal = sprintCalendar(exam);
+  let idx = 0; for (let k = cal.length - 1; k >= 0; k--) if (today >= cal[k].start) { idx = k; break; }
+  const sp = cal[idx], n = idx + 1, dayIn = dayDiff(sp.start, today) + 1, start = sp.start, days = sp.days;
   const j = (data.journey && data.journey[profileId]) || {};
   const goal = j.goals && j.goals[String(n)];
   const target = Number((data.targets && data.targets[profileId]) || 4);
-  const hoursGoal = goal && Number(goal.hours) > 0 ? Number(goal.hours) : target * days;
+  const hoursGoal = goal && Number(goal.hours) > 0 ? Number(goal.hours) : target * sp.study;
   let hrs = 0;
   for (let k = 0; k < days; k++) { const dd = addDaysStr(start, k); if (dd > today) break; hrs += hoursOn(data, profileId, dd); }
   const bits = [];
   let title = null;
   if (JY_COUNTDOWNS.includes(left)) {
     title = left === 1 ? '⏳ Exam tomorrow' : `⏳ ${left} days to CA Final`;
-    bits.push(left === 1 ? 'Rest, revise lightly, trust the work you have done.' : `Sprint ${n} of 15 · day ${d + 1} of ${total}.`);
+    bits.push(left === 1 ? 'Rest, revise lightly, trust the work you have done.' : `Sprint ${n} of ${cal.length} · day ${d + 1} of ${total}.`);
   }
   if (dayIn === 1) {
-    const prev = idx > 0 ? addDaysStr(start, -10) : null;
+    const prev = idx > 0 ? cal[idx - 1] : null;
     let prevH = 0;
-    if (prev) for (let k = 0; k < 10; k++) prevH += hoursOn(data, profileId, addDaysStr(prev, k));
+    if (prev) for (let k = 0; k < prev.days; k++) prevH += hoursOn(data, profileId, addDaysStr(prev.start, k));
     title = title ? `${title} · Sprint ${n} starts` : `🏁 Sprint ${n} starts today`;
     const hasGoals = goal && (Number(goal.hours) > 0 || Object.keys(goal.lec || {}).length || Number(goal.chap) > 0 || Number(goal.rev) > 0 || Number(goal.mock) > 0);
     bits.push(hasGoals ? `Goal: ${fmtH(hoursGoal)}${goal && goal.lec ? Object.keys(goal.lec).length ? ' + lectures' : '' : ''}. ` + (prev ? `Last sprint you logged ${fmtH(prevH)}.` : 'Make day 1 count.')
-      : `${days} days to go. Set your goals (Even split does it in one tap) so the sprint has a finish line.`);
-  } else if (!title && dayIn === 5) {
+      : `${days} days in this sprint${sp.rest ? ' (rest day ' + sp.rest.slice(8) + '/' + sp.rest.slice(5, 7) + ')' : ''}. Set your goals (Even split does it in one tap) so the sprint has a finish line.`);
+  } else if (!title && dayIn === Math.ceil(days / 2) && days >= 4) {
     const pace = hoursGoal * 0.5, pct = Math.round(hrs / hoursGoal * 100);
     title = `📍 Sprint ${n} · halfway`;
     bits.push(`${fmtH(hrs)} of ${fmtH(hoursGoal)} (${pct}%). ${hrs >= pace ? 'You are ahead of pace — keep it steady.' : `Half-way pace is ${fmtH(pace)} — a strong day today closes the gap.`}`);
-  } else if (!title && dayIn === 9 && !(j.reviews && j.reviews[String(n)])) {
+  } else if (!title && dayIn === days - 1 && days >= 4 && !(j.reviews && j.reviews[String(n)])) {
     title = `📝 Sprint ${n} ends tomorrow`;
     bits.push('Take two minutes to write your sprint review in Journey — what worked, what didn\'t, one change.');
   }
