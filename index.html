@@ -2141,22 +2141,7 @@ html[data-mode="dark"] .trend-area-fill{ opacity:.25; }
 .jy-seg{display:inline-flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
 .jy-seg button{border:0;background:transparent;color:var(--text-muted);font:inherit;font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
 .jy-seg button.on{background:linear-gradient(135deg,var(--active-accent,var(--umang)),var(--active-accent-2,var(--umang-2)));color:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--active-accent,var(--umang)) 40%,transparent)}
-.jy-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -4px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.jy-chips::-webkit-scrollbar{display:none}
-.jy-sp{flex:0 0 auto;scroll-snap-align:center;position:relative;width:50px;padding:6px 0 5px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit;transition:transform .15s,background .2s,border-color .2s}
-.jy-sp:active{transform:scale(.94)}
-.jy-sp-n{font-size:13px;font-weight:800;letter-spacing:-.01em}
-.jy-sp-d{font-size:8.5px;color:var(--text-faint);font-weight:600;white-space:nowrap}
-.jy-sp-g{height:14px;font-size:10.5px;font-weight:800;line-height:14px;color:var(--text-faint)}
-.jy-sp.st-future{opacity:.62}
-.jy-sp.g-A{border-bottom:2.5px solid var(--good)} .jy-sp.g-B{border-bottom:2.5px solid var(--active-accent,var(--umang))}
-.jy-sp.g-C{border-bottom:2.5px solid var(--amber)} .jy-sp.g-D{border-bottom:2.5px solid var(--bad)}
-.jy-sp.g-A .jy-sp-g{color:var(--good)} .jy-sp.g-C .jy-sp-g{color:var(--amber)} .jy-sp.g-D .jy-sp-g{color:var(--bad)}
-.jy-sp.st-current{border-color:var(--active-accent,var(--umang));background:color-mix(in srgb,var(--active-accent,var(--umang)) 14%,var(--surface2))}
-.jy-sp.sel{background:linear-gradient(160deg,var(--active-accent-2,var(--umang-2)),var(--active-accent,var(--umang)));border-color:transparent;color:#fff;opacity:1;box-shadow:0 4px 14px color-mix(in srgb,var(--active-accent,var(--umang)) 45%,transparent);transform:translateY(-1px)}
-.jy-sp.sel .jy-sp-d,.jy-sp.sel .jy-sp-g{color:rgba(255,255,255,.85)}
 .jy-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 var(--good);animation:jyPing 1.8s infinite;vertical-align:middle}
-.jy-sp.sel .jy-live-dot{background:#fff;box-shadow:0 0 0 0 #fff}
 @keyframes jyPing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 60%,transparent)}80%,100%{box-shadow:0 0 0 7px transparent}}
 .jy-pills{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
 .jy-pills::-webkit-scrollbar{display:none}
@@ -2270,7 +2255,7 @@ html[data-mode="light"] .hm-home .card,html[data-mode="light"] .hm-home .feature
 .hm-home .notif-banner{padding:10px 12px;border-radius:14px;font-size:11.5px;margin-bottom:8px;line-height:1.4}
 .hm-home .notif-banner .body b{font-size:12.5px;letter-spacing:-.005em}
 /* scrolling chip rows: room at the end + a soft fade, so nothing looks chopped off */
-.jy-chips,.jy-pills{padding-right:32px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+.jy-pills{padding-right:32px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
 /* lecture KPI: empty-state line instead of a blank chart */
 .lk-empty{font-size:11.5px;color:var(--text-faint);text-align:center;padding:10px 0 2px}
 /* ═══ v178 — TIMER PAGE + STUDY-HOURS COMPARISON ═════════════════════════════════════════════════════════════════ */
@@ -2314,6 +2299,198 @@ html[data-mode="light"] .tm-page .card{background:linear-gradient(180deg,var(--s
 .tc-detail>b{color:var(--text);font-weight:800}.tc-detail span b{font-weight:800}.tc-detail em{font-style:normal;color:var(--text-muted);font-weight:700;font-size:11px}
 .tc-legend{display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:11px;color:var(--text-muted)}
 .tc-legend span{display:flex;align-items:center;gap:6px}.tc-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}.tc-legend i.dash{width:14px;height:0;border-top:1.5px dashed var(--text-muted);border-radius:0}
+/* ═══ v181 — PLANNER PREMIUM POLISH ══════════════════════════════════════════════════════════════════════════════ */
+.pl-page{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;padding-bottom:48px}
+.pl-blk{margin-top:26px}.pl-blk:first-child{margin-top:0}
+.pl-blk>.section-title:first-child{margin-top:0}
+.pl-page .card{border-radius:20px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--text) 3.5%,var(--surface)),var(--surface) 62%);
+  border:1px solid color-mix(in srgb,var(--text) 8%,var(--border));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 6%,transparent),0 1px 2px rgba(0,0,0,.22),0 16px 30px -18px rgba(0,0,0,.6)}
+html[data-mode="light"] .pl-page .card{background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 95%,var(--text)));
+  box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(20,30,60,.06),0 16px 32px -20px rgba(30,50,110,.30)}
+/* To-Do */
+.pl-todo{padding:0!important;overflow:hidden;margin-bottom:0}
+.pl-dayhead{display:flex;align-items:center;gap:8px;padding:12px 12px 8px}
+.pl-step{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:transform .15s}
+.pl-step:active{transform:scale(.92)}
+.pl-daywrap{flex:1;min-width:0;position:relative;display:flex;justify-content:center}
+.pl-daylabel{border:0;background:transparent;color:var(--text);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 10px;border-radius:12px}
+.pl-daylabel b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.pl-daylabel em{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint)}
+.pl-daylabel em.now{color:var(--active-accent,var(--umang))}
+.pl-date-hidden{position:absolute;left:50%;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+.pl-prog-row{display:flex;justify-content:space-between;align-items:center;padding:2px 16px 6px;font-size:11px;color:var(--text-muted)}
+.pl-prog-row b{color:var(--text);font-weight:800}.pl-pct{font-weight:800;color:var(--active-accent,var(--umang))}
+.pl-prog{height:4px;background:var(--surface2);margin:0 16px 8px;border-radius:99px;overflow:hidden}
+.pl-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--active-accent,var(--umang)),var(--active-accent-2,var(--umang-2)));transition:width .5s cubic-bezier(.22,.8,.4,1)}
+.pl-todo .task-row{align-items:flex-start;gap:12px;padding:13px 14px;border-bottom:1px solid color-mix(in srgb,var(--text) 7%,var(--border));border-top:0}
+.pl-todo .task-row:first-of-type{border-top:1px solid color-mix(in srgb,var(--text) 7%,var(--border))}
+.pl-todo .task-row[data-prio="high"]{box-shadow:inset 3px 0 0 var(--bad)}
+.pl-todo .task-row[data-prio="med"]{box-shadow:inset 3px 0 0 var(--amber)}
+.pl-todo .task-row.is-done{opacity:.72}
+.pl-todo .task-check{width:22px;height:22px;border-radius:50%;margin-top:1px;font-size:12px;font-weight:800;border-width:1.8px}
+.pl-todo .task-body{flex:1;min-width:0}
+.pl-todo .task-text{font-size:13.5px;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+.pl-todo .task-prio{margin-left:8px;transform:translateY(-1px)}
+.pl-todo .task-meta.roll{color:var(--amber);font-size:10.5px;margin-top:3px;font-weight:600}
+.pl-todo .task-notes{font-size:11.5px;line-height:1.5;color:var(--text-muted);margin-top:3px;overflow-wrap:anywhere}
+.task-more{border:0;background:transparent;color:var(--text-faint);font:inherit;font-size:20px;line-height:1;letter-spacing:1px;width:32px;height:32px;margin:-4px -6px -4px 0;border-radius:50%;cursor:pointer;flex-shrink:0;display:grid;place-items:center}
+.task-more:hover,.task-more:active{background:var(--surface2);color:var(--text)}
+.pl-foot{font-size:10.5px;color:var(--text-faint);text-align:center;padding:10px 14px 12px;border-top:1px solid color-mix(in srgb,var(--text) 7%,var(--border))}
+.pl-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 16px 24px;color:var(--text-faint);font-size:12.5px;border-top:1px solid color-mix(in srgb,var(--text) 7%,var(--border))}
+.pl-empty .ic{font-size:26px;line-height:1}
+/* forms */
+.pl-form{display:flex;flex-direction:column;gap:12px;margin-bottom:14px;padding:16px!important}
+.pl-form-title{font-weight:800;font-size:13.5px}.pl-form-sub{font-size:12.5px;color:var(--text-muted);line-height:1.45}
+.pl-row{display:flex;gap:10px;flex-wrap:wrap}.pl-row.nowrap{flex-wrap:nowrap}.pl-row.nowrap .btn:first-child{flex:1}
+.pl-fld{display:flex;flex-direction:column;gap:5px;min-width:0}.pl-fld.grow{flex:1;min-width:130px}
+.pl-lbl{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint)}
+.pl-in{width:100%;box-sizing:border-box;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--surface2);color:var(--text);font:inherit;font-size:13px;line-height:1.4;min-height:42px;outline:none;transition:border-color .15s,box-shadow .15s}
+textarea.pl-in{resize:vertical;min-height:64px}
+.pl-in:focus{border-color:var(--active-accent,var(--umang));box-shadow:0 0 0 3px color-mix(in srgb,var(--active-accent,var(--umang)) 22%,transparent)}
+/* Calendar */
+.pl-cal{padding:16px 14px 14px!important}
+.pl-cal .cal-head{margin-bottom:14px}
+.pl-cal .cal-head>button{width:34px;height:34px;border-radius:50%;font-size:18px;line-height:1;display:grid;place-items:center;color:var(--text)}
+.pl-cal .cal-title{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:16px}
+.cal-today{border:0!important;background:color-mix(in srgb,var(--active-accent,var(--umang)) 16%,transparent)!important;color:var(--active-accent,var(--umang))!important;font:inherit;font-size:10px!important;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px!important;width:auto!important;height:auto!important;cursor:pointer}
+.cal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.cal-stats>div{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:9px 10px;text-align:center;min-width:0}
+.cal-stats b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em}.cal-stats b i{font-style:normal;font-size:11px;font-weight:600;color:var(--text-faint)}
+.cal-stats span{display:block;font-size:10px;color:var(--text-muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-cal .cal-grid{gap:5px}
+.pl-cal .cal-dow{font-size:10px;font-weight:700;letter-spacing:.04em;padding-bottom:6px}
+.pl-cal .cal-cell{border:0;padding:0;font:inherit;border-radius:11px;gap:0;color:var(--text);-webkit-tap-highlight-color:transparent;min-width:0}
+.pl-cal .cal-cell.blank{background:transparent}
+.pl-cal .cal-cell:not(.hot){color:var(--text)}
+.pl-cal .cal-cell.hot{color:#fff}
+.pl-cal .cal-cell:not([style*="background"]){color:var(--text-muted)}
+.pl-cal .cal-daynum{font-size:12.5px}.pl-cal .cal-hrs{font-size:9px;font-weight:700;opacity:.85;margin-top:1px}
+.pl-cal .cal-cell.today{border:0;box-shadow:inset 0 0 0 1.5px var(--active-accent,var(--umang))}
+.pl-cal .cal-cell.today .cal-daynum{color:var(--active-accent,var(--umang));font-weight:800}
+.pl-cal .cal-cell.today.hot .cal-daynum{color:#fff}
+.pl-cal .cal-cell.selected{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--active-accent,var(--umang))}
+.pl-cal .cal-cell:focus-visible{outline:2px solid var(--active-accent,var(--umang));outline-offset:2px}
+.cal-dots{flex-direction:column;gap:2px;top:5px;right:5px;bottom:auto} /* top-right corner: the bottom of a cell is already taken by the hours figure */
+.cal-dot{width:5px;height:5px;border-radius:50%;display:inline-block}
+.cal-dot.lec{background:var(--amber)}.cal-dot.mock{background:var(--active-accent,var(--umang))}.cal-dot.task{background:var(--green)}
+.pl-cal .cal-cell.hot .cal-dot{box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:10.5px;color:var(--text-muted);align-items:center}
+.cal-legend span{display:inline-flex;align-items:center;gap:5px}
+.cal-legend .scale{margin-left:auto;gap:3px;color:var(--text-faint)}
+.cal-legend .scale i{width:11px;height:11px;border-radius:3px;display:inline-block;background:color-mix(in srgb,var(--active-accent,var(--umang)) 22%,var(--surface2))}
+.cal-legend .scale i:nth-child(2){background:color-mix(in srgb,var(--active-accent,var(--umang)) 40%,var(--surface2))}
+.cal-legend .scale i:nth-child(3){background:color-mix(in srgb,var(--active-accent,var(--umang)) 60%,var(--surface2))}
+.cal-legend .scale i:nth-child(4){background:color-mix(in srgb,var(--active-accent,var(--umang)) 80%,var(--surface2))}
+.cal-legend .scale i:first-child{margin-left:4px}.cal-legend .scale i:last-child{margin-right:4px}
+.cal-detail{margin-top:14px;background:var(--surface2)!important;padding:14px!important;border-radius:16px!important;box-shadow:none!important}
+.cal-detail-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.cal-detail-head b{font-size:14px;font-weight:800}
+.cal-total{font-size:12.5px;margin-bottom:6px}
+.cal-log{display:flex;align-items:center;gap:8px;padding:8px 0;font-size:12px}.cal-log+.cal-log{border-top:1px solid var(--border)}
+.cal-line{font-size:12px;margin-top:8px;line-height:1.5}
+.cal-actions{border-top:1px solid var(--border);margin-top:12px;padding-top:12px}
+/* AI cards */
+.pl-ai,.pl-chat{padding:16px!important}
+.pl-ai-note{font-size:12px;line-height:1.55;color:var(--text-muted);margin-bottom:12px}
+.pl-ai-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pl-chip{border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);font:inherit;font-size:12px;font-weight:700;padding:8px 13px;border-radius:99px;cursor:pointer;transition:border-color .15s,color .15s}
+.pl-chip:hover,.pl-chip.on{border-color:var(--active-accent,var(--umang));color:var(--active-accent,var(--umang))}
+.pl-focus{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding:12px;background:var(--surface2);border:1px solid var(--border);border-radius:14px;align-items:flex-start}
+.pl-ai-out{margin-top:14px}
+.pl-ai-none{font-size:12px;color:var(--text-faint);text-align:center;padding:12px;border:1px dashed var(--border);border-radius:14px}
+.pl-ai-err{font-size:12px;color:var(--bad);background:var(--bad-tint);border-radius:12px;padding:10px 12px}
+.pl-plan{margin:0 0 12px;padding:0;list-style:none;counter-reset:pl}
+.pl-plan li{counter-increment:pl;position:relative;padding:10px 12px 10px 42px;margin-bottom:8px;background:var(--surface2);border:1px solid var(--border);border-radius:14px;font-size:12.5px;line-height:1.5;color:var(--text)}
+.pl-plan li::before{content:counter(pl);position:absolute;left:12px;top:10px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--active-accent,var(--umang)),var(--active-accent-2,var(--umang-2)))}
+.pl-plan-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;justify-content:space-between}.pl-plan-foot span{font-size:10.5px;color:var(--text-faint)}
+.pl-chat-empty{text-align:center;padding:10px 4px 6px;color:var(--text-muted);font-size:12.5px;line-height:1.55}
+.pl-chat-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.pl-chat .chat-wrap{max-height:340px;gap:10px}
+.pl-chat .chat-msg{font-size:13px;border-radius:16px}.pl-chat .chat-msg.user{border-bottom-right-radius:5px}.pl-chat .chat-msg.ai{border-bottom-left-radius:5px;border:1px solid var(--border)}
+.pl-chat .chat-input-row{margin-top:12px}
+.pl-chat .chat-input-row textarea{border-radius:14px;padding:10px 13px;font-size:13px;min-height:42px;max-height:96px;outline:none;transition:border-color .15s,box-shadow .15s}
+.pl-chat .chat-input-row textarea:focus{border-color:var(--active-accent,var(--umang));box-shadow:0 0 0 3px color-mix(in srgb,var(--active-accent,var(--umang)) 22%,transparent)}
+.pl-chat-clear{background:none;border:0;font:inherit;font-size:11px;color:var(--text-faint);cursor:pointer;margin-top:8px;padding:4px 2px}
+/* ═══ v182 — MONEY: list engine, filters, quick-add, polish ════════════════════════════════════════════════════ */
+.money-view .money-top{margin-bottom:4px}
+.money-view .stat-grid>.stat-card,.money-view .flow-btn-row>.flow-btn{min-width:0}
+.money-view .stat-card .val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.money-view .flow-label,.money-view .flow-sub{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:340px){.money-view .flow-btn{padding:14px 12px;column-gap:10px}.money-view .flow-label{font-size:17px}.money-view .stat-card{padding:10px 9px!important}}
+.money-view .money-sticky-find{padding:8px 16px 8px;margin-bottom:6px;box-shadow:0 10px 12px -10px rgba(0,0,0,.55)}
+.money-view .money-sticky-find .search-bar{border-radius:14px;padding:9px 12px}
+.money-view .money-sticky-find .search-bar input{flex:1;min-width:0;font-size:14px;-webkit-appearance:none;appearance:none}
+.money-view .money-sticky-find .search-bar input::-webkit-search-cancel-button{display:none}
+.money-view .money-search-clear{border:0;background:var(--surface2,var(--input-bg));color:var(--muted);width:22px;height:22px;border-radius:50%;font-size:11px;line-height:1;cursor:pointer;flex:none;display:grid;place-items:center}
+.money-view .money-search-clear[hidden]{display:none}
+.money-view .money-fchips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:9px 16px 2px;margin:0 -16px;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent)}
+.money-view .money-fchips::-webkit-scrollbar{display:none}
+.money-view .money-fchip{flex:none;border:1px solid var(--border);background:var(--card);color:var(--muted);font:inherit;font-size:12px;font-weight:700;padding:6px 13px;border-radius:99px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background .18s,color .18s,border-color .18s,transform .12s}
+.money-view .money-fchip:active{transform:scale(.95)}
+.money-view .money-fchip.on{background:color-mix(in srgb,var(--active-accent,var(--umang)) 16%,var(--card));border-color:color-mix(in srgb,var(--active-accent,var(--umang)) 55%,var(--border));color:var(--active-accent,var(--umang))}
+/* balance pulse */
+.money-view .money-pulse{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin:0 0 4px}
+.money-view .money-pulse>div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:9px 11px;min-width:0}
+.money-view .money-pulse span{display:block;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.money-view .money-pulse b{display:block;font-size:13px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.money-view .money-pulse b.in{color:var(--good)}.money-view .money-pulse b.out{color:var(--danger)}.money-view .money-pulse b.neg{color:var(--danger)}
+.money-view .stat-card .val.neg{color:var(--danger)}
+/* summary rows (transactions + invoices) */
+.money-view .money-sum{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 2px 8px;font-size:12px;color:var(--muted);min-height:0}
+.money-view .money-sum:empty{display:none}
+.money-view .money-sum-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}
+.money-view .money-sum-main b{color:var(--ink);font-weight:800}
+.money-view .money-sum .in{color:var(--good);font-weight:700;font-variant-numeric:tabular-nums}.money-view .money-sum .out{color:var(--danger);font-weight:700;font-variant-numeric:tabular-nums}
+.money-view .money-sum-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:var(--card);color:var(--muted);font:inherit;font-size:11px;font-weight:800;letter-spacing:.04em;padding:6px 11px;border-radius:99px;cursor:pointer;flex:none}
+.money-view .money-sum-btn:active{transform:scale(.95)}
+#money-rec-summary{display:grid;grid-template-columns:.8fr 1.1fr 1.1fr;gap:8px;margin:12px 0 12px}
+#money-rec-summary:empty{display:none}
+#money-rec-summary>div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:9px 11px;min-width:0}
+#money-rec-summary span{display:block;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+#money-rec-summary b{display:block;font-size:13px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+#money-records-list{margin-top:0}
+/* date groups + compact rows */
+.money-view .txn-day{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:16px 4px 8px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.money-view .txn-day:first-child{margin-top:4px}
+.money-view .txn-day em{font-style:normal;font-size:11.5px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.money-view .txn-day em.in{color:var(--good)}.money-view .txn-day em.out{color:var(--danger)}
+.money-view .txn-row{padding:10px 12px;gap:11px;margin-bottom:6px;border-radius:14px}
+.money-view .txn-av{width:34px;height:34px;border-radius:50%}
+.money-view .txn-av.in{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}
+.money-view .txn-av.out{background:color-mix(in srgb,var(--danger) 14%,var(--card));color:var(--danger)}
+.money-view .txn-av.x{background:color-mix(in srgb,var(--umang) 16%,var(--card));color:var(--umang)}
+.money-view .txn-row .rec-name{font-size:13.5px}
+.money-view .txn-sub{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.money-view .txn-sub b{font-weight:700;color:var(--ink);opacity:.8}
+.money-view .txn-row .rec-amt{font-size:14px;font-variant-numeric:tabular-nums}
+.money-view .txn-row .txn-amt.in{color:var(--good)}.money-view .txn-row .txn-amt.out{color:var(--danger)}
+.money-view .money-more{text-align:center;margin:8px 0 0}.money-view .money-more[hidden]{display:none}
+.money-view .money-more .btn{width:auto;padding:10px 20px}
+.money-view .money-hint{text-align:center;font-size:11px;color:var(--muted);opacity:.8;margin:14px 0 96px}.money-view .money-hint[hidden]{display:none}
+/* add-transaction sheet: category chips */
+.money-view .money-catchips{display:flex;flex-wrap:wrap;gap:7px}
+.money-view .money-catchip{border:1px solid var(--border);background:var(--input-bg);color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;padding:8px 13px;border-radius:99px;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .12s;-webkit-tap-highlight-color:transparent}
+.money-view .money-catchip:active{transform:scale(.95)}
+.money-view .money-catchip.on{background:color-mix(in srgb,var(--active-accent,var(--umang)) 18%,var(--input-bg));border-color:var(--active-accent,var(--umang));color:var(--active-accent,var(--umang))}
+.money-view #money-txn-amount{font-size:22px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+/* quick-add speed dial */
+.money-fab-wrap{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;display:none;flex-direction:column;align-items:flex-end;gap:10px}
+body.money-mode .money-view:has(#money-shell[data-tab="transactions"]) .money-fab-wrap{display:flex}
+.money-fab{width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--active-accent,var(--umang)),var(--active-accent-2,var(--umang-2)));color:#fff;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 10px 24px -6px color-mix(in srgb,var(--active-accent,var(--umang)) 65%,#000),0 2px 6px rgba(0,0,0,.35);display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.money-fab-wrap.open .money-fab{transform:rotate(45deg)}
+.money-fab-wrap{transition:opacity .22s,transform .22s}.money-fab-wrap.away{opacity:0;transform:translateY(16px);pointer-events:none}
+.money-fab-menu{display:flex;flex-direction:column;gap:9px;align-items:flex-end}.money-fab-menu[hidden]{display:none}
+.money-fab-opt{display:flex;align-items:center;gap:10px;border:0;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:800;padding:8px 8px 8px 16px;border-radius:99px;cursor:pointer;box-shadow:0 8px 18px -6px rgba(0,0,0,.55),0 0 0 1px var(--border);animation:fabOpt .18s ease-out backwards}
+.money-fab-opt:nth-child(2){animation-delay:.04s}
+.money-fab-opt i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+.money-fab-opt.in i{background:linear-gradient(135deg,#0f5132,#22b573)}.money-fab-opt.out i{background:linear-gradient(135deg,#6b1224,#c2273f)}
+@keyframes fabOpt{from{opacity:0;transform:translateY(10px) scale(.92)}}
+/* undo toast */
+#toast-root:has(.toast-act-wrap){pointer-events:auto}
+.toast-msg.toast-act-wrap{display:flex;align-items:center;gap:14px;padding:8px 8px 8px 16px}
+.toast-act{border:0;background:color-mix(in srgb,var(--bg) 18%,transparent);color:inherit;font:inherit;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:99px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.money-fab,.money-fab-opt{transition:none;animation:none}}
 .jy-page{display:block}
 .jy-hero{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--active-accent,var(--umang)) 14%,var(--surface)),var(--surface))}
 .jy-ring{width:92px;height:92px;flex-shrink:0}
@@ -2406,6 +2583,139 @@ body.jy-sheet-open{overflow:hidden}
 #stats-root .stats-exit-bar .jy-popseg button,#targets-root .stats-exit-bar .jy-popseg button{font-size:12.5px;font-weight:800;padding:5px 14px;border-radius:999px;color:var(--text-muted)}
 #stats-root .stats-exit-bar .jy-popseg button.on,#targets-root .stats-exit-bar .jy-popseg button.on{background:linear-gradient(135deg,var(--active-accent,var(--umang)),var(--active-accent-2,var(--umang-2)));color:#fff}
 .jy-popseg-sp{flex:1;display:flex;justify-content:center}
+/* ═══ v183 — JOURNEY: calendar sprints, new graph, plan sheet, Together, Milestones ═══ */
+.jy-card{padding:14px 14px 12px}
+.jy-card-top{margin-bottom:12px}
+.jy-seg button{padding:7px 15px;white-space:nowrap}
+.jy-pills{padding-bottom:10px}
+.jy-ch-host{min-height:66px}
+.jy-ch{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:2px 2px 8px}
+.jy-ch-k{display:block;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);margin-bottom:2px}
+.jy-ch-v{display:block;font-size:27px;font-weight:900;letter-spacing:-.025em;font-variant-numeric:tabular-nums;line-height:1.1}
+.jy-ch-v em,.jy-ch-c em{font-style:normal;font-size:12.5px;color:var(--text-faint);font-weight:700;margin-left:3px;letter-spacing:0}
+.jy-ch-m{display:block;font-size:11px;color:var(--text-muted);font-weight:700;margin-top:1px}
+.jy-ch-r{display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex-shrink:0}
+.jy-tag{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--text-muted);white-space:nowrap;background:var(--surface2)}
+.jy-tag.up{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent);background:color-mix(in srgb,var(--good) 11%,transparent)}
+.jy-tag.dn{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,transparent);background:color-mix(in srgb,var(--amber) 11%,transparent)}
+.jy-tag.soft{background:transparent}
+.jy-ch.cmp{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:start}
+.jy-ch-pair{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;order:3}
+.jy-ch-c{border-radius:12px;padding:8px 11px;background:color-mix(in srgb,var(--c) 10%,transparent);border:1px solid color-mix(in srgb,var(--c) 28%,transparent)}
+.jy-ch-c span{display:block;font-size:11px;font-weight:800;color:var(--c)}
+.jy-ch-c b{font-size:22px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--c)}
+.jy-graph-wrap{margin:0 -4px;touch-action:pan-y}
+@media (min-width:700px){.jy-graph,.jy-days{max-width:540px;margin-left:auto;margin-right:auto}}
+.jy-hs span{white-space:nowrap}
+.jy-graph{width:100%;height:auto;display:block;overflow:visible;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.jy-graph:focus-visible{outline:2px solid var(--active-accent,var(--umang));outline-offset:3px;border-radius:10px}
+.jy-band{fill:var(--text);opacity:.04}
+.jy-ytxt,.jy-xtxt,.jy-mtxt{font-size:7.4px}
+.jy-mtxt{fill:var(--text-faint);font-size:7px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.jy-xtxt{transition:fill .15s}
+.jy-col .jy-selbg{opacity:0;transition:opacity .15s;fill:color-mix(in srgb,var(--active-accent,var(--umang)) 13%,transparent);stroke:color-mix(in srgb,var(--active-accent,var(--umang)) 34%,transparent);stroke-width:.7}
+.jy-col.sel .jy-selbg{opacity:1}
+.jy-hl{stroke:var(--text-faint);stroke-width:.8;stroke-dasharray:2 2;opacity:0}
+.jy-g-compare .jy-col.sel .jy-hl{opacity:.6}
+.jy-vlab{font-size:7.6px;font-weight:900;opacity:0;transition:opacity .15s;paint-order:stroke;stroke:var(--surface);stroke-width:2.4px;stroke-linejoin:round}
+.jy-col.sel .jy-vlab{opacity:1}
+.jy-rsel{opacity:0;transition:opacity .15s}.jy-col.sel .jy-rsel{opacity:1}
+.jy-barfill{transition:opacity .15s}.jy-col:not(.sel) .jy-barfill{opacity:.82}
+.jy-avg{stroke:var(--text-muted);stroke-width:.9;stroke-dasharray:4 3;opacity:.7}
+.jy-avgtxt{fill:var(--text-muted);font-size:6.8px;font-weight:800}
+.jy-gc{fill:var(--surface2)}.jy-gc.g-A{fill:var(--good)}.jy-gc.g-B{fill:var(--active-accent,var(--umang))}.jy-gc.g-C{fill:var(--amber)}.jy-gc.g-D{fill:var(--bad)}
+.jy-gc.none{fill:none;stroke:var(--border);stroke-width:1;stroke-dasharray:2 2}
+.jy-gl{fill:#fff;font-weight:900}.jy-gl.none{fill:var(--text-faint)}
+.jy-gdot{fill:var(--border)}
+.jy-livering{fill:none;stroke:var(--good);stroke-width:1.1;animation:jyBlink 1.6s ease-in-out infinite}
+.jy-ini{font-size:7px;font-weight:900}
+.jy-legend i.ln{width:13px;height:3px;border-radius:2px;vertical-align:2px}
+.jy-legend i.dash,.jy-legend i.avgl{width:13px;height:0;background:none!important;border-top:2px dashed var(--text-muted);border-radius:0;vertical-align:3px}
+.jy-legend i.avgl{border-top-width:1.5px}
+.jy-sprintcard{margin-top:14px}
+.jy-sc-bd{display:flex;gap:6px;align-items:center}
+.jy-bw{display:flex;flex-direction:column;align-items:center;gap:1px}.jy-bw i{font-style:normal;font-size:8.5px;font-weight:900;line-height:1}
+.jy-chip-st{margin-right:5px}
+.jy-chip-st.rest{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text-muted)}
+.jy-sub{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:18px 0 6px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint)}
+.jy-sub em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:600;font-size:10px}
+.jy-days-wrap{margin:0 -4px}
+.jy-days{width:100%;height:auto;display:block;overflow:visible}
+.jy-tgtl{stroke-width:1;stroke-dasharray:4 3;opacity:.85}
+.jy-restband{fill:var(--text);opacity:.06}
+.jy-todaybg{fill:color-mix(in srgb,var(--active-accent,var(--umang)) 11%,transparent)}
+.jy-moon{fill:var(--text-faint);font-size:9px}
+.jy-dval{fill:var(--text-muted);font-size:6.8px;font-weight:800}
+.jy-dx{fill:var(--text-muted);font-size:8px;font-weight:700}.jy-dx.on{fill:var(--active-accent,var(--umang));font-weight:900}.jy-dx.fut{opacity:.5}
+.jy-dw{fill:var(--text-faint);font-size:6.4px;font-weight:700;text-transform:uppercase}.jy-dw.on{fill:var(--active-accent,var(--umang))}
+/* plan card + sheet */
+.jy-plancard{padding:14px}
+.jy-pc-row{display:flex;align-items:center;gap:12px}
+.jy-pc-ic{font-size:21px;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex-shrink:0;background:color-mix(in srgb,var(--active-accent,var(--umang)) 14%,transparent)}
+.jy-pc-t{flex:1;min-width:0}.jy-pc-t b{display:block;font-size:15px;font-weight:900;letter-spacing:-.01em}.jy-pc-t span{display:block;font-size:11.5px;color:var(--text-muted);font-weight:600;margin-top:2px;line-height:1.35}
+.jy-pc-btn{flex-shrink:0;padding:9px 15px;font-weight:800;white-space:nowrap}
+.jy-pc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.jy-pc-chip{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--border)}
+.jy-plancard .jy-rv{margin:12px 0 0}
+.jy-plansheet{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.jy-ps-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.jy-ps-t{flex:1;text-align:center;min-width:0}.jy-ps-t b{display:block;font-size:16px;font-weight:900;letter-spacing:-.01em}.jy-ps-t span{font-size:11.5px;color:var(--text-muted);font-weight:600}
+.jy-ps-seg{display:flex;width:100%;margin-bottom:14px}.jy-ps-seg button{flex:1}
+.jy-rest{display:flex;flex-direction:row;gap:9px;align-items:flex-start;margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--surface2);font-size:11.5px;color:var(--text-muted);line-height:1.5}
+.jy-rest>span{font-size:11.5px;font-weight:600;color:var(--text-muted)}.jy-rest b{color:var(--text)}
+/* all sprints */
+.jy-acc{margin-top:14px}
+.jy-am{margin-top:16px}.jy-am:first-child{margin-top:0}
+.jy-am-h{display:flex;justify-content:space-between;align-items:baseline;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);margin-bottom:4px}
+.jy-am-h em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:700;color:var(--text-muted)}
+.jy-ar{display:flex;align-items:center;gap:10px;width:100%;padding:9px 8px;border:0;border-top:1px solid var(--border);background:transparent;color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:background .15s}
+.jy-ar:first-of-type{border-top:0}
+.jy-ar:active{background:var(--surface2)}
+.jy-ar.sel{background:color-mix(in srgb,var(--active-accent,var(--umang)) 10%,transparent);border-radius:12px}
+.jy-ar.st-future{opacity:.6}
+.jy-ar-n{width:30px;font-weight:900;font-size:13px;flex-shrink:0}
+.jy-ar-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.jy-ar-l{font-size:11.5px;color:var(--text-muted);font-weight:600}.jy-ar-l u{text-decoration:none;color:var(--good);font-weight:800;font-size:9px;margin-left:5px;letter-spacing:.06em}
+.jy-ar-v{font-size:12px;font-weight:800;min-width:66px;text-align:right;font-variant-numeric:tabular-nums}.jy-ar-v em{font-style:normal;color:var(--text-faint);font-weight:600;margin-left:3px}
+.jy-ar-b{display:flex;gap:4px;flex-shrink:0}
+/* together */
+.jy-pb{padding:16px}
+.jy-pb-who{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:4px 0 2px}
+.jy-pb-who>div:first-child,.jy-pb-who>div:last-child{display:flex;align-items:center;gap:8px;min-width:0}
+.jy-pb-who>div:last-child{flex-direction:row-reverse}
+.jy-pb-who i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff;background:var(--c);flex-shrink:0}
+.jy-pb-who>div>b{font-size:14px;font-weight:800;color:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jy-pb-who .sc{display:flex;gap:7px;align-items:baseline;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}.jy-pb-who .sc span{font-size:18px;color:var(--text-faint)}
+.jy-pb-v{margin:4px 0 6px}
+.jy-tw{margin-top:13px}
+.jy-tw-h{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:8px;margin-bottom:5px}
+.jy-tw-h b{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}.jy-tw-h b:last-child{text-align:right}
+.jy-tw-h span{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint)}
+.jy-tw-bar{display:flex;gap:2px;height:8px;overflow:hidden}
+.jy-tw-bar i{display:block;height:100%;transition:width .5s cubic-bezier(.22,.8,.4,1)}
+.jy-tw-bar i:first-child{border-radius:5px 2px 2px 5px}.jy-tw-bar i:last-child{border-radius:2px 5px 5px 2px}
+.jy-tw-bar.zero i{opacity:.25}
+.jy-pb-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.jy-pb-sum>div{background:var(--surface2);border-radius:12px;padding:10px 4px;text-align:center;min-width:0}
+.jy-pb-sum b{display:block;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}.jy-pb-sum b em{font-style:normal;font-size:11px;color:var(--text-faint);font-weight:700}
+.jy-pb-sum span{display:block;font-size:9.5px;color:var(--text-faint);font-weight:700;margin-top:2px;line-height:1.25;padding:0 4px}
+.jy-pb-sum .ok{background:color-mix(in srgb,var(--good) 14%,transparent)}.jy-pb-sum .ok b{color:var(--good)}
+.jy-pb-rec{margin-top:12px;font-size:11.5px;color:var(--text-muted);text-align:center;font-weight:600;line-height:1.5}
+/* milestones */
+.jy-shelf{padding:16px}
+.jy-ms-t em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:600;margin-left:6px}
+.jy-next{display:flex;flex-direction:column;gap:13px;margin-bottom:6px}
+.jy-nx{display:flex;gap:11px;align-items:center}
+.jy-nx .e{font-size:19px;width:38px;height:38px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;flex-shrink:0}
+.jy-nx .m{flex:1;min-width:0}
+.jy-nx .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.jy-nx .t b{font-size:13px;font-weight:800}.jy-nx .t em{font-style:normal;font-size:11px;color:var(--text-muted);font-weight:600;text-align:right}
+.jy-nx .jy-bar{height:6px;margin:0}
+.jy-nx .jy-bar i{background:linear-gradient(90deg,var(--active-accent-2,var(--umang-2)),var(--active-accent,var(--umang)))}
+.jy-ms i{font-style:normal;font-size:10px;color:var(--text-faint);font-weight:700;margin-left:2px}
+.jy-medals{grid-template-columns:repeat(8,1fr);gap:7px}
+.jy-medal{font-size:12px}
+.jy-medal.cur{border:1.5px solid var(--active-accent,var(--umang));border-style:solid;color:var(--active-accent,var(--umang))}
 /* v173 head-to-head comparison */
 .hh-card{padding:14px 14px 12px}
 .hh-seg{justify-content:center;margin-bottom:6px}
@@ -4193,20 +4503,24 @@ Keep it scannable and under 300 words. No markdown headers — just bullets and 
 // ═══════════════════════════════════════════════════════════
 // AI CHAT MODE
 // ═══════════════════════════════════════════════════════════
+const PL_CHAT_PROMPTS = ['Explain a tricky concept simply','Make a 7-day revision plan','Exam-day strategy tips'];
+function plChatPrompt(i){ const el = document.getElementById('chat-input'); if(!el) return; el.value = PL_CHAT_PROMPTS[i]; el.focus(); plChatGrow(el); }
+function plChatGrow(el){ try{ el.style.height = 'auto'; el.style.height = Math.min(96, el.scrollHeight)+'px'; }catch(e){} }
 function aiChatBlock(){
   const msgs = S.chatMessages || [];
   const loading = S.chatLoading;
   return `
   <div>
     <div class="chat-wrap" id="chat-wrap">
-      ${msgs.length===0?`<div style="text-align:center;padding:20px;color:var(--text-faint);font-size:12px">👋 Ask anything about CA Final — concepts, strategy, doubts, exam tips.</div>`:''}
+      ${msgs.length===0?`<div class="pl-chat-empty"><div>👋 Ask anything about CA Final — concepts, strategy, doubts, exam tips.</div>
+        <div class="pl-chat-chips">${PL_CHAT_PROMPTS.map((p,i)=>`<button type="button" class="pl-chip" onclick="plChatPrompt(${i})">${p}</button>`).join('')}</div></div>`:''}
       ${msgs.map(m=>`<div class="chat-msg ${m.role}">${m.role==='thinking'?'<span style="display:flex;gap:4px;align-items:center"><span class="loading-dots" style="display:inline-flex"><span></span><span></span><span></span></span></span>':renderRichText(m.text)}</div>`).join('')}
     </div>
     <div class="chat-input-row">
-      <textarea id="chat-input" rows="1" placeholder="Ask a question…" onkeydown="handleChatKey(event)" style="max-height:80px"></textarea>
-      <button class="btn btn-accent" ${loading?'disabled':''} onclick="sendChat()" style="flex-shrink:0;padding:9px 14px">${loading?'…':'Send'}</button>
+      <textarea id="chat-input" rows="1" placeholder="Ask a question…" onkeydown="handleChatKey(event)" oninput="plChatGrow(this)"></textarea>
+      <button class="btn btn-accent" ${loading?'disabled':''} onclick="sendChat()" style="flex-shrink:0;padding:9px 16px">${loading?'…':'Send'}</button>
     </div>
-    ${msgs.length>0?`<button onclick="clearChat()" style="background:none;border:none;font-size:11px;color:var(--text-faint);cursor:pointer;margin-top:6px">Clear chat</button>`:''}
+    ${msgs.length>0?`<button type="button" class="pl-chat-clear" onclick="clearChat()">Clear chat</button>`:''}
   </div>`;
 }
 function handleChatKey(e){
@@ -5985,12 +6299,12 @@ function moneyPageHtml(){
   return `
 
 
-<div id="money-shell">
+<div id="money-shell" data-tab="transactions">
 
   <!-- PAGE 1: TRANSACTIONS -->
   <main class="page active" id="money-page-transactions">
 
-    <div class="money-sticky-all">
+    <div class="money-top">
       <div class="flow-btn-row">
         <button class="flow-btn flow-in" id="money-btn-open-inflow" type="button">
           <div class="flow-ico">
@@ -6023,6 +6337,8 @@ function moneyPageHtml(){
         </div>
       </div>
 
+      <div class="money-pulse" id="money-pulse" aria-live="polite"></div>
+
       <div class="money-subnav-row">
         <button class="money-subnav-btn" onclick="moneySwitchTab('dashboard')" type="button">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
@@ -6037,14 +6353,21 @@ function moneyPageHtml(){
         </button>
       </div>
 
+    </div>
+
+    <!-- v182: only this slim find-bar stays pinned while the list scrolls (the whole top block used to be pinned and ate ~40% of a phone screen) -->
+    <div class="money-sticky-all money-sticky-find">
       <div class="search-bar">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted);" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="money-txn-search" placeholder="Search by category, source or remarks">
+        <input type="search" id="money-txn-search" placeholder="Search category, source, remarks, amount…" enterkeyhint="search" autocomplete="off">
+        <button type="button" class="money-search-clear" id="money-txn-search-clear" aria-label="Clear search" hidden>✕</button>
       </div>
-
-      </div>
-
+      <div class="money-fchips" id="money-txn-chips" role="group" aria-label="Filter transactions"></div>
+    </div>
+    <div class="money-sum" id="money-txn-summary"></div>
     <div id="money-transactions-list"></div>
+    <div class="money-more" id="money-txn-more" hidden><button type="button" class="btn btn-ghost" id="money-txn-more-btn">Show more</button></div>
+    <div class="money-hint" id="money-txn-hint" hidden>Press and hold an entry to edit or delete it</div>
   </main>
 
   <!-- PAGE 3: INVOICES -->
@@ -6146,6 +6469,7 @@ function moneyPageHtml(){
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="stroke:var(--muted);" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" id="money-rec-search" placeholder="Search by party name or invoice no.">
       </div>
+      <div class="money-sum" id="money-rec-summary"></div>
       <div id="money-records-list"></div>
     </div>
   </main>
@@ -6479,7 +6803,7 @@ function moneyPageHtml(){
     </div>
     <div class="field">
       <label>Amount (₹)</label>
-      <input type="number" id="money-txn-amount" min="0" step="0.01" placeholder="0.00">
+      <input type="number" id="money-txn-amount" min="0" step="0.01" placeholder="0.00" inputmode="decimal" autocomplete="off" enterkeyhint="done">
     </div>
     <div class="field">
       <label>Source</label>
@@ -6491,7 +6815,8 @@ function moneyPageHtml(){
     </div>
     <div class="field">
       <label>Category</label>
-      <select id="money-txn-category"></select>
+      <div class="money-catchips" id="money-txn-cat-chips" role="radiogroup" aria-label="Category"></div>
+      <select id="money-txn-category" class="dash-hidden-select" aria-hidden="true" tabindex="-1"></select>
     </div>
     <div class="field" id="money-txn-invoice-link-wrap" style="display:none;">
       <label>Link to Invoice <span style="font-weight:400;">(optional)</span></label>
@@ -6506,7 +6831,7 @@ function moneyPageHtml(){
     </div>
     <div class="field" style="margin-bottom:0;">
       <label>Remarks <span style="font-weight:400;">(optional)</span></label>
-      <input type="text" id="money-txn-remarks" placeholder="Add a short note">
+      <input type="text" id="money-txn-remarks" placeholder="Add a short note" enterkeyhint="done" autocomplete="off">
     </div>
     <button class="btn btn-primary" id="money-txn-save-btn" type="button" style="margin-top:14px;">Save Transaction</button>
     <button class="btn btn-ghost" id="money-txn-cancel-btn" type="button" style="margin-top:8px;">Cancel</button>
@@ -6532,6 +6857,26 @@ function moneyPageHtml(){
     <div class="btn-row" id="money-press-actions" style="grid-template-columns:1fr 1fr;"></div>
     <button class="btn btn-ghost" id="money-press-close" type="button" style="margin-top:10px;">Cancel</button>
   </div>
+</div>
+
+<div class="modal-bg" id="money-confirm-modal-bg">
+  <div class="modal">
+    <h3 id="money-confirm-title">Are you sure?</h3>
+    <div class="modal-sub" id="money-confirm-sub"></div>
+    <div class="btn-row" style="grid-template-columns:1fr 1fr;">
+      <button class="btn btn-ghost" id="money-confirm-cancel" type="button">Cancel</button>
+      <button class="btn btn-danger" id="money-confirm-ok" type="button" style="background:var(--danger-bg);">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- v182: quick-add speed dial, shown on the Transactions tab only (the Inflow/Outflow buttons scroll away with the top block) -->
+<div class="money-fab-wrap away" id="money-fab-wrap">
+  <div class="money-fab-menu" id="money-fab-menu" hidden>
+    <button type="button" class="money-fab-opt in" id="money-fab-in"><span>Inflow</span><i>↓</i></button>
+    <button type="button" class="money-fab-opt out" id="money-fab-out"><span>Outflow</span><i>↑</i></button>
+  </div>
+  <button type="button" class="money-fab" id="money-fab" aria-label="Add transaction" aria-expanded="false">＋</button>
 </div>
 
 <!-- Hidden PDF render template -->
@@ -6633,15 +6978,19 @@ function moneyPageHtml(){
   const ALL_SOURCES = ['HDFC','SBI','Cash'];
   const mySources = ()=> (S.local && S.local.myProfile === 'chetna') ? ['SBI','Cash'] : ALL_SOURCES;
   const applyProfileSources = ()=> document.body.classList.toggle('money-no-hdfc', !!(S.local && S.local.myProfile === 'chetna'));
-  let itemSeq = 0;
+  let itemSeq = 0, _scrollRaf = 0;
   let currentModalId = null;
+  const openFab = ()=>{ const w = $('money-fab-wrap'); if(!w) return; w.classList.add('open'); $('money-fab-menu').hidden = false; $('money-fab').setAttribute('aria-expanded','true'); };
+  const closeFab = ()=>{ const w = $('money-fab-wrap'); if(!w) return; w.classList.remove('open'); $('money-fab-menu').hidden = true; $('money-fab').setAttribute('aria-expanded','false'); };
   let editingInvoiceId = null;
 
   const $ = (id)=>document.getElementById(id);
   // v130: one shared formatter. toLocaleString(locale, options) builds a brand-new Intl formatter on EVERY call, and this runs several times per
   // transaction row (hundreds of rows) plus every balance / chart label -- it was the single biggest cost of opening the Money tab.
   const _inrFmt = new Intl.NumberFormat('en-IN',{minimumFractionDigits:2, maximumFractionDigits:2});
-  const fmt = (n)=> "₹" + _inrFmt.format(Math.round((n+Number.EPSILON)*100)/100);
+  // v182: a negative amount reads "-₹500.00" (it used to read "₹-500.00")
+  const fmt = (n)=>{ const v = Math.round((n+Number.EPSILON)*100)/100; return (v < 0 ? "-₹" : "₹") + _inrFmt.format(Math.abs(v)); };
+  const _inr0 = new Intl.NumberFormat('en-IN',{maximumFractionDigits:0});
   const _rowDateFmt = new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric'});
   const _rowDateCache = {};
   const rowDateLabel = (ymd)=>{
@@ -6834,6 +7183,13 @@ function moneyPageHtml(){
     return true;
   }
 
+  // v182: categories are tap-chips (one tap instead of opening a dropdown); the <select> stays as the source of truth underneath so every
+  // existing listener / validation keeps working.
+  function renderCatChips(){
+    const sel = $('money-txn-category'), box = $('money-txn-cat-chips'); if(!sel || !box) return;
+    box.innerHTML = Array.from(sel.options).map(o=>`<button type="button" role="radio" aria-checked="${o.value===sel.value}" class="money-catchip${o.value===sel.value?' on':''}" data-cat="${escapeHtml(o.value)}">${escapeHtml(o.textContent)}</button>`).join('');
+  }
+  function pickCat(v){ const sel = $('money-txn-category'); sel.value = v; sel.dispatchEvent(new Event('change',{bubbles:true})); renderCatChips(); }
   function openTxnModal(type){
     _txnSaveCool = 0; // a freshly opened form is a new entry -- never blocked by the cool-down of the previous save
     activeTxnType = type;
@@ -6847,9 +7203,12 @@ function moneyPageHtml(){
     setTxnSource(mySources()[0]);
     const cats = isIn ? INFLOW_CATEGORIES : OUTFLOW_CATEGORIES;
     $('money-txn-category').innerHTML = cats.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    renderCatChips();
     updateInvoiceLinkVisibility();
     updateTransferVisibility();
     openModalAnimated($('money-txn-modal-bg'));
+    // new entries: straight into the amount (after the sheet has risen, so the keyboard doesn't fight the animation)
+    setTimeout(()=>{ const m = $('money-txn-modal-bg'); if(m && m.classList.contains('show') && !editingTxnId){ try{ $('money-txn-amount').focus({preventScroll:true}); }catch(e){} } }, 280);
   }
 
   function openTxnEditModal(id){
@@ -6870,8 +7229,12 @@ function moneyPageHtml(){
     $('money-txn-remarks').value = t.remarks || '';
     setTxnSource(t.source);
     const cats = isIn ? INFLOW_CATEGORIES : OUTFLOW_CATEGORIES;
-    $('money-txn-category').innerHTML = cats.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    // v182: an entry whose category is no longer in the list (imported / older entry) kept a blank dropdown, so saving the edit silently re-filed it
+    // under the first category. Its own category is now added to the list so it is preserved unless the user changes it.
+    const catList = cats.indexOf(t.category) < 0 && t.category ? cats.concat([t.category]) : cats;
+    $('money-txn-category').innerHTML = catList.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
     $('money-txn-category').value = t.category;
+    renderCatChips();
     updateInvoiceLinkVisibility();
     if(t.linkedInvoiceId) $('money-txn-linked-invoice').value = t.linkedInvoiceId;
     updateTransferVisibility();
@@ -7043,68 +7406,159 @@ function moneyPageHtml(){
     toast(isEdit ? 'Transaction updated' : 'Transaction saved');
   }
 
+  // v182: a big balance (e.g. ₹25,00,000.00) widened its card and pushed the whole page sideways on narrow phones. Long figures now step the font
+  // down a little, and the card is allowed to shrink (ellipsis only as a last resort).
+  function fitVal(el){ if(!el) return; if(el.dataset.baseFs===undefined) el.dataset.baseFs = el.style.fontSize || ''; const n = el.textContent.length; el.style.fontSize = n > 14 ? '11.5px' : n > 12 ? '12.5px' : n > 10 ? '14px' : el.dataset.baseFs; }
   function computeBalances(){
     const ob = settings.openingBalances || {};
     const bal = { HDFC: ob.HDFC||0, SBI: ob.SBI||0, Cash: ob.Cash||0 };
+    const ym = todayStr().slice(0,7); let mIn = 0, mOut = 0;
     transactions.forEach(t=>{
       const sign = t.type === 'inflow' ? 1 : -1;
       if(Object.prototype.hasOwnProperty.call(bal, t.source)) bal[t.source] += sign * t.amount;
+      if(!t.transferId && t.category !== 'Inter Bank Transactions' && String(t.date||'').slice(0,7) === ym){ if(sign > 0) mIn += t.amount; else mOut += t.amount; }
     });
-    $('money-bal-hdfc').textContent = fmt(bal.HDFC);
-    $('money-bal-sbi').textContent = fmt(bal.SBI);
-    $('money-bal-cash').textContent = fmt(bal.Cash);
+    [['hdfc','HDFC'],['sbi','SBI'],['cash','Cash']].forEach(([k,n])=>{ const el = $('money-bal-'+k); el.textContent = fmt(bal[n]); el.classList.toggle('neg', bal[n] < 0); fitVal(el); });
+    const total = mySources().reduce((x,n)=> x + (bal[n]||0), 0);
+    const w = n => (n<0?'-':'')+'₹'+_inr0.format(Math.round(Math.abs(n))); // whole rupees here: three figures have to fit side by side on a phone
+    const mon = new Date(todayStr()+'T12:00:00').toLocaleDateString('en-IN',{month:'short'});
+    const p = $('money-pulse');
+    if(p) p.innerHTML = `<div><span>Total balance</span><b class="${total<0?'neg':''}">${w(total)}</b></div><div><span>${mon} in</span><b class="in">+${w(mIn)}</b></div><div><span>${mon} out</span><b class="out">-${w(mOut)}</b></div>`;
   }
 
-  function renderTransactionsList(filter){
-    const list = $('money-transactions-list');
-    // Always show newest-first by transaction date, regardless of insertion/edit order.
-    // Same-day entries fall back to createdAt so the most recently logged one still sits on top.
-    // v130: plain string comparison -- dates are YYYY-MM-DD and createdAt is an ISO timestamp, so text order IS time order, and it avoids
-    // allocating thousands of Date objects inside the comparator.
+  // ── v182: transactions list — filter chips, date groups with a daily net, windowed rendering ──────────────────────────────────────────
+  // Hundreds of entries used to be built into the page in one go. Now the newest 40 render and the rest load as you scroll (or via "Show more"),
+  // grouped under day headers; the chip row (All / Money In / Money Out / Transfers / each account) narrows the list, and search also matches
+  // amounts, dates and invoice numbers.
+  const TXN_PAGE = 40;
+  let txnFilter = 'all', txnLimit = TXN_PAGE, _txnMoreAvail = false;
+  const txnChipDefs = ()=> [['all','All'],['in','Money In'],['out','Money Out'],['xfer','Transfers']].concat(mySources().map(s=>['src:'+s, s]));
+  function txnMatchesFilter(t){
+    if(txnFilter==='all') return true;
+    if(txnFilter==='in') return t.type==='inflow' && !t.transferId;
+    if(txnFilter==='out') return t.type==='outflow' && !t.transferId;
+    if(txnFilter==='xfer') return !!t.transferId;
+    if(txnFilter.indexOf('src:')===0) return t.source === txnFilter.slice(4);
+    return true;
+  }
+  function txnMatchesText(t, f){
+    const hay = [t.category, t.source, t.remarks, t.linkedInvoiceNo, rowDateLabel(t.date), String(t.amount), fmt(t.amount)].join(' ').toLowerCase();
+    if(hay.includes(f)) return true;
+    const num = f.replace(/[₹,\s]/g,''); // "1,500" / "₹1500" finds a 1500 entry
+    return num.length>0 && /^\d+(\.\d+)?$/.test(num) && String(t.amount).includes(num);
+  }
+  function txnDayLabel(ymd){
+    const today = todayStr();
+    const dd = Math.round((new Date(today+'T12:00:00') - new Date(ymd+'T12:00:00'))/86400000);
+    const base = new Date(ymd+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short', day:'numeric', month:'short', year: ymd.slice(0,4)===today.slice(0,4) ? undefined : 'numeric'});
+    return dd===0 ? 'Today · '+base : dd===1 ? 'Yesterday · '+base : base;
+  }
+  function filteredTransactions(filter){
     let items = transactions.slice().sort((a,b)=>{
       const da = String(a.date||''), db = String(b.date||'');
       if(da !== db) return da < db ? 1 : -1;
       const ca = String(a.createdAt||a.date||''), cb = String(b.createdAt||b.date||'');
       return ca < cb ? 1 : ca > cb ? -1 : 0;
     });
-    if(filter){
-      const f = filter.toLowerCase();
-      items = items.filter(t =>
-        t.category.toLowerCase().includes(f) ||
-        t.source.toLowerCase().includes(f) ||
-        (t.remarks||'').toLowerCase().includes(f)
-      );
+    if(txnFilter!=='all') items = items.filter(txnMatchesFilter);
+    const f = String(filter||'').trim().toLowerCase();
+    if(f) items = items.filter(t=> txnMatchesText(t, f));
+    return items;
+  }
+  function renderTxnChips(){
+    const box = $('money-txn-chips'); if(!box) return;
+    const defs = txnChipDefs(), sig = defs.map(d=>d[0]).join('|');
+    if(box._sig !== sig){
+      box._sig = sig;
+      box.innerHTML = defs.map(d=>`<button type="button" class="money-fchip" data-f="${d[0]}">${d[1]}</button>`).join('');
     }
-    if(items.length===0){
-      list.innerHTML = `
+    box.querySelectorAll('.money-fchip').forEach(b=>{ const on = b.getAttribute('data-f')===txnFilter; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  }
+  function csvCell(v){ v = String(v==null?'':v); return /[",\n\r]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
+  function exportTransactionsCsv(){
+    const items = filteredTransactions($('money-txn-search') ? $('money-txn-search').value : '');
+    if(!items.length){ toast('Nothing to export'); return; }
+    const rows = [['Date','Type','Category','Account','Amount','Remarks','Invoice','Transfer']].concat(items.map(t=>[t.date, t.type==='inflow'?'In':'Out', t.category, t.source, (Math.round(t.amount*100)/100).toFixed(2), t.remarks||'', t.linkedInvoiceNo||'', t.transferId ? (t.type==='inflow'?'from ':'to ')+(t.transferPeer||'') : '']));
+    const csv = '﻿' + rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+    try{
+      const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+      const a = document.createElement('a'); a.href = url; a.download = `Transactions_${todayStr()}.csv`;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 2000);
+      toast(`Exported ${items.length} ${items.length===1?'entry':'entries'}`);
+    }catch(e){ toast('Could not export'); }
+  }
+  const _ICON_IN = '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>';
+  const _ICON_OUT = '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>';
+  const _ICON_XFER = '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>';
+  function renderTransactionsList(filter, keepWindow){
+    const list = $('money-transactions-list');
+    if(filter === undefined) filter = $('money-txn-search') ? $('money-txn-search').value : '';
+    if(!keepWindow) txnLimit = TXN_PAGE;
+    renderTxnChips();
+    const clr = $('money-txn-search-clear'); if(clr) clr.hidden = !String(filter||'').length;
+    const all = filteredTransactions(filter);
+    const narrowed = txnFilter!=='all' || String(filter||'').trim() !== '';
+    // summary row
+    let sIn = 0, sOut = 0;
+    all.forEach(t=>{ if(t.transferId || t.category==='Inter Bank Transactions') return; if(t.type==='inflow') sIn += t.amount; else sOut += t.amount; });
+    const sum = $('money-txn-summary');
+    if(sum){
+      sum.innerHTML = transactions.length===0 ? '' :
+        `<div class="money-sum-main"><b>${all.length}</b> ${all.length===1?'entry':'entries'}${narrowed?' found':''}<span class="in">+${fmt(sIn)}</span><span class="out">-${fmt(sOut)}</span></div>
+         <button type="button" class="money-sum-btn" id="money-txn-csv" aria-label="Export these entries as CSV"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>CSV</button>`;
+    }
+    const more = $('money-txn-more'), hint = $('money-txn-hint');
+    if(all.length===0){
+      _txnMoreAvail = false; if(more) more.hidden = true; if(hint) hint.hidden = true;
+      list.innerHTML = narrowed ? `
         <div class="empty-state" style="animation:spinFade var(--dur-slow) var(--ease-spring);">
-          <div class="ico">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-          </div>
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <div style="font-weight:700; color:var(--ink); margin-bottom:4px;">No matching entries</div>
+          <div style="font-size:12.5px;margin-bottom:12px;">Try a different search or filter.</div>
+          <button type="button" class="btn btn-ghost" id="money-txn-clearfilters" style="width:auto;padding:9px 18px;">Clear filters</button>
+        </div>` : `
+        <div class="empty-state" style="animation:spinFade var(--dur-slow) var(--ease-spring);">
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
           <div style="font-weight:700; color:var(--ink); margin-bottom:4px;">No transactions yet</div>
           <div style="font-size:12.5px;">Tap Inflow or Outflow above to log your first entry.</div>
         </div>`;
       return;
     }
-    list.innerHTML = items.map((t,i)=>{
-      const isIn = t.type === 'inflow';
-      const dateDisplay = rowDateLabel(t.date);
-      const delay = Math.min(i,12)*25;
-      // Only the first screenful animates in; hundreds of simultaneous CSS animations off-screen were pure paint cost.
-      const anim = i < 16 ? ` animation:fadeSlideIn var(--dur-fast) var(--ease-out) backwards; animation-delay:${delay}ms;` : '';
-      return `
-      <div class="rec-item" data-id="${escapeHtml(t.id)}" style="cursor:pointer;${anim}">
-        <div class="rec-avatar" style="background:${isIn?'var(--good-bg)':'var(--danger-bg)'}; color:${isIn?'var(--good)':'var(--danger)'};">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${isIn? '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>' : '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>'}</svg>
-        </div>
+    const shown = all.slice(0, txnLimit);
+    _txnMoreAvail = all.length > shown.length;
+    // group by day (headers carry that day's net, transfers excluded)
+    let html = '', curDay = null, dayIn = 0, dayOut = 0, rows = '', idx = 0;
+    const flush = ()=>{ if(curDay===null) return; const net = dayIn - dayOut;
+      html += `<div class="txn-day"><span>${escapeHtml(txnDayLabel(curDay))}</span><em class="${net>=0?'in':'out'}">${net>=0?'+':'-'}${fmt(Math.abs(net))}</em></div>${rows}`; rows = ''; dayIn = 0; dayOut = 0; };
+    shown.forEach(t=>{
+      if(t.date !== curDay){ flush(); curDay = t.date; }
+      const isIn = t.type === 'inflow', isX = !!t.transferId;
+      if(!isX && t.category !== 'Inter Bank Transactions'){ if(isIn) dayIn += t.amount; else dayOut += t.amount; }
+      // Only the first screenful animates in (hundreds of simultaneous CSS animations off-screen were pure paint cost); "show more" batches don't animate.
+      const anim = (!keepWindow && idx < 14) ? ` animation:fadeSlideIn var(--dur-fast) var(--ease-out) backwards; animation-delay:${Math.min(idx,12)*25}ms;` : '';
+      idx++;
+      rows += `
+      <div class="rec-item txn-row" data-id="${escapeHtml(t.id)}" style="${anim}">
+        <div class="rec-avatar txn-av ${isX?'x':isIn?'in':'out'}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${isX ? _ICON_XFER : isIn ? _ICON_IN : _ICON_OUT}</svg></div>
         <div class="rec-mid">
-          <div class="rec-name">${escapeHtml(t.category)}${t.linkedInvoiceNo? ` <span class="txn-tag">🔗 ${escapeHtml(t.linkedInvoiceNo)}</span>` : ''}${t.transferId? ` <span class="txn-tag">🔁 ${isIn?'from':'to'} ${escapeHtml(t.transferPeer)}</span>` : ''}</div>
-          <div class="rec-sub">${escapeHtml(dateDisplay)} · ${escapeHtml(t.source)}${t.remarks? ' · '+escapeHtml(t.remarks) : ''}</div>
+          <div class="rec-name">${escapeHtml(t.category)}${t.linkedInvoiceNo? ` <span class="txn-tag">🔗 ${escapeHtml(t.linkedInvoiceNo)}</span>` : ''}${isX? ` <span class="txn-tag">🔁 ${isIn?'from':'to'} ${escapeHtml(t.transferPeer||'')}</span>` : ''}</div>
+          <div class="rec-sub txn-sub"><b>${escapeHtml(t.source)}</b>${t.remarks? ' · '+escapeHtml(t.remarks) : ''}</div>
         </div>
         <div class="rec-amt txn-amt ${isIn?'in':'out'}">${isIn?'+':'-'}${fmt(t.amount)}</div>
       </div>`;
-    }).join('');
+    });
+    flush();
+    list.innerHTML = html;
     list.onclick = null; // v140: a plain tap does nothing -- entries are edited / deleted only by pressing and holding them
+    if(more){ more.hidden = !_txnMoreAvail; const mb = $('money-txn-more-btn'); if(mb) mb.textContent = `Show more (${all.length - shown.length} left)`; }
+    if(hint) hint.hidden = _txnMoreAvail; // shown at the very end of the list
+    if(_txnMoreAvail) requestAnimationFrame(maybeLoadMoreTxns);
+  }
+  function loadMoreTxns(){ if(!_txnMoreAvail) return; txnLimit += TXN_PAGE; renderTransactionsList(undefined, true); }
+  function maybeLoadMoreTxns(){
+    const more = $('money-txn-more'); if(!_txnMoreAvail || !more || more.hidden) return;
+    const page = $('money-page-transactions'); if(!page || !page.classList.contains('active')) return;
+    if(more.getBoundingClientRect().top < window.innerHeight + 500) loadMoreTxns();
   }
 
   // ── v140: press and hold an entry -> Edit / Delete ───────────────────────────────────────────────────────────────────────────────
@@ -7168,31 +7622,59 @@ function moneyPageHtml(){
       {label:'Delete', danger:true, run:()=> deleteInvoiceById(id)},
     ]);
   }
+  // v182: the browser's own confirm() box is replaced by an in-app sheet that matches the rest of the page, and deletes can be undone for a few seconds.
+  let _confirmDone = null;
+  function askConfirm(title, sub, okLabel, danger){
+    return new Promise(resolve=>{
+      if(_confirmDone) _confirmDone(false);
+      const bg = $('money-confirm-modal-bg'), ok = $('money-confirm-ok'), cancel = $('money-confirm-cancel');
+      $('money-confirm-title').textContent = title; $('money-confirm-sub').textContent = sub || '';
+      ok.textContent = okLabel || 'Delete'; ok.className = 'btn ' + (danger===false ? 'btn-primary' : 'btn-danger'); ok.style.background = danger===false ? '' : 'var(--danger-bg)';
+      const done = (v)=>{ if(!_confirmDone) return; _confirmDone = null; ok.onclick = cancel.onclick = bg.onclick = null; closeModalAnimated(bg); resolve(v); };
+      _confirmDone = done;
+      ok.onclick = ()=> done(true); cancel.onclick = ()=> done(false);
+      bg.onclick = (e)=>{ if(e.target===bg) done(false); };
+      openModalAnimated(bg);
+      setTimeout(()=>{ try{ cancel.focus({preventScroll:true}); }catch(e){} }, 60);
+    });
+  }
   async function deleteTxnById(id){
     const t = transactions.find(x=>x.id===id);
     if(!t){ closeTxnViewModal(); return; }
     const isTransfer = !!t.transferId;
-    const confirmMsg = isTransfer
-      ? 'This is one side of a transfer between your accounts. Deleting it will remove both linked entries. Continue?'
-      : 'Delete this transaction?';
-    if(!confirm(confirmMsg)) return;
+    const ok = await askConfirm(isTransfer ? 'Delete this transfer?' : 'Delete this transaction?',
+      isTransfer ? 'This is one side of a transfer between your accounts. Both linked entries will be removed.' : `${t.category} · ${t.type==='inflow'?'+':'-'}${fmt(t.amount)} · ${rowDateLabel(t.date)}`, 'Delete');
+    if(!ok) return;
+    const removed = isTransfer ? transactions.filter(x=>x.transferId===t.transferId) : [t];
     if(isTransfer) transactions = transactions.filter(x=>x.transferId!==t.transferId);
     else transactions = transactions.filter(x=>x.id!==id);
     await persistTransactions();
     closeTxnViewModal();
-    renderTransactionsList($('money-txn-search').value);
+    renderTransactionsList();
     computeBalances();
     renderExpenseDashboard();
-    toast(isTransfer ? 'Transfer deleted (both entries removed)' : 'Transaction deleted');
+    showToastAction(isTransfer ? 'Transfer deleted (both entries)' : 'Transaction deleted', 'Undo', async ()=>{
+      removed.forEach(r=>{ if(!transactions.some(x=>x.id===r.id)) transactions.push(r); });
+      await persistTransactions();
+      renderTransactionsList(); computeBalances(); renderExpenseDashboard();
+      toast('Restored');
+    });
   }
   async function deleteInvoiceById(id){
-    if(!invoices.some(i=>i.id===id)){ closeModal(); return; }
-    if(!confirm('Delete this invoice record?')) return;
+    const inv = invoices.find(i=>i.id===id);
+    if(!inv){ closeModal(); return; }
+    const ok = await askConfirm('Delete this invoice record?', `${inv.billTo.name} · ${inv.invoiceNo} · ${fmt(inv.total)}`, 'Delete');
+    if(!ok) return;
     invoices = invoices.filter(i=>i.id!==id);
     await persistInvoices();
     closeModal();
     renderRecords($('money-rec-search').value); renderDashboard();
-    toast('Invoice deleted');
+    showToastAction('Invoice deleted', 'Undo', async ()=>{
+      if(!invoices.some(x=>x.id===inv.id)) invoices.unshift(inv);
+      await persistInvoices();
+      renderRecords($('money-rec-search').value); renderDashboard();
+      toast('Restored');
+    });
   }
 
   function openTxnViewModal(id){
@@ -7791,6 +8273,14 @@ function moneyPageHtml(){
   /* ---------- Records page ---------- */
   function renderRecords(filter){
     const list = $('money-records-list');
+    // v182: totals strip above the history (this financial year / this month / count)
+    const sumEl = $('money-rec-summary');
+    if(sumEl){
+      const fy = fyLabel(todayStr()), ym = todayStr().slice(0,7);
+      let fyTot = 0, mTot = 0;
+      invoices.forEach(i=>{ const tt = Number(i.total)||0; if(i.fyLabel===fy) fyTot += tt; if(String(i.date||'').slice(0,7)===ym) mTot += tt; });
+      sumEl.innerHTML = invoices.length ? `<div><span>Invoices</span><b>${invoices.length}</b></div><div><span>This month</span><b>${fmt(mTot)}</b></div><div><span>This FY</span><b>${fmt(fyTot)}</b></div>` : '';
+    }
     let items = invoices;
     if(filter){
       const f = filter.toLowerCase();
@@ -7990,9 +8480,9 @@ function moneyPageHtml(){
       const sign = t.type === 'inflow' ? 1 : -1;
       if(Object.prototype.hasOwnProperty.call(bal, t.source)) bal[t.source] += sign * t.amount;
     });
-    $('money-exp-bal-hdfc').textContent = fmt(bal.HDFC);
-    $('money-exp-bal-sbi').textContent = fmt(bal.SBI);
-    $('money-exp-bal-cash').textContent = fmt(bal.Cash);
+    $('money-exp-bal-hdfc').textContent = fmt(bal.HDFC); fitVal($('money-exp-bal-hdfc'));
+    $('money-exp-bal-sbi').textContent = fmt(bal.SBI); fitVal($('money-exp-bal-sbi'));
+    $('money-exp-bal-cash').textContent = fmt(bal.Cash); fitVal($('money-exp-bal-cash'));
     $('money-exp-bal-total').textContent = fmt(bal.HDFC + bal.SBI + bal.Cash);
 
     // period-scoped data — each transaction counts in full on its own actual date
@@ -8953,6 +9443,8 @@ function moneyPageHtml(){
   function switchTab(name){
     document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
     $('money-page-'+name).classList.add('active');
+    $('money-shell').setAttribute('data-tab', name); // drives which floating controls show (quick-add on Transactions only)
+    closeFab();
     if(name==='transactions'){ renderTransactionsList($('money-txn-search').value); computeBalances(); }
     if(name==='invoices') renderRecords($('money-rec-search').value);
     if(name==='dashboard'){
@@ -9127,6 +9619,42 @@ async function init(){
     $('money-txn-cancel-btn').addEventListener('click', closeTxnModal);
     $('money-txn-modal-bg').addEventListener('click', (e)=>{ if(e.target.id==='money-txn-modal-bg') closeTxnModal(); });
     $('money-txn-search').addEventListener('input', e=> renderTransactionsList(e.target.value));
+    $('money-txn-search-clear').addEventListener('click', ()=>{ const i = $('money-txn-search'); i.value = ''; renderTransactionsList(''); i.focus(); });
+    $('money-txn-chips').addEventListener('click', e=>{ const b = e.target.closest('.money-fchip'); if(!b) return; txnFilter = b.getAttribute('data-f'); renderTransactionsList(); });
+    $('money-txn-summary').addEventListener('click', e=>{ if(e.target.closest('#money-txn-csv')) exportTransactionsCsv(); });
+    $('money-transactions-list').addEventListener('click', e=>{ if(e.target.closest('#money-txn-clearfilters')){ txnFilter = 'all'; $('money-txn-search').value = ''; renderTransactionsList(''); } });
+    $('money-txn-more-btn').addEventListener('click', loadMoreTxns);
+    if('IntersectionObserver' in window){ new IntersectionObserver(es=>{ if(es[0] && es[0].isIntersecting) loadMoreTxns(); }, {rootMargin:'500px 0px'}).observe($('money-txn-more')); }
+    // scroll: load more entries near the end; the quick-add button only appears once the top Inflow/Outflow buttons are out of sight AND you're
+    // scrolling up (it used to sit on top of the amounts while reading down the list)
+    let _lastY = window.scrollY;
+    window.addEventListener('scroll', ()=>{
+      if(_scrollRaf) return;
+      _scrollRaf = requestAnimationFrame(()=>{
+        _scrollRaf = 0;
+        const y = window.scrollY, dy = y - _lastY; 
+        if(Math.abs(dy) > 6){ const w = $('money-fab-wrap'); if(w){ const show = y > 300 && dy < 0; w.classList.toggle('away', !show && !w.classList.contains('open')); } _lastY = y; }
+        if(window.scrollY < 300){ const w = $('money-fab-wrap'); if(w && !w.classList.contains('open')) w.classList.add('away'); }
+        if(_txnMoreAvail) maybeLoadMoreTxns();
+      });
+    }, {passive:true});
+    $('money-txn-cat-chips').addEventListener('click', e=>{ const b = e.target.closest('.money-catchip'); if(b) pickCat(b.getAttribute('data-cat')); });
+    ['money-txn-amount','money-txn-remarks'].forEach(id=> $(id).addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); saveTransactionEntry(); } }));
+    // quick-add speed dial
+    $('money-fab').addEventListener('click', ()=>{ $('money-fab-wrap').classList.contains('open') ? closeFab() : openFab(); });
+    $('money-fab-in').addEventListener('click', ()=>{ closeFab(); openTxnModal('inflow'); });
+    $('money-fab-out').addEventListener('click', ()=>{ closeFab(); openTxnModal('outflow'); });
+    document.addEventListener('pointerdown', e=>{ if($('money-fab-wrap') && $('money-fab-wrap').classList.contains('open') && !e.target.closest('#money-fab-wrap')) closeFab(); }, true);
+    // Escape closes whichever Money sheet is on top (they only closed by tapping outside or the buttons before)
+    document.addEventListener('keydown', e=>{
+      if(e.key!=='Escape' || S.view!=='money') return;
+      const open = Array.from(document.querySelectorAll('#money-root .modal-bg.show'));
+      if(!open.length){ closeFab(); return; }
+      const top = open[open.length-1];
+      e.preventDefault(); e.stopPropagation();
+      const map = { 'money-confirm-modal-bg':()=>{ if(_confirmDone) _confirmDone(false); else closeModalAnimated(top); }, 'money-txn-modal-bg':closeTxnModal, 'money-txn-view-modal-bg':closeTxnViewModal, 'money-press-modal-bg':closePressSheet, 'money-modal-bg':closeModal };
+      (map[top.id] || (()=>closeModalAnimated(top)))();
+    }, true);
     $('money-txn-view-close').addEventListener('click', closeTxnViewModal);
     $('money-txn-view-modal-bg').addEventListener('click', (e)=>{ if(e.target.id==='money-txn-view-modal-bg') closeTxnViewModal(); });
     $('money-txn-view-edit').addEventListener('click', ()=>{ openTxnEditModal(activeTxnViewId); });
@@ -9141,18 +9669,22 @@ async function init(){
     $('money-btn-import-backup').addEventListener('click', triggerImportPicker);
     $('money-import-file-input').addEventListener('change', handleImportFile);
     $('money-btn-clear-all').addEventListener('click', async ()=>{
-      if(!confirm('Delete all saved invoice records? This cannot be undone.')) return;
+      if(!invoices.length){ toast('No invoice records to clear'); return; }
+      if(!(await askConfirm('Delete all invoice records?', `${invoices.length} saved invoice${invoices.length===1?'':'s'} will be removed.`, 'Delete all'))) return;
+      const backup = invoices.slice();
       invoices = [];
       await persistInvoices();
       renderRecords(); renderDashboard();
-      toast('All records cleared');
+      showToastAction('All invoice records cleared', 'Undo', async ()=>{ invoices = backup.concat(invoices); await persistInvoices(); renderRecords(); renderDashboard(); toast('Restored'); }, 8000);
     });
     $('money-btn-clear-transactions').addEventListener('click', async ()=>{
-      if(!confirm('Delete all saved transactions? This cannot be undone.')) return;
+      if(!transactions.length){ toast('No transactions to clear'); return; }
+      if(!(await askConfirm('Delete all transactions?', `${transactions.length} entr${transactions.length===1?'y':'ies'} will be removed and balances reset to your opening balances.`, 'Delete all'))) return;
+      const backup = transactions.slice();
       transactions = [];
       await persistTransactions();
       renderTransactionsList(); computeBalances(); renderExpenseDashboard();
-      toast('All transactions cleared');
+      showToastAction('All transactions cleared', 'Undo', async ()=>{ transactions = backup.concat(transactions); await persistTransactions(); renderTransactionsList(); computeBalances(); renderExpenseDashboard(); toast('Restored'); }, 8000);
     });
 
     $('money-modal-close').addEventListener('click', closeModal);
@@ -9307,6 +9839,18 @@ function showToast(msg){
     el.classList.remove('show');
     setTimeout(()=>{ if(root.firstChild===el) root.innerHTML=''; }, 200);
   }, 2200);
+}
+
+// v182: a toast with one action button (e.g. "Undo" after a delete). It stays up longer than a plain toast and is tappable.
+function showToastAction(msg, label, fn, ms){
+  const root = document.getElementById('toast-root'); if(!root) return;
+  root.innerHTML = `<div class="toast-msg toast-act-wrap" id="toast-msg-el">${escChat(msg)}<button type="button" class="toast-act">${escChat(label)}</button></div>`;
+  const el = document.getElementById('toast-msg-el');
+  requestAnimationFrame(()=> el.classList.add('show'));
+  if(_toastTimer) clearTimeout(_toastTimer);
+  const hide = ()=>{ el.classList.remove('show'); setTimeout(()=>{ if(root.firstChild===el) root.innerHTML=''; }, 200); };
+  el.querySelector('.toast-act').addEventListener('click', ()=>{ if(_toastTimer) clearTimeout(_toastTimer); hide(); try{ fn(); }catch(e){ console.warn(e); } });
+  _toastTimer = setTimeout(hide, ms || 6000);
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -15587,10 +16131,12 @@ function viewHome(){
 //   • Grade (A/B/C/D): hours 70 % · goals 20 % · consistency (days that hit the daily target) 10 %.  A sprint with no goals typed has no goals
 //     part, so hours and consistency are re-weighted (70:10) instead of the sprint being punished for it.  The running sprint is graded
 //     against the part of its targets that should be done by today, so "tracking B" means on pace.
-//   • Views: Together (both of you added up, the default), Individual (whoever the profile pill is on) and Compare (both drawn side by side).
+//   • Views (v183): My performance (whoever the profile pill is on) and Comparison (both of you drawn together). The old 'Together' sum view is gone.
+//   • Calendar (v183): sprints follow the calendar month — 1–10, 11–20 and 21–month-end (so the third sprint has 8–11 days). The 10th, 20th and 30th
+//     (the last day of a month shorter than 30 days) are fixed REST DAYS: they never count for or against consistency or the default hours goal.
 //     Each person types their OWN goals and deadlines (lectures differ per person), so every number here is read from that person's slice.
 // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
-const JY_START = '2026-12-01', JY_N = 15, JY_LEN = 10;
+const JY_START = '2026-12-01';
 const JY_METRICS = [
   {k:'hours', label:'Hours'}, {k:'lec', label:'Lectures'}, {k:'chap', label:'Chapters'},
   {k:'rev', label:'Revision'}, {k:'mock', label:'Mocks'}, {k:'cons', label:'Days on target'},
@@ -15598,18 +16144,42 @@ const JY_METRICS = [
 function jyAdd(ds, n){ const d = new Date(ds+'T00:00:00'); d.setDate(d.getDate()+n); return localDateStr(d); }
 function jyExam(){ return (S.shared && S.shared.examDate) || '2027-05-01'; }
 function jyTotal(){ return Math.max(1, daysBetweenDates(JY_START, jyExam())); }
-function jySprint(i){
-  const s = jyAdd(JY_START, JY_LEN*i);
-  let e = (i===JY_N-1) ? jyAdd(jyExam(), -1) : jyAdd(s, JY_LEN-1);
-  if(e < s) e = s;
-  return {i, n:i+1, start:s, end:e, days: daysBetweenDates(s, e)+1};
+// ── the calendar ─────────────────────────────────────────────────────────────────────────────────────────────
+// Sprints follow the calendar month: 1–10, 11–20, 21–end (8 to 11 days). Rest days: the 10th, the 20th and the 30th (the last day of February).
+// The last sprint stops the day before the exam; the number of sprints follows the exam date.
+let _jyCal = null;
+function jyCal(){
+  const ex = jyExam(); if(_jyCal && _jyCal.ex === ex) return _jyCal;
+  const y0 = +JY_START.slice(0,4), m0 = +JY_START.slice(5,7) - 1, list = [];
+  for(let i=0; i<72; i++){
+    const mo = m0 + Math.floor(i/3), part = i%3, last = new Date(y0, mo+1, 0).getDate();
+    const st = localDateStr(new Date(y0, mo, [1,11,21][part]));
+    if(list.length && st >= ex) break;
+    let en = localDateStr(new Date(y0, mo, part===0 ? 10 : part===1 ? 20 : last));
+    if(en >= ex) en = jyAdd(ex, -1);
+    if(en < st) en = st;
+    let rest = localDateStr(new Date(y0, mo, part===0 ? 10 : part===1 ? 20 : Math.min(30, last)));
+    if(rest < st || rest > en) rest = null;
+    const days = daysBetweenDates(st, en) + 1;
+    list.push({i, n:i+1, start:st, end:en, days, rest, study:Math.max(1, days - (rest ? 1 : 0))});
+  }
+  return (_jyCal = {ex, list});
 }
+function jyN(){ return jyCal().list.length; }
+function jySprint(i){ const L = jyCal().list; return L[Math.max(0, Math.min(L.length-1, i|0))]; }
+function jySprintIdxOf(ds){
+  const L = jyCal().list; if(ds < JY_START) return 0;
+  for(let k=L.length-1; k>=0; k--) if(ds >= L[k].start) return k;
+  return 0;
+}
+function jyIsRest(ds){ return !!ds && jySprint(jySprintIdxOf(ds)).rest === ds; }
+function jyDayIn(sp){ return Math.max(1, Math.min(sp.days, daysBetweenDates(sp.start, todayStr()) + 1)); }
 // before = road not started · live = on the road · exam = exam day · after = done
 function jyPhase(){
   const t = todayStr(), d = daysBetweenDates(JY_START, t), ex = jyExam(), total = jyTotal();
   if(d < 0) return {phase:'before', day:0, idx:-1, toStart:-d, total};
-  if(t >= ex) return {phase: t===ex ? 'exam' : 'after', day:total, idx:JY_N, total};
-  return {phase:'live', day:d+1, idx:Math.min(JY_N-1, Math.floor(d/JY_LEN)), total};
+  if(t >= ex) return {phase: t===ex ? 'exam' : 'after', day:total, idx:jyN(), total};
+  return {phase:'live', day:d+1, idx:jySprintIdxOf(t), total};
 }
 function jyStateOf(i, ph){ return ph.idx > i ? 'past' : (ph.idx === i ? 'current' : 'future'); }
 function jyFmtDay(ds){ return new Date(ds+'T00:00:00').toLocaleDateString('en-IN', {day:'numeric', month:'short'}); }
@@ -15646,7 +16216,7 @@ function jyProfiles(){
 function jyMode(){
   const ids = jyProfiles(), m = S.local && S.local.jyMode;
   if(ids.length < 2) return 'solo';
-  return (m==='solo' || m==='compare' || m==='together') ? m : 'together';
+  return m==='compare' ? 'compare' : 'solo'; // v183: 'together' (summed) was dropped — an old saved value falls back to My performance
 }
 function jySoloPid(){
   const ids = jyProfiles(), vp = S.viewingProfile;
@@ -15656,8 +16226,8 @@ function jyMetric(){ const m = S.local && S.local.jyMetric; return JY_METRICS.so
 function jySelIdx(ph){
   ph = ph || jyPhase();
   const s = S.local && S.local.jySel;
-  if(Number.isInteger(s) && s>=0 && s<JY_N) return s;
-  return ph.phase==='before' ? 0 : Math.min(JY_N-1, Math.max(0, ph.idx));
+  if(Number.isInteger(s) && s>=0 && s<jyN()) return s;
+  return ph.phase==='before' ? 0 : Math.min(jyN()-1, Math.max(0, ph.idx));
 }
 
 // ── chapter tick dates ────────────────────────────────────────────────────────────────────────────────────────
@@ -15716,8 +16286,7 @@ function jyStats(pid, i, ix){
   const sp = jySprint(i), ph = jyPhase(), state = jyStateOf(i, ph), today = todayStr();
   const target = Number(S.shared.targets && S.shared.targets[pid]) || 4;
   const inR = d => d >= sp.start && d <= sp.end;
-  const jr = jyStore(pid), restRaw = jr && jr.rest && jr.rest[String(i+1)], rest = (restRaw && restRaw >= sp.start && restRaw <= sp.end) ? restRaw : null;
-  const consDays = Math.max(1, sp.days - (rest ? 1 : 0));
+  const rest = sp.rest, consDays = sp.study; // fixed rest day (10th / 20th / 30th)
   let hours = 0, active = 0, hit = 0, elapsed = 0;
   for(let k=0; k<sp.days; k++){
     const d = jyAdd(sp.start, k); if(d > today) break;
@@ -15733,7 +16302,7 @@ function jyStats(pid, i, ix){
   if(g && g.lec) Object.keys(g.lec).forEach(p=>{ const n = Number(g.lec[p])||0; if(n>0) goals.lec[p] = n; });
   const hoursGoalSet = !!(g && Number(g.hours) > 0);
   const s = {
-    pid, i, sp, state, target, hours, hoursGoal: hoursGoalSet ? Number(g.hours) : target*sp.days, hoursGoalSet,
+    pid, i, sp, state, target, hours, hoursGoal: hoursGoalSet ? Number(g.hours) : target*consDays, hoursGoalSet,
     active, hit, elapsed, consDays, rest, lec, lecTotal, chap:cnt('lecDone'), rev:cnt('rev1')+cnt('rev2'), mock:ix.mocks.filter(inR).length,
     goals, goalLecTotal: Object.values(goals.lec).reduce((a,b)=>a+b, 0),
   };
@@ -15759,26 +16328,6 @@ function jyGrade(s){
 }
 function jyLetter(score){ return score>=85 ? 'A' : score>=70 ? 'B' : score>=55 ? 'C' : 'D'; }
 function jyScore(s, frac, allMet){ s.score = Math.round(Math.max(0, Math.min(1, frac))*100); s.letter = jyLetter(s.score); s.allGoalsMet = !!allMet; return s; }
-// Two people added up (the Together view): numbers sum, the grade is the average of the two grades.
-function jyCombine(list){
-  if(list.length < 2) return list[0];
-  const a = list[0];
-  const o = {pid:'both', i:a.i, sp:a.sp, state:a.state, target:0, hours:0, hoursGoal:0, hoursGoalSet:list.some(x=>x.hoursGoalSet), active:0, hit:0,
-    elapsed:a.elapsed, consDays:0, lec:{}, lecTotal:0, chap:0, rev:0, mock:0, goals:{lec:{}, chap:0, rev:0, mock:0}, goalLecTotal:0, members:list,
-    score:null, letter:'', goalsSet:false, allGoalsMet:false, parts:null};
-  list.forEach(s=>{
-    o.target += s.target; o.consDays += s.consDays; o.hours += s.hours; o.hoursGoal += s.hoursGoal; o.active += s.active; o.hit += s.hit;
-    o.lecTotal += s.lecTotal; o.chap += s.chap; o.rev += s.rev; o.mock += s.mock; o.goalLecTotal += s.goalLecTotal;
-    o.goals.chap += s.goals.chap; o.goals.rev += s.goals.rev; o.goals.mock += s.goals.mock;
-    Object.keys(s.lec).forEach(p=>{ o.lec[p] = (o.lec[p]||0) + s.lec[p]; });
-    Object.keys(s.goals.lec).forEach(p=>{ o.goals.lec[p] = (o.goals.lec[p]||0) + s.goals.lec[p]; });
-    if(s.goalsSet) o.goalsSet = true;
-  });
-  const sc = list.map(s=>s.score).filter(x=>x!=null);
-  if(sc.length){ o.score = Math.round(sc.reduce((x,y)=>x+y, 0)/sc.length); o.letter = jyLetter(o.score); }
-  o.allGoalsMet = list.every(s=>s.allGoalsMet);
-  return o;
-}
 function jyMetricOf(s, k){
   switch(k){
     case 'hours': return {v:s.hours, g:s.hoursGoal};
@@ -15789,26 +16338,23 @@ function jyMetricOf(s, k){
     default:      return {v:s.hit, g:s.consDays};
   }
 }
-// Everything a render needs: for each sprint, the stat objects to draw (1 for Together / Individual, 2 for Compare) plus the single "headline" object.
+// Everything a render needs: for each sprint, the stat objects to draw (1 in My performance, 2 in Comparison).
 function jyBuild(){
   const ph = jyPhase(), mode = jyMode(), ids = jyProfiles();
   const pids = mode==='solo' ? [jySoloPid()] : ids;
   const ix = {}; pids.forEach(p=>{ ix[p] = jyIndex(p); });
   const series = [];
-  for(let i=0; i<JY_N; i++){
+  for(let i=0; i<jyN(); i++){
     const per = pids.map(p=>jyStats(p, i, ix[p]));
-    series.push({i, n:i+1, sp:per[0].sp, state:per[0].state, per, one: mode==='compare' ? jyCombine(per) : (mode==='together' ? jyCombine(per) : per[0]),
-      list: mode==='compare' ? per : [mode==='together' ? jyCombine(per) : per[0]]});
+    series.push({i, n:i+1, sp:per[0].sp, state:per[0].state, per, one:per[0], list:per});
   }
-  return {ph, mode, pids, series, sel: jySelIdx(ph)};
+  return {ph, mode, pids, series, sel: jySelIdx(ph), ix};
 }
 function jyColors(b){
   if(b.mode==='compare') return ['var(--umang)', 'var(--chetna)'];
-  if(b.mode==='solo'){ const p = profileById(b.pids[0]); return [`var(--${p ? p.color : 'umang'})`]; }
-  return ['var(--active-accent,var(--umang))'];
+  const p = profileById(b.pids[0]); return [`var(--${p ? p.color : 'umang'})`];
 }
 function jyWho(b){
-  if(b.mode==='together') return 'Both of you';
   if(b.mode==='compare') return profileById(b.pids[0]).nick + ' vs ' + profileById(b.pids[1]).nick;
   return profileById(b.pids[0]).nick;
 }
@@ -15819,25 +16365,25 @@ function jyBadge(letter, size){
   return `<span class="jy-grade g-${letter}" style="--gs:${size||30}px">${letter}</span>`;
 }
 function jyStateChip(it, ph){
-  const st = it.state;
-  if(st==='current') return `<span class="jy-chip-st live">LIVE · day ${Math.min(it.sp.days, Math.max(1, ph.day - it.i*JY_LEN))} of ${it.sp.days}</span>`;
-  if(st==='past') return `<span class="jy-chip-st done">COMPLETED</span>`;
-  const d = daysBetweenDates(todayStr(), it.sp.start);
-  return `<span class="jy-chip-st soon">${d===1 ? 'STARTS TOMORROW' : 'STARTS IN '+d+' DAYS'}</span>`;
+  const st = it.state; let chip;
+  if(st==='current') chip = `<span class="jy-chip-st live">LIVE · day ${jyDayIn(it.sp)} of ${it.sp.days}</span>`;
+  else if(st==='past') chip = `<span class="jy-chip-st done">COMPLETED</span>`;
+  else { const d = daysBetweenDates(todayStr(), it.sp.start); chip = `<span class="jy-chip-st soon">${d===1 ? 'STARTS TOMORROW' : 'STARTS IN '+d+' DAYS'}</span>`; }
+  const rest = it.sp.rest ? `<span class="jy-chip-st rest">🌙 REST ${jyFmtDay(it.sp.rest).toUpperCase()}</span>` : '';
+  return chip + rest;
 }
 function jySegHtml(b, ctx){
-  const ids = jyProfiles();
-  if(ids.length < 2) return '';
-  const soloP = profileById(jySoloPid());
-  const opts = [['together','Together'], ['solo', soloP ? soloP.nick : 'Me'], ['compare','Compare']];
-  return `<div class="jy-seg" role="tablist" aria-label="Whose numbers" data-noswipe>
+  if(jyProfiles().length < 2) return '';
+  const sp = profileById(jySoloPid()), mine = !sp || sp.id === jyMe();
+  const opts = [['solo', mine ? 'My performance' : `${sp.nick}'s performance`], ['compare', 'Comparison']];
+  return `<div class="jy-seg" role="tablist" aria-label="Sprint graph view" data-noswipe>
     ${opts.map(([k,l])=>`<button type="button" role="tab" aria-selected="${b.mode===k}" class="${b.mode===k?'on':''}" onclick="jySetMode('${k}')">${l}</button>`).join('')}
   </div>`;
 }
 function jySetMode(m){ S.local.jyMode = m; saveLocal(); jyHaptic(8); jyRefresh(true); }
 function jySetMetric(k){ S.local.jyMetric = k; saveLocal(); jyHaptic(6); jyRefresh(true); }
 function jySelect(i, scrollTo){
-  i = Math.max(0, Math.min(JY_N-1, i|0));
+  i = Math.max(0, Math.min(jyN()-1, i|0));
   if(S.local.jySel === i && !scrollTo) return;
   S.local.jySel = i; saveLocal(); jyHaptic(6);
   jyRefresh(false);
@@ -15852,55 +16398,135 @@ function jyCenterChips(){
   });
 }
 
-// ── sprint chips: S1 … S15 ────────────────────────────────────────────────────────────────────────────────────
-function jyChipsHtml(b){
-  return `<div class="jy-chips" role="tablist" aria-label="Sprints">` + b.series.map(it=>{
-    const sel = it.i === b.sel, l = it.one.letter;
-    return `<button type="button" role="tab" aria-selected="${sel}" class="jy-sp st-${it.state}${sel?' sel':''}${l?' g-'+l:''}" onclick="jySelect(${it.i})">
-      <span class="jy-sp-n">S${it.n}</span><span class="jy-sp-d">${jyFmtDay(it.sp.start)}</span>
-      <span class="jy-sp-g">${it.state==='current' ? '<i class="jy-live-dot"></i>' : (l || (it.state==='past' ? '–' : ''))}</span>
-    </button>`;
-  }).join('') + `</div>`;
+// ── the graph (v183) ───────────────────────────────────────────────────────────────────────────────────────────
+// My performance = one bar per sprint (goal tick, average line, grade badge underneath, month bands).  Comparison = two smooth curves.
+// Touching or dragging along the graph moves the selected sprint without redrawing it; keyboard ← / → does the same.
+let _jyB = null;
+const JY_PLAY = () => _jyNoAnim ? '' : ' play';
+function jyMFmt(metric){ return metric==='hours' ? jyH : jyNum; }
+function jyNiceMax(m){
+  if(!(m>0)) return 1;
+  const p = Math.pow(10, Math.floor(Math.log10(m))), n = m/p;
+  return ([1,1.2,1.5,2,2.5,3,4,5,6,8,10].find(x=>x >= n - 1e-9) || 10) * p;
 }
-
-// ── the 15-column graph ───────────────────────────────────────────────────────────────────────────────────────
-function jyGraphSvg(b){
-  const metric = jyMetric(), cols = jyColors(b), W = 330, H = 176, x0 = 30, x1 = 326, yb = 136, yt = 18;
-  const colW = (x1 - x0) / JY_N, n = b.series[0].list.length;
+function jyBarPath(x, y, w, h, r){ r = Math.max(0, Math.min(r, h/2, w/2)); return `M${x.toFixed(1)},${(y+h).toFixed(1)}V${(y+r).toFixed(1)}Q${x.toFixed(1)},${y.toFixed(1)} ${(x+r).toFixed(1)},${y.toFixed(1)}H${(x+w-r).toFixed(1)}Q${(x+w).toFixed(1)},${y.toFixed(1)} ${(x+w).toFixed(1)},${(y+r).toFixed(1)}V${(y+h).toFixed(1)}Z`; }
+// Monotone cubic through the points (Fritsch–Carlson): smooth, but never overshoots a real value.
+function jyMonoPath(pts){
+  const f = v => v.toFixed(1), n = pts.length;
+  if(n < 1) return ''; if(n === 1) return 'M'+f(pts[0][0])+','+f(pts[0][1]);
+  const dx = [], sl = [];
+  for(let i=0;i<n-1;i++){ dx.push(pts[i+1][0]-pts[i][0]); sl.push((pts[i+1][1]-pts[i][1])/dx[i]); }
+  const m = [sl[0]]; for(let i=1;i<n-1;i++) m.push(sl[i-1]*sl[i] <= 0 ? 0 : (sl[i-1]+sl[i])/2); m.push(sl[n-2]);
+  for(let i=0;i<n-1;i++){ if(sl[i] === 0){ m[i] = 0; m[i+1] = 0; continue; } const a = m[i]/sl[i], b = m[i+1]/sl[i], h = Math.hypot(a,b); if(h > 3){ const t = 3/h; m[i] = t*a*sl[i]; m[i+1] = t*b*sl[i]; } }
+  let d = 'M'+f(pts[0][0])+','+f(pts[0][1]);
+  for(let i=0;i<n-1;i++){ const q = pts[i+1], p = pts[i], k = dx[i]/3; d += ' C'+f(p[0]+k)+','+f(p[1]+m[i]*k)+' '+f(q[0]-k)+','+f(q[1]-m[i+1]*k)+' '+f(q[0])+','+f(q[1]); }
+  return d;
+}
+function jyGradeCircles(st, cx, cy, r, fs){
+  if(st.state==='future') return `<circle cx="${cx}" cy="${cy}" r="1.8" class="jy-gdot"/>`;
+  const live = st.state==='current' ? `<circle cx="${cx}" cy="${cy}" r="${r+2.6}" class="jy-livering"/>` : '';
+  if(!st.letter) return live + `<circle cx="${cx}" cy="${cy}" r="${r}" class="jy-gc none"/><text x="${cx}" y="${cy+fs*0.36}" class="jy-gl none" text-anchor="middle" style="font-size:${fs}px">–</text>`;
+  return live + `<circle cx="${cx}" cy="${cy}" r="${r}" class="jy-gc g-${st.letter}"/><text x="${cx}" y="${cy+fs*0.36}" class="jy-gl" text-anchor="middle" style="font-size:${fs}px">${st.letter}</text>`;
+}
+function jyGraphSvg(b, ctx){
+  const metric = jyMetric(), cmp = b.mode==='compare', n = jyN(), cols = jyColors(b), fmt = jyMFmt(metric);
+  const W = 340, x0 = 28, x1 = 334, yt = 18, yb = 122, cw = (x1 - x0)/n, H = cmp ? 192 : 176;
+  const X = i => x0 + cw*i + cw/2;
   let max = 0;
-  b.series.forEach(it=> it.list.forEach(st=>{ const m = jyMetricOf(st, metric); max = Math.max(max, m.v, m.g||0); }));
-  max = jyNice(max);
-  const Y = v => yb - (Math.max(0, v)/max) * (yb - yt);
-  const fmt = v => metric==='hours' ? (v>=100 ? String(Math.round(v)) : jyNum(v)) : jyNum(v);
-  let out = `<svg class="jy-graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="${JY_METRICS.find(m=>m.k===metric).label} by sprint, ${jyWho(b)}" preserveAspectRatio="xMidYMid meet">`;
-  [0, 0.5, 1].forEach(f=>{
-    const y = Y(max*f);
-    out += `<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" class="jy-grid${f===0?' base':''}"/><text x="${x0-5}" y="${y+3}" class="jy-ytxt" text-anchor="end">${fmt(max*f)}</text>`;
+  b.series.forEach(it=> it.list.forEach(st=>{ const m = jyMetricOf(st, metric); max = Math.max(max, m.v, cmp ? 0 : (m.g||0)); }));
+  max = jyNiceMax(max);
+  const Y = v => yb - (Math.max(0, v)/max)*(yb - yt);
+  const lab = v => metric==='hours' ? (v>=100 ? String(Math.round(v)) : jyNum(v)) : jyNum(v);
+  const gid = `jyg${ctx||'x'}`;
+  let o = `<svg class="jy-graph jy-g-${b.mode}" viewBox="0 0 ${W} ${H}" tabindex="0" role="group" data-x0="${x0}" data-cw="${cw.toFixed(3)}" data-vw="${W}" aria-label="${jyMetricLabel(metric)} by sprint, ${jyWho(b)}. Use the left and right arrow keys, or drag, to move between sprints.">`;
+  o += `<defs>` + cols.map((c,k)=>`<linearGradient id="${gid}${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${c};stop-opacity:${cmp?.2:1}"/><stop offset="1" style="stop-color:${c};stop-opacity:${cmp?0:.5}"/></linearGradient>`).join('') + `</defs>`;
+  // month bands (three sprints per month)
+  const groups = [];
+  b.series.forEach(it=>{ const key = it.sp.start.slice(0,7), g = groups[groups.length-1]; if(g && g.key===key) g.to = it.i; else groups.push({key, from:it.i, to:it.i}); });
+  groups.forEach((g, k)=>{
+    const bx = x0 + cw*g.from, bw = cw*(g.to - g.from + 1);
+    if(k%2===0) o += `<rect x="${bx.toFixed(1)}" y="${yt-12}" width="${bw.toFixed(1)}" height="${(H-yt+8)}" rx="5" class="jy-band"/>`;
+    o += `<text x="${(bx+bw/2).toFixed(1)}" y="${H-4}" class="jy-mtxt" text-anchor="middle">${new Date(g.key+'-01T00:00:00').toLocaleDateString('en-IN',{month:'short'})}</text>`;
   });
-  let prevMonth = -1;
-  b.series.forEach(it=>{
-    const cx = x0 + colW*it.i, mid = cx + colW/2, sel = it.i === b.sel;
-    if(sel) out += `<rect x="${cx+0.6}" y="${yt-10}" width="${colW-1.2}" height="${yb-yt+34}" rx="5" class="jy-selbg"/>`;
-    const bw = n===1 ? colW*0.6 : colW*0.36, gap = 1.2;
-    it.list.forEach((st, k)=>{
-      const m = jyMetricOf(st, metric), bx = n===1 ? mid - bw/2 : mid - bw - gap/2 + k*(bw + gap);
-      const col = cols[k] || cols[0], h = Math.max(0, yb - Y(m.v));
-      if(it.state==='future'){
-        if(m.g > 0) out += `<rect x="${bx}" y="${Y(m.g)}" width="${bw}" height="${yb-Y(m.g)}" rx="2.5" class="jy-ghost" style="stroke:${col}"/>`;
-      } else {
-        if(m.v > 0) out += `<rect x="${bx}" y="${yb-h}" width="${bw}" height="${h}" rx="2.5" fill="${col}" class="chart-animate summit-fill${_jyNoAnim?'':' play'}" style="animation-delay:${(it.i*0.035).toFixed(2)}s;opacity:${sel||b.sel<0?1:0.78}"/>`;
-        else out += `<rect x="${bx}" y="${yb-1.6}" width="${bw}" height="1.6" rx="0.8" fill="${col}" opacity=".35"/>`;
-        if(m.g > 0) out += `<line x1="${bx-1.5}" x2="${bx+bw+1.5}" y1="${Y(m.g)}" y2="${Y(m.g)}" class="jy-goal"/>`;
-        if(sel && m.v > 0 && (n===1 || true)) out += `<text x="${bx+bw/2}" y="${yb-h-3.5}" class="jy-vtxt" text-anchor="middle" fill="${col}">${fmt(m.v)}</text>`;
+  [0, 0.5, 1].forEach(f=>{ const y = Y(max*f); o += `<line x1="${x0}" x2="${x1}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="jy-grid${f===0?' base':''}"/><text x="${x0-5}" y="${(y+2.6).toFixed(1)}" class="jy-ytxt" text-anchor="end">${jyNum(max*f)}</text>`; });
+  // average of the finished sprints (My performance only)
+  if(!cmp){
+    const done = b.series.filter(it=>it.state==='past').map(it=>jyMetricOf(it.list[0], metric).v).filter(v=>v>0);
+    if(done.length >= 2){ const avg = done.reduce((a,c)=>a+c, 0)/done.length, ya = Y(avg); o += `<line x1="${x0}" x2="${x1}" y1="${ya.toFixed(1)}" y2="${ya.toFixed(1)}" class="jy-avg"/><text x="${x1-1}" y="${(ya-3).toFixed(1)}" class="jy-avgtxt" text-anchor="end">avg ${lab(avg)}</text>`; }
+  }
+  // curves (Comparison)
+  if(cmp){
+    [1,0].forEach(k=>{
+      const past = [], cur = [];
+      b.series.forEach(it=>{ const v = jyMetricOf(it.list[k], metric).v, pt = [X(it.i), Y(v)]; if(it.state==='past') past.push(pt); else if(it.state==='current') cur.push(pt); });
+      const c = cols[k];
+      if(past.length >= 2){
+        const d = jyMonoPath(past), a = past[past.length-1], f0 = past[0];
+        o += `<path d="${d} L${a[0].toFixed(1)},${yb} L${f0[0].toFixed(1)},${yb} Z" fill="url(#${gid}${k})" class="chart-animate trend-area${JY_PLAY()}"/>`;
+        o += `<path d="${d}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="chart-animate trend-line${JY_PLAY()}" stroke-dasharray="1000" style="--dash-len:1000"/>`;
       }
+      if(cur.length && past.length){ const a = past[past.length-1], q = cur[0]; o += `<path d="M${a[0].toFixed(1)},${a[1].toFixed(1)} L${q[0].toFixed(1)},${q[1].toFixed(1)}" fill="none" stroke="${c}" stroke-width="1.8" stroke-dasharray="3 3" stroke-linecap="round" opacity=".85"/>`; }
     });
-    if(it.state==='current') out += `<circle cx="${mid}" cy="${yb+8}" r="2.2" class="jy-pulse"/>`;
-    out += `<text x="${mid}" y="${yb+14}" class="jy-xtxt${sel?' sel':''}" text-anchor="middle">${it.n}</text>`;
-    const mo = new Date(it.sp.start+'T00:00:00').getMonth();
-    if(mo !== prevMonth){ prevMonth = mo; out += `<text x="${cx+1}" y="${yb+27}" class="jy-mtxt">${new Date(it.sp.start+'T00:00:00').toLocaleDateString('en-IN', {month:'short'})}</text>`; }
-    out += `<rect x="${cx}" y="${yt-12}" width="${colW}" height="${yb-yt+42}" fill="transparent" onclick="jySelect(${it.i})" style="cursor:pointer"/>`;
+  }
+  // columns
+  b.series.forEach(it=>{
+    const sel = it.i === b.sel, mid = X(it.i);
+    o += `<g class="jy-col st-${it.state}${sel?' sel':''}" data-i="${it.i}"><rect x="${(x0+cw*it.i+.8).toFixed(1)}" y="${yt-12}" width="${(cw-1.6).toFixed(1)}" height="${H-yt+8}" rx="6" class="jy-selbg"/><line x1="${mid.toFixed(1)}" x2="${mid.toFixed(1)}" y1="${yt-4}" y2="${yb}" class="jy-hl"/>`;
+    if(!cmp){
+      const st = it.list[0], m = jyMetricOf(st, metric), bw = Math.min(15, cw*0.66), bx = mid - bw/2;
+      if(it.state==='future'){ if(m.g > 0) o += `<path d="${jyBarPath(bx, Y(m.g), bw, yb-Y(m.g), 3)}" class="jy-ghost" style="stroke:${cols[0]}"/>`; }
+      else {
+        const h = Math.max(0, yb - Y(m.v));
+        if(m.v > 0) o += `<path d="${jyBarPath(bx, yb-h, bw, h, 3.2)}" fill="url(#${gid}0)" class="jy-barfill chart-animate summit-fill${JY_PLAY()}" style="animation-delay:${(it.i*0.03).toFixed(2)}s"/>`;
+        else o += `<rect x="${bx.toFixed(1)}" y="${yb-1.6}" width="${bw.toFixed(1)}" height="1.6" rx=".8" fill="${cols[0]}" opacity=".35"/>`;
+        if(m.g > 0) o += `<line x1="${(bx-1.8).toFixed(1)}" x2="${(bx+bw+1.8).toFixed(1)}" y1="${Y(m.g).toFixed(1)}" y2="${Y(m.g).toFixed(1)}" class="jy-goal"/>`;
+        if(m.v > 0) o += `<text x="${mid.toFixed(1)}" y="${(yb-h-4).toFixed(1)}" class="jy-vlab" text-anchor="middle" fill="${cols[0]}">${lab(m.v)}</text>`;
+      }
+      o += jyGradeCircles(st, mid.toFixed(1), yb+30, 7, 7.4);
+    } else {
+      const vs = it.list.map(st=>jyMetricOf(st, metric).v), ys = vs.map(Y);
+      if(it.state !== 'future'){
+        it.list.forEach((st, k)=>{
+          const c = cols[k], hollow = it.state==='current';
+          o += `<circle cx="${mid.toFixed(1)}" cy="${ys[k].toFixed(1)}" r="5.6" fill="none" stroke="${c}" stroke-width="1.4" class="jy-rsel"/><circle cx="${mid.toFixed(1)}" cy="${ys[k].toFixed(1)}" r="2.9" fill="${hollow?'var(--surface)':c}" stroke="${hollow?c:'var(--surface)'}" stroke-width="${hollow?1.6:1.3}"/>`;
+          const above = (k===0) === (ys[0] <= ys[1]);
+          o += `<text x="${mid.toFixed(1)}" y="${(ys[k] + (above ? -9 : 14)).toFixed(1)}" class="jy-vlab" text-anchor="middle" fill="${c}">${lab(vs[k])}</text>`;
+        });
+      }
+      it.list.forEach((st, k)=>{ o += jyGradeCircles(st, mid.toFixed(1), yb+27+k*13, 5.4, 6); });
+    }
+    o += `<text x="${mid.toFixed(1)}" y="${yb+13}" class="jy-xtxt${sel?' sel':''}" text-anchor="middle" data-i="${it.i}">${it.n}</text></g>`;
   });
-  return out + `</svg>`;
+  if(cmp) b.pids.forEach((p,k)=>{ const pr = profileById(p); o += `<text x="${x0-5}" y="${yb+30+k*13}" class="jy-ini" text-anchor="end" fill="${cols[k]}">${pr ? pr.nick.charAt(0) : ''}</text>`; });
+  return o + `</svg>`;
+}
+function jyMetricLabel(metric){ return (JY_METRICS.find(m=>m.k===metric)||JY_METRICS[0]).label; }
+// The line of numbers above the graph — follows the selected sprint.
+function jyChartHeadInner(b){
+  const metric = jyMetric(), f = jyMFmt(metric), it = b.series[b.sel], cmp = b.mode==='compare', lbl = jyMetricLabel(metric);
+  const head = `<span class="jy-ch-k">Sprint ${it.n} · ${jyRange(it.sp)}${it.state==='current' ? ' · live' : ''}</span>`;
+  if(!cmp){
+    const st = it.list[0], m = jyMetricOf(st, metric), g = m.g > 0 ? m.g : 0;
+    let tags = '';
+    if(it.state === 'future') tags = g ? `<span class="jy-tag soft">Goal ${f(g)}</span>` : `<span class="jy-tag soft">Starts ${jyFmtDay(it.sp.start)}</span>`;
+    else {
+      if(g) tags += `<span class="jy-tag soft">${Math.round(m.v/g*100)}% of goal</span>`;
+      const prev = it.i > 0 ? b.series[it.i-1] : null;
+      if(it.state==='past' && prev && prev.state==='past'){
+        const pv = jyMetricOf(prev.list[0], metric).v;
+        if(pv > 0){ const d = Math.round((m.v - pv)/pv*100); tags = `<span class="jy-tag ${d>0?'up':d<0?'dn':'soft'}">${d>0?'▲':d<0?'▼':'●'} ${Math.abs(d)}% vs S${prev.n}</span>` + tags; }
+      } else if(it.state==='current' && g > 0 && st.consDays > 0){
+        const exp = g*st.elapsed/st.consDays, diff = m.v - exp;
+        if(Math.abs(diff) >= Math.max(0.5, g*0.03)) tags = `<span class="jy-tag ${diff>0?'up':'dn'}">${diff>0?'▲ ahead of pace by ':'▼ behind pace by '}${f(Math.abs(diff))}</span>` + tags;
+        else tags = `<span class="jy-tag up">● on pace</span>` + tags;
+      }
+    }
+    return `<div class="jy-ch"><div class="jy-ch-l">${head}<b class="jy-ch-v" style="color:${jyColors(b)[0]}">${it.state==='future' && !m.v ? '–' : f(m.v)}${g ? `<em>/ ${f(g)}</em>` : ''}</b><span class="jy-ch-m">${lbl}</span></div><div class="jy-ch-r">${tags}</div></div>`;
+  }
+  const ms = it.list.map(st=>jyMetricOf(st, metric)), cols = jyColors(b), diff = ms[0].v - ms[1].v, lead = Math.abs(diff) < 1e-6 ? -1 : (diff > 0 ? 0 : 1);
+  const cell = (k)=>{ const pr = profileById(b.pids[k]); return `<div class="jy-ch-c" style="--c:${cols[k]}"><span>${pr.nick}${lead===k && it.state!=='future' ? ' 👑' : ''}</span><b>${it.state==='future' && !ms[k].v ? '–' : f(ms[k].v)}</b>${ms[k].g > 0 ? `<em>/ ${f(ms[k].g)}</em>` : ''}</div>`; };
+  const tag = it.state==='future' ? `<span class="jy-tag soft">Starts ${jyFmtDay(it.sp.start)}</span>` : (lead < 0 ? `<span class="jy-tag soft">Level</span>` : `<span class="jy-tag" style="color:${cols[lead]};border-color:${cols[lead]}">${profileById(b.pids[lead]).nick} +${f(Math.abs(diff))}</span>`);
+  return `<div class="jy-ch cmp"><div class="jy-ch-l">${head}<span class="jy-ch-m">${lbl}</span></div><div class="jy-ch-pair">${cell(0)}${cell(1)}</div><div class="jy-ch-r">${tag}</div></div>`;
 }
 function jyMetricPills(){
   const cur = jyMetric();
@@ -15908,11 +16534,53 @@ function jyMetricPills(){
 }
 function jyLegend(b){
   const cols = jyColors(b);
-  const items = b.mode==='compare' ? b.pids.map((p,k)=>[cols[k], profileById(p).nick]) : [[cols[0], jyWho(b)]];
-  return `<div class="jy-legend">${items.map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span><i class="goal"></i>Goal</span></div>`;
+  if(b.mode==='compare') return `<div class="jy-legend">${b.pids.map((p,k)=>`<span><i class="ln" style="background:${cols[k]}"></i>${profileById(p).nick}</span>`).join('')}<span><i class="dash"></i>sprint in progress</span></div>`;
+  return `<div class="jy-legend"><span><i style="background:${cols[0]}"></i>${jyWho(b)}</span><span><i class="goal"></i>Goal</span><span><i class="avgl"></i>Average</span></div>`;
 }
+// Selecting a sprint from the graph itself repaints in place (no redraw) so dragging stays smooth.
+function jyPaintSel(i){
+  document.querySelectorAll('svg.jy-graph').forEach(svg=>{
+    svg.querySelectorAll('.jy-col').forEach(g=> g.classList.toggle('sel', +g.dataset.i === i));
+    svg.querySelectorAll('.jy-xtxt').forEach(t=> t.classList.toggle('sel', +t.dataset.i === i));
+  });
+  if(_jyB && document.querySelector('.jy-ch-host')){
+    const b2 = Object.assign({}, _jyB, {sel:i});
+    document.querySelectorAll('.jy-ch-host').forEach(el=>{ el.innerHTML = jyChartHeadInner(b2); });
+  }
+}
+(function jyScrubInit(){
+  if(window._jyScrubBound) return; window._jyScrubBound = true;
+  let sc = null;
+  const idxAt = (svg, cx) => { const r = svg.getBoundingClientRect(), x = (cx - r.left)/Math.max(1, r.width)*(+svg.dataset.vw||340); return Math.max(0, Math.min(jyN()-1, Math.floor((x - (+svg.dataset.x0||0))/(+svg.dataset.cw||20)))); };
+  document.addEventListener('pointerdown', e=>{
+    const svg = e.target.closest && e.target.closest('svg.jy-graph'); if(!svg){ return; }
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    sc = {svg, x:e.clientX, y:e.clientY, moved:false, last:-1};
+    try{ svg.setPointerCapture(e.pointerId); }catch(_){}
+    sc.last = idxAt(svg, e.clientX); jyPaintSel(sc.last);
+  });
+  document.addEventListener('pointermove', e=>{
+    if(!sc) return;
+    if(Math.abs(e.clientX - sc.x) > 4) sc.moved = true;
+    const i = idxAt(sc.svg, e.clientX); if(i !== sc.last){ sc.last = i; jyPaintSel(i); jyHaptic(4); }
+  });
+  const done = (e, cancel)=>{
+    if(!sc) return; const i = cancel ? jySelIdx() : idxAt(sc.svg, e.clientX); sc = null;
+    if(cancel){ jyPaintSel(i); return; }
+    if(S.local.jySel === i){ jyPaintSel(i); return; }
+    S.local.jySel = i; saveLocal(); jyHaptic(6); jyRefresh(false);
+  };
+  document.addEventListener('pointerup', e=>done(e,false));
+  document.addEventListener('pointercancel', e=>done(e,true));
+})();
+document.addEventListener('keydown', e=>{ // graph: ← / → move between sprints
+  if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
+  const g = e.target && e.target.closest && e.target.closest('svg.jy-graph'); if(!g) return;
+  e.preventDefault(); jySelect(jySelIdx() + (e.key==='ArrowRight' ? 1 : -1));
+  const nx = document.querySelector('svg.jy-graph'); if(nx) try{ nx.focus({preventScroll:true}); }catch(_){}
+});
 
-// ── sprint card: goals vs progress ────────────────────────────────────────────────────────────────────────────
+// ── sprint card: goals vs progress, day by day ───────────────────────────────────────────────────────────────────
 function jyRowsFor(b, it){
   const list = it.list, rows = [];
   const add = (key, label, get, fmt)=>{
@@ -15940,33 +16608,73 @@ function jyRowHtml(r, cols){
   }).join('');
   return `<div class="jy-row"><div class="jy-row-top"><span>${r.label}</span><span class="jy-row-v">${top}</span></div>${bars}</div>`;
 }
-function jyGradeLine(it, b){
-  const o = it.one;
+function jyGradeLine(it){
   if(it.state==='future') return `<div class="jy-gline">Grade appears once the sprint starts · <b>hours 70 · goals 20 · consistency 10</b></div>`;
-  if(o.score==null) return '';
-  const label = it.state==='current' ? 'Tracking' : 'Final';
-  const parts = o.members ? '' : (o.parts ? ` · hours ${Math.round(o.parts.hp*100)}% · ${o.parts.gp==null?'no goals set':'goals '+Math.round(o.parts.gp*100)+'%'} · consistency ${Math.round(o.parts.cp*100)}%` : '');
-  return `<div class="jy-gline">${label} <b>${o.letter}</b> · ${o.score}/100${parts}</div>`;
+  return it.list.map(o=>{
+    if(o.score==null) return '';
+    const who = it.list.length > 1 ? `<b style="color:var(--${(profileById(o.pid)||{}).color||'umang'})">${(profileById(o.pid)||{}).nick||''}</b> · ` : '';
+    const label = it.state==='current' ? 'Tracking' : 'Final';
+    const parts = o.parts ? ` · hours ${Math.round(o.parts.hp*100)}% · ${o.parts.gp==null?'no goals set':'goals '+Math.round(o.parts.gp*100)+'%'} · consistency ${Math.round(o.parts.cp*100)}%` : '';
+    return `<div class="jy-gline">${who}${label} <b>${o.letter}</b> · ${o.score}/100${parts}</div>`;
+  }).join('');
+}
+// One bar per day of the sprint (hours), the daily target as a dashed line, rest day marked, today highlighted.
+function jyDaysSvg(b, it){
+  if(it.state==='future') return '';
+  const n = it.sp.days, cmp = it.list.length > 1, today = todayStr(), cols = jyColors(b);
+  const W = 340, H = 132, pad = 10, yt = 20, yb = 96, cw = (W - pad*2)/n;
+  const hrs = it.list.map(st=> ((b.ix && b.ix[st.pid]) ? b.ix[st.pid].hrs : {}));
+  const tg = it.list.map(st=>st.target);
+  let mx = Math.max(...tg)*1.08; hrs.forEach(h=>{ for(let d=0; d<n; d++) mx = Math.max(mx, h[jyAdd(it.sp.start, d)] || 0); });
+  mx = jyNiceMax(mx);
+  const Y = v => yb - (Math.max(0, v)/mx)*(yb - yt);
+  let o = `<svg class="jy-days" viewBox="0 0 ${W} ${H}" role="img" aria-label="Hours studied each day of sprint ${it.n}">`;
+  o += `<line x1="${pad}" x2="${W-pad}" y1="${yb}" y2="${yb}" class="jy-grid base"/>`;
+  const sameT = tg.length < 2 || Math.abs(tg[0]-tg[1]) < 0.01;
+  tg.forEach((t,k)=>{ if(k===1 && sameT) return; const y = Y(t); o += `<line x1="${pad}" x2="${W-pad}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="jy-tgtl" style="stroke:${sameT ? 'var(--amber)' : cols[k]}"/><text x="${W-pad}" y="${(y-3).toFixed(1)}" class="jy-avgtxt" text-anchor="end" style="fill:${sameT?'var(--amber)':cols[k]}">${sameT?'target ':''}${jyNum(t)}h</text>`; });
+  for(let d=0; d<n; d++){
+    const ds = jyAdd(it.sp.start, d), x = pad + cw*d, mid = x + cw/2, rest = ds === it.sp.rest, isT = ds === today, fut = ds > today;
+    if(rest) o += `<rect x="${(x+1).toFixed(1)}" y="${yt-6}" width="${(cw-2).toFixed(1)}" height="${yb-yt+6}" rx="5" class="jy-restband"/><text x="${mid.toFixed(1)}" y="${yt+5}" class="jy-moon" text-anchor="middle">☾</text>`;
+    if(isT) o += `<rect x="${(x+1).toFixed(1)}" y="${yt-6}" width="${(cw-2).toFixed(1)}" height="${yb-yt+34}" rx="5" class="jy-todaybg"/>`;
+    const bw = cmp ? Math.min(11, cw*0.36) : Math.min(18, cw*0.56);
+    it.list.forEach((st, k)=>{
+      const h = hrs[k][ds] || 0; if(fut) return;
+      const bx = cmp ? mid - bw - 0.6 + k*(bw+1.2) : mid - bw/2, hit = h >= st.target - 1e-9, bh = Math.max(0, yb - Y(h));
+      if(h > 0) o += `<path d="${jyBarPath(bx, yb-bh, bw, bh, 2.6)}" fill="${cols[k]}" opacity="${hit||rest ? 1 : .5}" class="chart-animate summit-fill${JY_PLAY()}" style="animation-delay:${(d*0.03).toFixed(2)}s"/>`;
+      else if(!rest) o += `<rect x="${bx.toFixed(1)}" y="${yb-1.4}" width="${bw.toFixed(1)}" height="1.4" rx=".7" fill="${cols[k]}" opacity=".3"/>`;
+      if(!cmp && h > 0 && cw >= 26) o += `<text x="${mid.toFixed(1)}" y="${(yb-bh-3).toFixed(1)}" class="jy-dval" text-anchor="middle">${jyNum(h)}</text>`;
+    });
+    const dt = new Date(ds+'T00:00:00');
+    o += `<text x="${mid.toFixed(1)}" y="${yb+12}" class="jy-dx${isT?' on':''}${fut?' fut':''}" text-anchor="middle">${dt.getDate()}</text><text x="${mid.toFixed(1)}" y="${yb+22}" class="jy-dw${isT?' on':''}" text-anchor="middle">${dt.toLocaleDateString('en-IN',{weekday:'short'}).slice(0,2)}</text>`;
+  }
+  return o + `</svg>`;
+}
+function jyDaysNote(it){
+  if(it.state==='future' || it.list.length > 1) return '';
+  const s = it.list[0];
+  return `<div class="jy-gline" style="margin-top:2px">${s.hit} of ${s.elapsed} study day${s.elapsed===1?'':'s'} on target${s.sp.rest ? ` · rest day <b>${jyFmtDay(s.sp.rest)}</b> never counts against you` : ''}</div>`;
 }
 function jySprintCardHtml(b, ctx){
-  const it = b.series[b.sel], cols = jyColors(b), ph = b.ph;
+  const it = b.series[b.sel], cols = jyColors(b), ph = b.ph, cmp = b.mode==='compare';
   const rows = jyRowsFor(b, it);
-  const me = jyMe(), mineSolo = b.mode==='solo' && b.pids[0]===me;
-  const noGoals = !it.one.goalsSet && !(it.list.some(s=>s.hoursGoalSet));
-  const hint = (noGoals && it.state!=='past' && mineSolo)
-    ? `<button type="button" class="jy-link-btn" onclick="jyOpenGoals(${it.i})">Set goals for this sprint ›</button>`
-    : (noGoals && it.state!=='past' ? `<div class="jy-hint">Goals are typed by each person on their own phone — hours default to the daily target × ${it.sp.days} days.</div>` : '');
+  const me = jyMe(), mineSolo = !cmp && b.pids[0]===me;
+  const noGoals = !it.list.some(s=>s.goalsSet || s.hoursGoalSet);
+  const hint = (noGoals && it.state!=='past' && mineSolo && ctx==='home')
+    ? `<button type="button" class="jy-link-btn" onclick="jyOpenPlan(${it.i})">Set goals for this sprint ›</button>`
+    : (noGoals && it.state!=='past' && !cmp ? `<div class="jy-hint">Goals are typed by each person on their own phone — hours default to the daily target × ${it.sp.study} study days.</div>` : '');
+  const badges = it.list.map((s,k)=> cmp ? `<span class="jy-bw" title="${profileById(s.pid).nick}">${jyBadge(s.letter, 30)}<i style="color:${cols[k]}">${profileById(s.pid).nick.charAt(0)}</i></span>` : jyBadge(s.letter, 40)).join('');
+  const days = jyDaysSvg(b, it);
   return `<div class="card jy-sprintcard" id="jy-sprintcard-${ctx}" data-noswipe data-jy-swipe="1">
     <div class="jy-sc-head">
       <button type="button" class="jy-nav" aria-label="Previous sprint" ${it.i===0?'disabled':''} onclick="jySelect(${it.i-1})">‹</button>
       <div class="jy-sc-title"><div class="jy-sc-name">Sprint ${it.n} <span>· ${jyRange(it.sp)}</span></div>${jyStateChip(it, ph)}</div>
-      ${jyBadge(it.one.letter, 38)}
-      <button type="button" class="jy-nav" aria-label="Next sprint" ${it.i===JY_N-1?'disabled':''} onclick="jySelect(${it.i+1})">›</button>
+      <div class="jy-sc-bd">${badges}</div>
+      <button type="button" class="jy-nav" aria-label="Next sprint" ${it.i===jyN()-1?'disabled':''} onclick="jySelect(${it.i+1})">›</button>
     </div>
-    ${b.mode==='compare' ? `<div class="jy-legend sm">${b.pids.map((p,k)=>`<span><i style="background:${cols[k]}"></i>${profileById(p).nick}</span>`).join('')}</div>` : ''}
-    ${it.state==='future' && !rows.some(r=>r.vals.some(v=>v.g>0 && r.key!=='hours' && r.key!=='cons')) ? '' : ''}
+    ${cmp ? `<div class="jy-legend sm">${b.pids.map((p,k)=>`<span><i style="background:${cols[k]}"></i>${profileById(p).nick}</span>`).join('')}</div>` : ''}
     <div class="jy-rows">${rows.map(r=>jyRowHtml(r, cols)).join('')}</div>
-    ${jyGradeLine(it, b)}
+    ${days ? `<div class="jy-sub">Day by day<em>${cmp ? 'brighter bars hit the daily target' : 'brighter bars hit the daily target · ☾ rest day'}</em></div><div class="jy-days-wrap">${days}</div>${jyDaysNote(it)}` : ''}
+    ${jyGradeLine(it)}
     ${hint}
     ${ctx==='home' && jyMe() && jyReviewDue(jyMe())>=0 ? `<button type="button" class="jy-link-btn" onclick="jyOpenReview(${jyReviewDue(jyMe())})">📝 Sprint ${jyReviewDue(jyMe())+1} review ${jyStateOf(jyReviewDue(jyMe()), ph)==='past'?'is waiting':'is due'} ›</button>` : ''}
     ${ctx==='home' ? `<button type="button" class="btn jy-open" onclick="jyOpenJourney(${it.i})">Open sprint in Journey ›</button>` : ''}
@@ -15976,11 +16684,12 @@ function jyOpenJourney(i){ S.local.jySel = i; saveLocal(); switchView('journey')
 
 // ── the shared graph card (Home + Journey) ────────────────────────────────────────────────────────────────────
 function jyGraphCardHtml(b, ctx){
+  _jyB = b;
   return `<div class="card jy-card">
     <div class="jy-card-top">${jySegHtml(b, ctx)}</div>
-    ${jyChipsHtml(b)}
     ${jyMetricPills()}
-    <div class="jy-graph-wrap">${jyGraphSvg(b)}</div>
+    <div class="jy-ch-host">${jyChartHeadInner(b)}</div>
+    <div class="jy-graph-wrap">${jyGraphSvg(b, ctx)}</div>
     ${jyLegend(b)}
   </div>
   ${jySprintCardHtml(b, ctx)}`;
@@ -15992,7 +16701,7 @@ function jyHeadline(ph){
   const examTxt = new Date(exam+'T00:00:00').toLocaleDateString('en-IN', {day:'numeric', month:'long', year:'numeric'});
   if(ph.phase==='before') return {big:left, small:'Days to CA Final', sub:`Road starts in ${ph.toStart} day${ph.toStart===1?'':'s'} · 1 Dec`, pct:0, examTxt};
   if(ph.phase==='exam') return {big:0, small:'Exam day', sub:'Today is the day. You are ready.', pct:100, examTxt};
-  if(ph.phase==='after') return {big:0, small:'Road complete', sub:'All 15 sprints are behind you.', pct:100, examTxt};
+  if(ph.phase==='after') return {big:0, small:'Road complete', sub:`All ${jyN()} sprints are behind you.`, pct:100, examTxt};
   return {big:left, small:'Days to CA Final', sub:`Day ${ph.day} of ${ph.total} · Sprint ${ph.idx+1}`, pct:Math.round(ph.day/ph.total*100), examTxt};
 }
 function jyHomeHtml(vp, isMe, prof, isOverridden){
@@ -16004,7 +16713,7 @@ function jyHomeHtml(vp, isMe, prof, isOverridden){
       <div class="countdown-n hero-num" data-countup="${hd.big}">0</div>
       <div class="countdown-l">${hd.small}</div>
       <div class="jy-count-sub">${hd.sub}</div>
-      <div class="jy-count-bar" aria-hidden="true">${Array.from({length:JY_N}, (_,k)=>`<i class="${ph.idx>k?'done':ph.idx===k?'cur':''}"></i>`).join('')}</div>
+      <div class="jy-count-bar" aria-hidden="true">${Array.from({length:jyN()}, (_,k)=>`<i class="${ph.idx>k?'done':ph.idx===k?'cur':''}"></i>`).join('')}</div>
     </div>
     <div class="card target-card" ${isMe?`onclick="promptEditTodaysTarget('${vp}')" style="cursor:pointer"`:''}>
       <div style="font-size:11px;color:var(--text-muted);margin-bottom:2px;display:flex;align-items:center;gap:5px">
@@ -16025,13 +16734,16 @@ function jyRoadHomeInner(){
 function jyRoadHomeHtml(){ return `<div id="jy-home-road" style="display:contents">${jyRoadHomeInner()}</div>`; }
 
 // ── JOURNEY TAB: the detailed workspace ──────────────────────────────────────────────────────────────────────────
+function jyOwn(it, b){ const k = b.pids.indexOf(jySoloPid()); return it.per[k >= 0 ? k : 0]; }
 function jyHeroHtml(b){
   const ph = b.ph, hd = jyHeadline(ph), R = 34, C = 2*Math.PI*R;
-  const it = b.series[b.sel], cur = ph.idx>=0 && ph.idx<JY_N ? b.series[ph.idx] : null;
-  const o = (cur||it).one;
+  const it = b.series[b.sel], cur = (ph.idx>=0 && ph.idx<jyN()) ? b.series[ph.idx] : null, ref = cur || it;
+  const o = jyOwn(ref, b), pid = jySoloPid();
   const stat = (v, l) => `<div class="jy-hs"><b>${v}</b><span>${l}</span></div>`;
-  const me = jyMe();
-  const sg = me ? (typeof liveStreak==='function' ? liveStreak(me) : streak(me)) : 0;
+  const sg = pid ? (typeof liveStreak==='function' ? liveStreak(pid) : streak(pid)) : 0;
+  const title = ph.phase==='live' ? `Sprint ${ph.idx+1} · day ${jyDayIn(ref.sp)} of ${ref.sp.days}` : hd.small;
+  const restToday = ph.phase==='live' && jyIsRest(todayStr());
+  const sub = ph.phase==='live' ? `Day ${ph.day} of ${ph.total}${restToday ? ' · 🌙 rest day today' : (ref.sp.rest && ref.sp.rest > todayStr() ? ' · 🌙 rest '+jyFmtDay(ref.sp.rest) : '')}` : hd.sub;
   return `<div class="card jy-hero">
     <svg class="jy-ring" viewBox="0 0 80 80" aria-hidden="true">
       <circle cx="40" cy="40" r="${R}" class="trk"/>
@@ -16039,47 +16751,127 @@ function jyHeroHtml(b){
       <text x="40" y="38" text-anchor="middle" class="rn">${hd.big}</text><text x="40" y="50" text-anchor="middle" class="rl">${ph.phase==='live'||ph.phase==='before' ? 'days to go' : ''}</text>
     </svg>
     <div class="jy-hero-body">
-      <div class="jy-hero-t">${ph.phase==='live' ? `Day ${ph.day} of ${ph.total}` : hd.small}</div>
-      <div class="jy-hero-s">${hd.sub}${ph.phase==='live'?'':''}</div>
+      <div class="jy-hero-t">${title}</div>
+      <div class="jy-hero-s">${sub}</div>
       <div class="jy-hs-row">
-        ${stat(jyH(o.hours), cur ? 'this sprint' : 'selected')}
-        ${stat(sg+'🔥', 'day streak')}
-        ${stat(o.letter||'–', cur ? 'tracking grade' : 'grade')}
+        ${stat(jyH(o.hours), ph.idx===ref.i ? 'this sprint' : 'sprint')}
+        ${stat(sg+'🔥', 'streak')}
+        ${stat(o.letter||'–', 'grade')}
       </div>
     </div>
   </div>`;
 }
-function jyScorecardsHtml(b){
-  const cols = jyColors(b);
-  return `<div class="jy-cards">` + b.series.map(it=>{
-    const sel = it.i === b.sel;
-    const bars = it.list.map((s,k)=>{
-      const m = jyMetricOf(s,'hours'); const pct = it.state==='future' ? 0 : Math.min(100, m.v/Math.max(m.g,0.01)*100);
-      return `<div class="jy-bar thin${pct>=100?' full':''}"><i style="width:${pct}%;background:${cols[k]||cols[0]}"></i></div>`;
-    }).join('');
-    const o = it.one;
-    const bits = it.state==='future' ? `<span class="soon">${jyRange(it.sp)}</span>` : [
-      `${jyH(o.hours)}/${jyH(o.hoursGoal)}`,
-      o.lecTotal ? `${o.lecTotal} lec` : '', o.chap ? `${o.chap} ch` : '', o.rev ? `${o.rev} rev` : '', o.mock ? `${o.mock} mock` : '',
-    ].filter(Boolean).join(' · ');
-    return `<button type="button" class="jy-sc st-${it.state}${sel?' sel':''}" onclick="jySelect(${it.i}, 'jy-sprintcard-page')">
-      <div class="jy-sc-n"><b>S${it.n}</b><span>${jyFmtDay(it.sp.start)}</span></div>
-      <div class="jy-sc-mid"><div class="jy-sc-line">${bits}</div>${bars}</div>
-      ${jyBadge(o.letter, 30)}
-    </button>`;
-  }).join('') + `</div>`;
+// All sprints: a compact, month-grouped list (collapsed by default — the graph above already shows every sprint).
+function jyAllSprintsHtml(b){
+  const cols = jyColors(b), cmp = b.mode==='compare', groups = [];
+  b.series.forEach(it=>{ const key = it.sp.start.slice(0,7); let g = groups[groups.length-1]; if(!g || g.key!==key){ g = {key, items:[]}; groups.push(g); } g.items.push(it); });
+  return groups.map(g=>{
+    const mon = new Date(g.key+'-01T00:00:00').toLocaleDateString('en-IN', {month:'long', year:'numeric'});
+    const tot = g.items.reduce((a, it)=> a + (it.state==='future' ? 0 : jyOwn(it, b).hours), 0);
+    return `<div class="jy-am"><div class="jy-am-h"><span>${mon}</span><em>${tot > 0 ? jyH(tot)+' studied' : ''}</em></div>` + g.items.map(it=>{
+      const bars = it.list.map((s,k)=>{ const m = jyMetricOf(s,'hours'), pct = it.state==='future' ? 0 : Math.min(100, m.v/Math.max(m.g,0.01)*100); return `<div class="jy-bar thin${pct>=100?' full':''}"><i style="width:${pct}%;background:${cols[k]||cols[0]}"></i></div>`; }).join('');
+      const o = jyOwn(it, b);
+      const val = it.state==='future' ? '' : (cmp ? it.list.map((s,k)=>`<b style="color:${cols[k]}">${jyH(s.hours)}</b>`).join('<em>·</em>') : `<b>${jyH(o.hours)}</b><em>/ ${jyH(o.hoursGoal)}</em>`);
+      return `<button type="button" class="jy-ar st-${it.state}${it.i===b.sel?' sel':''}" onclick="jySelect(${it.i}, 'jy-sprintcard-page')">
+        <span class="jy-ar-n">S${it.n}</span>
+        <span class="jy-ar-mid"><span class="jy-ar-l">${jyRange(it.sp)}${it.state==='current'?' <u>LIVE</u>':''}${it.sp.rest?'':''}</span>${bars}</span>
+        <span class="jy-ar-v">${val}</span>
+        <span class="jy-ar-b">${it.list.map(s=>jyBadge(s.letter, 24)).join('')}</span>
+      </button>`;
+    }).join('') + `</div>`;
+  }).join('');
 }
+
+// ── YOUR PLAN: one compact card; the editor opens as a sheet ────────────────────────────────────────────────────
+function jyGoalCount(g){ if(!g) return 0; return (g.hours>0?1:0) + Object.keys(g.lec||{}).length + (g.chap>0?1:0) + (g.rev>0?1:0) + (g.mock>0?1:0); }
+function jyPlanCardHtml(b){
+  const me = jyMe(), i = b.sel, sp = jySprint(i), state = jyStateOf(i, b.ph), g = jyGoalOf(me, i), n = jyGoalCount(g);
+  const target = Number(S.shared.targets[me]) || 4, prof = profileById(me);
+  if(state==='past'){
+    const rv = ((jyStore(me)||{}).reviews||{})[String(i+1)];
+    return `<div class="card jy-plancard"><div class="jy-pc-row"><span class="jy-pc-ic">📝</span><div class="jy-pc-t"><b>Sprint ${i+1} is over</b><span>${rv ? 'Your review is saved' : 'A two-minute look back sets up the next one'}</span></div>
+      <button type="button" class="btn ${rv?'':'btn-accent'} jy-pc-btn" onclick="jyOpenReview(${i})">${rv?'Edit review':'Write review'}</button></div>${rv ? jyReviewReadHtml(rv) : ''}</div>`;
+  }
+  const chips = [];
+  if(g && g.hours > 0) chips.push(`<span class="jy-pc-chip">⏱ ${jyH(g.hours)}</span>`);
+  Object.keys((g && g.lec) || {}).forEach(p=> chips.push(`<span class="jy-pc-chip">🎓 ${paperById(p).nick} ${g.lec[p]}</span>`));
+  if(g && g.chap > 0) chips.push(`<span class="jy-pc-chip">📘 ${g.chap} ch</span>`);
+  if(g && g.rev > 0) chips.push(`<span class="jy-pc-chip">🔁 ${g.rev} rev</span>`);
+  if(g && g.mock > 0) chips.push(`<span class="jy-pc-chip">📝 ${g.mock} mock</span>`);
+  const sub = n ? `${n} goal${n===1?'':'s'} set for ${prof.nick}` : `No goals yet — hours default to ${jyH(target*sp.study)}`;
+  return `<div class="card jy-plancard"><div class="jy-pc-row"><span class="jy-pc-ic">🎯</span><div class="jy-pc-t"><b>Sprint ${i+1} plan</b><span>${jyRange(sp)} · ${sub}</span></div>
+    <button type="button" class="btn btn-accent jy-pc-btn" onclick="jyOpenPlan(${i})">${n ? 'Open plan' : 'Make plan'}</button></div>
+    ${chips.length ? `<div class="jy-pc-chips">${chips.join('')}</div>` : ''}</div>`;
+}
+let _jyPlan = null;
+function jyOpenGoals(i){ jyOpenPlan(i); }
+function jyOpenPlan(i, tab){
+  const me = jyMe(); if(!me) return;
+  jyCloseSheet();
+  _jyPlan = {i: Math.max(0, Math.min(jyN()-1, i|0)), tab: tab || 'goals'};
+  const ov = document.createElement('div');
+  ov.className = 'modal-overlay jy-sheet-ov'; ov.id = 'jy-sheet'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Your plan');
+  ov.innerHTML = `<div class="jy-sheet jy-plansheet" id="jy-plan-body"></div>`;
+  ov.addEventListener('click', e=>{ if(e.target===ov) jyCloseSheet(); });
+  document.body.appendChild(ov); document.body.classList.add('jy-sheet-open');
+  jyPlanRedraw();
+}
+function jyPlanInner(){
+  const me = jyMe(), P = _jyPlan, i = P.i, sp = jySprint(i), state = jyStateOf(i, jyPhase()), g = jyGoalOf(me, i) || {};
+  const prof = profileById(me), target = Number(S.shared.targets[me]) || 4;
+  const head = `<div class="jy-sheet-grab" aria-hidden="true"></div>
+    <div class="jy-ps-h"><button type="button" class="jy-nav" aria-label="Previous sprint" ${i===0?'disabled':''} onclick="jyPlanGo(${i-1})">‹</button>
+      <div class="jy-ps-t"><b>Your plan · Sprint ${i+1}</b><span>${jyRange(sp)}${sp.rest ? ' · 🌙 rest '+jyFmtDay(sp.rest) : ''}</span></div>
+      <button type="button" class="jy-nav" aria-label="Next sprint" ${i===jyN()-1?'disabled':''} onclick="jyPlanGo(${i+1})">›</button></div>
+    <div class="jy-seg jy-ps-seg" role="tablist" aria-label="Plan sections"><button type="button" role="tab" aria-selected="${P.tab==='goals'}" class="${P.tab==='goals'?'on':''}" onclick="jyPlanTab('goals')">Sprint goals</button><button type="button" role="tab" aria-selected="${P.tab==='dl'}" class="${P.tab==='dl'?'on':''}" onclick="jyPlanTab('dl')">Paper deadlines</button></div>`;
+  let body;
+  if(P.tab==='dl') body = `<div class="jy-hint" style="margin:0 0 12px">Pick the day each paper's lectures and two revisions should be finished — <b>Even split</b> spreads what is left across the sprints up to those days.</div>${jyDeadlinesHtml()}`;
+  else if(state==='past'){
+    const rv = ((jyStore(me)||{}).reviews||{})[String(i+1)];
+    body = `<div class="jy-plan-h"><b>Sprint ${i+1} is over</b></div>${rv ? jyReviewReadHtml(rv) : `<div class="jy-hint">No review written for this sprint yet.</div>`}<button type="button" class="btn btn-accent jy-open" onclick="jyOpenReview(${i})">${rv?'Edit':'Write'} sprint review</button>`;
+  } else {
+    const lecPapers = LECTURE_TRACKER_PAPERS.filter(p=>jyUsesLectures(me, p));
+    const chapPapers = PAPERS.filter(pp=>!jyUsesLectures(me, pp.id) && (chaptersFor(me, pp.id)||[]).length);
+    body = `<div class="jy-fgrid">
+      ${jyField(i, 'Study hours', 'hours', null, g.hours, target*sp.study, 'default '+jyH(target*sp.study))}
+      ${lecPapers.map(p=>jyField(i, paperById(p).nick+' lectures', 'lec', p, g.lec && g.lec[p], null, `${lecturesFor(me,p).filter(l=>l.status!=='done').length} left`)).join('')}
+      ${chapPapers.length ? jyField(i, 'Chapters', 'chap', null, g.chap, null, chapPapers.map(pp=>pp.nick).join('/')) : ''}
+      ${jyField(i, 'Revisions', 'rev', null, g.rev, null, 'R1 + R2 ticks')}
+      ${jyField(i, 'Mock tests', 'mock', null, g.mock, null)}
+    </div>
+    <div class="jy-btnrow">
+      <button type="button" class="btn" onclick="jyApplySplit(${i})">✨ Even split</button>
+      <button type="button" class="btn" onclick="jyApplySplitAll()">Fill coming sprints</button>
+      ${i>0 ? `<button type="button" class="btn" onclick="jyCopyPrev(${i})">Copy previous</button>` : ''}
+      ${jyGoalCount(g) ? `<button type="button" class="btn jy-ghostbtn" onclick="jyClearGoals(${i})">Clear</button>` : ''}
+    </div>
+    <div class="jy-rest">🌙 <span>${sp.rest ? `Rest day <b>${jyFmtDay(sp.rest)}</b> — ` : 'No rest day in this sprint — '}the 10th, 20th and 30th are always rest days. They never count against your consistency, and the default hours goal is ${jyNum(target)}h × ${sp.study} study days.</span></div>`;
+  }
+  return `${head}<div class="jy-ps-body">${body}</div><div class="jy-btnrow end"><button type="button" class="btn btn-accent" onclick="jyCloseSheet()">Done</button></div>`;
+}
+function jyPlanRedraw(){
+  const el = document.getElementById('jy-plan-body'); if(!el || !_jyPlan) return;
+  const y = el.scrollTop; el.innerHTML = jyPlanInner(); el.scrollTop = y;
+}
+function jyPlanGo(i){ if(!_jyPlan) return; _jyPlan.i = Math.max(0, Math.min(jyN()-1, i)); jyHaptic(6); jyPlanRedraw(); }
+function jyPlanTab(t){ if(!_jyPlan) return; _jyPlan.tab = t; jyHaptic(6); jyPlanRedraw(); }
+function jyPlanRedrawIfIdle(){ // called after data changes: redraw the open sheet unless a field inside it is being typed in
+  const sh = document.getElementById('jy-sheet'); if(!sh || !_jyPlan || !document.getElementById('jy-plan-body')) return;
+  const ae = document.activeElement; if(ae && sh.contains(ae) && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)) return;
+  jyPlanRedraw();
+}
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.getElementById('jy-sheet')){ e.preventDefault(); jyCloseSheet(); } });
+
 function jySections(b){
   return {
     hero:  ()=> jyHeroHtml(b),
     banner:()=> jyReviewBannerHtml(),
     graph: ()=> jyGraphCardHtml(b, 'page'),
-    plan:  ()=> jyGoalsCardHtml(b),
+    plan:  ()=> jyPlanCardHtml(b),
     catch: ()=> jyCatchupHtml(),
-    dl:    ()=> jyAccHtml('dl', 'Lectures · Revision 1 · Revision 2', jyDeadlinesHtml()),
     pb:    ()=> jyPartnerHtml(b),
     shelf: ()=> jyShelfHtml(),
-    cards: ()=> jyScorecardsHtml(b),
+    all:   ()=> jyAccHtml('all', `All ${jyN()} sprints`, jyAllSprintsHtml(b)),
   };
 }
 function viewJourney(){
@@ -16094,16 +16886,15 @@ function viewJourney(){
     ${w('graph')}
     <div class="section-title"><span>Your plan</span></div>
     ${w('plan')}${w('catch')}
-    <div class="section-title"><span>Paper deadlines</span></div>
-    ${w('dl')}
-    <div class="section-title"><span>Together</span></div>
+    ${jyPartnerVisible() ? `<div class="section-title"><span>Together</span></div>` : ''}
     ${w('pb')}
     <div class="section-title"><span>Milestones</span></div>
     ${w('shelf')}
-    <div class="section-title"><span>All 15 sprints</span></div>
-    ${w('cards')}
+    ${w('all')}
   </div>`;
 }
+
+function jyPartnerVisible(){ return jyProfiles().length >= 2; }
 // In-place refresh: re-draws only the Journey sections (or the Home graph) instead of the whole app, keeping scroll, and never replacing the
 // section the person is typing in (it is refreshed once focus leaves it). anim=false keeps bars from re-growing on every tap.
 let _jyNoAnim = false; const _jyDeferred = new Set();
@@ -16132,13 +16923,8 @@ function jyRefreshNow(anim){
   finally { _jyNoAnim = false; }
   try{ window.scrollTo(0, y); }catch(e){}
   jyCenterChips();
+  try{ jyPlanRedrawIfIdle(); }catch(e){}
 }
-document.addEventListener('keydown', e=>{ // sprint chips: ← / → move between sprints (tablist keyboard pattern)
-  if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return;
-  const c = e.target && e.target.closest && e.target.closest('.jy-sp'); if(!c) return;
-  e.preventDefault(); jySelect(jySelIdx() + (e.key==='ArrowRight' ? 1 : -1));
-  const on = document.querySelector('.jy-chips .jy-sp.sel'); if(on) try{ on.focus({preventScroll:true}); }catch(_){}
-});
 document.addEventListener('focusout', ()=>{
   if(!_jyDeferred.size) return;
   setTimeout(()=>{
@@ -16154,7 +16940,6 @@ document.addEventListener('focusout', ()=>{
     } else _jyDeferred.clear();
   }, 80);
 }, true);
-function jyOpenGoals(i){ S.local.jySel = i; saveLocal(); switchView('journey'); }
 
 // ── gestures: swipe the sprint card sideways for the neighbouring sprint ─────────────────────────────────────
 (function jySwipeInit(){
@@ -16178,7 +16963,7 @@ function jyOpenGoals(i){ S.local.jySel = i; saveLocal(); switchView('journey'); 
     if(lock!=='h') return;
     if(Math.abs(dx) > 55 || (Math.abs(dx) > 28 && v > 0.4)){
       const cur = jySelIdx(); const nx = dx < 0 ? cur+1 : cur-1;
-      if(nx>=0 && nx<JY_N) jySelect(nx);
+      if(nx>=0 && nx<jyN()) jySelect(nx);
     }
   };
   document.addEventListener('touchend', end, {passive:true});
@@ -16240,7 +17025,6 @@ function jyToggleAcc(k){ S.local.jyAcc = Object.assign({}, S.local.jyAcc||{}); S
 // Everything typed here goes into the signed-in person's OWN slice (S.shared.journey[me]) -- lectures differ between the two of you, so each
 // person fills their own paper deadlines and sprint goals. "Even split" only suggests numbers: a field you typed yourself (goal.t[...]) is never
 // touched by it, and everything it fills stays editable.
-function jySprintIdxOf(ds){ const d = daysBetweenDates(JY_START, ds); return d < 0 ? 0 : Math.min(JY_N-1, Math.floor(d/JY_LEN)); }
 function jyKeepScroll(fn){ const y = window.scrollY; fn(); try{ window.scrollTo(0, y); }catch(e){} }
 function jyEnsureGoal(i){
   const j = jyStore(jyMe(), true), k = String(i+1);
@@ -16265,11 +17049,6 @@ function jySetDeadline(paper, key, val){
   if(val) j.deadlines[paper][key] = val; else delete j.deadlines[paper][key];
   saveShared(); jyRefresh(false);
 }
-function jySetRest(i, val){
-  const j = jyStore(jyMe(), true), k = String(i+1);
-  if(val) j.rest[k] = val; else delete j.rest[k];
-  saveShared(); jyHaptic(8); jyRefresh(false);
-}
 function jyShare(pending, a, b, i){
   if(pending <= 0 || i < a || i > b) return 0;
   const nS = b - a + 1, base = Math.floor(pending/nS), extra = pending % nS;
@@ -16281,7 +17060,7 @@ function jyEvenSplit(pid, i){
   if(ph.idx > i) return null;
   const j = jyStore(pid), dl = (j && j.deadlines) || {}, target = Number(S.shared.targets && S.shared.targets[pid]) || 4;
   const cur = (ph.idx === i) ? jyStats(pid, i) : null;
-  const out = {hours: Math.round(target*jySprint(i).days*10)/10, lec:{}, chap:0, rev:0, missing:[]};
+  const out = {hours: Math.round(target*jySprint(i).study*10)/10, lec:{}, chap:0, rev:0, missing:[]};
   const endOf = ds => Math.max(start, jySprintIdxOf(ds));
   LECTURE_TRACKER_PAPERS.forEach(p=>{
     if(!jyUsesLectures(pid, p)) return;
@@ -16325,7 +17104,7 @@ function jyApplySplit(i, quiet){
 }
 function jyApplySplitAll(){
   const ph = jyPhase(); let n = 0;
-  for(let i = Math.max(0, ph.idx); i < JY_N; i++) n += jyApplySplit(i, true);
+  for(let i = Math.max(0, ph.idx); i < jyN(); i++) n += jyApplySplit(i, true);
   jyHaptic(14); showToast(n ? `Filled ${n} goal fields across the coming sprints. Everything is editable.` : 'Add paper deadlines first, then Even split can spread the work.');
   jyRefresh(false);
 }
@@ -16345,38 +17124,6 @@ function jyField(i, label, key, paper, val, ph, sub){
   return `<label class="jy-fld"><span>${label}${sub?`<em>${sub}</em>`:''}</span>
     <input type="number" inputmode="decimal" min="0" step="${key==='hours'?'0.5':'1'}" value="${val>0?val:''}" placeholder="${ph==null?'–':ph}" onchange="jySetGoal(${i},'${key}',${paper?`'${paper}'`:'null'},this.value)"></label>`;
 }
-function jyGoalsCardHtml(b){
-  const me = jyMe(), i = b.sel, sp = jySprint(i), state = jyStateOf(i, b.ph), g = jyGoalOf(me, i) || {};
-  const prof = profileById(me), target = Number(S.shared.targets[me]) || 4;
-  if(state==='past'){
-    const rv = ((jyStore(me)||{}).reviews||{})[String(i+1)];
-    return `<div class="card jy-plan"><div class="jy-plan-h"><b>Sprint ${i+1} is over</b></div>
-      ${rv ? jyReviewReadHtml(rv) : `<div class="jy-hint">No review written for this sprint yet — a two-minute look back sets up the next one.</div>`}
-      <button type="button" class="btn btn-accent jy-open" onclick="jyOpenReview(${i})">${rv?'Edit':'Write'} sprint review</button></div>`;
-  }
-  const lecPapers = LECTURE_TRACKER_PAPERS.filter(p=>jyUsesLectures(me, p));
-  const chapPapers = PAPERS.filter(pp=>!jyUsesLectures(me, pp.id) && (chaptersFor(me, pp.id)||[]).length);
-  const rest = (jyStore(me)||{}).rest && (jyStore(me).rest[String(i+1)] || '');
-  const days = Array.from({length:sp.days}, (_,k)=>jyAdd(sp.start, k));
-  return `<div class="card jy-plan">
-    <div class="jy-plan-h"><b>${prof.nick}'s goals · Sprint ${i+1}</b><span>${jyRange(sp)}</span></div>
-    <div class="jy-fgrid">
-      ${jyField(i, 'Study hours', 'hours', null, g.hours, target*sp.days, 'default '+jyH(target*sp.days))}
-      ${lecPapers.map(p=>jyField(i, paperById(p).nick+' lectures', 'lec', p, g.lec && g.lec[p], null, `${lecturesFor(me,p).filter(l=>l.status!=='done').length} left`)).join('')}
-      ${chapPapers.length ? jyField(i, 'Chapters', 'chap', null, g.chap, null, chapPapers.map(pp=>pp.nick).join('/')) : ''}
-      ${jyField(i, 'Revisions', 'rev', null, g.rev, null, 'R1 + R2 ticks')}
-      ${jyField(i, 'Mock tests', 'mock', null, g.mock, null)}
-    </div>
-    <div class="jy-btnrow">
-      <button type="button" class="btn" onclick="jyApplySplit(${i})">✨ Even split</button>
-      <button type="button" class="btn" onclick="jyApplySplitAll()">Fill coming sprints</button>
-      ${i>0 ? `<button type="button" class="btn" onclick="jyCopyPrev(${i})">Copy previous</button>` : ''}
-      ${(g.hours||g.chap||g.rev||g.mock||Object.keys(g.lec||{}).length) ? `<button type="button" class="btn jy-ghostbtn" onclick="jyClearGoals(${i})">Clear</button>` : ''}
-    </div>
-    <label class="jy-rest"><span>🛌 Rest day <em>(a day off that never counts against consistency)</em></span>
-      <select onchange="jySetRest(${i}, this.value)"><option value="">None</option>${days.map(d=>`<option value="${d}"${rest===d?' selected':''}>${new Date(d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short', day:'numeric', month:'short'})}</option>`).join('')}</select></label>
-  </div>`;
-}
 function jyDeadlinesHtml(){
   const me = jyMe(), j = jyStore(me) || {}, dl = j.deadlines || {}, ex = jyExam();
   const dayLeft = ds => ds ? daysBetweenDates(todayStr(), ds) : null;
@@ -16394,8 +17141,8 @@ function jyDeadlinesHtml(){
 function jyReviewDue(pid){
   const ph = jyPhase(); if(ph.phase !== 'live') return -1;
   const rv = ((jyStore(pid)||{}).reviews)||{};
-  const dayIn = ph.day - ph.idx*JY_LEN;
-  if(dayIn >= 9 && !rv[String(ph.idx+1)]) return ph.idx;
+  const sp = jySprint(ph.idx), dayIn = jyDayIn(sp);
+  if(dayIn >= sp.days - 1 && !rv[String(ph.idx+1)]) return ph.idx;
   if(ph.idx >= 1 && dayIn <= 3 && !rv[String(ph.idx)]) return ph.idx-1;
   return -1;
 }
@@ -16415,11 +17162,11 @@ function jyOpenReview(i){
     <div class="jy-sheet-grab" aria-hidden="true"></div>
     <div class="jy-sheet-h"><div><div class="jy-sheet-t">Sprint ${i+1} review</div><div class="jy-sheet-s">${jyRange(st.sp)} · ${st.state==='current'?'so far':'final'}</div></div>${jyBadge(st.letter, 40)}</div>
     <div class="jy-rows jy-sheet-rows">${rows.map(r=>jyRowHtml(r, cols)).join('')}</div>
-    ${jyGradeLine({state:st.state, one:st}, null)}
+    ${jyGradeLine({state:st.state, list:[st]})}
     <label class="jy-ta"><span>✅ What worked</span><textarea id="jy-rv-worked" rows="2" maxlength="400" placeholder="A habit, a time slot, a paper that clicked…">${escChat(rv.worked||'')}</textarea></label>
     <label class="jy-ta"><span>⚠️ What didn't</span><textarea id="jy-rv-didnt" rows="2" maxlength="400" placeholder="What slipped, and why?">${escChat(rv.didnt||'')}</textarea></label>
     <label class="jy-ta"><span>🔧 One change for next sprint</span><textarea id="jy-rv-change" rows="2" maxlength="400" placeholder="One concrete thing.">${escChat(rv.change||'')}</textarea></label>
-    ${i < JY_N-1 ? `<div class="jy-btnrow"><button type="button" class="btn" onclick="jyReviewNext(${i},'split')">✨ Even split Sprint ${i+2}</button><button type="button" class="btn" onclick="jyReviewNext(${i},'copy')">Copy these goals to Sprint ${i+2}</button></div>` : ''}
+    ${i < jyN()-1 ? `<div class="jy-btnrow"><button type="button" class="btn" onclick="jyReviewNext(${i},'split')">✨ Even split Sprint ${i+2}</button><button type="button" class="btn" onclick="jyReviewNext(${i},'copy')">Copy these goals to Sprint ${i+2}</button></div>` : ''}
     <div class="jy-btnrow end"><button type="button" class="btn" onclick="jyCloseSheet()">Close</button><button type="button" class="btn btn-accent" onclick="jySaveReview(${i})">Save review</button></div>
   </div>`;
   ov.addEventListener('click', e=>{ if(e.target===ov) jyCloseSheet(); });
@@ -16456,26 +17203,25 @@ function jyCatchup(pid){
   chk('Chapters', s.chap, s.goals.chap, '', jyNum); chk('Revisions', s.rev, s.goals.rev, '', jyNum); chk('Mocks', s.mock, s.goals.mock, '', jyNum);
   return {lines, left, onPace: lines.length === 0};
 }
+// Burnout watch: a long unbroken run at a high pace that included a fixed rest day (10th / 20th / 30th) that was worked through.
 function jyBurnout(pid){
   const ix = jyIndex(pid), target = Number(S.shared.targets[pid]) || 4, today = todayStr();
-  let run = 0, sum = 0, resting = false;
-  const j = jyStore(pid), rests = new Set(Object.values((j && j.rest) || {}));
+  let run = 0, sum = 0, restWorked = null;
   for(let k = 0; k < 14; k++){
     const d = jyAdd(today, -k), h = ix.hrs[d] || 0;
     if(k===0 && h===0) continue; // today may not have started yet
-    if(h > 0 && !rests.has(d)){ run++; if(k < 8) sum += h; } else break;
+    if(h > 0){ run++; if(k < 8) sum += h; if(!restWorked && jyIsRest(d)) restWorked = d; } else break;
   }
-  const hasRest = [...rests].some(d=> d >= jyAdd(today,-8) && d <= today);
-  return (run >= 8 && sum/Math.min(8,run) >= target*1.15 && !hasRest) ? {run, avg: sum/Math.min(8,run)} : null;
+  return (run >= 7 && restWorked && sum/Math.min(8,run) >= target*1.15) ? {run, avg: sum/Math.min(8,run), restDay: restWorked} : null;
 }
 function jyCatchupHtml(){
   const me = jyMe(), c = jyCatchup(me); if(!c) return '';
   const bo = jyBurnout(me);
-  const ph = jyPhase(), restSet = ((jyStore(me)||{}).rest||{})[String(ph.idx+1)];
+  const ph = jyPhase();
   return `<div class="card jy-catch ${c.onPace?'ok':''}">
     <div class="jy-plan-h"><b>${c.onPace ? '✅ On pace' : '🧭 Catch-up plan'}</b><span>Sprint ${ph.idx+1} · ${c.left} day${c.left===1?'':'s'} left</span></div>
     ${c.onPace ? `<div class="jy-hint" style="margin:0">Everything you set for this sprint is on track. Keep the rhythm.</div>` : `<ul>${c.lines.map(l=>`<li>${l}</li>`).join('')}</ul>`}
-    ${bo ? `<div class="jy-burn">🔥 <b>${bo.run} days straight</b> at ${jyH(bo.avg)} a day and no rest day yet. ${restSet?'':'Pick a rest day for this sprint in your plan — '}rested days make the next ones better.</div>` : ''}
+    ${bo ? `<div class="jy-burn">🔥 <b>${bo.run} days straight</b> at ${jyH(bo.avg)} a day, rest day (${jyFmtDay(bo.restDay)}) included. A real day off makes the next ones better.</div>` : ''}
   </div>`;
 }
 
@@ -16486,11 +17232,11 @@ const JY_COUNTDOWNS = [150, 100, 75, 50, 30, 14, 7, 1];
 const JY_STREAKS = [7, 14, 30, 50, 100];
 function jyMilestones(pid){
   const out = [], ph = jyPhase(), left = daysUntilExam();
-  for(let i=0; i<JY_N; i++){
+  for(let i=0; i<jyN(); i++){
     const st = jyStateOf(i, ph);
     out.push({grp:'sprint', key:'sp:'+(i+1), emoji:'🏁', title:`Sprint ${i+1} finished`, ok: st==='past' && jyStats(pid, i).score!=null, i});
   }
-  for(let i=0; i<JY_N; i++){
+  for(let i=0; i<jyN(); i++){
     if(jyStateOf(i, ph) !== 'past') { out.push({grp:'grade', key:'spA:'+(i+1), emoji:'🅰️', title:`Grade A · Sprint ${i+1}`, ok:false, i}); continue; }
     const s = jyStats(pid, i);
     out.push({grp:'grade', key:'spA:'+(i+1), emoji:'🅰️', title:`Grade A · Sprint ${i+1}`, ok: s.letter==='A', i});
@@ -16509,7 +17255,7 @@ function jyMilestones(pid){
 function jyCoopSprints(){
   const ph = jyPhase(), ids = jyProfiles(); if(ids.length < 2) return [];
   const a = jyIndex(ids[0]), b = jyIndex(ids[1]), res = [];
-  for(let i=0; i<JY_N; i++){
+  for(let i=0; i<jyN(); i++){
     if(jyStateOf(i, ph) !== 'past') continue;
     const x = jyStats(ids[0], i, a), y = jyStats(ids[1], i, b);
     if(x.score!=null && y.score!=null && x.score>=70 && y.score>=70) res.push(i);
@@ -16545,52 +17291,106 @@ function jyNotifyPartner(kind, title, body){
     sendPush(other, title, String(body||'').slice(0,120), {url:'./?go=journey', go:'journey', kind:'journey', ts:Date.now()}, {urgency:'normal', ttl:86400});
   }catch(e){}
 }
-function jyShelfHtml(){
-  const me = jyMe(), j = jyStore(me) || {}, ms = j.ms || {};
-  const ph = jyPhase(), list = jyMilestones(me);
-  const coop = new Set(); Object.keys(ms).forEach(k=>{ if(k.startsWith('coop:')) coop.add(k); });
-  const earned = k => !!ms[k];
-  const chip = (m, isE) => `<div class="jy-ms ${isE?'on':''}" title="${m.title}"><span class="e">${m.emoji}</span><span class="t">${m.title.replace(/^Sprint \d+ finished$/, '')||m.title}</span></div>`;
-  const group = (t, items) => items.length ? `<div class="jy-ms-g"><div class="jy-ms-t">${t}</div><div class="jy-ms-row">${items.join('')}</div></div>` : '';
-  const sprint = [];
-  for(let i=0; i<JY_N; i++){
-    const e = earned('sp:'+(i+1)), a = earned('spA:'+(i+1)), g = earned('spG:'+(i+1));
-    const s = e ? jyStats(me, i) : null;
-    sprint.push(`<div class="jy-medal ${e?'on g-'+(s?s.letter:'B'):''}" title="Sprint ${i+1}"><b>${i+1}</b>${a?'<i>★</i>':''}${g?'<u>◎</u>':''}</div>`);
+// ── MILESTONES (v183): what is next, what you earned lately, and the sprint medals — nothing locked-and-empty on show ──────────
+function jyNextUp(pid, b){
+  const ph = jyPhase(), left = daysUntilExam(), out = [];
+  const j = jyStore(pid) || {}, ms = j.ms || {};
+  const sg = (typeof liveStreak==='function') ? liveStreak(pid) : streak(pid);
+  const ns = JY_STREAKS.find(n=> !ms['st:'+n] && sg < n);
+  if(ns) out.push({kind:'streak', emoji:'🔥', title:`${ns}-day streak`, frac: sg/ns, note:`${sg} of ${ns} days`});
+  LECTURE_TRACKER_PAPERS.forEach(p=>{
+    const ls = lecturesFor(pid, p); if(!ls.length) return;
+    const done = ls.filter(l=>l.status==='done').length, pct = done/ls.length*100, q = [25,50,75,100].find(x=> !ms[`lec:${p}:${x}`] && pct < x);
+    if(q) out.push({kind:'lec:'+p, emoji: q===100 ? '🎓' : '📚', title:`${paperById(p).nick} lectures ${q}%`, frac: pct/q, note:`${done} of ${ls.length} done · ${Math.max(0, Math.ceil(ls.length*q/100) - done)} to go`});
+  });
+  if(ph.phase==='live'){
+    const it = b.series[ph.idx], st = it ? jyOwn(it, b) : null;
+    if(st){
+      const dIn = jyDayIn(st.sp);
+      out.push({kind:'sprint', emoji:'🏁', title:`Finish Sprint ${st.i+1}`, frac: dIn/st.sp.days, note: st.sp.days - dIn <= 0 ? 'last day' : `${st.sp.days - dIn} day${st.sp.days-dIn===1?'':'s'} to go`});
+      if(!ms['spA:'+(st.i+1)] && st.score != null) out.push({kind:'grade', emoji:'🅰️', title:`Grade A in Sprint ${st.i+1}`, frac: Math.min(1, st.score/85), note: st.score >= 85 ? 'tracking A — hold it' : `tracking ${st.letter} · ${st.score}/100, A needs 85`});
+    }
+    const cd = JY_COUNTDOWNS.filter(m=> !ms['cd:'+m] && left > m).sort((x,y)=>y-x)[0];
+    if(cd != null){ const prevM = JY_COUNTDOWNS.filter(m=>m>cd).sort((x,y)=>x-y)[0] || ph.total; out.push({kind:'count', emoji:'⏳', title: cd===1 ? 'Exam tomorrow' : `${cd} days to go`, frac: Math.max(0, Math.min(1, 1 - (left-cd)/Math.max(1, prevM-cd))), note:`in ${left-cd} day${left-cd===1?'':'s'}`}); }
+    const ids = jyProfiles();
+    if(ids.length > 1 && it && !ms['coop:'+(it.i+1)]){
+      const sc = ids.map(id=> (b.ix && b.ix[id]) ? jyStats(id, it.i, b.ix[id]).score : jyStats(id, it.i).score);
+      if(sc.every(x=>x!=null)) out.push({kind:'team', emoji:'🤝', title:`Team sprint ${it.i+1}`, frac: Math.min(1, Math.min(...sc)/70), note:'you both need B or better'});
+    }
   }
-  const count = JY_COUNTDOWNS.map(m=>chip({emoji:'⏳', title: m===1?'Exam eve':`${m} days`}, earned('cd:'+m)));
-  const lec = []; LECTURE_TRACKER_PAPERS.forEach(p=>{ if(!lecturesFor(me,p).length) return; [25,50,75,100].forEach(q=> lec.push(chip({emoji:q===100?'🎓':'📚', title:`${paperById(p).nick} ${q}%`}, earned(`lec:${p}:${q}`)))); });
-  const st = JY_STREAKS.map(n=>chip({emoji:'🔥', title:`${n} days`}, earned('st:'+n)));
-  const co = coop.size ? [...coop].sort().map(k=>chip({emoji:'🤝', title:'Team S'+k.split(':')[1]}, true)) : [];
-  const total = Object.keys(ms).length;
+  const seen = new Set(), pick = [];
+  out.sort((x,y)=> (y.frac>=1 ? -1 : y.frac) - (x.frac>=1 ? -1 : x.frac)).forEach(c=>{ if(pick.length < 3 && !seen.has(c.kind)){ seen.add(c.kind); pick.push(c); } });
+  return pick;
+}
+function jyShelfHtml(){
+  const me = jyMe(), j = jyStore(me) || {}, ms = j.ms || {}, b = _jyB || jyBuild();
+  const list = jyMilestones(me), titles = {}; list.forEach(m=>{ titles[m.key] = m; });
+  const earned = Object.keys(ms).filter(k=> /^(cd|lec|st|coop):/.test(k)).map(k=>{
+    const m = titles[k]; const t = m ? m.title : (k.startsWith('coop:') ? `Team sprint ${k.split(':')[1]}` : null);
+    return t ? {k, d: ms[k], emoji: m ? m.emoji : '🤝', title: t} : null;
+  }).filter(Boolean).sort((a,c)=> (c.d > a.d ? 1 : c.d < a.d ? -1 : (a.k < c.k ? 1 : -1)));
+  const showAll = !!(S.local && S.local.jyMsAll), shown = showAll ? earned : earned.slice(0, 6);
+  const next = jyNextUp(me, b), total = Object.keys(ms).length, n = jyN();
+  const medals = []; // one per sprint: grade colour once finished, ★ for an A, ◎ when every goal was met
+  for(let i=0; i<n; i++){
+    const e = !!ms['sp:'+(i+1)], a = !!ms['spA:'+(i+1)], g = !!ms['spG:'+(i+1)], st = jyStateOf(i, b.ph);
+    const s = e ? jyStats(me, i, b.ix && b.ix[me]) : null;
+    medals.push(`<div class="jy-medal ${e ? 'on g-'+(s ? s.letter : 'B') : (st==='current' ? 'cur' : '')}" title="Sprint ${i+1}${e ? ' · grade '+(s?s.letter:'') : ''}"><b>${i+1}</b>${a?'<i>★</i>':''}${g?'<u>◎</u>':''}</div>`);
+  }
   return `<div class="card jy-shelf">
-    <div class="jy-plan-h"><b>🏆 Milestone shelf</b><span>${total} earned</span></div>
-    <div class="jy-ms-t">Sprint medals <em>★ grade A · ◎ every goal met</em></div><div class="jy-medals">${sprint.join('')}</div>
-    ${group('Countdown moments', count)}${group('Lectures', lec)}${group('Streaks', st)}${group('Team (both of you)', co)}
+    <div class="jy-plan-h"><b>🏆 ${total} earned</b><span>${total===1?'milestone':'milestones'} so far</span></div>
+    ${next.length ? `<div class="jy-ms-t">Next up</div><div class="jy-next">${next.map(c=>`<div class="jy-nx"><span class="e">${c.emoji}</span><div class="m"><div class="t"><b>${c.title}</b><em>${c.note}</em></div><div class="jy-bar thin"><i style="width:${Math.round(Math.max(0.03, c.frac)*100)}%"></i></div></div></div>`).join('')}</div>` : ''}
+    ${earned.length ? `<div class="jy-ms-t">Earned <em>latest first</em></div><div class="jy-ms-row">${shown.map(m=>`<div class="jy-ms on" title="${m.title}"><span class="e">${m.emoji}</span><span class="t">${m.title}</span><i>${jyFmtDay(m.d)}</i></div>`).join('')}</div>${earned.length > 6 ? `<button type="button" class="jy-link-btn" onclick="jyToggleMsAll()">${showAll ? 'Show less' : `Show all ${earned.length} ›`}</button>` : ''}` : `<div class="jy-hint" style="margin-top:6px">Nothing earned yet — your first milestone is closer than it looks.</div>`}
+    <div class="jy-ms-t">Sprint medals <em>colour = grade · ★ A · ◎ every goal met</em></div><div class="jy-medals">${medals.join('')}</div>
   </div>`;
 }
+function jyToggleMsAll(){ S.local.jyMsAll = !S.local.jyMsAll; saveLocal(); jyRefresh(false); }
 
-// ── partner board ───────────────────────────────────────────────────────────────────────────────────────────────────
+// ── TOGETHER (v183): who led the sprint, how the two of you add up, and the team record ────────────────────────────────
+function jyBoth(b){
+  const ids = jyProfiles(); if(ids.length < 2) return null;
+  const ix = {}; ids.forEach(p=>{ ix[p] = (b.ix && b.ix[p]) || jyIndex(p); });
+  return {ids, ix};
+}
 function jyPartnerHtml(b){
-  const ids = jyProfiles(); if(ids.length < 2) return '';
-  const i = b.sel, a = jyStats(ids[0], i), c = jyStats(ids[1], i);
-  const pa = profileById(ids[0]), pc = profileById(ids[1]);
-  if(a.state==='future') return `<div class="card jy-pb"><div class="jy-plan-h"><b>🤝 Together</b><span>Sprint ${i+1}</span></div><div class="jy-hint" style="margin:0">The board opens when this sprint starts.</div></div>`;
-  const rows = [['Hours', a.hours, c.hours, jyH], ['Lectures', a.lecTotal, c.lecTotal, jyNum], ['Days on target', a.hit, c.hit, jyNum], ['Grade', a.score==null?-1:a.score, c.score==null?-1:c.score, (v)=> v<0?'–':jyLetter(v)]];
-  const lead = (x, y) => Math.abs(x-y) < 1e-6 ? 0 : (x > y ? 1 : 2);
+  const bo = jyBoth(b); if(!bo) return '';
+  const [ida, idc] = bo.ids, i = b.sel, a = jyStats(ida, i, bo.ix[ida]), c = jyStats(idc, i, bo.ix[idc]);
+  const pa = profileById(ida), pc = profileById(idc), ca = `var(--${pa.color})`, cc = `var(--${pc.color})`;
+  const sp = a.sp, ph = b.ph;
+  if(a.state==='future') return `<div class="card jy-pb"><div class="jy-plan-h"><b>Sprint ${i+1}</b><span>${jyRange(sp)}</span></div><div class="jy-hint" style="margin:0">The board opens when this sprint starts.</div></div>`;
+  const rows = [['Hours', a.hours, c.hours, jyH, true], ['Lectures', a.lecTotal, c.lecTotal, jyNum, false], ['Chapters', a.chap, c.chap, jyNum, false], ['Revisions', a.rev, c.rev, jyNum, false], ['Mocks', a.mock, c.mock, jyNum, false],
+    ['Days on target', a.hit, c.hit, jyNum, true], ['Grade', a.score==null ? 0 : a.score, c.score==null ? 0 : c.score, (v, who)=> (who.score==null ? '–' : who.letter), true]]
+    .filter(r=> r[4] || r[1] > 0 || r[2] > 0);
   let wa = 0, wc = 0;
   const body = rows.map(([l, x, y, f])=>{
-    const w = lead(x, y); if(w===1) wa++; if(w===2) wc++;
-    return `<div class="jy-pb-r"><span class="${w===1?'lead':''}" style="color:var(--${pa.color})">${w===1?'👑 ':''}${f(x)}</span><em>${l}</em><span class="${w===2?'lead':''}" style="color:var(--${pc.color})">${f(y)}${w===2?' 👑':''}</span></div>`;
+    const w = Math.abs(x-y) < 1e-6 ? 0 : (x > y ? 1 : 2); if(w===1) wa++; if(w===2) wc++;
+    const tot = x + y, pa_ = tot > 0 ? x/tot*100 : 50;
+    const fx = f(x, a), fy = f(y, c);
+    return `<div class="jy-tw"><div class="jy-tw-h"><b class="${w===1?'lead':''}" style="color:${ca}">${w===1?'👑 ':''}${fx}</b><span>${l}</span><b class="${w===2?'lead':''}" style="color:${cc}">${fy}${w===2?' 👑':''}</b></div>
+      <div class="jy-tw-bar${tot>0?'':' zero'}"><i style="width:${pa_.toFixed(1)}%;background:${ca}"></i><i style="width:${(100-pa_).toFixed(1)}%;background:${cc}"></i></div></div>`;
   }).join('');
-  const verdict = wa===wc ? 'Neck and neck 🤝' : `${wa>wc?pa.nick:pc.nick} led ${a.state==='current'?'so far':'this sprint'} 👑`;
+  // how the two of you add up
+  let bothHit = 0, days = 0; const today = todayStr();
+  for(let k=0; k<sp.days; k++){ const d = jyAdd(sp.start, k); if(d > today) break; if(d === sp.rest) continue; days++; if((bo.ix[ida].hrs[d]||0) >= a.target - 1e-9 && (bo.ix[idc].hrs[d]||0) >= c.target - 1e-9) bothHit++; }
+  const team = a.score!=null && c.score!=null && a.score>=70 && c.score>=70;
+  const lead = wa===wc ? null : (wa>wc ? pa : pc);
+  const verdict = lead ? `${lead.nick} ${a.state==='current' ? 'leads' : 'led'} ${a.state==='current' ? 'so far' : 'this sprint'} 👑` : 'Neck and neck 🤝';
+  // record over finished sprints
+  let won = [0,0], tie = 0, teamN = 0;
+  b.series.forEach(it=>{ if(it.state!=='past') return; const x = jyStats(ida, it.i, bo.ix[ida]), y = jyStats(idc, it.i, bo.ix[idc]); if(x.score==null || y.score==null) return; if(x.score > y.score) won[0]++; else if(y.score > x.score) won[1]++; else tie++; if(x.score>=70 && y.score>=70) teamN++; });
+  const done = won[0]+won[1]+tie;
   const me = jyMe(), other = otherProfileId(me), po = profileById(other);
-  const both = a.score!=null && c.score!=null && a.score>=70 && c.score>=70;
   return `<div class="card jy-pb">
-    <div class="jy-plan-h"><b>🤝 Who led Sprint ${i+1}</b><span>just for fun</span></div>
-    <div class="jy-pb-h"><b style="color:var(--${pa.color})">${pa.nick}</b><b style="color:var(--${pc.color})">${pc.nick}</b></div>
+    <div class="jy-plan-h"><b>Sprint ${i+1}</b>${jyStateChip({state:a.state, sp:{days:sp.days, start:sp.start, rest:null}, i}, ph)}</div>
+    <div class="jy-pb-who"><div style="--c:${ca}"><i>${pa.nick.charAt(0)}</i><b>${pa.nick}</b></div><div class="sc"><b style="color:${ca}">${wa}</b><span>–</span><b style="color:${cc}">${wc}</b></div><div style="--c:${cc}"><i>${pc.nick.charAt(0)}</i><b>${pc.nick}</b></div></div>
+    <div class="jy-pb-v">${verdict}</div>
     ${body}
-    <div class="jy-pb-v">${verdict}${both ? '<br><span>🎉 Team sprint — you both hit B or better</span>' : ''}</div>
+    <div class="jy-pb-sum">
+      <div><b>${jyH(a.hours + c.hours)}</b><span>studied together</span></div>
+      <div><b>${bothHit}<em>/${days}</em></b><span>days you both hit target</span></div>
+      <div class="${team?'ok':''}"><b>${team ? '🤝 Yes' : '—'}</b><span>team sprint · both B+</span></div>
+    </div>
+    ${done ? `<div class="jy-pb-rec">Road so far · <b style="color:${ca}">${pa.nick} ${won[0]}</b> · <b style="color:${cc}">${pc.nick} ${won[1]}</b>${tie ? ` · ${tie} level` : ''} · 🤝 ${teamN} team sprint${teamN===1?'':'s'}</div>` : ''}
     <button type="button" class="btn jy-open" onclick="jyCheer()">📣 Cheer ${po.nick} on</button>
   </div>`;
 }
@@ -16646,7 +17446,7 @@ function jyProgressHtml(vp, isMe){
   let sprint = '';
   if(ph.phase === 'live'){
     const s = jyStats(vp, ph.idx), g = jyMetricOf(s, 'hours'), p = Math.min(100, g.v/Math.max(0.01, g.g)*100);
-    sprint = `<div class="jy-prog-r"><div class="jy-prog-l"><span>Sprint ${s.i+1} · day ${ph.day - ph.idx*JY_LEN} of ${s.sp.days}</span><b>${jyH(g.v)}<em>/${jyH(g.g)}</em></b></div><div class="jy-bar"><i style="width:${p}%;background:var(--${prof.color})"></i></div><div class="jy-prog-n">${s.score==null?'':`Tracking <b>${s.letter}</b> · `}${s.hit}/${s.consDays} days on target${s.goalsSet?'':' · <a onclick="switchView(\'journey\')">set goals</a>'}</div></div>`;
+    sprint = `<div class="jy-prog-r"><div class="jy-prog-l"><span>Sprint ${s.i+1} · day ${jyDayIn(s.sp)} of ${s.sp.days}</span><b>${jyH(g.v)}<em>/${jyH(g.g)}</em></b></div><div class="jy-bar"><i style="width:${p}%;background:var(--${prof.color})"></i></div><div class="jy-prog-n">${s.score==null?'':`Tracking <b>${s.letter}</b> · `}${s.hit}/${s.consDays} days on target${s.goalsSet?'':' · <a onclick="switchView(\'journey\')">set goals</a>'}</div></div>`;
   } else if(ph.phase === 'before'){
     sprint = `<div class="jy-prog-n" style="margin-top:10px">🛣 The road starts in <b>${ph.toStart} day${ph.toStart===1?'':'s'}</b> — set paper deadlines and Sprint 1 goals in <a onclick="switchView('journey')">Journey</a>.</div>`;
   }
@@ -17801,7 +18601,7 @@ function hhRoadHtml(){
   if(ph.phase === 'before') return `<div class="hh-note">Sprint grades appear here from 1 December — the road starts in ${ph.toStart} day${ph.toStart===1?'':'s'}.</div>`;
   const ia = jyIndex(a.id), ib = jyIndex(b.id);
   const sa = [], sb = []; let wa = 0, wb = 0;
-  for(let i=0; i<JY_N; i++){
+  for(let i=0; i<jyN(); i++){
     const x = jyStats(a.id, i, ia), y = jyStats(b.id, i, ib);
     sa.push(x); sb.push(y);
     if(x.state==='past' && x.score!=null && y.score!=null){ if(x.score > y.score) wa++; else if(y.score > x.score) wb++; }
@@ -19182,62 +19982,93 @@ function combinedTaskList(profileId, dateFilter){
   return all;
 }
 
+function plRelDay(iso){
+  const t = todayStr(); if(iso===t) return 'Today';
+  if(iso===jyAdd(t,1)) return 'Tomorrow'; if(iso===jyAdd(t,-1)) return 'Yesterday';
+  const d = Math.round((new Date(iso+'T00:00:00') - new Date(t+'T00:00:00'))/86400000);
+  return d > 0 ? `In ${d} days` : `${-d} days ago`;
+}
+// Day stepper for the To-Do list: ‹ / › move one day, tapping the date opens the native picker, and the calendar below follows along.
+function plSetDay(iso){
+  S.plannerDateFilter = iso || ''; S.selectedCalDay = iso || null; S.openStatusMenuTaskId = null;
+  if(iso){ const d = new Date(iso+'T00:00:00'); S.calYear = d.getFullYear(); S.calMonth = d.getMonth(); }
+  renderApp();
+}
+function plShiftDay(dir){ plSetDay(jyAdd(S.plannerDateFilter || todayStr(), dir)); }
+function plPickDate(btn){
+  const inp = btn.parentNode.querySelector('input[type=date]'); if(!inp) return;
+  try{ if(inp.showPicker){ inp.showPicker(); return; } }catch(e){}
+  try{ inp.focus(); inp.click(); }catch(e){}
+}
+function plTaskRowHtml(t, vp, isMe){
+  return `<div class="task-row${t.done?' is-done':''}" data-task-id="${t.id}" data-profile="${vp}" data-editable="${isMe?'1':'0'}"${t.priority?` data-prio="${t.priority}"`:''}>
+    <div class="task-check ${t.done?'on':''}" role="checkbox" aria-checked="${t.done?'true':'false'}" ${isMe?`onclick="toggleManualTask('${vp}','${t.id}')"`:''} style="cursor:${isMe?'pointer':'default'}">${t.done?'✓':''}</div>
+    <div class="task-body">
+      <div class="task-text ${t.done?'done':''}">${escChat(t.title)}${t.priority?`<span class="task-prio ${t.priority}">${t.priority}</span>`:''}</div>
+      ${t.rolledFrom?`<div class="task-meta roll">↷ Moved from ${new Date(t.rolledFrom+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})} — wasn't done that day</div>`:''}
+      ${t.notes?`<div class="task-notes">${escChat(t.notes)}</div>`:''}
+    </div>
+    ${isMe?`<button type="button" class="task-more" aria-label="Task actions" onclick="openTaskActionSheet('${vp}','${t.id}')">⋯</button>`:''}
+  </div>`;
+}
 function viewPlanner(){
   const vp = S.viewingProfile;
   if(vp==='umang' && isUmangBlockedForViewer()) return blockedScreenHtml();
   const isMe = vp === S.local.myProfile;
   const dateFilter = S.plannerDateFilter || null;
   const combined = combinedTaskList(vp, dateFilter);
-  const filterLabel = dateFilter ? new Date(dateFilter+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short', day:'numeric', month:'short'}) : '';
-  return `
-  <div class="section-title"><span>To-Do — ${profileById(vp).nick}</span>${isMe?`<button class="btn btn-accent btn-sm" onclick="${S.plannerAddOpen?'closeAddTask()':'openAddTask()'}">${S.plannerAddOpen?'Close':'+ Add Task'}</button>`:''}</div>
+  const nick = profileById(vp).nick;
+  const done = combined.filter(t=>t.done).length, total = combined.length;
+  const dayLabel = dateFilter ? new Date(dateFilter+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short', day:'numeric', month:'short'}) : 'Pick a day';
+  const rel = dateFilter ? plRelDay(dateFilter) : '';
+  const pct = total ? Math.round(done/total*100) : 0;
+  const blk = (k, h) => `<section class="pl-blk" data-blk="${k}">${h}</section>`;
+  const todo = `
+  <div class="section-title"><span>To-Do — ${nick}</span>${isMe?`<button class="btn btn-accent btn-sm" onclick="${S.plannerAddOpen?'closeAddTask()':'openAddTask()'}">${S.plannerAddOpen?'Close':'+ Add Task'}</button>`:''}</div>
   ${isMe && S.plannerAddOpen ? addTaskFormHtml(vp) : ''}
   ${isMe && S.plannerEditingTaskId ? editTaskFormHtml(vp, S.plannerEditingTaskId) : ''}
-  <div class="todo-filter-bar">
-    <input type="date" value="${dateFilter||''}" onchange="setPlannerDateFilter(this.value)">
-    <span style="font-size:11px;color:var(--text-faint)">Showing ${filterLabel}</span>
-  </div>
-  <div class="card" style="padding:0;margin-bottom:20px">
-    ${combined.length===0?emptyState('📋', dateFilter?'Nothing due on this day.':'Nothing due — tap "+ Add Task" above.'):
-      combined.map(t=>{
-        return `<div class="task-row" data-task-id="${t.id}" data-profile="${vp}" data-editable="${isMe?'1':'0'}">
-        <div class="task-check ${t.done?'on':''}" ${isMe?`onclick="toggleManualTask('${vp}','${t.id}')"`:''} style="cursor:${isMe?'pointer':'default'}">${t.done?'✓':''}</div>
-        <div style="flex:1;min-width:0">
-          <div class="task-text ${t.done?'done':''}">${escChat(t.title)}${t.priority?`<span class="task-prio ${t.priority}">${t.priority}</span>`:''}</div>
-          ${t.rolledFrom?`<div class="task-meta" style="color:var(--amber)">↷ moved from ${new Date(t.rolledFrom+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})} — wasn't done that day</div>`:''}
-          ${t.meta?`<div class="task-meta">${escChat(t.meta)}</div>`:''}
-          ${t.notes?`<div class="task-notes">${escChat(t.notes)}</div>`:''}
-        </div>
-      </div>`;
-      }).join('')
-    }
-  </div>
-  ${isMe && combined.length ? `<div style="font-size:10.5px;color:var(--text-faint);text-align:center;margin:-12px 0 18px">Tap the box to complete · long-press a task to edit, move or delete</div>` : ''}
-
-  <div class="section-title">Calendar — ${profileById(vp).nick}</div>
-  <div class="card">${calendarGrid(vp, isMe)}</div>
-
-  <div class="section-title"><span>AI Daily Plan</span><button class="ai-info-btn" onclick="showAiInfo('plan')" title="How to use">ⓘ</button></div>
-  <div class="card">
+  <div class="card pl-todo">
+    <div class="pl-dayhead">
+      <button type="button" class="pl-step" onclick="plShiftDay(-1)" aria-label="Previous day">‹</button>
+      <div class="pl-daywrap">
+        <button type="button" class="pl-daylabel" onclick="plPickDate(this)" aria-label="Pick a date"><b>${dayLabel}</b>${rel?`<em class="${rel==='Today'?'now':''}">${rel}</em>`:''}</button>
+        <input type="date" class="pl-date-hidden" tabindex="-1" aria-hidden="true" value="${dateFilter||''}" onchange="setPlannerDateFilter(this.value)">
+      </div>
+      <button type="button" class="pl-step" onclick="plShiftDay(1)" aria-label="Next day">›</button>
+    </div>
+    <div class="pl-prog-row"><span>${total ? `<b>${done}</b> of <b>${total}</b> done` : 'No tasks'}</span>${total ? `<span class="pl-pct">${pct}%</span>` : ''}</div>
+    <div class="pl-prog"><i style="width:${pct}%"></i></div>
+    ${total===0 ? `<div class="pl-empty"><div class="ic">📋</div><div>${dateFilter?'Nothing due on this day.':'Pick a day to see its tasks.'}</div>${isMe?`<button class="btn btn-sm" onclick="openAddTask()">+ Add a task</button>`:''}</div>`
+      : combined.map(t=>plTaskRowHtml(t, vp, isMe)).join('')}
+    ${isMe && total ? `<div class="pl-foot">Tap the circle to complete · ⋯ or long-press for edit, move, delete</div>` : ''}
+  </div>`;
+  const cal = `
+  <div class="section-title">Calendar — ${nick}</div>
+  <div class="card pl-cal">${calendarGrid(vp, isMe)}</div>`;
+  const plan = `
+  <div class="section-title"><span>AI Daily Plan</span><button class="ai-info-btn" onclick="showAiInfo('plan')" title="How to use" aria-label="How to use AI Daily Plan">ⓘ</button></div>
+  <div class="card pl-ai">
     ${isMe ? `
-      <div style="font-size:11.5px;color:var(--text-faint);margin-bottom:10px">A quick AI-suggested plan for your remaining hours today, based on overdue lectures and weak chapters. Uses a small AI call.</div>
-      <button class="btn btn-accent" onclick="generateAiDailyPlan()" ${S.aiPlanLoading?'disabled':''}>${S.local.aiDailyPlan?'Regenerate Plan':'Generate Plan'}</button>
-      <div style="margin-top:8px"><span style="font-size:11.5px;color:var(--text-faint);text-decoration:underline;cursor:pointer" onclick="toggleAiPlanFocus()">🎯 ${aiPlanFocusIsSet()?'Focus set — tap to edit':'Focus on something specific?'}</span></div>
-      ${S.aiPlanFocusOpen?`<div style="margin-top:8px;padding:10px;background:var(--surface2);border-radius:10px">
-        <select onchange="setAiPlanFocusPaper(this.value)" style="width:100%;margin-bottom:8px">
+      <div class="pl-ai-note">A quick plan for the rest of today, based on overdue lectures and weak chapters. Uses one small AI call.</div>
+      <div class="pl-ai-actions">
+        <button class="btn btn-accent" onclick="generateAiDailyPlan()" ${S.aiPlanLoading?'disabled':''}>${S.local.aiDailyPlan?'Regenerate Plan':'Generate Plan'}</button>
+        <button type="button" class="pl-chip${aiPlanFocusIsSet()?' on':''}" onclick="toggleAiPlanFocus()">🎯 ${aiPlanFocusIsSet()?'Focus set · edit':'Focus on something'}</button>
+      </div>
+      ${S.aiPlanFocusOpen?`<div class="pl-focus">
+        <select class="pl-in" onchange="setAiPlanFocusPaper(this.value)">
           <option value="">Any paper</option>
           ${PAPERS.map(p=>`<option value="${p.id}" ${(S.aiPlanFocus&&S.aiPlanFocus.paper===p.id)?'selected':''}>${paperLabel(p)}</option>`).join('')}
         </select>
-        <input type="text" placeholder="What specifically? (optional)" value="${(S.aiPlanFocus&&S.aiPlanFocus.text)||''}" onchange="setAiPlanFocusText(this.value)" style="width:100%">
-        ${aiPlanFocusIsSet()?`<button class="btn btn-sm" style="margin-top:8px" onclick="clearAiPlanFocus()">Clear focus</button>`:''}
+        <input type="text" class="pl-in" placeholder="What specifically? (optional)" value="${escChat((S.aiPlanFocus&&S.aiPlanFocus.text)||'')}" onchange="setAiPlanFocusText(this.value)">
+        ${aiPlanFocusIsSet()?`<button class="btn btn-sm" onclick="clearAiPlanFocus()">Clear focus</button>`:''}
       </div>`:''}
-      <div style="margin-top:12px">${aiDailyPlanBlock()}</div>
-    ` : `<div style="color:var(--text-faint);font-size:12px">Switch to your own profile to generate your daily plan.</div>`}
-  </div>
-
-  <div class="section-title"><span>AI Study Chat</span><button class="ai-info-btn" onclick="showAiInfo('chat')" title="How to use">ⓘ</button></div>
-  <div class="card">${aiChatBlock()}</div>
-  `;
+      <div class="pl-ai-out">${aiDailyPlanBlock()}</div>
+    ` : `<div class="pl-ai-note" style="margin:0">Switch to your own profile to generate your daily plan.</div>`}
+  </div>`;
+  const chat = `
+  <div class="section-title"><span>AI Study Chat</span><button class="ai-info-btn" onclick="showAiInfo('chat')" title="How to use" aria-label="How to use AI Study Chat">ⓘ</button></div>
+  <div class="card pl-chat">${aiChatBlock()}</div>`;
+  return `<div class="pl-page">${blk('todo',todo)}${blk('cal',cal)}${blk('plan',plan)}${blk('chat',chat)}</div>`;
 }
 function openAddTask(){ S.plannerAddOpen = true; renderApp(); }
 function closeAddTask(){ S.plannerAddOpen = false; renderApp(); }
@@ -19256,37 +20087,37 @@ function taskItemOptionsHtml(profileId, paperId, category){
 function addTaskFormHtml(profileId){
   const defaultPaper = PAPERS[0].id;
   return `
-  <div class="card" style="margin-bottom:14px;display:flex;flex-direction:column;gap:8px">
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:10px;color:var(--text-faint)">Date</label>
-        <input type="date" id="nt-date" value="${todayStr()}" style="border:1px solid var(--border);border-radius:6px;padding:7px 9px;background:var(--surface2);color:var(--text)"></div>
-      <div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px"><label style="font-size:10px;color:var(--text-faint)">Paper</label>
-        <select id="nt-paper" onchange="refreshTaskItemOptions()" style="border:1px solid var(--border);border-radius:6px;padding:7px 9px;background:var(--surface2);color:var(--text)">
+  <div class="card pl-form">
+    <div class="pl-row">
+      <div class="pl-fld"><label class="pl-lbl">Date</label>
+        <input type="date" id="nt-date" value="${todayStr()}" class="pl-in"></div>
+      <div class="pl-fld grow"><label class="pl-lbl">Paper</label>
+        <select id="nt-paper" onchange="refreshTaskItemOptions()" class="pl-in">
           ${PAPERS.map(p=>`<option value="${p.id}">${p.code} — ${p.nick}</option>`).join('')}
         </select></div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:10px;color:var(--text-faint)">Category</label>
-      <select id="nt-category" onchange="refreshTaskItemOptions()" style="border:1px solid var(--border);border-radius:6px;padding:7px 9px;background:var(--surface2);color:var(--text)">
+    <div class="pl-fld"><label class="pl-lbl">Category</label>
+      <select id="nt-category" onchange="refreshTaskItemOptions()" class="pl-in">
         ${TASK_CATEGORIES.map(c=>`<option value="${c.id}">${c.label}</option>`).join('')}
       </select>
     </div>
-    <div id="nt-item-wrap" style="display:flex;flex-direction:column;gap:4px">
-      <label style="font-size:10px;color:var(--text-faint)">Item (pending only)</label>
-      <select id="nt-item" style="border:1px solid var(--border);border-radius:6px;padding:7px 9px;background:var(--surface2);color:var(--text)">
+    <div id="nt-item-wrap" class="pl-fld">
+      <label class="pl-lbl">Item (pending only)</label>
+      <select id="nt-item" class="pl-in">
         ${taskItemOptionsHtml(profileId, defaultPaper, 'lectures')}
       </select>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px"><label style="font-size:10px;color:var(--text-faint)">Priority</label>
-        <select id="nt-priority" style="border:1px solid var(--border);border-radius:6px;padding:7px 9px;background:var(--surface2);color:var(--text)">
+    <div class="pl-row">
+      <div class="pl-fld grow"><label class="pl-lbl">Priority</label>
+        <select id="nt-priority" class="pl-in">
           <option value="">None</option>
           ${PRIORITIES.map(p=>`<option value="${p.id}">${p.label}</option>`).join('')}
         </select></div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:10px;color:var(--text-faint)">Notes (optional)</label>
-      <textarea id="nt-notes" rows="2" placeholder="Any details..." style="border:1px solid var(--border);border-radius:6px;padding:7px 9px;background:var(--surface2);color:var(--text);font-family:inherit;resize:vertical"></textarea>
+    <div class="pl-fld"><label class="pl-lbl">Notes (optional)</label>
+      <textarea id="nt-notes" rows="2" placeholder="Any details..." class="pl-in"></textarea>
     </div>
-    <button class="btn btn-accent" style="margin-top:4px" onclick="addManualTask('${profileId}')">+ Add Task</button>
+    <button class="btn btn-accent" onclick="addManualTask('${profileId}')">+ Add Task</button>
   </div>`;
 }
 function editTaskFormHtml(profileId, taskId){
@@ -19294,25 +20125,25 @@ function editTaskFormHtml(profileId, taskId){
   if(!t) return '';
   const isCustom = !t.linkType;
   return `
-  <div class="card" id="task-edit-card" style="margin-bottom:14px;display:flex;flex-direction:column;gap:8px">
-    <div style="font-weight:800;font-size:12.5px">Edit Task</div>
+  <div class="card pl-form" id="task-edit-card">
+    <div class="pl-form-title">Edit Task</div>
     ${isCustom?`
-    <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:10px;color:var(--text-faint)">Task</label>
-      <input type="text" id="et-title" value="${escChat(t.title)}" style="border:1px solid var(--border);border-radius:6px;padding:7px 9px;background:var(--surface2);color:var(--text)"></div>
-    `:`<div style="font-size:12px;color:var(--text-faint)">${escChat(t.title)}</div>`}
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:10px;color:var(--text-faint)">Date</label>
-        <input type="date" id="et-date" value="${t.date||todayStr()}" style="border:1px solid var(--border);border-radius:6px;padding:7px 9px;background:var(--surface2);color:var(--text)"></div>
-      <div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px"><label style="font-size:10px;color:var(--text-faint)">Priority</label>
-        <select id="et-priority" style="border:1px solid var(--border);border-radius:6px;padding:7px 9px;background:var(--surface2);color:var(--text)">
+    <div class="pl-fld"><label class="pl-lbl">Task</label>
+      <input type="text" id="et-title" value="${escChat(t.title)}" class="pl-in"></div>
+    `:`<div class="pl-form-sub">${escChat(t.title)}</div>`}
+    <div class="pl-row">
+      <div class="pl-fld"><label class="pl-lbl">Date</label>
+        <input type="date" id="et-date" value="${t.date||todayStr()}" class="pl-in"></div>
+      <div class="pl-fld grow"><label class="pl-lbl">Priority</label>
+        <select id="et-priority" class="pl-in">
           <option value="" ${!t.priority?'selected':''}>None</option>
           ${PRIORITIES.map(p=>`<option value="${p.id}" ${t.priority===p.id?'selected':''}>${p.label}</option>`).join('')}
         </select></div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:10px;color:var(--text-faint)">Notes (optional)</label>
-      <textarea id="et-notes" rows="2" style="border:1px solid var(--border);border-radius:6px;padding:7px 9px;background:var(--surface2);color:var(--text);font-family:inherit;resize:vertical">${escChat(t.notes||'')}</textarea>
+    <div class="pl-fld"><label class="pl-lbl">Notes (optional)</label>
+      <textarea id="et-notes" rows="2" class="pl-in">${escChat(t.notes||'')}</textarea>
     </div>
-    <div style="display:flex;gap:8px">
+    <div class="pl-row nowrap">
       <button class="btn btn-accent" style="flex:1" onclick="saveEditTask('${profileId}','${taskId}')">Save</button>
       <button class="btn btn-sm" onclick="closeEditTask()">Cancel</button>
     </div>
@@ -19324,11 +20155,11 @@ function refreshTaskItemOptions(){
   const category = document.getElementById('nt-category').value;
   const wrap = document.getElementById('nt-item-wrap');
   if(category==='custom'){
-    wrap.innerHTML = `<label style="font-size:10px;color:var(--text-faint)">Task</label>
-      <input type="text" id="nt-custom-title" placeholder="e.g. Call ICAI helpdesk" style="border:1px solid var(--border);border-radius:6px;padding:7px 9px;background:var(--surface2);color:var(--text)">`;
+    wrap.innerHTML = `<label class="pl-lbl">Task</label>
+      <input type="text" id="nt-custom-title" placeholder="e.g. Call ICAI helpdesk" class="pl-in">`;
   } else {
-    wrap.innerHTML = `<label style="font-size:10px;color:var(--text-faint)">Item (pending only)</label>
-      <select id="nt-item" style="border:1px solid var(--border);border-radius:6px;padding:7px 9px;background:var(--surface2);color:var(--text)">${taskItemOptionsHtml(vp,paperId,category)}</select>`;
+    wrap.innerHTML = `<label class="pl-lbl">Item (pending only)</label>
+      <select id="nt-item" class="pl-in">${taskItemOptionsHtml(vp,paperId,category)}</select>`;
   }
 }
 function addManualTask(profileId){
@@ -19518,7 +20349,7 @@ function setTaskStatus(profileId, taskId, status){
   renderApp();
   if(status==='completed') checkPlannerDayCelebration(profileId);
 }
-function setPlannerDateFilter(dateStr){
+function setPlannerDateFilter(dateStr){ // (the date picker in the To-Do header)
   // No fallback of any kind here per the stricter re-spec — if the date input is cleared
   // (native "x", keyboard delete, etc.), the filter genuinely goes empty and the list
   // below renders empty. The only place a default date ever gets set is switchView() on
@@ -19526,6 +20357,7 @@ function setPlannerDateFilter(dateStr){
   S.plannerDateFilter = dateStr || '';
   S.selectedCalDay = dateStr || null;
   S.openStatusMenuTaskId = null;
+  if(dateStr){ const d = new Date(dateStr+'T00:00:00'); if(!isNaN(d)){ S.calYear = d.getFullYear(); S.calMonth = d.getMonth(); } } // keep the calendar on the month being looked at
   renderApp();
 }
 function openEditTask(profileId, taskId){
@@ -19571,49 +20403,57 @@ function calendarGrid(profileId, isMe){
   const mockDates = new Set();
   PAPERS.forEach(p=> mockScoresFor(profileId,p.id).forEach(s=>{ if(s.date) mockDates.add(s.date); }));
 
-  let monthHours = 0, activeDays = 0;
+  const taskDates = new Set(); manualTasksFor(profileId).forEach(t=>{ if(t.date && !t.done) taskDates.add(t.date); });
+  let monthHours = 0, activeDays = 0, bestH = 0, bestD = 0;
   let cells = '';
   for(let i=0;i<startDow;i++) cells += `<div class="cal-cell blank"></div>`;
   for(let d=1; d<=daysInMonth; d++){
     const iso = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const hrs = hoursOnDate(profileId, iso);
-    if(hrs>0){ monthHours += hrs; activeDays++; }
+    if(hrs>0){ monthHours += hrs; activeDays++; if(hrs > bestH){ bestH = hrs; bestD = d; } }
     const isToday = iso===todayIso;
     const isSelected = S.selectedCalDay===iso;
-    const bg = hrs>0 ? `color-mix(in srgb, var(--active-accent,var(--umang)) ${Math.min(70,20+hrs*12)}%, var(--surface2))` : '';
+    // text colour follows how strong the tint is: light tints get normal text (white-on-pale was unreadable in the light theme)
+    const bg = hrs>0 ? `color-mix(in srgb, var(--active-accent,var(--umang)) ${Math.min(80,16+hrs*14)}%, var(--surface2))` : '';
+    const strong = hrs >= 1.8;
     const dots = [];
-    if(lectureDates.has(iso)) dots.push(`<span class="cal-dot" style="background:var(--amber)"></span>`);
-    if(mockDates.has(iso)) dots.push(`<span class="cal-dot" style="background:var(--active-accent,var(--umang))"></span>`);
-    cells += `<div class="cal-cell ${isToday?'today':''} ${isSelected?'selected':''}" style="${bg?`background:${bg};color:#fff`:''}" onclick="selectCalDay('${iso}')">
+    if(lectureDates.has(iso)) dots.push(`<span class="cal-dot lec"></span>`);
+    if(mockDates.has(iso)) dots.push(`<span class="cal-dot mock"></span>`);
+    if(taskDates.has(iso)) dots.push(`<span class="cal-dot task"></span>`);
+    cells += `<button type="button" class="cal-cell ${isToday?'today':''} ${isSelected?'selected':''}${strong?' hot':''}" style="${bg?`background:${bg}`:''}" aria-label="${d} ${monthName}${hrs>0?', '+hrs.toFixed(1)+' hours':''}" aria-pressed="${isSelected}" onclick="selectCalDay('${iso}')">
       <span class="cal-daynum">${d}</span>${hrs>0?`<span class="cal-hrs">${hrs.toFixed(1)}</span>`:''}
-      <div class="cal-dots">${dots.join('')}</div>
-    </div>`;
+      <span class="cal-dots">${dots.join('')}</span>
+    </button>`;
   }
   const detail = S.selectedCalDay ? calDayDetail(profileId, S.selectedCalDay, isMe) : '';
+  const isCurMonth = year===now.getFullYear() && month===now.getMonth();
   return `
   <div class="cal-head">
-    <button onclick="calNav(-1)">‹</button>
-    <div class="cal-title">${monthName}</div>
-    <button onclick="calNav(1)">›</button>
+    <button type="button" onclick="calNav(-1)" aria-label="Previous month">‹</button>
+    <div class="cal-title">${monthName}${isCurMonth?'':`<button type="button" class="cal-today" onclick="calToday()">Today</button>`}</div>
+    <button type="button" onclick="calNav(1)" aria-label="Next month">›</button>
   </div>
-  <div style="display:flex;gap:16px;margin-bottom:10px;font-size:11px;color:var(--text-muted)">
-    <span><b class="mono" style="color:var(--text)">${monthHours.toFixed(1)}h</b> this month</span>
-    <span><b class="mono" style="color:var(--text)">${activeDays}</b>/${daysInMonth} active days</span>
+  <div class="cal-stats">
+    <div><b>${tcFmtH(monthHours)}</b><span>studied</span></div>
+    <div><b>${activeDays}<i>/${daysInMonth}</i></b><span>active days</span></div>
+    <div><b>${bestH>0 ? bestH.toFixed(1)+'h' : '—'}</b><span>${bestH>0 ? 'best · '+bestD+' '+first.toLocaleDateString('en-IN',{month:'short'}) : 'best day'}</span></div>
   </div>
   <div class="cal-grid">
     ${['S','M','T','W','T','F','S'].map(d=>`<div class="cal-dow">${d}</div>`).join('')}
     ${cells}
   </div>
-  <div style="display:flex;gap:14px;margin-top:10px;font-size:10.5px;color:var(--text-faint)">
-    <span><span class="cal-dot" style="background:var(--amber);display:inline-block;margin-right:4px"></span>Lecture due</span>
-    <span><span class="cal-dot" style="background:var(--active-accent,var(--umang));display:inline-block;margin-right:4px"></span>Mock logged</span>
+  <div class="cal-legend">
+    <span><i class="cal-dot lec"></i>Lecture due</span><span><i class="cal-dot mock"></i>Mock</span><span><i class="cal-dot task"></i>Task pending</span>
+    <span class="scale">Less<i></i><i></i><i></i><i></i>More</span>
   </div>
   ${detail}
   `;
 }
+function calToday(){ S.calYear = null; S.calMonth = null; S.selectedCalDay = todayStr(); if(S.view==='planner') S.plannerDateFilter = S.selectedCalDay; S.editingLogId = null; renderApp(); }
 function selectCalDay(iso){
   S.selectedCalDay = S.selectedCalDay===iso ? null : iso;
-  if(S.view==='planner') S.plannerDateFilter = S.selectedCalDay;
+  // closing the detail card must not blank the To-Do list: the list keeps the last chosen day (it used to jump to an empty "Showing" state)
+  if(S.view==='planner' && S.selectedCalDay) S.plannerDateFilter = S.selectedCalDay;
   S.editingLogId = null;
   renderApp();
 }
@@ -19630,28 +20470,28 @@ function calDayDetail(profileId, iso, isMe){
   const isArchivedDate = iso < archiveCutoffStr();
   const showArchiveLoader = isArchivedDate && !S._archiveChecked && logs.length===0 && completedLectures.length===0 && mocks.length===0;
   return `
-  <div class="card cal-detail-enter" style="margin-top:10px;background:var(--surface2)">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <b style="font-size:12.5px">${dateLabel}</b>
-      <button class="icon-btn" style="width:22px;height:22px" onclick="selectCalDay('${iso}')">✕</button>
+  <div class="card cal-detail cal-detail-enter">
+    <div class="cal-detail-head">
+      <b>${dateLabel}</b>
+      <button class="icon-btn" style="width:26px;height:26px" onclick="selectCalDay('${iso}')" aria-label="Close day details">✕</button>
     </div>
     ${logs.length===0 && completedLectures.length===0 && mocks.length===0 ? (showArchiveLoader
       ? `<div class="placeholder-note">📦 This date is more than 30 days old — history that far back lives in the archive.<br><button class="btn btn-sm" style="margin-top:8px" onclick="loadArchiveForDate('${profileId}','${iso}')">Load archived history</button></div>`
       : emptyState('📅','Nothing logged this day.')
     ) : `
-    ${totalH>0?`<div style="font-size:12px;margin-bottom:6px">📚 <b>${formatHoursAsHM(totalH)}</b> studied${logs.length?` across ${logs.length} session${logs.length>1?'s':''}`:''}</div>`:''}
+    ${totalH>0?`<div class="cal-total">📚 <b>${formatHoursAsHM(totalH)}</b> studied${logs.length?` across ${logs.length} session${logs.length>1?'s':''}`:''}</div>`:''}
     ${logs.map(l=>{
       if(S.editingLogId===l.id) return editLogFormHtml(profileId, l.id);
       const paper = paperById(l.paperId);
       const ch = l.chapterId ? chapterById(profileId, l.paperId, l.chapterId) : null;
-      return `<div style="display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--border);font-size:11.5px">
+      return `<div class="cal-log">
         <div style="flex:1"><b>${formatHoursAsHM(l.hours)}</b> — ${paper?`${paper.code} · ${paper.nick}`:'General'}${ch?` · ${ch.name}`:(l.chapterNameLegacy?` · ${escChat(l.chapterNameLegacy)}`:'')}</div>
         ${isMe?`<button class="icon-btn" style="width:22px;height:22px" onclick="openEditLog('${profileId}','${l.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
         <button class="icon-btn" style="width:22px;height:22px" onclick="if(confirm('Delete this log entry?')) deleteLog('${profileId}','${l.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`:''}
       </div>`;
     }).join('')}
-    ${completedLectures.length?`<div style="font-size:12px;margin:8px 0 4px">✓ Lectures completed: ${completedLectures.join(', ')}</div>`:''}
-    ${mocks.length?`<div style="font-size:12px">📝 ${mocks.join(' · ')}</div>`:''}
+    ${completedLectures.length?`<div class="cal-line">✓ Lectures completed: ${completedLectures.map(escChat).join(', ')}</div>`:''}
+    ${mocks.length?`<div class="cal-line">📝 ${mocks.map(escChat).join(' · ')}</div>`:''}
     `}
   ${isMe?plannerDayActionsHtml(profileId, iso):''}
   </div>`;
@@ -19660,7 +20500,7 @@ function calDayDetail(profileId, iso, isMe){
 // day — rendered as part of the selected day's detail card in the Planner's calendar.
 function plannerDayActionsHtml(profileId, iso){
   return `
-  <div style="border-top:1px solid var(--border);margin-top:10px;padding-top:10px">
+  <div class="cal-actions">
     <div class="planner-day-action-row" style="display:flex;gap:8px">
       <button class="btn btn-sm" style="flex:1;display:flex;align-items:center;justify-content:center;gap:5px" onclick="openDiary('${iso}')">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
@@ -21893,13 +22733,14 @@ function clearAiPlanFocus(){
 }
 function aiDailyPlanBlock(){
   if(S.aiPlanLoading) return loadingPulse("Thinking through today's plan…");
-  if(S.aiPlanError) return `<div style="color:var(--bad);font-size:12px">${S.aiPlanError}</div>`;
+  if(S.aiPlanError) return `<div class="pl-ai-err">${escChat(String(S.aiPlanError))}</div>`;
   const plan = S.local.aiDailyPlan;
-  if(!plan) return emptyState('📝','No plan generated yet.');
+  if(!plan) return `<div class="pl-ai-none">No plan yet — tap Generate Plan.</div>`;
+  const items = (plan.items||[]).map(i=>escChat(String(i))); // AI text — always escaped
+  const when = new Date(plan.generatedAt).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
   return `
-    <ul style="margin:0 0 10px 18px;font-size:12.5px;color:var(--text-muted)">${plan.items.map(i=>`<li style="margin-bottom:4px">${i}</li>`).join('')}</ul>
-    <button class="btn" onclick="addAiPlanToTasks()">+ Add these to my To-Dos</button>
-    <div style="font-size:10px;color:var(--text-faint);margin-top:8px">Generated ${new Date(plan.generatedAt).toLocaleString()}</div>
+    <ol class="pl-plan">${items.map(i=>`<li>${i}</li>`).join('')}</ol>
+    <div class="pl-plan-foot"><button class="btn btn-sm" onclick="addAiPlanToTasks()">+ Add these to my To-Dos</button><span>Generated ${when}</span></div>
   `;
 }
 function addAiPlanToTasks(){

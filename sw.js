@@ -299,7 +299,10 @@
 // v178 — Timer page audit: even block spacing (titles no longer stick to cards), premium cards, bottom clearance above the + button; Study Hours comparison rebuilt as grouped bars with totals, averages, best day, who-led-more-days, target line, tap/keyboard detail and in-place refresh; 320px header overflow fixed.
 // v179 — Study Hours comparison is now a linear two-line chart: 10 days by default plus a 30-day Month view, shared scale, target line, drag/tap/arrow-key day readout, momentum and active-day stats.
 // v180 — Study Hours comparison lines are now smooth monotone curves (never dip below 0h or overshoot a real peak).
-const CACHE_VERSION = 'olympus-v180';
+// v181 — Planner audit & premium polish: day stepper + progress, ⋯ task actions, readable calendar heatmap (+Today chip, stats, task dots), cleaner forms, AI plan/chat cards; AI text escaped; closing a calendar day no longer blanks the To-Do list.
+// v182 — Money page audit: filters, grouped/windowed list, quick-add, undo, CSV, narrow-phone fixes.
+// v183 — Journey: calendar sprints (1–10 / 11–20 / 21–end) with fixed rest days, new graph, plan sheet, Together + Milestones redesign.
+const CACHE_VERSION = 'olympus-v183';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
