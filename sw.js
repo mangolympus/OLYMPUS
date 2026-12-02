@@ -302,7 +302,8 @@
 // v181 — Planner audit & premium polish: day stepper + progress, ⋯ task actions, readable calendar heatmap (+Today chip, stats, task dots), cleaner forms, AI plan/chat cards; AI text escaped; closing a calendar day no longer blanks the To-Do list.
 // v182 — Money page audit: filters, grouped/windowed list, quick-add, undo, CSV, narrow-phone fixes.
 // v183 — Journey: calendar sprints (1–10 / 11–20 / 21–end) with fixed rest days, new graph, plan sheet, Together + Milestones redesign.
-const CACHE_VERSION = 'olympus-v183';
+// v184 — Journey graph rebuilt: six sprints at a time with a draggable slider, bars show what is done AND still to go, plus days/study-days left and "needs x a day".
+const CACHE_VERSION = 'olympus-v184';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
