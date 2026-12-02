@@ -2193,35 +2193,6 @@ html[data-mode="dark"] .trend-area-fill{ opacity:.25; }
 .jy-open{width:100%;margin-top:12px}
 /* Journey page */
 /* v175 lecture KPIs */
-.lk{border-top:1px solid var(--border);padding-top:12px;margin:2px 0 14px}
-.lk-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.lk-h>b{font-size:12.5px;font-weight:800}
-.lk-vs{display:flex;gap:10px;font-size:11px;font-weight:800;font-style:normal}.lk-vs i{font-style:normal}
-.lk-chip{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--surface2);border:1px solid var(--border);white-space:nowrap}
-.lk-chip.good{color:var(--good)}.lk-chip.warn{color:var(--warn,#e0a02b)}.lk-chip.faint{color:var(--text-muted)}
-.lk-bars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.lk-bar-h{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--text-muted);font-weight:700}
-.lk-bar-h b{font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}
-.lk-trk{height:8px;border-radius:99px;background:var(--surface2);border:1px solid var(--border);overflow:hidden;margin:5px 0 4px}
-.lk-trk i{display:block;height:100%;border-radius:99px;transition:width .5s cubic-bezier(.22,.8,.4,1)}
-.lk-bar-s{font-size:10.5px;color:var(--text-faint);font-variant-numeric:tabular-nums}
-.lk-nodur{grid-column:2;font-size:11px;color:var(--text-faint);align-self:center}
-.lk-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
-.lk-tile{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:7px 6px;text-align:center;min-width:0}
-.lk-tile em{display:block;font-style:normal;font-size:9.5px;color:var(--text-faint);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
-.lk-tile b{display:block;font-size:13px;margin:2px 0;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lk-tile span{display:block;font-size:9.5px;color:var(--text-muted)}
-.lk-cap{font-size:10.5px;color:var(--text-faint);font-weight:700;margin:4px 0 2px}
-.lk-grid{stroke:var(--border);stroke-width:.6;stroke-dasharray:2 3}.lk-base{stroke:var(--border);stroke-width:1}
-.lk-ax{font-size:8.5px;fill:var(--text-faint)}
-.lk-note{font-size:11.5px;color:var(--text-muted);line-height:1.45;margin-top:8px}
-.lk-verdict{font-size:12px;font-weight:700;text-align:center;margin:10px 0 4px}
-.lk-tbl{display:flex;flex-direction:column}
-.lk-r{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--border)}
-.lk-r:first-child{border-top:0}
-.lk-r>em{font-style:normal;font-size:11px;color:var(--text-muted);font-weight:700}
-.lk-c{font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
-.lk-mb{display:block;width:100%;height:5px;border-radius:99px;background:var(--surface2);overflow:hidden}.lk-mb u{display:block;height:100%;border-radius:99px;text-decoration:none}
 @media (max-width:480px){.lk-tiles{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:360px){.lk-bars{grid-template-columns:1fr}.lk-nodur{grid-column:1}}
 /* ═══ v177 — HOME PREMIUM POLISH ═══════════════════════════════════════════════════════════════════════════
@@ -2257,7 +2228,6 @@ html[data-mode="light"] .hm-home .card,html[data-mode="light"] .hm-home .feature
 /* scrolling chip rows: room at the end + a soft fade, so nothing looks chopped off */
 .jy-pills{padding-right:32px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
 /* lecture KPI: empty-state line instead of a blank chart */
-.lk-empty{font-size:11.5px;color:var(--text-faint);text-align:center;padding:10px 0 2px}
 /* ═══ v178 — TIMER PAGE + STUDY-HOURS COMPARISON ═════════════════════════════════════════════════════════════════ */
 .tm-page{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;padding-bottom:72px}
 .tm-blk{margin-top:26px}.tm-blk:first-child{margin-top:0}
@@ -2684,12 +2654,6 @@ body.jy-sheet-open{overflow:hidden}
 .jy-tw-bar i{display:block;height:100%;transition:width .5s cubic-bezier(.22,.8,.4,1)}
 .jy-tw-bar i:first-child{border-radius:5px 2px 2px 5px}.jy-tw-bar i:last-child{border-radius:2px 5px 5px 2px}
 .jy-tw-bar.zero i{opacity:.25}
-.jy-pb-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
-.jy-pb-sum>div{background:var(--surface2);border-radius:12px;padding:10px 4px;text-align:center;min-width:0}
-.jy-pb-sum b{display:block;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}.jy-pb-sum b em{font-style:normal;font-size:11px;color:var(--text-faint);font-weight:700}
-.jy-pb-sum span{display:block;font-size:9.5px;color:var(--text-faint);font-weight:700;margin-top:2px;line-height:1.25;padding:0 4px}
-.jy-pb-sum .ok{background:color-mix(in srgb,var(--good) 14%,transparent)}.jy-pb-sum .ok b{color:var(--good)}
-.jy-pb-rec{margin-top:12px;font-size:11.5px;color:var(--text-muted);text-align:center;font-weight:600;line-height:1.5}
 /* milestones */
 .jy-shelf{padding:16px}
 .jy-ms-t em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:600;margin-left:6px}
@@ -2765,8 +2729,35 @@ body.jy-sheet-open{overflow:hidden}
 .jy-win-thumb{position:absolute;top:0;bottom:0;border-radius:10px;border:2px solid var(--active-accent,var(--umang));background:color-mix(in srgb,var(--active-accent,var(--umang)) 14%,transparent);box-shadow:0 2px 10px color-mix(in srgb,var(--active-accent,var(--umang)) 28%,transparent);cursor:grab;transition:left .1s ease-out;pointer-events:none}
 .jy-win-track:focus-visible .jy-win-thumb{outline:2px solid var(--text);outline-offset:2px}
 @media (max-width:360px){.jy-hc{padding:8px 8px 9px}.jy-hc b{font-size:17px}.jy-hc small{font-size:9.3px}.jy-hd-cells{gap:5px}}
+.jy-hd-main{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.jy-hd-big{min-width:0;white-space:nowrap}
+.jy-hd-big b{font-size:32px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.jy-hd-big em{font-style:normal;font-size:13px;font-weight:700;color:var(--text-muted);margin-left:6px}
+.jy-hd-r{text-align:right;min-width:0}
+.jy-hd-r span{display:block;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
+.jy-hd-r span.go,.jy-hd-r span.dn{color:var(--amber)}.jy-hd-r span.ok{color:var(--good)}
+.jy-hd-r small{display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin-top:1px}
+.jy-pb-line{margin-top:16px;font-size:12px;color:var(--text-muted);font-weight:600;text-align:center;line-height:1.5}.jy-pb-line b{color:var(--text)}
 .jy-row-s{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px;font-size:10.5px;font-weight:700}
 .jy-row-s .go,.jy-row-s .dn{color:var(--amber)}.jy-row-s .ok{color:var(--good)}
+/* ═══ v185 — Home Lecture Completion (DT vs Audit, two lanes) ═══ */
+.hl-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.hl-pp{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint)}
+.hl-lead{font-size:12.5px;font-weight:800;padding:4px 11px;border-radius:999px;background:var(--surface2);border:1px solid var(--border)}
+.hl-track{border-radius:14px;padding:8px 6px 2px;background:color-mix(in srgb,var(--umang) 4%,color-mix(in srgb,var(--chetna) 4%,var(--surface2)))}
+.hl-lane{fill:var(--surface);stroke:var(--border);stroke-width:1}
+.hl-mk{stroke:var(--border);stroke-width:1;stroke-dasharray:2 3}.hl-mk.hit{stroke:var(--text-faint)}
+.hl-mt{font-size:8px;fill:var(--text-faint);font-weight:700}.hl-mt.hit{fill:var(--text-muted)}
+.hl-pt{font-size:8.6px;font-weight:900}
+.hl-nt{font-size:8px;fill:var(--text-faint);font-style:italic}
+.hl-ppl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.hl-p{border-radius:14px;padding:10px 12px;min-width:0;background:color-mix(in srgb,var(--c) 8%,var(--surface2));border:1px solid color-mix(in srgb,var(--c) 28%,var(--border))}
+.hl-pn{font-size:11px;font-weight:800;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-p b{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em;color:var(--c);line-height:1.15;font-variant-numeric:tabular-nums}
+.hl-p b small{font-size:13px;font-weight:800}
+.hl-p span{display:block;font-size:11px;font-weight:700;color:var(--text-muted)}
+.hl-p .hl-left{color:var(--amber);margin-top:1px}.hl-p .hl-left.ok{color:var(--good)}
+.hl-btns{display:flex;gap:8px;flex-wrap:wrap}
 /* v173 head-to-head comparison */
 .hh-card{padding:14px 14px 12px}
 .hh-seg{justify-content:center;margin-bottom:6px}
@@ -12811,7 +12802,7 @@ function refreshOtherProfileDataFromRemote(freshRemote){
     const tgSig = ((S.shared.milestoneTargets||{})[other]||[]).map(t=>[t.id,t.title,t.deadline,t.targetValue,t.unit,t.completedAt,t.manualProgress,t.paperId,t.type].join('~')).join('|');
     // v136: her Diary (closed days, mistakes log) is readable on my phone too
     const dgSig = JSON.stringify(((S.shared.diaryReflections||{})[other])||{}).length+':'+JSON.stringify(((S.shared.diary||{})[other])||{}).length;
-    return L.length+':'+h.toFixed(4)+':'+c+'|'+dgSig+'|'+JSON.stringify([(S.shared.targets||{})[other], (S.shared.dailyTargetOverride||{})[other], lecSig, ((S.shared.prefs||{})[other]||{}).homeLecturePaper, tgSig, JSON.stringify(((S.shared.journey||{})[other])||{}), JSON.stringify(((S.shared.chapters||{})[other])||{}).length]);
+    return L.length+':'+h.toFixed(4)+':'+c+'|'+dgSig+'|'+JSON.stringify([(S.shared.targets||{})[other], (S.shared.dailyTargetOverride||{})[other], lecSig, tgSig, JSON.stringify(((S.shared.journey||{})[other])||{}), JSON.stringify(((S.shared.chapters||{})[other])||{}).length]);
   };
   const before = slice();
   SINGLE_OWNER_SHARED_KEYS.forEach(key=>{
@@ -16591,37 +16582,31 @@ function jyChartHeadInner(b){
   const fut = it.state==='future', cur = it.state==='current', sp = it.sp;
   const left = jyDaysLeft(sp), sLeft = jyStudyLeft(sp), toStart = fut ? Math.max(1, daysBetweenDates(todayStr(), sp.start)) : 0;
   const plural = (n, w) => `${n} ${w}${n===1?'':'s'}`;
-  const top = `<div class="jy-hd-top"><span class="jy-hd-k">Sprint ${it.n} · ${jyRange(sp)}</span>${cur ? '<span class="jy-hd-live">LIVE</span>' : ''}<span class="jy-hd-m">${lbl}</span></div>`;
-  const timeCell = cur ? `<div class="jy-hc"><span>Time left</span><b>${plural(left,'day')}</b><small>${left===1 ? 'last day' : plural(sLeft,'study day')}</small></div>`
-    : fut ? `<div class="jy-hc"><span>Starts in</span><b>${plural(toStart,'day')}</b><small>${plural(sp.study,'study day')}</small></div>`
-    : `<div class="jy-hc"><span>Ended</span><b>${jyFmtDay(sp.end)}</b><small>${plural(sp.days,'day')}</small></div>`;
+  const top = `<div class="jy-hd-top"><span class="jy-hd-k">Sprint ${it.n} · ${jyRange(sp)}</span>${cur ? '<span class="jy-hd-live">LIVE</span>' : ''}</div>`;
   if(!cmp){
     const st = it.list[0], m = jyMetricOf(st, metric), g = m.g > 0 ? m.g : 0, tg = jyToGo(m, f, it.state), c = cols[0];
-    const done = `<div class="jy-hc"><span>Done</span><b style="color:${c}">${fut ? '–' : f(m.v)}</b><small>${g ? 'of '+f(g)+' goal' : 'no goal set'}</small></div>`;
-    let mid;
-    if(fut) mid = g ? `<div class="jy-hc go"><span>Goal</span><b>${f(g)}</b><small>to hit</small></div>` : `<div class="jy-hc"><span>Goal</span><b>–</b><small>not set yet</small></div>`;
-    else if(tg) mid = `<div class="jy-hc ${tg.cls}"><span>${tg.label}</span><b>${tg.val}</b><small>${tg.sub}</small></div>`;
-    else mid = `<div class="jy-hc"><span>Goal</span><b>–</b><small>not set yet</small></div>`;
+    const sub = cur ? (left===1 ? 'last day' : plural(left,'day')+' left') : fut ? 'starts in '+plural(toStart,'day') : 'ended '+jyFmtDay(sp.end);
+    const big = `<b style="color:${c}">${fut ? '–' : f(m.v)}</b><em>${g ? 'of '+f(g)+(fut ? ' goal' : '') : 'no goal set'}</em>`;
+    const right = fut ? (g ? `<span class="go">goal ${f(g)}</span>` : '') : (tg ? `<span class="${tg.cls}">${tg.short}</span>` : '');
     const pct = g && !fut ? Math.min(100, m.v/g*100) : 0;
     const pace = cur && g && st.consDays > 0 ? Math.min(100, st.elapsed/st.consDays*100) : null;
     const bar = g && !fut ? `<div class="jy-hd-bar${pct>=100?' full':''}" style="--c:${c}"><i style="width:${pct.toFixed(1)}%"></i>${pace!==null ? `<u style="left:${pace.toFixed(1)}%" title="Where you should be by today"></u>` : ''}</div>` : '';
     let tags = '';
     if(cur && g){
       const rem = g - m.v;
-      if(rem <= 1e-9) tags += left > 1 ? `<span class="jy-tag up">🎉 Goal met · ${plural(left-1,'day')} to spare</span>` : `<span class="jy-tag up">🎉 Goal met today</span>`;
-      else if(sLeft > 0) tags += metric==='cons' ? `<span class="jy-tag dn">Needs ${jyNum(rem)} more on-target day${rem===1?'':'s'} · ${plural(sLeft,'study day')} left</span>` : `<span class="jy-tag dn">Needs ${f(rem/sLeft)} a day · ${plural(sLeft,'study day')} left</span>`;
-      else tags += `<span class="jy-tag dn">No study days left in this sprint</span>`;
-      if(st.consDays > 0){
+      if(rem <= 1e-9) tags += left > 1 ? `<span class="jy-tag up">🎉 ${plural(left-1,'day')} to spare</span>` : `<span class="jy-tag up">🎉 Goal met today</span>`;
+      else if(sLeft > 0) tags += metric==='cons' ? `<span class="jy-tag dn">Need ${jyNum(rem)} more on-target day${rem===1?'':'s'} · ${plural(sLeft,'study day')} left</span>` : `<span class="jy-tag dn">Need ${f(rem/sLeft)} a day · ${plural(sLeft,'study day')} left</span>`;
+      else tags += `<span class="jy-tag dn">No study days left</span>`;
+      if(st.consDays > 0 && rem > 1e-9){
         const diff = m.v - g*st.elapsed/st.consDays;
-        if(rem > 1e-9){ if(Math.abs(diff) >= Math.max(0.5, g*0.03)) tags += `<span class="jy-tag ${diff>0?'up':'dn'}">${diff>0?'▲ ahead of pace by ':'▼ behind pace by '}${f(Math.abs(diff))}</span>`; else tags += `<span class="jy-tag up">● on pace</span>`; }
+        tags += Math.abs(diff) >= Math.max(0.5, g*0.03) ? `<span class="jy-tag ${diff>0?'up':'dn'}">${diff>0?'▲ '+f(diff)+' ahead of pace':'▼ '+f(-diff)+' behind pace'}</span>` : `<span class="jy-tag up">● on pace</span>`;
       }
-    } else if(fut && g && metric!=='cons') tags += `<span class="jy-tag soft">Plan ${f(g/sp.study)} a day over ${plural(sp.study,'study day')}</span>`;
-    else if(fut && !g) tags += `<span class="jy-tag soft">Starts ${jyFmtDay(sp.start)}</span>`;
+    } else if(fut && g && metric!=='cons') tags += `<span class="jy-tag soft">Plan ${f(g/sp.study)} a day</span>`;
     else if(it.state==='past'){
       const prev = it.i > 0 ? b.series[it.i-1] : null;
       if(prev && prev.state==='past'){ const pv = jyMetricOf(prev.list[0], metric).v; if(pv > 0){ const d = Math.round((m.v - pv)/pv*100); tags += `<span class="jy-tag ${d>0?'up':d<0?'dn':'soft'}">${d>0?'▲':d<0?'▼':'●'} ${Math.abs(d)}% vs S${prev.n}</span>`; } }
     }
-    return `<div class="jy-hd">${top}<div class="jy-hd-cells">${done}${mid}${timeCell}</div>${bar}${tags ? `<div class="jy-hd-tags">${tags}</div>` : ''}</div>`;
+    return `<div class="jy-hd">${top}<div class="jy-hd-main"><div class="jy-hd-big">${big}</div><div class="jy-hd-r">${right}<small>${sub}</small></div></div>${bar}${tags ? `<div class="jy-hd-tags">${tags}</div>` : ''}</div>`;
   }
   const ms = it.list.map(st=>jyMetricOf(st, metric)), diff = ms[0].v - ms[1].v, lead = Math.abs(diff) < 1e-6 ? -1 : (diff > 0 ? 0 : 1);
   const cell = j => {
@@ -16717,11 +16702,11 @@ function jyPaintSel(i){
   document.addEventListener('pointerdown', e=>{
     if(e.pointerType==='mouse' && e.button!==0) return;
     const svg = e.target.closest && e.target.closest('svg.jy-graph');
-    if(svg && _jyB){ gp = {svg, x:e.clientX, w0:_jyB.win, moved:false}; try{ svg.setPointerCapture(e.pointerId); }catch(_){} return; }
+    if(svg && _jyB){ gp = {svg, x:e.clientX, w0:_jyB.win, moved:false}; window._jyDrag = true; try{ svg.setPointerCapture(e.pointerId); }catch(_){} return; }
     const tr = e.target.closest && e.target.closest('.jy-win-track');
     if(tr && _jyB){
       const k = jyWinSize(), fx = trackX(tr, e.clientX), inside = fx >= _jyB.win && fx <= _jyB.win + k;
-      tp = {tr, off: inside ? fx - (_jyB.win + k/2) : 0};
+      tp = {tr, off: inside ? fx - (_jyB.win + k/2) : 0}; window._jyDrag = true;
       try{ tr.setPointerCapture(e.pointerId); }catch(_){}
       if(!inside) jyWinSet(fx - k/2, false);
       try{ tr.focus({preventScroll:true}); }catch(_){}
@@ -16734,6 +16719,11 @@ function jyPaintSel(i){
     } else if(tp){ jyWinSet(trackX(tp.tr, e.clientX) - tp.off - jyWinSize()/2, false); }
   });
   const done = (e, cancel)=>{
+    if(!gp && !tp) return;
+    window._jyDrag = false;
+    try{ done2(e, cancel); } finally { if(window._jyDragPend){ window._jyDragPend = false; jyRefresh(false); } }
+  };
+  const done2 = (e, cancel)=>{
     if(gp){
       const g = gp; gp = null;
       if(g.moved){ jyWinSet(_jyB ? _jyB.win : g.w0, true); return; }
@@ -16843,11 +16833,6 @@ function jyDaysSvg(b, it){
   }
   return o + `</svg>`;
 }
-function jyDaysNote(it){
-  if(it.state==='future' || it.list.length > 1) return '';
-  const s = it.list[0];
-  return `<div class="jy-gline" style="margin-top:2px">${s.hit} of ${s.elapsed} study day${s.elapsed===1?'':'s'} on target${s.sp.rest ? ` · rest day <b>${jyFmtDay(s.sp.rest)}</b> never counts against you` : ''}</div>`;
-}
 function jySprintCardHtml(b, ctx){
   const it = b.series[b.sel], cols = jyColors(b), ph = b.ph, cmp = b.mode==='compare';
   const rows = jyRowsFor(b, it);
@@ -16855,7 +16840,7 @@ function jySprintCardHtml(b, ctx){
   const noGoals = !it.list.some(s=>s.goalsSet || s.hoursGoalSet);
   const hint = (noGoals && it.state!=='past' && mineSolo && ctx==='home')
     ? `<button type="button" class="jy-link-btn" onclick="jyOpenPlan(${it.i})">Set goals for this sprint ›</button>`
-    : (noGoals && it.state!=='past' && !cmp ? `<div class="jy-hint">Goals are typed by each person on their own phone — hours default to the daily target × ${it.sp.study} study days.</div>` : '');
+    : '';
   const badges = it.list.map((s,k)=> cmp ? `<span class="jy-bw" title="${profileById(s.pid).nick}">${jyBadge(s.letter, 30)}<i style="color:${cols[k]}">${profileById(s.pid).nick.charAt(0)}</i></span>` : jyBadge(s.letter, 40)).join('');
   const days = jyDaysSvg(b, it);
   return `<div class="card jy-sprintcard" id="jy-sprintcard-${ctx}" data-noswipe data-jy-swipe="1">
@@ -16867,8 +16852,7 @@ function jySprintCardHtml(b, ctx){
     </div>
     ${cmp ? `<div class="jy-legend sm">${b.pids.map((p,k)=>`<span><i style="background:${cols[k]}"></i>${profileById(p).nick}</span>`).join('')}</div>` : ''}
     <div class="jy-rows">${rows.map(r=>jyRowHtml(r, cols, it.state, cmp ? b.pids.map(p=>profileById(p).nick) : null)).join('')}</div>
-    ${days ? `<div class="jy-sub">Day by day<em>${cmp ? 'brighter bars hit the daily target' : 'brighter bars hit the daily target · ☾ rest day'}</em></div><div class="jy-days-wrap">${days}</div>${jyDaysNote(it)}` : ''}
-    ${jyGradeLine(it)}
+    ${days ? `<div class="jy-sub">Day by day<em>bright = target hit</em></div><div class="jy-days-wrap">${days}</div>` : ''}
     ${hint}
     ${ctx==='home' && jyMe() && jyReviewDue(jyMe())>=0 ? `<button type="button" class="jy-link-btn" onclick="jyOpenReview(${jyReviewDue(jyMe())})">📝 Sprint ${jyReviewDue(jyMe())+1} review ${jyStateOf(jyReviewDue(jyMe()), ph)==='past'?'is waiting':'is due'} ›</button>` : ''}
     ${ctx==='home' ? `<button type="button" class="btn jy-open" onclick="jyOpenJourney(${it.i})">Open sprint in Journey ›</button>` : ''}
@@ -16949,7 +16933,7 @@ function jyHeroHtml(b){
       <div class="jy-hero-t">${title}</div>
       <div class="jy-hero-s">${sub}</div>
       <div class="jy-hs-row">
-        ${stat(jyH(o.hours), ph.idx===ref.i ? 'this sprint' : 'sprint')}
+        ${ph.phase==='live' && pid ? stat(jyH(liveHoursOnDate(pid, todayStr())), 'today') : stat(jyH(o.hours), 'sprint')}
         ${stat(sg+'🔥', 'streak')}
         ${stat(o.letter||'–', 'grade')}
       </div>
@@ -17102,6 +17086,7 @@ function jyRefresh(anim){
   jyRefreshNow(anim);
 }
 function jyRefreshNow(anim){
+  if(window._jyDrag){ window._jyDragPend = true; return; } // a finger is on the graph or the slider: redraw once it lets go
   const y = window.scrollY; _jyNoAnim = !anim;
   try{
     if(S.view==='journey' && document.getElementById('jy-page') && jyMe()){
@@ -17413,9 +17398,10 @@ function jyCatchupHtml(){
   const me = jyMe(), c = jyCatchup(me); if(!c) return '';
   const bo = jyBurnout(me);
   const ph = jyPhase();
+  if(c.onPace && !bo) return ''; // nothing to fix: no card
   return `<div class="card jy-catch ${c.onPace?'ok':''}">
     <div class="jy-plan-h"><b>${c.onPace ? '✅ On pace' : '🧭 Catch-up plan'}</b><span>Sprint ${ph.idx+1} · ${c.left} day${c.left===1?'':'s'} left</span></div>
-    ${c.onPace ? `<div class="jy-hint" style="margin:0">Everything you set for this sprint is on track. Keep the rhythm.</div>` : `<ul>${c.lines.map(l=>`<li>${l}</li>`).join('')}</ul>`}
+    ${c.onPace ? '' : `<ul>${c.lines.map(l=>`<li>${l}</li>`).join('')}</ul>`}
     ${bo ? `<div class="jy-burn">🔥 <b>${bo.run} days straight</b> at ${jyH(bo.avg)} a day, rest day (${jyFmtDay(bo.restDay)}) included. A real day off makes the next ones better.</div>` : ''}
   </div>`;
 }
@@ -17514,7 +17500,7 @@ function jyNextUp(pid, b){
     }
   }
   const seen = new Set(), pick = [];
-  out.sort((x,y)=> (y.frac>=1 ? -1 : y.frac) - (x.frac>=1 ? -1 : x.frac)).forEach(c=>{ if(pick.length < 3 && !seen.has(c.kind)){ seen.add(c.kind); pick.push(c); } });
+  out.sort((x,y)=> (y.frac>=1 ? -1 : y.frac) - (x.frac>=1 ? -1 : x.frac)).forEach(c=>{ if(pick.length < 2 && !seen.has(c.kind)){ seen.add(c.kind); pick.push(c); } });
   return pick;
 }
 function jyShelfHtml(){
@@ -17533,10 +17519,10 @@ function jyShelfHtml(){
     medals.push(`<div class="jy-medal ${e ? 'on g-'+(s ? s.letter : 'B') : (st==='current' ? 'cur' : '')}" title="Sprint ${i+1}${e ? ' · grade '+(s?s.letter:'') : ''}"><b>${i+1}</b>${a?'<i>★</i>':''}${g?'<u>◎</u>':''}</div>`);
   }
   return `<div class="card jy-shelf">
-    <div class="jy-plan-h"><b>🏆 ${total} earned</b><span>${total===1?'milestone':'milestones'} so far</span></div>
+    <div class="jy-plan-h"><b>🏆 ${total} earned</b></div>
     ${next.length ? `<div class="jy-ms-t">Next up</div><div class="jy-next">${next.map(c=>`<div class="jy-nx"><span class="e">${c.emoji}</span><div class="m"><div class="t"><b>${c.title}</b><em>${c.note}</em></div><div class="jy-bar thin"><i style="width:${Math.round(Math.max(0.03, c.frac)*100)}%"></i></div></div></div>`).join('')}</div>` : ''}
-    ${earned.length ? `<div class="jy-ms-t">Earned <em>latest first</em></div><div class="jy-ms-row">${shown.map(m=>`<div class="jy-ms on" title="${m.title}"><span class="e">${m.emoji}</span><span class="t">${m.title}</span><i>${jyFmtDay(m.d)}</i></div>`).join('')}</div>${earned.length > 6 ? `<button type="button" class="jy-link-btn" onclick="jyToggleMsAll()">${showAll ? 'Show less' : `Show all ${earned.length} ›`}</button>` : ''}` : `<div class="jy-hint" style="margin-top:6px">Nothing earned yet — your first milestone is closer than it looks.</div>`}
-    <div class="jy-ms-t">Sprint medals <em>colour = grade · ★ A · ◎ every goal met</em></div><div class="jy-medals">${medals.join('')}</div>
+    ${earned.length ? `<div class="jy-ms-t">Earned <em>latest first</em></div><div class="jy-ms-row">${shown.map(m=>`<div class="jy-ms on" title="${m.title}"><span class="e">${m.emoji}</span><span class="t">${m.title}</span><i>${jyFmtDay(m.d)}</i></div>`).join('')}</div>${earned.length > 6 ? `<button type="button" class="jy-link-btn" onclick="jyToggleMsAll()">${showAll ? 'Show less' : `Show all ${earned.length} ›`}</button>` : ''}` : ''}
+    <div class="jy-ms-t">Sprint medals</div><div class="jy-medals">${medals.join('')}</div>
   </div>`;
 }
 function jyToggleMsAll(){ S.local.jyMsAll = !S.local.jyMsAll; saveLocal(); jyRefresh(false); }
@@ -17580,12 +17566,7 @@ function jyPartnerHtml(b){
     <div class="jy-pb-who"><div style="--c:${ca}"><i>${pa.nick.charAt(0)}</i><b>${pa.nick}</b></div><div class="sc"><b style="color:${ca}">${wa}</b><span>–</span><b style="color:${cc}">${wc}</b></div><div style="--c:${cc}"><i>${pc.nick.charAt(0)}</i><b>${pc.nick}</b></div></div>
     <div class="jy-pb-v">${verdict}</div>
     ${body}
-    <div class="jy-pb-sum">
-      <div><b>${jyH(a.hours + c.hours)}</b><span>studied together</span></div>
-      <div><b>${bothHit}<em>/${days}</em></b><span>days you both hit target</span></div>
-      <div class="${team?'ok':''}"><b>${team ? '🤝 Yes' : '—'}</b><span>team sprint · both B+</span></div>
-    </div>
-    ${done ? `<div class="jy-pb-rec">Road so far · <b style="color:${ca}">${pa.nick} ${won[0]}</b> · <b style="color:${cc}">${pc.nick} ${won[1]}</b>${tie ? ` · ${tie} level` : ''} · 🤝 ${teamN} team sprint${teamN===1?'':'s'}</div>` : ''}
+    <div class="jy-pb-line"><b>${jyH(a.hours + c.hours)}</b> together · both on target <b>${bothHit}</b> of ${days} days${team ? ' · 🤝 team sprint' : ''}</div>
     <button type="button" class="btn jy-open" onclick="jyCheer()">📣 Cheer ${po.nick} on</button>
   </div>`;
 }
@@ -17674,309 +17655,79 @@ function jyWeekTotal(pid){ let t = 0; for(let k=0; k<7; k++) t += liveHoursOnDat
 function sbRow(label, val){
   return `<div class="sb-row"><div class="sb-lbl">${label}</div><div class="sb-track"><div class="sb-fill" style="width:${val}%"></div></div><div class="sb-val">${val}%</div></div>`;
 }
-// Umang asked to drop IDT from this block and show DT only — was a toggle pill between the
-// two (S.homeLecturePaper, defaulting to 'idt'), now hardcoded. LECTURE_TRACKER_PAPERS itself
-// is untouched (['dt','idt']) since that constant also gates the Workspace Lectures tab and
-// other lecture-aggregation code elsewhere — IDT's own lecture tracker still works fine from
-// its Workspace page, this only removes the switcher from the Home summary.
-// v132: Lecture Completion now shows BOTH profiles on every Home (each person's own paper, set in Settings → Display). When both
-// have picked the same paper the two are drawn together -- one race track with a lane each, two rings side by side and a
-// "who is ahead" line -- otherwise each gets its own card (race track + ring). `viewedId` only decides which person's
-// lectures page the button(s) open first; the data shown never depends on whose Home it is.
-function homeLectureRows(){
-  const me = S.local.myProfile || 'umang';
-  return [me, otherProfileId(me)].map(pid=>{
-    const paperId = homeLecturePaperFor(pid);
-    const lecs = lecturesFor(pid, paperId);
-    const done = lecs.filter(l=>l.status==='done').length;
-    return {pid, prof:profileById(pid), isMe:pid===me, paperId, paper:paperById(paperId), total:lecs.length, done, pending:lecs.length-done, pct: lecs.length ? Math.round(done/lecs.length*100) : 0};
-  });
-}
-function homeLectureWho(r){ return r.prof.nick + (r.isMe ? ' (you)' : ''); }
-// ═══ v175 — LECTURE KPIs: completion by NUMBER of lectures AND by DURATION (hours), pace, projected finish ═══════════════════════════
-// A lecture count alone hides a lot: ten 1-hour lectures and ten 2.5-hour ones look the same. Every figure below comes from the same lecture
-// list as the rings (status + duration + completionDate), so nothing is stored separately. Lectures with no duration are left out of the
-// hours figures (and said so), never guessed.
+// ═══ v185 — Home "Lecture Completion": DT vs Audit, both of you on one two-lane track ═══════════════════════════════════════════════
+// Replaces the per-person paper picker (Settings → Display) with a switch on the card itself, so Home always compares the two of you on
+// the same paper: Paper 4 · DT or Paper 3 · Audit. Everything shown is derived from the lecture lists the Lectures pages already keep.
+const HL_PAPERS = ['dt', 'audit'];
+function hlPaper(){ const p = S.local && S.local.homeLecSub; return HL_PAPERS.includes(p) ? p : 'dt'; }
 function lkH(h){ const t = Math.round((h||0)*60), H = Math.floor(t/60), M = t%60; return H ? (M ? `${H}h ${M}m` : `${H}h`) : `${M}m`; }
-function lkDate(ds){ return new Date(ds+'T00:00:00').toLocaleDateString('en-IN', {day:'numeric', month:'short'}); }
-function lecKpis(pid, paperId){
-  const lecs = lecturesFor(pid, paperId), today = todayStr();
-  const k = {pid, paperId, total:lecs.length, done:0, hTotal:0, hDone:0, untimed:0, nTimedDone:0, nTimedLeft:0, byDay:{}};
-  lecs.forEach(l=>{
-    const h = parseDurationToHours(l.duration), isDone = l.status==='done';
-    k.hTotal += h; if(!h) k.untimed++;
-    if(isDone){ k.done++; k.hDone += h; if(h) k.nTimedDone++; if(l.completionDate){ const d = k.byDay[l.completionDate] || (k.byDay[l.completionDate] = {n:0, h:0}); d.n++; d.h += h; } }
-    else if(h) k.nTimedLeft++;
+function hlRows(paperId){
+  const me = S.local.myProfile || 'umang';
+  return ['umang', 'chetna'].map(pid=>{ // Mangu's lane is always the top one, Chinnu's the bottom one, on every phone
+    const lecs = lecturesFor(pid, paperId) || [];
+    let done = 0, hLeft = 0, hTotal = 0;
+    lecs.forEach(l=>{ const h = parseDurationToHours(l.duration) || 0; hTotal += h; if(l.status==='done') done++; else hLeft += h; });
+    return {pid, prof:profileById(pid), isMe:pid===me, total:lecs.length, done, pending:lecs.length-done, pct: lecs.length ? Math.round(done/lecs.length*100) : 0, hLeft, timed:hTotal>0};
   });
-  k.pending = k.total - k.done; k.hLeft = Math.max(0, k.hTotal - k.hDone); k.timed = k.hTotal > 0;
-  k.pct = k.total ? Math.round(k.done/k.total*100) : 0;
-  k.hPct = k.hTotal ? Math.round(k.hDone/k.hTotal*100) : 0;
-  k.avgDone = k.nTimedDone ? k.hDone/k.nTimedDone : 0; k.avgLeft = k.nTimedLeft ? k.hLeft/k.nTimedLeft : 0;
-  // last 14 study days, oldest first
-  k.days = []; let first = null, sumN = 0, sumH = 0;
-  for(let i=13; i>=0; i--){
-    const ds = jyAdd(today, -i), d = k.byDay[ds] || {n:0, h:0};
-    k.days.push({ds, n:d.n, h:d.h}); sumN += d.n; sumH += d.h; if(first===null && d.n) first = i;
-  }
-  const span = first===null ? 14 : Math.min(14, first + 1); // a newcomer is not penalised for the days before they started
-  k.paceN = sumN/span; k.paceH = sumH/span; k.sumN = sumN; k.sumH = sumH; k.span = span;
-  // projection at that pace (hours if durations exist, otherwise lectures)
-  const left = k.timed ? k.hLeft : k.pending, rate = k.timed ? k.paceH : k.paceN;
-  k.eta = (left > 0 && rate > 0) ? jyAdd(today, Math.ceil(left/rate)) : null;
-  const dls = (S.shared.journey && S.shared.journey[pid] && S.shared.journey[pid].deadlines) || {};
-  k.dl = (dls[paperId] && dls[paperId].lec) || null;
-  k.needH = k.needN = null; k.state = k.pending===0 && k.total>0 ? 'done' : (k.total===0 ? 'none' : (rate>0 ? 'pace' : 'idle'));
-  if(k.dl && k.pending>0){
-    const dLeft = daysBetweenDates(today, k.dl);
-    if(dLeft < 0) k.state = 'overdue';
-    else {
-      const n = Math.max(1, dLeft); k.needH = k.hLeft/n; k.needN = k.pending/n;
-      if(rate > 0) k.state = (k.eta && k.eta <= k.dl) ? 'ontrack' : 'behind'; else k.state = 'idle';
-    }
-  }
-  return k;
 }
-const LK_STATE = {done:['🎉','Finished','good'], ontrack:['✅','On track','good'], behind:['⚠️','Behind pace','warn'], overdue:['⏰','Past deadline','warn'], pace:['📈','Pace set','faint'], idle:['💤','No recent lectures','faint'], none:['–','No lectures','faint']};
-function lkBar(label, val, pct, color, soft){
-  return `<div class="lk-bar"><div class="lk-bar-h"><span>${label}</span><b>${pct}%</b></div>
-    <div class="lk-trk" role="img" aria-label="${label} ${pct} percent"><i style="width:${pct}%;background:${color};${soft?'opacity:.6;':''}"></i></div>
-    <div class="lk-bar-s">${val}</div></div>`;
-}
-function lkTile(label, val, sub){ return `<div class="lk-tile"><em>${label}</em><b>${val}</b>${sub?`<span>${sub}</span>`:''}</div>`; }
-// 14-day grouped bars: lecture hours finished per day (or lectures, when no durations exist)
-function lkTrendSvg(ks, cols){
-  const timed = ks.some(k=>k.timed), W = 320, H = 82, padL = 4, padR = 4, yb = 62, yt = 8, n = 14;
-  const val = d => timed ? d.h : d.n;
-  const max = Math.max(timed ? 1 : 2, ...ks.flatMap(k=>k.days.map(val)));
-  const colW = (W-padL-padR)/n, m = ks.length, bw = Math.min(14, colW*0.74/m), gap = 1;
-  let out = '';
-  [0.5, 1].forEach(f=>{ const y = yb - (yb-yt)*f; out += `<line x1="${padL}" x2="${W-padR}" y1="${y}" y2="${y}" class="lk-grid"/>`; });
-  out += `<text x="${W-padR}" y="${yt-1}" text-anchor="end" class="lk-ax">${timed ? lkH(max) : Math.round(max)+' lec'}</text>`;
-  for(let i=0; i<n; i++){
-    const cx = padL + i*colW + colW/2;
-    ks.forEach((k, j)=>{
-      const v = val(k.days[i]), h = v>0 ? Math.max(2, (yb-yt)*v/max) : 0, x = cx - (m*bw + (m-1)*gap)/2 + j*(bw+gap);
-      if(h) out += `<rect x="${x.toFixed(1)}" y="${(yb-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${cols[j]}"><title>${lkDate(k.days[i].ds)} · ${k.days[i].n} lecture${k.days[i].n===1?'':'s'} · ${lkH(k.days[i].h)}</title></rect>`;
-      else out += `<rect x="${x.toFixed(1)}" y="${yb-1.4}" width="${bw.toFixed(1)}" height="1.4" rx=".7" fill="${cols[j]}" opacity=".3"/>`;
-    });
-  }
-  out += `<line x1="${padL}" x2="${W-padR}" y1="${yb}" y2="${yb}" class="lk-base"/>
-    <text x="${padL}" y="${H-6}" class="lk-ax">${lkDate(ks[0].days[0].ds)}</text><text x="${W-padR}" y="${H-6}" text-anchor="end" class="lk-ax">today</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Lecture ${timed?'hours':'count'} finished per day, last 14 days" style="display:block">${out}</svg>`;
-}
-function lkInsight(k, who){
-  if(!k.total) return '';
-  if(k.state==='done') return `${who} finished every lecture — ${lkH(k.hTotal)} of teaching in all. 🎓`;
-  const bits = [];
-  if(k.timed){
-    const gap = k.hPct - k.pct;
-    if(k.done && gap <= -3) bits.push(`By duration it is ${-gap} pts behind the lecture count — the longer lectures are still ahead (average ${lkH(k.avgLeft)} left vs ${lkH(k.avgDone)} done).`);
-    else if(k.done && gap >= 3) bits.push(`By duration it is ${gap} pts ahead of the lecture count — the longer lectures are already done.`);
-    else if(k.done) bits.push(`Lecture count and duration are moving together (${k.pct}% · ${k.hPct}%).`);
-  }
-  if(k.state==='ontrack') bits.push(`At ${k.timed ? lkH(k.paceH)+'/day' : jyNum(k.paceN)+' lectures/day'}, finish by ${lkDate(k.eta)} — before the ${lkDate(k.dl)} deadline.`);
-  else if(k.state==='behind') bits.push(`At the current pace the finish is ${lkDate(k.eta)}, after the ${lkDate(k.dl)} deadline — about ${k.timed ? lkH(k.needH)+'/day' : jyNum(k.needN)+' lectures/day'} gets there.`);
-  else if(k.state==='overdue') bits.push(`The ${lkDate(k.dl)} lecture deadline has passed with ${k.pending} lecture${k.pending===1?'':'s'} (${lkH(k.hLeft)}) left.`);
-  else if(k.state==='pace' && k.eta) bits.push(`At this pace everything is finished by ${lkDate(k.eta)}. Set a deadline in Journey to see if that is enough.`);
-  else if(k.state==='idle') bits.push(`Nothing marked done in the last 14 days.`);
-  if(k.untimed && k.timed) bits.push(`${k.untimed} lecture${k.untimed===1?' has':'s have'} no duration and ${k.untimed===1?'is':'are'} left out of the hours figures.`);
-  return bits.join(' ');
-}
-function lkStateChip(k){ const s = LK_STATE[k.state] || LK_STATE.none; return `<span class="lk-chip ${s[2]}">${s[0]} ${s[1]}</span>`; }
-function lkPaceCell(k){ return k.timed ? `${lkH(k.paceH)}/day` : `${jyNum(k.paceN)} lec/day`; }
-function lkFinishCell(k){ return k.state==='done' ? 'Done' : (k.eta ? lkDate(k.eta) : '–'); }
-function lecKpiSingle(r){
-  const k = lecKpis(r.pid, r.paperId); if(!k.total) return '';
-  const col = `var(--${r.prof.color})`;
-  const tiles = [
-    k.timed ? lkTile('Hours left', lkH(k.hLeft), `${k.pending} lecture${k.pending===1?'':'s'}`) : lkTile('Lectures left', k.pending, ''),
-    lkTile('Pace · 14d', lkPaceCell(k), `${jyNum(k.paceN)} lec/day`),
-    lkTile('Finish by', lkFinishCell(k), k.dl ? `deadline ${lkDate(k.dl)}` : 'at this pace'),
-    k.needH!=null ? lkTile('Needed/day', k.timed ? lkH(k.needH) : jyNum(k.needN)+' lec', 'to hit deadline') : lkTile('Watched · 14d', k.timed ? lkH(k.sumH) : k.sumN+' lec', `${k.sumN} lectures`),
-  ].join('');
-  return `<div class="lk">
-    <div class="lk-h"><b>Count vs duration</b>${lkStateChip(k)}</div>
-    <div class="lk-bars">${lkBar('Lectures', `${k.done} of ${k.total} done`, k.pct, col)}${k.timed ? lkBar('Duration', `${lkH(k.hDone)} of ${lkH(k.hTotal)} watched`, k.hPct, col, true) : `<div class="lk-nodur">Add lecture durations on the Lectures page to see progress by hours.</div>`}</div>
-    <div class="lk-tiles">${tiles}</div>
-    ${k.sumN ? `<div class="lk-cap">${k.timed ? 'Lecture hours finished' : 'Lectures finished'} per day · last 14 days</div>
-    ${lkTrendSvg([k], [col])}` : `<div class="lk-empty">No lectures finished in the last 14 days — the daily chart appears with your next one.</div>`}
-    <div class="lk-note">${lkInsight(k, r.isMe ? 'you' : r.prof.nick)}</div>
-  </div>`;
-}
-function lecKpiMerged(rows){
-  const ks = rows.map(r=>lecKpis(r.pid, r.paperId)); if(!ks.some(k=>k.total)) return '';
-  const cols = rows.map(r=>`var(--${r.prof.color})`), anyTimed = ks.some(k=>k.timed);
-  const cell = (v, i, bar) => `<div class="lk-c" style="color:var(--${rows[i].prof.color})">${bar!=null?`<i class="lk-mb"><u style="width:${bar}%;background:${cols[i]}"></u></i>`:''}<b>${v}</b></div>`;
-  const row = (label, a, b, bars) => `<div class="lk-r"><em>${label}</em>${cell(a, 0, bars?bars[0]:null)}${cell(b, 1, bars?bars[1]:null)}</div>`;
-  let verdict = '';
-  if(anyTimed && ks[0].timed && ks[1].timed){
-    const dh = ks[0].hPct - ks[1].hPct, dn = ks[0].pct - ks[1].pct;
-    const f = dh>0 ? rows[0] : rows[1];
-    if(dh===0) verdict = `Level by duration too — ${ks[0].hPct}% each. 🤝`;
-    else verdict = `By duration ${f.prof.nick} leads by ${Math.abs(dh)}% (${lkH(f===rows[0]?ks[0].hDone:ks[1].hDone)} vs ${lkH(f===rows[0]?ks[1].hDone:ks[0].hDone)})${(dh>0)!==(dn>0) && dn!==0 ? ' — the lecture-count lead goes the other way' : ''}.`;
-  }
-  const who = i => rows[i].isMe ? 'you' : rows[i].prof.nick;
-  const notes = ks.map((k,i)=>{ const t = lkInsight(k, who(i)); return t ? `<div class="lk-note"><b style="color:${cols[i]}">${rows[i].prof.nick}</b> · ${t}</div>` : ''; }).join('');
-  return `<div class="lk">
-    <div class="lk-h"><b>Count vs duration</b><span class="lk-vs">${rows.map((r,i)=>`<i style="color:${cols[i]}">● ${r.prof.nick}</i>`).join('')}</span></div>
-    <div class="lk-tbl">
-      ${row('Lectures done', ks[0].pct+'%', ks[1].pct+'%', [ks[0].pct, ks[1].pct])}
-      ${anyTimed ? row('Duration watched', ks[0].timed ? ks[0].hPct+'%' : '–', ks[1].timed ? ks[1].hPct+'%' : '–', [ks[0].hPct, ks[1].hPct]) : ''}
-      ${anyTimed ? row('Hours watched', ks[0].timed ? lkH(ks[0].hDone) : '–', ks[1].timed ? lkH(ks[1].hDone) : '–') : ''}
-      ${row(anyTimed ? 'Hours left' : 'Lectures left', anyTimed ? (ks[0].timed ? lkH(ks[0].hLeft) : '–') : ks[0].pending, anyTimed ? (ks[1].timed ? lkH(ks[1].hLeft) : '–') : ks[1].pending)}
-      ${row('Pace · 14 days', lkPaceCell(ks[0]), lkPaceCell(ks[1]))}
-      ${row('Finish by', lkFinishCell(ks[0]), lkFinishCell(ks[1]))}
-      <div class="lk-r"><em>Status</em><div class="lk-c">${lkStateChip(ks[0])}</div><div class="lk-c">${lkStateChip(ks[1])}</div></div>
-    </div>
-    ${verdict ? `<div class="lk-verdict">${verdict}</div>` : ''}
-    ${ks.some(k=>k.sumN) ? `<div class="lk-cap">${anyTimed ? 'Lecture hours finished' : 'Lectures finished'} per day · last 14 days</div>
-    ${lkTrendSvg(ks, cols)}` : `<div class="lk-empty">No lectures finished by either of you in the last 14 days.</div>`}
-    ${notes}
-  </div>`;
-}
-
+function hlWho(r){ return r.prof.nick + (r.isMe ? ' (you)' : ''); }
 function homeLectureCompletionBlock(viewedId){
-  const rows = homeLectureRows();
-  if(rows[0].paperId === rows[1].paperId) return homeLectureMergedCard(rows, viewedId);
-  // viewed profile's card first (as before it was the only one), the other below it
-  const ordered = rows.slice().sort((a,b)=> (b.pid===viewedId) - (a.pid===viewedId));
-  return `
-  <div class="section-title">Lecture Completion</div>
-  ${ordered.map(r=>homeLectureSingleCard(r)).join('')}`;
+  return `<div id="home-lec" data-vp="${viewedId||''}">${homeLecInner(viewedId)}</div>`;
 }
-function homeLectureSingleCard(r){
-  const {pid, prof, paperId, paper, total, done, pending, pct} = r;
-  return `
-  <div class="card" style="margin-bottom:12px">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
-      <div style="font-size:13px;font-weight:800;color:var(--${prof.color})">${homeLectureWho(r)}</div>
-      <div style="font-size:11.5px;color:var(--text-muted)">${paper.code} · ${paper.nick}</div>
-    </div>
-    ${raceTrackSVG(pid, done, total, pct)}
-    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px;margin-top:14px">
-      ${pieChart([{value:done, color:'var(--good)'}, {value:pending, color:'var(--surface2)'}], 90, true)}
-      <div style="font-size:12.5px">
-        <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><span style="width:10px;height:10px;border-radius:50%;background:var(--good);display:inline-block"></span>Completed — <b>${done}</b></div>
-        <div style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);display:inline-block"></span>Pending — <b>${pending}</b></div>
-      </div>
-    </div>
-    ${lecKpiSingle(r)}
-    ${total===0?`<div style="font-size:11.5px;color:var(--text-faint);margin:-4px 0 10px">No ${paper.nick} lectures added yet — add them on the Lectures page.</div>`:''}
-    <button class="btn btn-accent" style="width:100%" onclick="openWorkspaceFor('${pid}','${paperId}','lectures')">${total===0?'Add':'Go to'} ${paper.code} · ${paper.nick} Lectures Page${r.isMe?'':' ('+prof.nick+')'} →</button>
-  </div>`;
+function homeLecSwitch(id){
+  if(!HL_PAPERS.includes(id) || !S.local) return;
+  S.local.homeLecSub = id; saveLocal();
+  const el = document.getElementById('home-lec'); if(el) el.innerHTML = homeLecInner(el.dataset.vp || S.viewingProfile);
 }
-function homeLectureMergedCard(rows, viewedId){
-  const paper = rows[0].paper, paperId = rows[0].paperId;
-  const [a, b] = rows;
-  let lead;
-  if(a.total===0 && b.total===0) lead = `No ${paper.nick} lectures added yet by either of you.`;
-  else if(a.pct === b.pct) lead = `Neck and neck — both at ${a.pct}%. 🤝`;
-  else {
-    const f = a.pct > b.pct ? a : b, t = f===a ? b : a;
-    lead = `${f.prof.nick} leads by ${f.pct - t.pct}% (${f.done}/${f.total} vs ${t.done}/${t.total}) ${f.isMe?'— keep it up! 🏃':'— catch up! 🏃'}`;
-  }
-  const ring = r => `
-    <div style="flex:1;min-width:120px;display:flex;flex-direction:column;align-items:center;gap:6px">
-      ${pieChart([{value:r.done, color:`var(--${r.prof.color})`}, {value:r.pending, color:'var(--surface2)'}], 84, true)}
-      <div style="font-size:12px;font-weight:800;color:var(--${r.prof.color})">${homeLectureWho(r)}</div>
-      <div style="font-size:11.5px;color:var(--text-muted);text-align:center">Completed <b style="color:var(--text)">${r.done}</b> · Pending <b style="color:var(--text)">${r.pending}</b><br>of ${r.total}</div>
-    </div>`;
-  const btns = rows.slice().sort((x,y)=> (y.pid===viewedId) - (x.pid===viewedId)).map((r,i)=>
-    `<button class="btn ${i===0?'btn-accent':''}" style="flex:1;min-width:140px" onclick="openWorkspaceFor('${r.pid}','${paperId}','lectures')">${r.total===0?'Add ':''}${r.isMe?'My':r.prof.nick+"'s"} ${paper.nick} lectures →</button>`).join('');
-  return `
-  <div class="section-title">Lecture Completion</div>
-  <div class="card">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
-      <div style="font-size:13px;font-weight:800">Both of you · ${paper.code} · ${paper.nick}</div>
-    </div>
-    ${raceTrackMergedSVG(rows)}
-    <div style="font-size:12.5px;font-weight:700;text-align:center;margin:10px 0 14px">${lead}</div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">${rows.map(ring).join('')}</div>
-    ${lecKpiMerged(rows)}
-    ${rows.some(r=>r.total===0)?`<div style="font-size:11.5px;color:var(--text-faint);margin:-4px 0 10px">${rows.filter(r=>r.total===0).map(r=>r.prof.nick).join(' and ')} ${rows.filter(r=>r.total===0).length>1?"haven't":"hasn't"} added ${paper.nick} lectures yet.</div>`:''}
-    <div style="display:flex;gap:8px;flex-wrap:wrap">${btns}</div>
-  </div>`;
-}
-// ONE track for both of you (same paper = same finish line): each person's progress is filled in their own colour on the same bar (the
-// leader's fill underneath, the other's on top), Mangu's avatar stands above the bar and Chinnu's hangs below it so they never cover each other.
-function raceTrackMergedSVG(rows){
-  const W=320, trackY=62, trackH=12, r=6, startX=12, endX=W-12, trackW=endX-startX, milestones=[25,50,75,100];
-  const H = trackY + trackH + 56;
-  const byPct = rows.slice().sort((x,y)=> y.pct - x.pct); // leader first = drawn first = underneath
-  const maxPct = byPct[0].pct;
-  const fills = byPct.map(row=>{
-    const gid = 'raceGradM'+row.prof.id;
-    return `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--${row.prof.color})" stop-opacity="0.75"/><stop offset="1" stop-color="var(--${row.prof.color})"/></linearGradient></defs>
-      <rect x="${startX}" y="${trackY}" width="${Math.max(0,trackW*row.pct/100)}" height="${trackH}" rx="${r}" fill="url(#${gid})" class="chart-animate summit-fill"/>`;
-  }).join('');
-  const marks = milestones.map(m=>{ const mx = startX + trackW*(m/100); const reached = maxPct>=m;
-    return `<line x1="${mx}" y1="${trackY}" x2="${mx}" y2="${trackY+trackH}" stroke="${reached?'#fff':'var(--border)'}" stroke-width="1.5" stroke-dasharray="${reached?'none':'2 2'}"/>
-      <text x="${mx}" y="${trackY-4}" text-anchor="middle" font-size="8" fill="var(--text-faint)">${m}%</text>`; }).join('');
-  const avatar = row=>{
-    const x = Math.min(endX-16, Math.max(startX-4, startX + trackW*row.pct/100 - 16));
-    const below = row.prof.id !== 'umang'; // Mangu above the bar, Chinnu below it
-    const y = below ? trackY + trackH + 2 : trackY - 52;
-    const tip = below ? `<path d="M${(x+16).toFixed(1)} ${trackY+trackH} l-3 3 l6 0 z" fill="var(--${row.prof.color})"/>` : '';
-    return `${tip}<image href="${row.prof.id==='umang'?AVATAR_MANGU:AVATAR_CHETNA}" x="${x.toFixed(1)}" y="${y}" width="32" height="52" style="filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))"/>`;
+function homeLecInner(viewedId){
+  const paperId = hlPaper(), paper = paperById(paperId), rows = hlRows(paperId), [a, b] = rows;
+  const tabs = HL_PAPERS.map(id=>{ const pp = paperById(id), on = id===paperId; return `<button type="button" role="tab" aria-selected="${on}" class="${on?'on':''}" title="${pp.code} · ${pp.name}" onclick="homeLecSwitch('${id}')">${id==='audit'?'Audit':pp.nick}</button>`; }).join('');
+  let lead, leadC = 'var(--text-muted)';
+  if(!a.total && !b.total) lead = 'No lectures added yet';
+  else if(!a.total || !b.total){ const m = a.total ? b : a; lead = `${m.prof.nick} hasn't added any yet`; }
+  else if(a.pct === b.pct) lead = `Neck and neck 🤝`;
+  else { const f = a.pct > b.pct ? a : b, t = f===a ? b : a; lead = `${f.prof.nick} leads by ${f.pct - t.pct}% ${f.isMe ? '🏃' : '💪'}`; leadC = `var(--${f.prof.color})`; }
+  const person = r => {
+    const c = `var(--${r.prof.color})`;
+    const left = !r.total ? 'add some to track' : (!r.pending ? 'all done 🎓' : `${r.pending} to go${r.timed ? ' · '+lkH(r.hLeft) : ''}`);
+    return `<div class="hl-p" style="--c:${c}"><div class="hl-pn">${hlWho(r)}</div><b>${r.total ? r.pct+'<small>%</small>' : '–'}</b><span>${r.total ? r.done+' of '+r.total+' lectures' : 'no lectures yet'}</span><span class="hl-left${r.pending||!r.total?'':' ok'}">${left}</span></div>`;
   };
+  const btns = rows.slice().sort((x,y)=> (y.pid===viewedId) - (x.pid===viewedId)).map((r,i)=>
+    `<button class="btn ${i===0?'btn-accent':''}" style="flex:1;min-width:130px" onclick="openWorkspaceFor('${r.pid}','${paperId}','lectures')">${r.total===0 ? (r.isMe ? '+ Add lectures' : '+ Add '+r.prof.nick+"'s") : (r.isMe ? 'My lectures' : r.prof.nick+"'s lectures")} →</button>`).join('');
   return `
-  <div style="position:relative;overflow:hidden;border-radius:10px;background:color-mix(in srgb,var(--umang) 4%,color-mix(in srgb,var(--chetna) 4%,var(--surface2)));padding:8px 6px 6px">
-    <svg width="100%" viewBox="0 0 ${W} ${H}" style="display:block;overflow:visible">
-      <rect x="${startX}" y="${trackY}" width="${trackW}" height="${trackH}" rx="${r}" fill="var(--surface2)" stroke="var(--border)" stroke-width="1"/>
-      ${fills}${marks}
-      <text x="${endX}" y="${trackY-4}" font-size="14" text-anchor="middle">🏁</text>
-      <text x="${startX}" y="${trackY-4}" font-size="12" text-anchor="middle">🏃</text>
-      ${rows.map(avatar).join('')}
-    </svg>
-    <div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:4px;font-size:10.5px;margin-top:4px">
-      ${rows.map(row=>`<span style="font-weight:800;color:var(--${row.prof.color})">${homeLectureWho(row)}: ${row.done}/${row.total} · ${row.pct}%</span>`).join('')}
-    </div>
+  <div class="section-title"><span>Lecture Completion</span><span class="jy-tabs" role="tablist" aria-label="Paper">${tabs}</span></div>
+  <div class="card hl">
+    <div class="hl-top"><span class="hl-pp">${paper.code} · ${paper.nick==='AUDIT'?'Audit':paper.nick}</span><span class="hl-lead" style="color:${leadC}">${lead}</span></div>
+    ${hlTrackSVG(rows, paperId)}
+    <div class="hl-ppl">${rows.map(person).join('')}</div>
+    <div class="hl-btns">${btns}</div>
   </div>`;
 }
-function raceTrackSVG(profileId, done, total, pct){
-  const prof = profileById(profileId);
-  const W=320, H=72, trackY=52, trackH=12, r=6;
-  const startX=12, endX=W-12, trackW=endX-startX;
-  const avatarX = startX + (trackW * pct/100);
-  const flagX = endX;
-  const milestones = [25,50,75]; // the finish flag stands for 100% (a label there collided with it)
-  return `
-  <div style="position:relative;overflow:hidden;border-radius:10px;background:color-mix(in srgb,var(--${prof.color}) 6%,var(--surface2));padding:8px 6px 6px">
-    <svg width="100%" viewBox="0 0 ${W} ${H}" style="display:block;overflow:visible">
-      <!-- dashed track -->
-      <rect x="${startX}" y="${trackY}" width="${trackW}" height="${trackH}" rx="${r}" fill="var(--surface2)" stroke="var(--border)" stroke-width="1"/>
-      <!-- completed portion -->
-      <rect x="${startX}" y="${trackY}" width="${Math.max(0,(trackW*pct/100))}" height="${trackH}" rx="${r}" fill="url(#raceGrad${profileId})" class="chart-animate summit-fill"/>
-      <defs>
-        <linearGradient id="raceGrad${profileId}" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="var(--${prof.color})" stop-opacity="0.7"/>
-          <stop offset="1" stop-color="var(--${prof.color})"/>
-        </linearGradient>
-      </defs>
-      <!-- milestone markers -->
-      ${milestones.map(m=>{
-        const mx = startX + trackW*(m/100);
-        const reached = pct>=m;
-        return `<line x1="${mx}" y1="${trackY}" x2="${mx}" y2="${trackY+trackH}" stroke="${reached?'#fff':'var(--border)'}" stroke-width="1.5" stroke-dasharray="${reached?'none':'2 2'}"/>
-        <text x="${mx}" y="${trackY-4}" text-anchor="middle" font-size="8" fill="${reached?'var(--'+prof.color+')':'var(--text-faint)'}" font-weight="${reached?'800':'400'}">${m}%</text>`;
-      }).join('')}
-      <!-- finish flag -->
-      <text x="${flagX}" y="${trackY-4}" font-size="14" text-anchor="middle">🏁</text>
-      <!-- start -->
-      <text x="${startX}" y="${trackY-4}" font-size="12" text-anchor="middle">🏃</text>
-      <!-- avatar sticker on track -->
-      <image href="${prof.id==='umang'?AVATAR_MANGU:AVATAR_CHETNA}"
-        x="${Math.min(flagX-16, Math.max(startX-4, avatarX-16)).toFixed(1)}"
-        y="${(trackY - 52).toFixed(1)}"
-        width="32" height="52"
-        style="filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))"/>
-    </svg>
-    <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-faint);margin-top:2px">
-      <span>${done} done</span>
-      <span style="font-weight:800;color:var(--${prof.color})">${pct}% of the way</span>
-      <span>${total-done} to go</span>
-    </div>
-  </div>`;
+// One track, two lanes (same paper = same finish line): Mangu's lane on top, Chinnu's below, each filled in their own colour up to their %,
+// with a runner standing at the head of the fill, the 25 / 50 / 75 % marks running through both lanes and the finish flag at the end.
+function hlTrackSVG(rows, paperId){
+  const W = 320, H = 126, x0 = 14, x1 = W - 14, tw = x1 - x0, laneH = 14, lanes = [46, 96], aw = 20, ah = 33;
+  const f = v => v.toFixed(1);
+  let o = `<defs>` + rows.map(r=>`<linearGradient id="hlg-${r.pid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--${r.prof.color})" stop-opacity=".55"/><stop offset="1" stop-color="var(--${r.prof.color})"/></linearGradient>`).join('') + `</defs>`;
+  const top = lanes[0] - 6, bot = lanes[1] + laneH + 6, best = Math.max(rows[0].pct, rows[1].pct);
+  [25, 50, 75].forEach(m=>{
+    const x = x0 + tw*m/100, hit = best >= m;
+    o += `<line x1="${f(x)}" x2="${f(x)}" y1="${top}" y2="${bot}" class="hl-mk${hit?' hit':''}"/><text x="${f(x)}" y="${bot+11}" class="hl-mt${hit?' hit':''}" text-anchor="middle">${m}%</text>`;
+  });
+  o += `<text x="${x0}" y="${bot+11}" class="hl-mt" text-anchor="middle">0</text><text x="${x1}" y="${top+2}" font-size="15" text-anchor="middle">🏁</text>`;
+  rows.forEach((r, i)=>{
+    const y = lanes[i], c = `var(--${r.prof.color})`, w = tw*r.pct/100, hx = x0 + Math.max(7, w);
+    o += `<rect x="${x0}" y="${y}" width="${tw}" height="${laneH}" rx="7" class="hl-lane"/>`;
+    if(r.total){
+      if(w > 0) o += `<rect x="${x0}" y="${y}" width="${f(Math.max(14, w))}" height="${laneH}" rx="7" fill="url(#hlg-${r.pid})" class="chart-animate summit-fill"/>`;
+      o += `<circle cx="${f(hx)}" cy="${y+laneH/2}" r="5.2" fill="#fff" stroke="${c}" stroke-width="2"/>`;
+      const inside = w >= 40;
+      o += `<text x="${f(inside ? x0 + Math.max(14, w) - 12 : hx + 10)}" y="${y+laneH/2+3.3}" class="hl-pt" text-anchor="${inside?'end':'start'}" ${inside ? 'fill="#fff"' : `fill="${c}"`}>${r.pct}%</text>`;
+    } else o += `<text x="${x0+tw/2}" y="${y+laneH/2+3}" class="hl-nt" text-anchor="middle">no lectures added yet</text>`;
+    const ax = Math.max(x0 - 6, Math.min(x1 - aw + 4, (r.total ? hx : x0 + 7) - aw/2));
+    o += `<image href="${r.pid==='umang' ? AVATAR_MANGU : AVATAR_CHETNA}" x="${f(ax)}" y="${y - ah + 3}" width="${aw}" height="${ah}" style="filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"/>`;
+  });
+  return `<div class="hl-track"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${paperById(paperId).nick} lecture completion: ${rows.map(r=>r.prof.nick+' '+r.pct+'%').join(', ')}" style="display:block;overflow:visible">${o}</svg></div>`;
 }
 function summitSVG(score, colorKey){
   const h = 90, w = 110;
@@ -22496,7 +22247,7 @@ function notifToggleRow(key, label){
   return `<div class="settings-row"><div class="settings-row-lbl">${label}</div>
     <div class="toggle ${on?'on':''}" onclick="toggleNotifPref('${key}')"></div></div>`;
 }
-// ── Home page cards: which ones show, in what order, and which paper Lecture Completion uses ──
+// ── Home page cards: which ones show and in what order ──
 // Stored per profile in S.shared.prefs[profile] (homeOrder / homeHidden / homeLecturePaper) -- prefs
 // is already a SINGLE_OWNER_SHARED_KEYS entry, so these sync across devices without a new key.
 const HOME_KPIS = [   // v173: this is also the default order (date header first, Settings button last -- both are fixed)
@@ -22519,20 +22270,11 @@ function homeLayoutFor(profileId){
   const order = saved.concat(known.filter(k=>!saved.includes(k))); // new cards added later land at the end
   return {order, hidden: pr.homeHidden || {}};
 }
-function homeLecturePaperFor(profileId){
-  const pr = (S.shared.prefs && S.shared.prefs[profileId]) || {}; // v132: each profile's OWN choice (was always the viewer's), so the Home card can show both people
-  if(pr.homeLecturePaper && LECTURE_TRACKER_PAPERS.includes(pr.homeLecturePaper)) return pr.homeLecturePaper;
-  return profileId === 'chetna' ? 'idt' : 'dt'; // the original defaults
-}
 function homePrefsMut(){
   const me = S.local.myProfile; if(!me) return null;
   if(!S.shared.prefs) S.shared.prefs = {};
   if(!S.shared.prefs[me]) S.shared.prefs[me] = {countBreakTime:false, autoRevisionEnabled:true};
   return S.shared.prefs[me];
-}
-function setHomeLecturePaper(id){
-  const pr = homePrefsMut(); if(!pr || !LECTURE_TRACKER_PAPERS.includes(id)) return;
-  pr.homeLecturePaper = id; saveShared(); renderApp();
 }
 function toggleHomeKpi(key){
   const pr = homePrefsMut(); if(!pr) return;
@@ -22556,15 +22298,9 @@ function resetHomeLayout(){
 function settingsSectionDisplay(){
   const me = S.local.myProfile;
   const lay = homeLayoutFor(me);
-  const paperId = homeLecturePaperFor(me);
-  const opts = LECTURE_TRACKER_PAPERS.map(id=>{ const pp = paperById(id); return `<option value="${id}" ${id===paperId?'selected':''}>${pp.code} — ${pp.nick}</option>`; }).join('');
   const arrow = (key, dir, dis) => `<button class="icon-btn" style="width:28px;height:28px;font-size:11px;${dis?'opacity:.25;pointer-events:none':''}" onclick="moveHomeKpi('${key}',${dir})" aria-label="Move ${dir<0?'up':'down'}">${dir<0?'▲':'▼'}</button>`;
   return `
   <div class="card settings-group">
-    <div class="settings-row" style="gap:12px"><div><div class="settings-row-lbl">Lecture Completion paper</div><div class="settings-row-sub">Which paper's lectures the Home card tracks</div></div>
-      <select style="border:1px solid var(--border);border-radius:6px;padding:6px 9px;background:var(--surface2);color:var(--text);font-size:13px" onchange="setHomeLecturePaper(this.value)">${opts}</select></div>
-  </div>
-  <div class="card settings-group" style="margin-top:12px">
     <div style="padding:12px 14px 4px"><div class="settings-row-lbl" style="font-weight:700">Home page cards</div><div class="settings-row-sub">Switch a card off to hide it, and use the arrows to change the order.</div></div>
     <div style="padding:0 14px">
     ${lay.order.map((k,i)=>{
