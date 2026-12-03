@@ -2695,7 +2695,83 @@ body.jy-sheet-open{overflow:hidden}
 .jy-hd-bar u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--text);opacity:.8}
 .jy-hd-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .jy-hd-tags .jy-tag{white-space:normal;line-height:1.35}
-.jy-graph-wrap{margin:0 -4px}
+.jy-graph-wrap{position:relative;margin:0 -4px}
+.jy-edge{position:absolute;top:3%;width:24px;height:40px;border:0;border-radius:12px;opacity:.85;background:color-mix(in srgb,var(--surface) 80%,transparent);color:var(--text-muted);font:inherit;font-size:20px;line-height:1;cursor:pointer;padding:0;box-shadow:0 1px 6px rgba(0,0,0,.25);backdrop-filter:blur(4px);-webkit-tap-highlight-color:transparent}
+.jy-edge.l{left:2px}.jy-edge.r{right:2px}.jy-edge[hidden]{display:none}
+.jy-edge:active{transform:scale(.94)}
+
+/* ═══ v189 — Journey motion (every rule is cosmetic; the global reduced-motion kill-switch covers it, and the hiding rule only exists while the page carries .jy-rvl) ═══ */
+@keyframes jyRise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes jyGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes jyPop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.14)}100%{opacity:1;transform:scale(1)}}
+@keyframes jyFlame{0%,100%{transform:scale(1) rotate(-3deg)}25%{transform:scale(1.1,1.22) rotate(3deg)}50%{transform:scale(.96,1.05) rotate(-2deg)}75%{transform:scale(1.07,1.16) rotate(2deg)}}
+@keyframes jyTip{from{transform:rotate(calc(var(--a,0deg)*-1))}to{transform:rotate(0deg)}}
+@keyframes jyPingR{0%{transform:scale(1);opacity:.65}100%{transform:scale(3);opacity:0}}
+@keyframes jyShine{0%{transform:translateX(-130%)}55%,100%{transform:translateX(260%)}}
+@keyframes jyMarch{to{stroke-dashoffset:-5.5}}
+@keyframes jyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes jyRingOut{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.5);opacity:0}}
+@keyframes jyTwinkle{0%,100%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:.5;transform:scale(.78) rotate(22deg)}}
+@keyframes jyShake{0%,100%{transform:rotate(0)}15%{transform:rotate(-16deg)}30%{transform:rotate(13deg)}45%{transform:rotate(-9deg)}60%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+@keyframes jyBreath{50%{opacity:.5}}
+.jy-page.jy-rvl .card:not(.jy-vis),.jy-page.jy-rvl .jy-banner:not(.jy-vis){opacity:0}
+.jy-page.jy-rvl .card.jy-anim,.jy-page.jy-rvl .jy-banner.jy-anim{animation:jyRise .6s cubic-bezier(.22,.8,.4,1) var(--d,0s) backwards}
+/* hero */
+.jy-hero{position:relative;overflow:hidden}
+.jy-hero::after{content:'';position:absolute;top:0;bottom:0;left:0;width:42%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:translateX(-130%);pointer-events:none}
+.jy-play .jy-hero::after{animation:jyShine 1.6s ease .55s 1 both}
+.jy-ring .tipg{transform-origin:40px 40px}
+.jy-ring .tip{fill:#fff;stroke:var(--active-accent,var(--umang));stroke-width:1.6}
+.jy-ring .ping{fill:var(--active-accent,var(--umang));transform-box:fill-box;transform-origin:center;animation:jyPingR 2.4s ease-out infinite}
+.chart-animate.jy-tipg.play{animation:jyTip 1s cubic-bezier(.22,.8,.4,1) both}
+.jy-flame{display:inline-block;margin-left:1px;transform-origin:50% 90%}
+.jy-flame.on{animation:jyFlame 1.7s ease-in-out infinite}
+/* graph header */
+.jy-play .jy-hd-bar i{transform-origin:left;animation:jyGrowX .95s cubic-bezier(.22,.8,.4,1) .12s backwards}
+.jy-hd-bar.full i{position:relative;overflow:hidden}
+.jy-hd-bar.full i::after{content:'';position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:jyShine 2.8s ease-in-out 1.2s infinite}
+.jy-play .jy-hd-tags .jy-tag{animation:jyRise .5s cubic-bezier(.22,.8,.4,1) .45s backwards}
+.jy-play .jy-hd-tags .jy-tag:nth-child(2){animation-delay:.58s}
+.jy-col.sel .jy-ghost{animation:jyMarch 1.2s linear infinite}
+.jy-todaybg{animation:jyBreath 2.6s ease-in-out infinite}
+/* together */
+.jy-pb.jy-anim .jy-tw-bar i{transform-origin:left;animation:jyGrowX .85s cubic-bezier(.22,.8,.4,1) calc(var(--d,0s) + .2s + var(--r,0)*.07s) backwards}
+.jy-pb.jy-anim .jy-pb-who .sc{animation:jyPop .6s cubic-bezier(.3,1.4,.5,1) calc(var(--d,0s) + .15s) backwards}
+.jy-crown{display:inline-block;animation:jyBob 1.9s ease-in-out infinite}
+/* milestones */
+.jy-shelf.jy-anim .jy-medal{animation:jyPop .5s cubic-bezier(.3,1.4,.5,1) calc(var(--d,0s) + .2s + var(--i,0)*.05s) backwards}
+.jy-shelf.jy-anim .jy-nx .jy-bar i{transform-origin:left;animation:jyGrowX 1s cubic-bezier(.22,.8,.4,1) calc(var(--d,0s) + .25s) backwards}
+.jy-medal i{animation:jyTwinkle 2.6s ease-in-out infinite}
+.jy-medal.cur{position:relative}
+.jy-medal.cur::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--active-accent,var(--umang));animation:jyRingOut 1.9s ease-out infinite;pointer-events:none}
+.jy-banner.jy-anim .e{display:inline-block;transform-origin:50% 12%;animation:jyShake .9s ease calc(var(--d,0s) + .7s) 1 backwards}
+/* press feedback */
+.jy-pills button:active,.jy-seg button:active,.jy-edge:active{transform:scale(.94)}
+
+/* ═══ v190 — Home motion (cosmetic only; the hiding rule exists only while .hm-rvl is on the page, which JS adds only when motion is allowed) ═══ */
+@keyframes hlRun{from{transform:translateX(var(--dx,0px))}to{transform:none}}
+.hm-home.hm-rvl .hm-blk:not(.hm-vis){opacity:0}
+.hm-home.hm-rvl .hm-blk.hm-anim{animation:jyRise .6s cubic-bezier(.22,.8,.4,1) var(--d,0s) backwards}
+.hm-home.hm-rvl .home-date-hero{animation:jyRise .6s cubic-bezier(.22,.8,.4,1) backwards}
+.hm-anim .jy-count-bar i{animation:jyPop .45s cubic-bezier(.3,1.4,.5,1) calc(var(--d,0s) + .3s + var(--i,0)*.045s) backwards}
+.hm-anim .target-card .tfill{transform-origin:left;animation:jyGrowX 1s cubic-bezier(.22,.8,.4,1) calc(var(--d,0s) + .25s) backwards}
+.target-card .tfill.done{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--good),color-mix(in srgb,var(--good) 70%,#fff))}
+.target-card .tfill.done::after{content:'';position:absolute;top:0;bottom:0;left:0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:jyShine 2.8s ease-in-out 1.2s infinite}
+.target-row-nums .hit{color:var(--good);font-weight:800}.target-row-nums .hit b{color:var(--good)}
+.features-grid .feature-card:nth-child(2){--i:1}.features-grid .feature-card:nth-child(3){--i:2}.features-grid .feature-card:nth-child(4){--i:3}.features-grid .feature-card:nth-child(5){--i:4}.features-grid .feature-card:nth-child(6){--i:5}
+.hm-anim .feature-card{animation:jyPop .5s cubic-bezier(.3,1.4,.5,1) calc(var(--d,0s) + .1s + var(--i,0)*.07s) backwards}
+.hm-anim .hm-ring{animation:ringSweep 1.1s cubic-bezier(.22,.8,.4,1) calc(var(--d,0s) + .2s) backwards}
+.hl-fill{transform-box:fill-box;transform-origin:left}
+.hm-anim .hl-fill{animation:jyGrowX 1.1s cubic-bezier(.22,.8,.4,1) calc(var(--d,0s) + .2s) backwards}
+.hm-anim .hl-run{animation:hlRun 1.1s cubic-bezier(.22,.8,.4,1) calc(var(--d,0s) + .2s) backwards}
+.hl-bar{transform-box:fill-box;transform-origin:bottom}
+.hm-anim .hl-bar{animation:summitRise .7s cubic-bezier(.22,.8,.4,1) calc(var(--d,0s) + .3s + var(--i,0)*.03s) backwards}
+.hm-anim .week-bars>*{transform-origin:bottom;animation:summitRise .7s cubic-bezier(.22,.8,.4,1) calc(var(--d,0s) + .2s) backwards}
+.hm-anim .week-bars>*:nth-child(2){animation-delay:calc(var(--d,0s) + .26s)}.hm-anim .week-bars>*:nth-child(3){animation-delay:calc(var(--d,0s) + .32s)}.hm-anim .week-bars>*:nth-child(4){animation-delay:calc(var(--d,0s) + .38s)}.hm-anim .week-bars>*:nth-child(5){animation-delay:calc(var(--d,0s) + .44s)}.hm-anim .week-bars>*:nth-child(6){animation-delay:calc(var(--d,0s) + .5s)}.hm-anim .week-bars>*:nth-child(7){animation-delay:calc(var(--d,0s) + .56s)}
+.hm-anim .hh-side.a .hh-track i{transform-origin:right;animation:jyGrowX .9s cubic-bezier(.22,.8,.4,1) calc(var(--d,0s) + .3s) backwards}
+.hm-anim .hh-side.b .hh-track i{transform-origin:left;animation:jyGrowX .9s cubic-bezier(.22,.8,.4,1) calc(var(--d,0s) + .3s) backwards}
+.hm-anim .hh-verdict{animation:jyPop .6s cubic-bezier(.3,1.4,.5,1) calc(var(--d,0s) + .5s) backwards}
+.jy-prog.solo{padding:10px}
 .jy-vlab{opacity:1;font-size:8.2px}
 .jy-vg{fill:var(--text-faint);font-weight:700}
 .jy-vok{fill:var(--good);font-weight:900}
@@ -2712,22 +2788,6 @@ body.jy-sheet-open{overflow:hidden}
 .jy-col:not(.sel) .jy-barfill{opacity:.9}
 .jy-legend i.togo{width:11px;height:9px;border:1.5px dashed var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent)!important;border-radius:3px;vertical-align:-1px}
 .jy-legend i.pace{width:2px;height:11px;background:var(--text)!important;border-radius:1px;margin-right:6px;vertical-align:-2px}
-.jy-win{margin:12px 0 4px;padding:10px 10px 10px;border-radius:14px;background:var(--surface2);border:1px solid var(--border)}
-.jy-win-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
-.jy-win-l b{font-size:12.5px;font-weight:900;margin-right:7px}
-.jy-win-l em{font-style:normal;font-size:11px;color:var(--text-muted);font-weight:700}
-.jy-win-h{font-size:10px;color:var(--text-faint);font-weight:700}
-.jy-win-row{display:flex;align-items:center;gap:8px}
-.jy-wb{width:28px;height:36px;flex:none;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:18px;line-height:1;cursor:pointer;padding:0}
-.jy-wb:disabled{opacity:.3;cursor:default}
-.jy-win-track{position:relative;flex:1;min-width:0;height:40px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;outline:none;-webkit-tap-highlight-color:transparent}
-.jy-win-cells{position:absolute;left:0;right:0;top:4px;bottom:4px;display:flex;gap:3px;align-items:stretch}
-.jy-win-cells .c{flex:1;min-width:0;display:flex;align-items:flex-end;gap:1px;border-radius:4px;background:color-mix(in srgb,var(--text) 7%,transparent);padding:0 1px;position:relative;overflow:hidden}
-.jy-win-cells .c b{flex:1;border-radius:2px 2px 0 0;opacity:.9}
-.jy-win-cells .c.st-future b{opacity:.35}
-.jy-win-cells .c.sel::after{content:'';position:absolute;left:25%;right:25%;bottom:0;height:2.5px;border-radius:2px;background:var(--text)}
-.jy-win-thumb{position:absolute;top:0;bottom:0;border-radius:10px;border:2px solid var(--active-accent,var(--umang));background:color-mix(in srgb,var(--active-accent,var(--umang)) 14%,transparent);box-shadow:0 2px 10px color-mix(in srgb,var(--active-accent,var(--umang)) 28%,transparent);cursor:grab;transition:left .1s ease-out;pointer-events:none}
-.jy-win-track:focus-visible .jy-win-thumb{outline:2px solid var(--text);outline-offset:2px}
 @media (max-width:360px){.jy-hc{padding:8px 8px 9px}.jy-hc b{font-size:17px}.jy-hc small{font-size:9.3px}.jy-hd-cells{gap:5px}}
 .jy-hd-main{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
 .jy-hd-big{min-width:0;white-space:nowrap}
@@ -2753,13 +2813,26 @@ body.jy-sheet-open{overflow:hidden}
 .hl-top .jy-tabs button{font-size:11px;padding:4px 10px}
 .hl-p{border-radius:14px;padding:10px 12px;min-width:0;background:color-mix(in srgb,var(--c) 8%,var(--surface2));border:1px solid color-mix(in srgb,var(--c) 28%,var(--border))}
 .hl-pn{font-size:11px;font-weight:800;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hl-p b{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em;color:var(--c);line-height:1.15;font-variant-numeric:tabular-nums}
-.hl-p b small{font-size:13px;font-weight:800}
+.hl-big small{font-size:13px;font-weight:800}
 .hl-p span{display:block;font-size:11px;font-weight:700;color:var(--text-muted)}
 .hl-p .hl-left{color:var(--amber);margin-top:1px}.hl-p .hl-left.ok{color:var(--good)}
 .hl-leadrow{display:flex;justify-content:center;margin:12px 0 0}
 .hl-lane{fill:var(--surface);stroke:var(--border);stroke-width:1}
 .hl-pt{font-size:10px;font-weight:900}
+.hl-ins{margin:8px 2px 0;font-size:12px;font-weight:600;line-height:1.45;color:var(--text-muted);text-align:center}
+.hl-big{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em;color:var(--c);line-height:1.15;font-variant-numeric:tabular-nums}
+.hl-kv{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-top:5px;padding-top:5px;border-top:1px dashed color-mix(in srgb,var(--c) 26%,transparent);font-size:10.5px}
+.hl-kv:first-of-type{margin-top:8px}
+.hl-kv em{font-style:normal;font-weight:700;color:var(--text-faint);white-space:nowrap}
+.hl-kv b{font-weight:800;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:11px}
+.hl-kv b.good{color:var(--good)}.hl-kv b.warn{color:var(--amber)}
+.hl-sub{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:14px 2px 2px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint)}
+.hl-sub em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text-muted)}
+.hl-g{stroke:var(--border);stroke-width:1;stroke-dasharray:2 3}.hl-g.base{stroke-dasharray:none}
+.hl-ax{font-size:7.6px;fill:var(--text-faint);font-weight:700}
+.hl-today{fill:color-mix(in srgb,var(--text) 6%,transparent)}
+.hl>svg,.hl .hl-track{max-width:440px;margin-left:auto;margin-right:auto}
+.hl-note{margin:6px 2px 12px;font-size:10px;line-height:1.45;color:var(--text-faint)}
 .hl-btns{display:flex;gap:8px;flex-wrap:wrap}
 /* v173 head-to-head comparison */
 .hh-card{padding:14px 14px 12px}
@@ -6248,6 +6321,8 @@ function _renderAppImpl(){
     root.classList.add('view-enter');
     animateCountUps(root);
     triggerChartAnimations(root);
+    if(S.view==='journey' && typeof jyMotionIn==='function'){ try{ jyMotionIn(); }catch(e){} }
+    if(S.view==='home' && typeof hmMotionIn==='function'){ try{ hmMotionIn(); }catch(e){} }
     S._justNavigated = false;
   } else {
     // Not a full navigation (e.g. a background poll or a popup closing called renderApp()
@@ -16010,10 +16085,8 @@ function featuresGridHtml(){
   const icoDiary = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/><path d="M9 7h7M9 11h7"/></svg>';
   const icoTarget = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>';
   const cards = [
-    {label:'Timer', icon:ICONS.timer, onclick:"switchView('timer')"},
     {label:'Countdown', icon:icoCountdown, onclick:"openStrictCountdownFromHome()"},
     {label:'Challenges', icon:icoChallenges, onclick:"openDailyChallengesPopup()"},
-    {label:'Planner', icon:ICONS.planner, onclick:"switchView('planner')"},
     {label:'Games', icon:icoGames, onclick:"openGamesPopup()"},
     {label:'Diary', icon:icoDiary, onclick:"openDiary()"},
   ];
@@ -16074,10 +16147,10 @@ function homePaperGridHtml(profileId){
       </defs>
       <circle cx="${RS/2}" cy="${RS/2}" r="${RR}" fill="none" stroke="${tTrk}" stroke-width="${RW}"/>
       <circle cx="${RS/2}" cy="${RS/2}" r="${RR}" fill="none"
-        stroke="url(#${uid})" stroke-width="${RW}"
+        stroke="url(#${uid})" stroke-width="${RW}" class="hm-ring" style="--ring-circ:${circ.toFixed(2)};--ring-offset:${offset.toFixed(2)}"
         stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"
         stroke-linecap="round" transform="rotate(-90 ${RS/2} ${RS/2})"/>
-      <text x="${RS/2}" y="${RS/2}" text-anchor="middle" dominant-baseline="central"
+      <text class="cu" x="${RS/2}" y="${RS/2}" text-anchor="middle" dominant-baseline="central"
         font-size="14" font-weight="800" fill="${tc}"
         font-family="'Plus Jakarta Sans',system-ui,sans-serif">${score}%</text>
     </svg>`;
@@ -16107,8 +16180,9 @@ function homeTargetInnerHtml(vp){
   const todayH = todayHoursLive(vp);
   const remaining = Math.max(0, target-todayH);
   const pct = target>0 ? Math.min(100, todayH/target*100) : 0;
-  return `<div class="tbar"><div class="tfill" style="width:${pct.toFixed(1)}%"></div></div>
-      <div class="target-row-nums"><span>Done <b>${todayH.toFixed(1)}h</b></span><span>Left <b>${remaining.toFixed(1)}h</b></span></div>`;
+  const hit = target > 0 && todayH >= target - 1e-9, over = todayH - target;
+  return `<div class="tbar"><div class="tfill${hit ? ' done' : ''}" style="width:${pct.toFixed(1)}%"></div></div>
+      <div class="target-row-nums"><span>Done <b class="cu">${todayH.toFixed(1)}h</b></span>${hit ? `<span class="hit">🎯 Target hit${over >= 0.05 ? ` · <b>+${over.toFixed(1)}h</b> extra` : ''}</span>` : `<span>Left <b>${remaining.toFixed(1)}h</b></span>`}</div>`;
 }
 function homeWeekInnerHtml(vp){
   const off = S.homeWeekOffset||0;
@@ -16426,8 +16500,8 @@ function jySegHtml(b, ctx){
     ${opts.map(([k,l])=>`<button type="button" role="tab" aria-selected="${b.mode===k}" class="${b.mode===k?'on':''}" onclick="jySetMode('${k}')">${l}</button>`).join('')}
   </div>`;
 }
-function jySetMode(m){ S.local.jyMode = m; saveLocal(); jyHaptic(8); jyRefresh(true); }
-function jySetMetric(k){ S.local.jyMetric = k; saveLocal(); jyHaptic(6); jyRefresh(true); }
+function jySetMode(m){ S.local.jyMode = m; saveLocal(); jyHaptic(8); jyRefresh(true); jyPlayFx(); }
+function jySetMetric(k){ S.local.jyMetric = k; saveLocal(); jyHaptic(6); jyRefresh(true); jyPlayFx(); }
 function jySelect(i, scrollTo){
   i = Math.max(0, Math.min(jyN()-1, i|0));
   if(S.local.jySel === i && !scrollTo) return;
@@ -16589,7 +16663,7 @@ function jyChartHeadInner(b){
   if(!cmp){
     const st = it.list[0], m = jyMetricOf(st, metric), g = m.g > 0 ? m.g : 0, tg = jyToGo(m, f, it.state), c = cols[0];
     const sub = cur ? (left===1 ? 'last day' : plural(left,'day')+' left') : fut ? 'starts in '+plural(toStart,'day') : 'ended '+jyFmtDay(sp.end);
-    const big = `<b style="color:${c}">${fut ? '–' : f(m.v)}</b><em>${g ? 'of '+f(g)+(fut ? ' goal' : '') : 'no goal set'}</em>`;
+    const big = `<b class="cu" style="color:${c}">${fut ? '–' : f(m.v)}</b><em>${g ? 'of '+f(g)+(fut ? ' goal' : '') : 'no goal set'}</em>`;
     const right = fut ? (g ? `<span class="go">goal ${f(g)}</span>` : '') : (tg ? `<span class="${tg.cls}">${tg.short}</span>` : '');
     const pct = g && !fut ? Math.min(100, m.v/g*100) : 0;
     const pace = cur && g && st.consDays > 0 ? Math.min(100, st.elapsed/st.consDays*100) : null;
@@ -16614,7 +16688,7 @@ function jyChartHeadInner(b){
   const ms = it.list.map(st=>jyMetricOf(st, metric)), diff = ms[0].v - ms[1].v, lead = Math.abs(diff) < 1e-6 ? -1 : (diff > 0 ? 0 : 1);
   const cell = j => {
     const pr = profileById(b.pids[j]), m = ms[j], tg = jyToGo(m, f, it.state);
-    return `<div class="jy-hc" style="--c:${cols[j]}"><span style="color:${cols[j]}">${pr.nick}${lead===j && !fut ? ' 👑' : ''}</span><b style="color:${cols[j]}">${fut && !m.v ? '–' : f(m.v)}${m.g > 0 ? `<em> / ${f(m.g)}</em>` : ''}</b><small class="${tg && !fut ? tg.cls : ''}">${fut ? (m.g > 0 ? 'goal '+f(m.g) : 'no goal yet') : (tg ? tg.short : 'no goal set')}</small></div>`;
+    return `<div class="jy-hc" style="--c:${cols[j]}"><span style="color:${cols[j]}">${pr.nick}${lead===j && !fut ? ' 👑' : ''}</span><b class="cu" style="color:${cols[j]}">${fut && !m.v ? '–' : f(m.v)}${m.g > 0 ? `<em> / ${f(m.g)}</em>` : ''}</b><small class="${tg && !fut ? tg.cls : ''}">${fut ? (m.g > 0 ? 'goal '+f(m.g) : 'no goal yet') : (tg ? tg.short : 'no goal set')}</small></div>`;
   };
   const when = cur ? `<span class="jy-tag soft">⏳ ${plural(left,'day')} left · ${plural(sLeft,'study day')}</span>` : fut ? `<span class="jy-tag soft">Starts in ${plural(toStart,'day')}</span>` : `<span class="jy-tag soft">Ended ${jyFmtDay(sp.end)}</span>`;
   const who = fut ? '' : (lead < 0 ? `<span class="jy-tag soft">Level</span>` : `<span class="jy-tag" style="color:${cols[lead]};border-color:${cols[lead]}">${profileById(b.pids[lead]).nick} ahead by ${f(Math.abs(diff))}</span>`);
@@ -16627,44 +16701,18 @@ function jyMetricPills(){
 function jyLegend(b){
   const cols = jyColors(b);
   if(b.mode==='compare') return `<div class="jy-legend">${b.pids.map((p,k)=>`<span><i class="ln" style="background:${cols[k]}"></i>${profileById(p).nick}</span>`).join('')}<span><i class="dash"></i>sprint in progress</span></div>`;
-  const metric = jyMetric(), k = jyWinSize(), vis = b.series.slice(b.win, b.win + k);
-  const hasPace = vis.some(it=> it.state==='current' && jyMetricOf(it.list[0], metric).g > 0);
-  const hasAvg = b.series.filter(it=>it.state==='past' && jyMetricOf(it.list[0], metric).v > 0).length >= 2;
-  return `<div class="jy-legend"><span><i style="background:${cols[0]}"></i>Done</span><span><i class="togo"></i>To go</span>${hasPace ? '<span><i class="pace"></i>Pace for today</span>' : ''}${hasAvg ? '<span><i class="avgl"></i>Average</span>' : ''}</div>`;
+  return ''; // My performance reads without a key: the dashed capsule is what is left, the notch is today's pace (header bar)
 }
 
-// ── the slider: every sprint as a small cell, the thumb frames the six on show ─────────────────────────────────────
+// ── "more sprints this way" arrows on the graph's edges (the graph itself slides: drag it sideways) ───────────────────────────────
 function jyWinHtml(b){
   const n = jyN(), k = jyWinSize(); if(n <= k) return '';
-  const cols = jyColors(b), metric = jyMetric(), lb = jyWinLabel(b);
-  const cells = b.series.map(it=>{
-    const bars = it.list.map((st, j)=>{
-      const m = jyMetricOf(st, metric), fr = it.state==='future' ? 0.1 : (m.g > 0 ? Math.min(1, m.v/m.g) : Math.min(1, (st.score||0)/100));
-      return `<b style="height:${Math.max(9, Math.round(fr*100))}%;background:${cols[j]}"></b>`;
-    }).join('');
-    return `<i class="c st-${it.state}${it.i===b.sel?' sel':''}">${bars}</i>`;
-  }).join('');
-  return `<div class="jy-win" data-noswipe>
-    <div class="jy-win-top"><span class="jy-win-l"><b>${lb.t}</b><em>${lb.r}</em></span><span class="jy-win-h">drag to slide</span></div>
-    <div class="jy-win-row">
-      <button type="button" class="jy-wb" aria-label="Earlier sprints" ${b.win<=0?'disabled':''} onclick="jyWinShift(-3)">‹</button>
-      <div class="jy-win-track" role="slider" tabindex="0" aria-label="Sprints shown on the graph" aria-valuemin="1" aria-valuemax="${n-k+1}" aria-valuenow="${b.win+1}" aria-valuetext="Sprints ${lb.t.replace('–',' to ')}">
-        <div class="jy-win-cells">${cells}</div>
-        <div class="jy-win-thumb" style="left:${(b.win/n*100).toFixed(3)}%;width:${(k/n*100).toFixed(3)}%"></div>
-      </div>
-      <button type="button" class="jy-wb" aria-label="Later sprints" ${b.win>=n-k?'disabled':''} onclick="jyWinShift(3)">›</button>
-    </div>
-  </div>`;
+  return `<button type="button" class="jy-edge l" aria-label="Earlier sprints" ${b.win<=0?'hidden':''} onclick="jyWinShift(-3)">‹</button><button type="button" class="jy-edge r" aria-label="Later sprints" ${b.win>=n-k?'hidden':''} onclick="jyWinShift(3)">›</button>`;
 }
 function jyWinPaint(b){
-  const n = jyN(), k = jyWinSize(), lb = jyWinLabel(b);
-  document.querySelectorAll('.jy-win').forEach(el=>{
-    const th = el.querySelector('.jy-win-thumb'); if(th){ th.style.left = (b.win/n*100).toFixed(3)+'%'; th.style.width = (k/n*100).toFixed(3)+'%'; }
-    const l = el.querySelector('.jy-win-l'); if(l) l.innerHTML = `<b>${lb.t}</b><em>${lb.r}</em>`;
-    const tr = el.querySelector('.jy-win-track'); if(tr){ tr.setAttribute('aria-valuenow', b.win+1); tr.setAttribute('aria-valuetext', 'Sprints '+lb.t.replace('–',' to ')); }
-    const bs = el.querySelectorAll('.jy-wb'); if(bs[0]) bs[0].disabled = b.win <= 0; if(bs[1]) bs[1].disabled = b.win >= n-k;
-    el.querySelectorAll('.c').forEach((c,i)=> c.classList.toggle('sel', i === b.sel));
-  });
+  const n = jyN(), k = jyWinSize();
+  document.querySelectorAll('.jy-edge.l').forEach(el=>{ el.hidden = b.win <= 0; });
+  document.querySelectorAll('.jy-edge.r').forEach(el=>{ el.hidden = b.win >= n-k; });
 }
 // Redraw only what is inside the <svg> (the element itself stays, so a drag in progress keeps its pointer).
 function jyRepaintGraph(){
@@ -16696,33 +16744,24 @@ function jyPaintSel(i){
 }
 (function jyGraphInit(){
   if(window._jyScrubBound) return; window._jyScrubBound = true;
-  let gp = null, tp = null;
+  let gp = null;
   const idxAt = (svg, cx) => {
     const r = svg.getBoundingClientRect(), x = (cx - r.left)/Math.max(1, r.width)*(+svg.dataset.vw||340), w = +svg.dataset.w||0, k = +svg.dataset.k||JY_WIN;
     return w + Math.max(0, Math.min(k-1, Math.floor((x - (+svg.dataset.x0||0))/(+svg.dataset.cw||20))));
   };
-  const trackX = (tr, cx) => { const r = tr.getBoundingClientRect(); return Math.max(0, Math.min(1, (cx - r.left)/Math.max(1, r.width)))*jyN(); };
   document.addEventListener('pointerdown', e=>{
     if(e.pointerType==='mouse' && e.button!==0) return;
     const svg = e.target.closest && e.target.closest('svg.jy-graph');
     if(svg && _jyB){ gp = {svg, x:e.clientX, w0:_jyB.win, moved:false}; window._jyDrag = true; try{ svg.setPointerCapture(e.pointerId); }catch(_){} return; }
-    const tr = e.target.closest && e.target.closest('.jy-win-track');
-    if(tr && _jyB){
-      const k = jyWinSize(), fx = trackX(tr, e.clientX), inside = fx >= _jyB.win && fx <= _jyB.win + k;
-      tp = {tr, off: inside ? fx - (_jyB.win + k/2) : 0}; window._jyDrag = true;
-      try{ tr.setPointerCapture(e.pointerId); }catch(_){}
-      if(!inside) jyWinSet(fx - k/2, false);
-      try{ tr.focus({preventScroll:true}); }catch(_){}
-    }
   });
   document.addEventListener('pointermove', e=>{
     if(gp){
       const dx = e.clientX - gp.x; if(!gp.moved && Math.abs(dx) > 7) gp.moved = true;
       if(gp.moved){ const r = gp.svg.getBoundingClientRect(), colPx = r.width/(+gp.svg.dataset.vw||340)*(+gp.svg.dataset.cw||50); jyWinSet(gp.w0 - dx/colPx, false); }
-    } else if(tp){ jyWinSet(trackX(tp.tr, e.clientX) - tp.off - jyWinSize()/2, false); }
+    }
   });
   const done = (e, cancel)=>{
-    if(!gp && !tp) return;
+    if(!gp) return;
     window._jyDrag = false;
     try{ done2(e, cancel); } finally { if(window._jyDragPend){ window._jyDragPend = false; jyRefresh(false); } }
   };
@@ -16734,25 +16773,18 @@ function jyPaintSel(i){
       const i = idxAt(g.svg, e.clientX);
       if(S.local.jySel === i){ jyPaintSel(i); return; }
       S.local.jySel = i; saveLocal(); jyHaptic(6); jyRefresh(false);
-    } else if(tp){ tp = null; jyWinSet(_jyB ? _jyB.win : 0, true); }
+    }
   };
   document.addEventListener('pointerup', e=>done(e,false));
   document.addEventListener('pointercancel', e=>done(e,true));
   let wt = 0; // trackpad / mouse wheel sideways
   document.addEventListener('wheel', e=>{
-    const el = e.target.closest && e.target.closest('svg.jy-graph, .jy-win'); if(!el || !_jyB) return;
+    const el = e.target.closest && e.target.closest('svg.jy-graph'); if(!el || !_jyB) return;
     if(Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 6) return;
     e.preventDefault(); if(e.timeStamp - wt < 140) return; wt = e.timeStamp; jyWinShift(e.deltaX > 0 ? 1 : -1);
   }, {passive:false});
 })();
 document.addEventListener('keydown', e=>{
-  const tr = e.target && e.target.closest && e.target.closest('.jy-win-track');
-  if(tr && _jyB && ['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
-    e.preventDefault(); const k = jyWinSize();
-    jyWinSet(e.key==='Home' ? 0 : e.key==='End' ? jyN() : _jyB.win + (e.key==='ArrowRight' ? 1 : -1), true);
-    const nx = document.querySelector('.jy-win-track'); if(nx) try{ nx.focus({preventScroll:true}); }catch(_){}
-    return;
-  }
   if(e.key!=='ArrowLeft' && e.key!=='ArrowRight') return; // graph: ← / → move between sprints
   const g = e.target && e.target.closest && e.target.closest('svg.jy-graph'); if(!g) return;
   e.preventDefault(); jySelect(jySelIdx() + (e.key==='ArrowRight' ? 1 : -1));
@@ -16838,14 +16870,14 @@ function jyDaysSvg(b, it){
 }
 function jySprintCardHtml(b, ctx){
   const it = b.series[b.sel], cols = jyColors(b), ph = b.ph, cmp = b.mode==='compare';
-  const rows = jyRowsFor(b, it);
+  const rows = jyRowsFor(b, it).filter(r=>r.key !== jyMetric()); // the metric on the graph is already spelled out in its header
   const me = jyMe(), mineSolo = !cmp && b.pids[0]===me;
   const noGoals = !it.list.some(s=>s.goalsSet || s.hoursGoalSet);
   const hint = (noGoals && it.state!=='past' && mineSolo && ctx==='home')
     ? `<button type="button" class="jy-link-btn" onclick="jyOpenPlan(${it.i})">Set goals for this sprint ›</button>`
     : '';
   const badges = it.list.map((s,k)=> cmp ? `<span class="jy-bw" title="${profileById(s.pid).nick}">${jyBadge(s.letter, 30)}<i style="color:${cols[k]}">${profileById(s.pid).nick.charAt(0)}</i></span>` : jyBadge(s.letter, 40)).join('');
-  const days = jyDaysSvg(b, it);
+  const days = ctx==='home' ? '' : jyDaysSvg(b, it); // Home keeps it short: the day-by-day chart is in Journey
   return `<div class="card jy-sprintcard" id="jy-sprintcard-${ctx}" data-noswipe data-jy-swipe="1">
     <div class="jy-sc-head">
       <button type="button" class="jy-nav" aria-label="Previous sprint" ${it.i===0?'disabled':''} onclick="jySelect(${it.i-1})">‹</button>
@@ -16870,8 +16902,7 @@ function jyGraphCardHtml(b, ctx){
     <div class="jy-card-top">${jySegHtml(b, ctx)}</div>
     ${jyMetricPills()}
     <div class="jy-ch-host">${jyChartHeadInner(b)}</div>
-    <div class="jy-graph-wrap" data-noswipe>${jyGraphSvg(b, ctx)}</div>
-    ${jyWinHtml(b)}
+    <div class="jy-graph-wrap" data-noswipe>${jyGraphSvg(b, ctx)}${jyWinHtml(b)}</div>
     ${jyLegend(b)}
   </div>
   ${jySprintCardHtml(b, ctx)}`;
@@ -16895,7 +16926,7 @@ function jyHomeHtml(vp, isMe, prof, isOverridden){
       <div class="countdown-n hero-num" data-countup="${hd.big}">0</div>
       <div class="countdown-l">${hd.small}</div>
       <div class="jy-count-sub">${hd.sub}</div>
-      <div class="jy-count-bar" aria-hidden="true">${Array.from({length:jyN()}, (_,k)=>`<i class="${ph.idx>k?'done':ph.idx===k?'cur':''}"></i>`).join('')}</div>
+      <div class="jy-count-bar" aria-hidden="true">${Array.from({length:jyN()}, (_,k)=>`<i style="--i:${k}" class="${ph.idx>k?'done':ph.idx===k?'cur':''}"></i>`).join('')}</div>
     </div>
     <div class="card target-card" ${isMe?`onclick="promptEditTodaysTarget('${vp}')" style="cursor:pointer"`:''}>
       <div style="font-size:11px;color:var(--text-muted);margin-bottom:2px;display:flex;align-items:center;gap:5px">
@@ -16929,15 +16960,16 @@ function jyHeroHtml(b){
   return `<div class="card jy-hero">
     <svg class="jy-ring" viewBox="0 0 80 80" aria-hidden="true">
       <circle cx="40" cy="40" r="${R}" class="trk"/>
-      <circle cx="40" cy="40" r="${R}" class="fg chart-animate ring-fg${_jyNoAnim?'':' play'}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-hd.pct/100)).toFixed(1)}" transform="rotate(-90 40 40)"/>
-      <text x="40" y="38" text-anchor="middle" class="rn">${hd.big}</text><text x="40" y="50" text-anchor="middle" class="rl">${ph.phase==='live'||ph.phase==='before' ? 'days to go' : ''}</text>
+      <circle cx="40" cy="40" r="${R}" class="fg chart-animate ring-fg${_jyNoAnim?'':' play'}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-hd.pct/100)).toFixed(1)}" style="--ring-circ:${C.toFixed(1)};--ring-offset:${(C*(1-hd.pct/100)).toFixed(1)}" transform="rotate(-90 40 40)"/>
+      ${hd.pct>0 && hd.pct<100 ? (()=>{ const a = hd.pct*3.6*Math.PI/180; return `<g class="tipg chart-animate jy-tipg${_jyNoAnim?'':' play'}" style="--a:${(hd.pct*3.6).toFixed(1)}deg"><circle class="ping" cx="${(40+R*Math.sin(a)).toFixed(2)}" cy="${(40-R*Math.cos(a)).toFixed(2)}" r="3.4"/><circle class="tip" cx="${(40+R*Math.sin(a)).toFixed(2)}" cy="${(40-R*Math.cos(a)).toFixed(2)}" r="3.4"/></g>`; })() : ''}
+      <text x="40" y="38" text-anchor="middle" class="rn cu">${hd.big}</text><text x="40" y="50" text-anchor="middle" class="rl">${ph.phase==='live'||ph.phase==='before' ? 'days to go' : ''}</text>
     </svg>
     <div class="jy-hero-body">
       <div class="jy-hero-t">${title}</div>
       <div class="jy-hero-s">${sub}</div>
       <div class="jy-hs-row">
-        ${ph.phase==='live' && pid ? stat(jyH(liveHoursOnDate(pid, todayStr())), 'today') : stat(jyH(o.hours), 'sprint')}
-        ${stat(sg+'🔥', 'streak')}
+        ${ph.phase==='live' && pid ? stat(`<span class="cu">${jyH(liveHoursOnDate(pid, todayStr()))}</span>`, 'today') : stat(`<span class="cu">${jyH(o.hours)}</span>`, 'sprint')}
+        ${stat(`<span class="cu">${sg}</span><span class="jy-flame${sg>0?' on':''}">🔥</span>`, 'streak')}
         ${stat(o.letter||'–', 'grade')}
       </div>
     </div>
@@ -17099,6 +17131,7 @@ function jyRefreshNow(anim){
         if(ae && ae !== document.body && el.contains(ae) && /^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)){ _jyDeferred.add(k); return; }
         el.innerHTML = sec[k]();
       });
+      jySettle();
     } else if(S.view==='home' && document.getElementById('jy-home-road')){
       document.getElementById('jy-home-road').innerHTML = jyRoadHomeInner();
     } else { _jyNoAnim = false; renderApp(); return; }
@@ -17518,17 +17551,115 @@ function jyShelfHtml(){
   const medals = []; // one per sprint: grade colour once finished, ★ for an A, ◎ when every goal was met
   for(let i=0; i<n; i++){
     const e = !!ms['sp:'+(i+1)], a = !!ms['spA:'+(i+1)], g = !!ms['spG:'+(i+1)], st = jyStateOf(i, b.ph);
+    if(st==='future') continue; // medals appear as each sprint starts
     const s = e ? jyStats(me, i, b.ix && b.ix[me]) : null;
-    medals.push(`<div class="jy-medal ${e ? 'on g-'+(s ? s.letter : 'B') : (st==='current' ? 'cur' : '')}" title="Sprint ${i+1}${e ? ' · grade '+(s?s.letter:'') : ''}"><b>${i+1}</b>${a?'<i>★</i>':''}${g?'<u>◎</u>':''}</div>`);
+    medals.push(`<div class="jy-medal ${e ? 'on g-'+(s ? s.letter : 'B') : (st==='current' ? 'cur' : '')}" style="--i:${medals.length}" title="Sprint ${i+1}${e ? ' · grade '+(s?s.letter:'') : ''}"><b>${i+1}</b>${a?'<i>★</i>':''}${g?'<u>◎</u>':''}</div>`);
   }
   return `<div class="card jy-shelf">
     <div class="jy-plan-h"><b>🏆 ${total} earned</b></div>
     ${next.length ? `<div class="jy-ms-t">Next up</div><div class="jy-next">${next.map(c=>`<div class="jy-nx"><span class="e">${c.emoji}</span><div class="m"><div class="t"><b>${c.title}</b><em>${c.note}</em></div><div class="jy-bar thin"><i style="width:${Math.round(Math.max(0.03, c.frac)*100)}%"></i></div></div></div>`).join('')}</div>` : ''}
     ${earned.length ? `<div class="jy-ms-t">Earned <em>latest first</em></div><div class="jy-ms-row">${shown.map(m=>`<div class="jy-ms on" title="${m.title}"><span class="e">${m.emoji}</span><span class="t">${m.title}</span><i>${jyFmtDay(m.d)}</i></div>`).join('')}</div>${earned.length > 6 ? `<button type="button" class="jy-link-btn" onclick="jyToggleMsAll()">${showAll ? 'Show less' : `Show all ${earned.length} ›`}</button>` : ''}` : ''}
-    <div class="jy-ms-t">Sprint medals</div><div class="jy-medals">${medals.join('')}</div>
+    ${medals.length ? `<div class="jy-ms-t">Sprint medals${medals.length < n ? ` <em>${n-medals.length} more to come</em>` : ''}</div><div class="jy-medals">${medals.join('')}</div>` : ''}
   </div>`;
 }
 function jyToggleMsAll(){ S.local.jyMsAll = !S.local.jyMsAll; saveLocal(); jyRefresh(false); }
+
+
+// ═══ v190 — Home motion ═════════════════════════════════════════════════════════════════════════════════════════════════
+// Same idea as the Journey: each Home section rises in the first time it scrolls into view and plays its own little entrance (rings sweep,
+// bars grow, runners run, numbers count up). The inner motion lives only on .hm-anim, which is removed after ~2.4 s, so the live regions
+// that redraw every second (timer, target) never replay it. Reduced motion: none of this runs and nothing is ever hidden.
+let _hmIO = null, _hmRvT = 0;
+function hmMotionIn(){
+  const home = document.querySelector('.hm-home'); if(!home || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+  if(_hmIO){ _hmIO.disconnect(); _hmIO = null; }
+  const vh = window.innerHeight || 700; let k = 0;
+  const show = el => { el.classList.add('hm-vis', 'hm-anim'); jyCountUps(el); setTimeout(()=>el.classList.remove('hm-anim'), 2600); };
+  const io = _hmIO = new IntersectionObserver(es=>{ es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target); show(e.target); }); }, {threshold: 0.06});
+  home.classList.add('hm-rvl');
+  home.querySelectorAll('.hm-blk').forEach(el=>{
+    el.classList.remove('hm-vis', 'hm-anim');
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--d', (r.top < vh ? Math.min(k++, 6)*0.08 : 0).toFixed(2) + 's');
+    io.observe(el);
+  });
+  clearTimeout(_hmRvT); _hmRvT = setTimeout(()=>{ // safety net: anything on screen that was not shown is shown
+    if(document.querySelector('.hm-home') !== home) return;
+    const v2 = window.innerHeight || 700;
+    home.querySelectorAll('.hm-blk:not(.hm-vis)').forEach(el=>{ if(el.getBoundingClientRect().top < v2) el.classList.add('hm-vis'); });
+  }, 1800);
+}
+// ═══ v189 — Journey motion ══════════════════════════════════════════════════════════════════════════════════════════
+// Cards rise in (staggered) the first time they scroll into view; numbers count up; the ring's tip rides the arc; the streak flame
+// flickers; a met goal shimmers (and celebrates once per sprint). Everything is cosmetic: with reduced motion none of this runs, and
+// a card that was never "revealed" still shows (the hiding rule only exists while .jy-rvl is on the page).
+let _jyIO = null, _jyFxT = 0, _jyRvT = 0;
+function jyCountUps(scope){
+  if(prefersReducedMotion()) return;
+  (scope || document).querySelectorAll('.cu').forEach(el=>{
+    const n = el.firstChild; if(!n || n.nodeType !== 3) return;
+    const full = n.nodeValue, m = full.match(/^(\s*-?\d+(?:\.\d+)?)([\s\S]*)$/); if(!m) return;
+    const to = parseFloat(m[1]), dec = (m[1].split('.')[1] || '').length, rest = m[2];
+    if(!(to > 0)) return;
+    const t0 = performance.now(), dur = 750;
+    (function tick(now){
+      if(!n.isConnected) return;
+      const p = Math.min(1, ((now || t0) - t0)/dur), e = 1 - Math.pow(1 - p, 3);
+      n.nodeValue = p < 1 ? (to*e).toFixed(dec) + rest : full;
+      if(p < 1) requestAnimationFrame(tick);
+    })(t0);
+  });
+}
+// Replays the "inner" motion (header bar fill, tags, count-ups, hero shine) — on arrival and when the metric / view switches.
+function jyPlayFx(){
+  if(prefersReducedMotion()) return;
+  const page = document.getElementById('jy-page'); if(!page) return;
+  page.classList.remove('jy-play'); void page.offsetWidth; page.classList.add('jy-play');
+  jyCountUps(page);
+  clearTimeout(_jyFxT); _jyFxT = setTimeout(()=>{ page.classList.remove('jy-play'); }, 1800);
+}
+// Cards drawn by an in-place refresh appear at once (no replay of the entrance).
+function jySettle(){
+  document.querySelectorAll('#jy-page .card:not(.jy-vis), #jy-page .jy-banner:not(.jy-vis)').forEach(el=>el.classList.add('jy-vis'));
+}
+function jyMotionIn(){
+  const page = document.getElementById('jy-page'); if(!page || prefersReducedMotion()) return;
+  jyPlayFx();
+  if(_jyIO){ _jyIO.disconnect(); _jyIO = null; }
+  if('IntersectionObserver' in window){
+    const vh = window.innerHeight || 700; let k = 0;
+    const io = _jyIO = new IntersectionObserver(es=>{
+      es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('jy-vis', 'jy-anim'); });
+    }, {threshold: 0.06});
+    page.classList.add('jy-rvl');
+    page.querySelectorAll('.card, .jy-banner').forEach(el=>{
+      el.classList.remove('jy-vis', 'jy-anim');
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--d', (r.top < vh ? Math.min(k++, 6)*0.07 : 0).toFixed(2) + 's');
+      io.observe(el);
+    });
+    // safety net: anything on screen that the observer has not shown after a moment is shown
+    clearTimeout(_jyRvT); _jyRvT = setTimeout(()=>{
+      if(document.getElementById('jy-page') !== page) return;
+      const vh2 = window.innerHeight || 700;
+      page.querySelectorAll('.card:not(.jy-vis), .jy-banner:not(.jy-vis)').forEach(el=>{ if(el.getBoundingClientRect().top < vh2) el.classList.add('jy-vis'); });
+    }, 1800);
+  }
+  jyCelebrate();
+}
+// First time a sprint's hours goal is met → one burst of confetti (per sprint, per device).
+function jyCelebrate(){
+  try{
+    const b = _jyB, me = jyMe(); if(!b || !me || b.mode === 'compare' || b.pids[0] !== me) return;
+    const ph = b.ph; if(ph.phase !== 'live') return;
+    const st = b.series[ph.idx] && b.series[ph.idx].list[0]; if(!st) return;
+    const m = jyMetricOf(st, 'hours'); if(!(m.g > 0) || m.v < m.g - 1e-9) return;
+    const c = S.local.jyCeleb || (S.local.jyCeleb = {}), key = 'h' + ph.idx;
+    if(c[key]) return; c[key] = 1; saveLocal();
+    setTimeout(()=>{ if(S.view === 'journey') fireConfetti(); }, 900);
+  }catch(e){}
+}
+
 
 // ── TOGETHER (v183): who led the sprint, how the two of you add up, and the team record ────────────────────────────────
 function jyBoth(b){
@@ -17546,11 +17677,11 @@ function jyPartnerHtml(b){
     ['Days on target', a.hit, c.hit, jyNum, true], ['Grade', a.score==null ? 0 : a.score, c.score==null ? 0 : c.score, (v, who)=> (who.score==null ? '–' : who.letter), true]]
     .filter(r=> r[4] || r[1] > 0 || r[2] > 0);
   let wa = 0, wc = 0;
-  const body = rows.map(([l, x, y, f])=>{
+  const body = rows.map(([l, x, y, f], ri)=>{
     const w = Math.abs(x-y) < 1e-6 ? 0 : (x > y ? 1 : 2); if(w===1) wa++; if(w===2) wc++;
     const tot = x + y, pa_ = tot > 0 ? x/tot*100 : 50;
     const fx = f(x, a), fy = f(y, c);
-    return `<div class="jy-tw"><div class="jy-tw-h"><b class="${w===1?'lead':''}" style="color:${ca}">${w===1?'👑 ':''}${fx}</b><span>${l}</span><b class="${w===2?'lead':''}" style="color:${cc}">${fy}${w===2?' 👑':''}</b></div>
+    return `<div class="jy-tw" style="--r:${ri}"><div class="jy-tw-h"><b class="${w===1?'lead':''}" style="color:${ca}">${w===1?'<span class="jy-crown">👑</span> ':''}${fx}</b><span>${l}</span><b class="${w===2?'lead':''}" style="color:${cc}">${fy}${w===2?' <span class="jy-crown">👑</span>':''}</b></div>
       <div class="jy-tw-bar${tot>0?'':' zero'}"><i style="width:${pa_.toFixed(1)}%;background:${ca}"></i><i style="width:${(100-pa_).toFixed(1)}%;background:${cc}"></i></div></div>`;
   }).join('');
   // how the two of you add up
@@ -17641,10 +17772,9 @@ function jyProgressHtml(vp, isMe){
     if(isMe) refreshAllTargets(vp);
     const nA = targetsNeedsAttentionWidgetHtml(vp, isMe);
     const hasAny = milestoneTargetsFor(vp).length > 0;
-    body = `<div class="card jy-prog">
-      <div class="jy-prog-r"><div class="jy-prog-l"><span>${isMe ? 'Today' : prof.nick+' today'}</span><b>${jyH(hToday)}<em>/${jyH(tg)}</em></b></div><div class="jy-bar"><i style="width:${pct}%;background:${hToday>=tg?'var(--good)':'var(--'+prof.color+')'}"></i></div></div>
-      ${sprint}
-      <button type="button" class="btn jy-open" onclick="openTargetsPopup('${vp}')">${hasAny ? 'See all targets ›' : (isMe ? 'Create your first target ›' : 'See targets ›')}</button>
+    body = `<div class="card jy-prog${ph.phase === 'before' ? '' : ' solo'}">
+      ${ph.phase === 'before' ? sprint : ''}
+      <button type="button" class="btn jy-open" style="margin-top:${ph.phase === 'before' ? 12 : 0}px" onclick="openTargetsPopup('${vp}')">${hasAny ? 'See all targets ›' : (isMe ? 'Create your first target ›' : 'See targets ›')}</button>
     </div>
     ${nA ? `<div class="jy-prog-na">${nA.replace(/<div class="section-title">/, '<div class="jy-prog-nat">')}</div>` : ''}`;
   }
@@ -17665,17 +17795,36 @@ function sbRow(label, val){
 const HL_PAPERS = ['dt', 'audit'];
 function hlPaper(){ const p = S.local && S.local.homeLecSub; return HL_PAPERS.includes(p) ? p : 'dt'; }
 function lkH(h){ const t = Math.round((h||0)*60), H = Math.floor(t/60), M = t%60; return H ? (M ? `${H}h ${M}m` : `${H}h`) : `${M}m`; }
+function hlDate(ds){ const y = ds.slice(0,4); return jyFmtDay(ds) + (y !== todayStr().slice(0,4) ? ' '+y : ''); }
+// Everything below is derived from each person's lecture list: status + the day a lecture was marked done (completionDate).
 function hlRows(paperId){
-  const me = S.local.myProfile || 'umang';
+  const me = S.local.myProfile || 'umang', today = todayStr(), ex = jyExam();
   return ['umang', 'chetna'].map(pid=>{ // fixed order: Mangu first, Chinnu second, on every phone
     const lecs = lecturesFor(pid, paperId) || [];
-    let done = 0, hDone = 0, hTotal = 0;
-    lecs.forEach(l=>{ const h = parseDurationToHours(l.duration) || 0; hTotal += h; if(l.status==='done'){ done++; hDone += h; } });
-    const total = lecs.length;
-    return {pid, prof:profileById(pid), isMe:pid===me, total, done, pending:total-done, pct: total ? Math.round(done/total*100) : 0,
-      hDone, hTotal, hLeft:Math.max(0, hTotal-hDone), hPct: hTotal>0 ? Math.round(hDone/hTotal*100) : 0, timed:hTotal>0};
+    const r = {pid, prof:profileById(pid), isMe:pid===me, total:lecs.length, done:0, hDone:0, hTotal:0, byDay:{}};
+    lecs.forEach(l=>{ const h = parseDurationToHours(l.duration) || 0; r.hTotal += h;
+      if(l.status==='done'){ r.done++; r.hDone += h; if(l.completionDate){ const d = r.byDay[l.completionDate] || (r.byDay[l.completionDate] = {n:0, h:0}); d.n++; d.h += h; } } });
+    r.pending = r.total - r.done; r.pct = r.total ? Math.round(r.done/r.total*100) : 0;
+    r.hLeft = Math.max(0, r.hTotal - r.hDone); r.hPct = r.hTotal > 0 ? Math.round(r.hDone/r.hTotal*100) : 0; r.timed = r.hTotal > 0;
+    // last 14 days (oldest first) and the pace over them (a newcomer is not penalised for the days before their first lecture)
+    r.days = []; let first = null, sumN = 0, sumH = 0;
+    for(let i=13; i>=0; i--){ const ds = jyAdd(today, -i), d = r.byDay[ds] || {n:0, h:0}; r.days.push({ds, n:d.n, h:d.h}); sumN += d.n; sumH += d.h; if(first===null && d.n) first = i; }
+    const span = first===null ? 14 : Math.min(14, first + 1);
+    r.paceN = sumN/span; r.paceH = sumH/span; r.sumN = sumN; r.sumH = sumH; r.active = r.days.filter(d=>d.n>0).length;
+    // target: this person's own lecture deadline for the paper, otherwise the exam day
+    const j = jyStore(pid), dl = j && j.deadlines && j.deadlines[paperId] && j.deadlines[paperId].lec;
+    r.target = dl || ex; r.targetIsDeadline = !!dl;
+    r.dLeft = daysBetweenDates(today, r.target);
+    r.state = !r.total ? 'none' : !r.pending ? 'done' : r.dLeft < 0 ? 'overdue' : 'open';
+    return r;
   });
 }
+// basis-dependent numbers: n = lectures, h = hours of teaching
+function hlRate(r, by){ return by==='h' && r.timed ? r.paceH : r.paceN; }
+function hlLeft(r, by){ return by==='h' && r.timed ? r.hLeft : r.pending; }
+function hlEta(r, by){ const rate = hlRate(r, by), left = hlLeft(r, by); return (r.state==='open' && rate > 0) ? jyAdd(todayStr(), Math.ceil(left/rate)) : null; }
+function hlNeed(r, by){ return hlLeft(r, by) / Math.max(1, r.dLeft); }
+function hlUnit(r, by){ return by==='h' && r.timed ? 'h' : ' lec'; }
 function hlWho(r){ return r.prof.nick + (r.isMe ? ' (you)' : ''); }
 function hlBasis(rows){ return (S.local && S.local.homeLecBy==='h' && rows.some(r=>r.timed)) ? 'h' : 'n'; }
 function homeLectureCompletionBlock(viewedId){ return `<div id="home-lec" data-vp="${viewedId||''}">${homeLecInner(viewedId)}</div>`; }
@@ -17693,12 +17842,26 @@ function homeLecInner(viewedId){
   else if(P(a) === P(b)) lead = 'Neck and neck 🤝';
   else { const f = P(a) > P(b) ? a : b, t = f===a ? b : a, d = P(f) - P(t); lead = `${f.prof.nick} leads by ${d}% ${f.isMe ? '🏃' : '💪'}`; leadC = `var(--${f.prof.color})`; }
   const person = r => {
-    const c = `var(--${r.prof.color})`, p = r.total ? P(r) : null;
+    const c = `var(--${r.prof.color})`, p = r.total ? P(r) : null, u = hlUnit(r, by);
     const l1 = r.total ? `${r.done} of ${r.total} lectures` : 'no lectures yet';
     const l2 = r.timed ? `⏱ ${jyNum(r.hDone)}h of ${jyNum(r.hTotal)}h` : '';
     const left = !r.total ? 'add some to track' : (!r.pending ? 'all done 🎓' : `${r.pending} to go${r.timed ? ' · '+jyNum(r.hLeft)+'h left' : ''}`);
-    return `<div class="hl-p" style="--c:${c}"><div class="hl-pn">${hlWho(r)}</div><b>${p===null ? '–' : p+'<small>%</small>'}</b><span>${l1}</span>${l2 ? `<span>${l2}</span>` : ''}<span class="hl-left${r.pending||!r.total?'':' ok'}">${left}</span></div>`;
+    let kv = '';
+    if(r.total && r.pending){
+      const rate = hlRate(r, by), eta = hlEta(r, by), need = hlNeed(r, by);
+      const ok = eta && eta <= r.target;
+      kv += `<div class="hl-kv"><em>Pace</em><b class="${rate > 0 ? '' : 'warn'}">${rate > 0 ? jyNum(rate)+u+'/day' : 'none in 14d'}</b></div>`;
+      if(eta) kv += `<div class="hl-kv"><em>Done by</em><b class="${ok ? 'good' : 'warn'}">${(ok ? '✓ ' : '⚠ ')+hlDate(eta)}</b></div>`;
+      kv += `<div class="hl-kv"><em>Needs</em><b>${r.state==='overdue' ? 'overdue' : jyNum(need)+u+'/day'}</b></div>`;
+    } else if(r.total) kv = `<div class="hl-kv"><em>Finished</em><b class="good">✓ all lectures</b></div>`;
+    return `<div class="hl-p" style="--c:${c}"><div class="hl-pn">${hlWho(r)}</div><b class="hl-big${p===null ? '' : ' cu'}">${p===null ? '–' : p+'<small>%</small>'}</b><span>${l1}</span>${l2 ? `<span>${l2}</span>` : ''}<span class="hl-left${r.pending||!r.total?'':' ok'}">${left}</span>${kv}</div>`;
   };
+  // one plain sentence on how the two of you compare at today's pace
+  let insight = '';
+  { const ea = hlEta(a, by), eb = hlEta(b, by);
+    if(a.state==='done' && b.state==='done') insight = 'You both finished every lecture 🎓';
+    else if(ea && eb){ const d = daysBetweenDates(ea, eb); insight = Math.abs(d) < 3 ? 'At today\'s pace you both finish around the same time.' : `At today's pace ${d > 0 ? a.prof.nick : b.prof.nick} finishes ${Math.abs(d)} days before ${d > 0 ? b.prof.nick : a.prof.nick}.`; }
+    else { const idle = rows.filter(r=>r.state==='open' && !(hlRate(r, by) > 0)); if(idle.length === 1) insight = `${idle[0].prof.nick} hasn't marked a lecture done in 14 days — one today restarts the pace.`; else if(idle.length === 2) insight = 'No lecture marked done by either of you in 14 days.'; } }
   const btns = rows.slice().sort((x,y)=> (y.pid===viewedId) - (x.pid===viewedId)).map((r,i)=>
     `<button class="btn ${i===0?'btn-accent':''}" style="flex:1;min-width:130px" onclick="openWorkspaceFor('${r.pid}','${paperId}','lectures')">${r.total===0 ? (r.isMe ? '+ Add lectures' : '+ Add '+r.prof.nick+"'s") : (r.isMe ? 'My lectures' : r.prof.nick+"'s lectures")} →</button>`).join('');
   return `
@@ -17707,7 +17870,9 @@ function homeLecInner(viewedId){
     <div class="hl-top"><span class="hl-pp">${paper.code} · ${paper.nick==='AUDIT'?'Audit':paper.nick}</span>${basis}</div>
     ${hlTrackSVG(rows, paperId, by)}
     <div class="hl-leadrow"><span class="hl-lead" style="color:${leadC}">${lead}</span></div>
+    ${insight ? `<div class="hl-ins">${insight}</div>` : ''}
     <div class="hl-ppl">${rows.map(person).join('')}</div>
+    ${rows.some(r=>r.total && r.active > 0) ? `<div class="hl-sub">Last 14 days<em>${rows.filter(r=>r.total).map(r=>`<i style="color:var(--${r.prof.color})">●</i> ${r.prof.nick} ${r.active} active day${r.active===1?'':'s'}`).join(' · ')}</em></div>${hlTrendSvg(rows, by)}` : ''}
     <div class="hl-btns">${btns}</div>
   </div>`;
 }
@@ -17717,7 +17882,7 @@ function hlTrackSVG(rows, paperId, by){
   const W = 320, H = 126, x0 = 14, x1 = W - 14, tw = x1 - x0, ly = 54, lh = 16, aw = 21, ah = 34;
   const f = v => v.toFixed(1), P = r => r.total ? (by==='h' ? r.hPct : r.pct) : 0;
   const best = Math.max(P(rows[0]), P(rows[1]));
-  let o = `<defs>` + rows.map(r=>`<linearGradient id="hlg-${r.pid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--${r.prof.color})" stop-opacity=".9"/><stop offset="1" stop-color="var(--${r.prof.color})"/></linearGradient>`).join('') + `</defs>`;
+  let o = `<defs>` + rows.map(r=>`<linearGradient id="hlg-${r.pid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--${r.prof.color})" stop-opacity=".6"/><stop offset="1" stop-color="var(--${r.prof.color})"/></linearGradient>`).join('') + `</defs>`;
   [25, 50, 75].forEach(m=>{
     const x = x0 + tw*m/100, hit = best >= m;
     o += `<line x1="${f(x)}" x2="${f(x)}" y1="${ly-6}" y2="${ly+lh+6}" class="hl-mk${hit?' hit':''}"/><text x="${f(x)}" y="${H-6}" class="hl-mt${hit?' hit':''}" text-anchor="middle">${m}%</text>`;
@@ -17725,17 +17890,40 @@ function hlTrackSVG(rows, paperId, by){
   o += `<text x="${x0}" y="${H-6}" class="hl-mt" text-anchor="middle">0</text><text x="${x1}" y="${H-6}" class="hl-mt" text-anchor="middle">100%</text><text x="${x1}" y="${ly-9}" font-size="15" text-anchor="middle">🏁</text>`;
   o += `<rect x="${x0}" y="${ly}" width="${tw}" height="${lh}" rx="8" class="hl-lane"/>`;
   const order = rows.slice().sort((p, q)=> P(q) - P(p)); // leader first = underneath
-  order.forEach(r=>{ const w = tw*P(r)/100; if(r.total && w > 0) o += `<rect x="${x0}" y="${ly}" width="${f(Math.max(16, w))}" height="${lh}" rx="8" fill="url(#hlg-${r.pid})" class="chart-animate summit-fill"/>`; });
+  order.forEach(r=>{ const w = tw*P(r)/100; if(r.total && w > 0) o += `<rect x="${x0}" y="${ly}" width="${f(Math.max(16, w))}" height="${lh}" rx="8" fill="url(#hlg-${r.pid})" class="hl-fill"/>`; });
   rows.forEach((r, i)=>{
     const c = `var(--${r.prof.color})`, up = i === 0, has = r.total > 0, w = tw*P(r)/100, hx = x0 + Math.max(8, w);
-    if(has) o += `<circle cx="${f(hx)}" cy="${ly+lh/2}" r="5.4" fill="#fff" stroke="${c}" stroke-width="2.2"/>`;
+    const dx = `--dx:${f(-(hx - x0))}px`;
+    if(has) o += `<circle cx="${f(hx)}" cy="${ly+lh/2}" r="5.4" fill="#fff" stroke="${c}" stroke-width="2.2" class="hl-run" style="${dx}"/>`;
     const cx = has ? hx : x0 + 8, ax = Math.max(x0 - 6, Math.min(x1 - aw + 4, cx - aw/2));
     const ay = up ? ly - ah + 3 : ly + lh - 3;
-    o += `<image href="${r.pid==='umang' ? AVATAR_MANGU : AVATAR_CHETNA}" x="${f(ax)}" y="${f(ay)}" width="${aw}" height="${ah}" style="filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))"/>`;
+    o += `<image href="${r.pid==='umang' ? AVATAR_MANGU : AVATAR_CHETNA}" x="${f(ax)}" y="${f(ay)}" width="${aw}" height="${ah}" class="hl-run" style="filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));${dx}"/>`;
     const right = cx < x1 - 70, ty = up ? ly - 11 : ly + lh + 17;
-    o += `<text x="${f(right ? ax + aw + 3 : ax - 3)}" y="${ty}" class="hl-pt" text-anchor="${right?'start':'end'}" fill="${c}">${has ? (by==='h' ? r.hPct : r.pct)+'%' : ''}</text>`;
+    o += `<text x="${f(right ? ax + aw + 3 : ax - 3)}" y="${ty}" class="hl-pt hl-run" style="${dx}" text-anchor="${right?'start':'end'}" fill="${c}">${has ? (by==='h' ? r.hPct : r.pct)+'%' : '–'}</text>`;
   });
   return `<div class="hl-track"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${paperById(paperId).nick} lecture completion by ${by==='h'?'hours':'lectures'}: ${rows.map(r=>r.prof.nick+' '+(by==='h'?r.hPct:r.pct)+'%').join(', ')}" style="display:block;overflow:visible">${o}</svg></div>`;
+}
+
+// Lectures (or hours) marked done per day over the last 14 days, one bar each, side by side — shows steadiness, not just totals.
+function hlTrendSvg(rows, by){
+  const live = rows.filter(r=>r.total), W = 320, H = 100, x0 = 6, x1 = W - 6, yb = 74, yt = 14, n = 14, useH = by==='h' && live.some(r=>r.timed);
+  const val = d => useH ? d.h : d.n;
+  const max = Math.max(useH ? 1 : 2, ...live.flatMap(r=>r.days.map(val)));
+  const colW = (x1 - x0)/n, m = live.length, bw = Math.min(11, colW*0.8/m), gap = 1.2, f = v => v.toFixed(1);
+  let o = '';
+  [0.5, 1].forEach(fr=>{ const y = yb - (yb-yt)*fr; o += `<line x1="${x0}" x2="${x1}" y1="${f(y)}" y2="${f(y)}" class="hl-g"/>`; });
+  o += `<text x="${x1}" y="${yt-3}" text-anchor="end" class="hl-ax">${useH ? jyNum(max)+'h' : Math.round(max)+' lec'} a day</text>`;
+  for(let i=0; i<n; i++){
+    const cx = x0 + i*colW + colW/2, isToday = i === n-1;
+    if(isToday) o += `<rect x="${f(x0+i*colW)}" y="${yt-4}" width="${f(colW)}" height="${yb-yt+14}" rx="4" class="hl-today"/>`;
+    live.forEach((r, j)=>{
+      const d = r.days[i], v = val(d), h = v > 0 ? Math.max(2.5, (yb-yt)*v/max) : 0, x = cx - (m*bw + (m-1)*gap)/2 + j*(bw+gap), c = `var(--${r.prof.color})`;
+      if(h) o += `<rect x="${f(x)}" y="${f(yb-h)}" width="${f(bw)}" height="${f(h)}" rx="2.2" fill="${c}" class="hl-bar" style="--i:${i}"><title>${hlDate(d.ds)} · ${r.prof.nick}: ${d.n} lecture${d.n===1?'':'s'}${r.timed ? ' · '+jyNum(d.h)+'h' : ''}</title></rect>`;
+      else o += `<rect x="${f(x)}" y="${yb-1.4}" width="${f(bw)}" height="1.4" rx=".7" fill="${c}" opacity=".3"/>`;
+    });
+  }
+  o += `<line x1="${x0}" x2="${x1}" y1="${yb}" y2="${yb}" class="hl-g base"/><text x="${x0}" y="${H-6}" class="hl-ax">${jyFmtDay(live[0].days[0].ds)}</text><text x="${x1}" y="${H-6}" text-anchor="end" class="hl-ax">today</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Lectures ${useH ? 'hours' : 'count'} marked done per day, last 14 days" style="display:block;margin-top:4px">${o}</svg>`;
 }
 function summitSVG(score, colorKey){
   const h = 90, w = 110;
@@ -18505,8 +18693,8 @@ function hhStats(pid, days){
 function hhRingSvg(score, color){
   const S0 = 76, W = 7, R = (S0-W)/2, C = 2*Math.PI*R;
   return `<svg width="${S0}" height="${S0}" viewBox="0 0 ${S0} ${S0}" aria-hidden="true"><circle cx="${S0/2}" cy="${S0/2}" r="${R}" fill="none" stroke="color-mix(in srgb,${color} 16%,var(--surface2))" stroke-width="${W}"/>
-    <circle cx="${S0/2}" cy="${S0/2}" r="${R}" fill="none" stroke="${color}" stroke-width="${W}" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.min(100,score)/100)).toFixed(1)}" transform="rotate(-90 ${S0/2} ${S0/2})"/>
-    <text x="${S0/2}" y="${S0/2+1}" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="900" fill="var(--text)" font-family="inherit">${score}<tspan font-size="9" font-weight="700" fill="var(--text-faint)">%</tspan></text></svg>`;
+    <circle cx="${S0/2}" cy="${S0/2}" r="${R}" fill="none" stroke="${color}" stroke-width="${W}" stroke-linecap="round" class="hm-ring" style="--ring-circ:${C.toFixed(1)};--ring-offset:${(C*(1-Math.min(100,score)/100)).toFixed(1)}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-Math.min(100,score)/100)).toFixed(1)}" transform="rotate(-90 ${S0/2} ${S0/2})"/>
+    <text class="cu" x="${S0/2}" y="${S0/2+1}" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="900" fill="var(--text)" font-family="inherit">${score}<tspan font-size="9" font-weight="700" fill="var(--text-faint)">%</tspan></text></svg>`;
 }
 // One diverging row. fmt: value formatter. pctScale: scale to 100 instead of to the row's own max.
 function hhRow(label, va, vb, fmt, o){
@@ -18584,7 +18772,9 @@ function hhBody(range){
   syl.push(hhRow('Revision', Math.round((A.prep.rev1Pct+A.prep.rev2Pct)/2), Math.round((B.prep.rev1Pct+B.prep.rev2Pct)/2), pc, {pctScale:true, eps:0.5, diffFmt:pts}));
   syl.push(hhRow('Practice', A.prep.practicePct, B.prep.practicePct, pc, {pctScale:true, eps:0.5, diffFmt:pts}));
   syl.push(hhRow('Mock average', A.prep.mockAvg, B.prep.mockAvg, pc, {pctScale:true, eps:0.5, diffFmt:pts}));
-  const all = effort.concat(syl);
+  const sylEmpty = [A.prep.lecPct, B.prep.lecPct, A.prep.practicePct, B.prep.practicePct, A.prep.mockAvg, B.prep.mockAvg, A.prep.rev1Pct, A.prep.rev2Pct, B.prep.rev1Pct, B.prep.rev2Pct].every(v=>!(v>0));
+  const papEmpty = PAPERS.every(p=> !(paperComponents(a.id, p.id).prepScore > 0) && !(paperComponents(b.id, p.id).prepScore > 0));
+  const all = sylEmpty ? effort : effort.concat(syl); // empty syllabus rows are not "level" measures
   const wa = all.filter(r=>r.lead===1).length, wb = all.filter(r=>r.lead===2).length, tie = all.length - wa - wb;
   const pa = A.prep.prepScore, pb = B.prep.prepScore;
   const verdict = wa===wb ? `All square · ${wa}–${wb}` : `${wa>wb?a.nick:b.nick} leads ${Math.max(wa,wb)}–${Math.min(wa,wb)}`;
@@ -18596,16 +18786,13 @@ function hhBody(range){
     <div class="hh-vs"><span>VS</span></div>
     <div class="hh-p">${hhRingSvg(pb, 'var(--chetna)')}<div class="hh-name" style="color:var(--chetna)">${b.nick}${pb>pa?' 🏆':''}</div><div class="hh-sub">🔥 ${B.streak}d · ${hH(B.hours)}</div></div>
   </div>
-  <div class="hh-verdict" style="color:${vcol}"><b>${verdict}</b><span>${tie} ${tie===1?'measure':'measures'} level · ${scoreLead}</span></div>
+  <div class="hh-verdict" style="color:${vcol}"><b>${verdict}</b><span>${tie ? `${tie} ${tie===1?'measure':'measures'} level · ` : ''}${scoreLead}</span></div>
   <div class="hh-sec">Effort · ${HH_RANGES.find(r=>r.k===range).l}</div>
   ${effort.map(r=>r.html).join('')}
   <div class="hh-sec">Syllabus · overall</div>
-  ${syl.map(r=>r.html).join('')}
-  <div class="hh-sec">Daily hours · last 14 days</div>
-  ${hhTrendSvg()}
-  <div class="hh-leg"><span><i style="background:var(--umang)"></i>${a.nick}</span><span><i style="background:var(--chetna)"></i>${b.nick}</span></div>
+  ${sylEmpty ? `<div class="hh-note">Nothing logged yet — lectures, revision, practice and mocks show here as you go.</div>` : syl.map(r=>r.html).join('')}
   <div class="hh-sec">Readiness by paper <em>prep score</em></div>
-  ${hhPaperRows()}
+  ${papEmpty ? `<div class="hh-note">No paper has a prep score yet.</div>` : hhPaperRows()}
   <div class="hh-sec">Road to 1 May · sprint grades</div>
   ${hhRoadHtml()}`;
 }
