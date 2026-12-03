@@ -305,7 +305,11 @@
 // v184 — Journey graph rebuilt: six sprints at a time with a draggable slider, bars show what is done AND still to go, plus days/study-days left and "needs x a day".
 // v185 — Journey tidy-up (calmer graph header, shorter sprint card/Together/Milestones, no-op catch-up hidden, drag-safe refresh) + Home Lecture Completion rebuilt as a DT vs Audit two-lane comparison with an in-card switch.
 // v186 — Home Lecture Completion: one shared path for both of you (overlapping fills, runner above/below), lectures-or-hours basis switch, hours shown in the tiles.
-const CACHE_VERSION = 'olympus-v186';
+// v187 — Home Lecture Completion: pace, projected finish date and daily need per person, who-finishes-first sentence, 14-day activity chart.
+// v188 — Journey: slider box removed (swipe the graph, ‹ › arrows for far jumps), solo legend, duplicate sprint-card row and future medals removed.
+// v189 — Journey motion: staggered scroll-reveal, count-ups, ring tip + live flame, goal-met shimmer/confetti, animated Together bars and medals.
+// v190 — Home: decluttered (no repeated today/sprint bars, no Timer/Planner tiles, no duplicate charts or footnote; page ~22% shorter) + scroll-reveal motion, ring sweeps, runners, growing bars, target-hit state.
+const CACHE_VERSION = 'olympus-v190';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
