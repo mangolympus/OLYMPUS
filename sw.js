@@ -304,7 +304,8 @@
 // v183 — Journey: calendar sprints (1–10 / 11–20 / 21–end) with fixed rest days, new graph, plan sheet, Together + Milestones redesign.
 // v184 — Journey graph rebuilt: six sprints at a time with a draggable slider, bars show what is done AND still to go, plus days/study-days left and "needs x a day".
 // v185 — Journey tidy-up (calmer graph header, shorter sprint card/Together/Milestones, no-op catch-up hidden, drag-safe refresh) + Home Lecture Completion rebuilt as a DT vs Audit two-lane comparison with an in-card switch.
-const CACHE_VERSION = 'olympus-v185';
+// v186 — Home Lecture Completion: one shared path for both of you (overlapping fills, runner above/below), lectures-or-hours basis switch, hours shown in the tiles.
+const CACHE_VERSION = 'olympus-v186';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
