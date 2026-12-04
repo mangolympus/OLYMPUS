@@ -2868,6 +2868,43 @@ body.jy-sheet-open{overflow:hidden}
 .hh-g{height:20px;border-radius:5px;background:var(--surface2);color:var(--text-faint);font-size:9.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .hh-g.g-A{background:var(--good);color:#fff}.hh-g.g-B{background:var(--active-accent,var(--umang));color:#fff}.hh-g.g-C{background:var(--amber);color:#fff}.hh-g.g-D{background:var(--bad);color:#fff}.hh-g.cur{outline:1.5px solid var(--text);outline-offset:1px}
 .hh-note{font-size:11.5px;color:var(--text-faint);font-weight:600;line-height:1.5;margin-top:6px}
+/* ── v191 Chapters status list ── */
+.cs-sum{display:flex;align-items:center;gap:14px;padding:14px;margin-bottom:10px}
+.cs-sum-r{min-width:0;flex:1}
+.cs-sum-t{font-size:14px;font-weight:800;margin-bottom:6px}
+.cs-sum-s{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--text-muted);font-weight:600}
+.cs-sum-s span{display:flex;align-items:center;gap:5px}
+.cs-sum-s i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.cs-sum-s b{color:var(--text)}
+.cs-fs{margin-bottom:10px;flex-wrap:wrap}
+.cs-ring{--sz:40px;width:var(--sz);height:var(--sz);border-radius:50%;flex-shrink:0;display:grid;place-items:center;position:relative;
+  background:conic-gradient(var(--active-accent,var(--umang)) calc(var(--p)*1%), color-mix(in srgb,var(--text) 12%,transparent) 0)}
+.cs-ring::before{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--surface)}
+.cs-ring b{position:relative;font-size:10px;font-weight:800;font-family:var(--mono,inherit)}
+.cs-ring.big{--sz:62px}.cs-ring.big::before{inset:6px}.cs-ring.big b{font-size:14px}
+.cs-ring.full{background:conic-gradient(var(--green) 100%,var(--green) 0)}
+.cs-ring.full b{color:var(--green)}
+.cs-row{padding:12px 14px 12px;border-top:1px solid color-mix(in srgb,var(--border) 70%,transparent)}
+.cs-row:first-child{border-top:0}
+.cs-top{display:flex;align-items:center;gap:10px;cursor:pointer}
+.cs-no{width:24px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text-muted);font-size:11px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.cs-row.done .cs-no{background:var(--green);color:#fff}
+.cs-name{flex:1;min-width:0;font-size:12.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.cs-name small{display:block;font-size:10px;color:var(--text-faint);font-weight:600;margin-top:1px}
+.cs-chev{font-size:15px;color:var(--text-faint);transition:transform .15s;flex-shrink:0}
+.cs-steps{display:grid;grid-template-columns:repeat(4,1fr);margin:11px 0 0 34px;position:relative}
+.cs-st{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;font:inherit;color:var(--text-faint);cursor:default;position:relative;min-width:0}
+button.cs-st{cursor:pointer}
+button.cs-st:active i{transform:scale(.88)}
+.cs-st::before{content:'';position:absolute;top:10px;right:50%;width:100%;height:3px;border-radius:2px;background:color-mix(in srgb,var(--text) 12%,transparent);z-index:0}
+.cs-st:first-child::before{display:none}
+.cs-st.on::before{background:var(--c)}
+.cs-st i{position:relative;z-index:1;width:21px;height:21px;border-radius:50%;border:2px solid color-mix(in srgb,var(--text) 20%,var(--surface));background:var(--surface);color:#fff;font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center;transition:transform .15s,background .2s}
+.cs-st.on i{background:var(--c);border-color:var(--c)}
+.cs-st span{font-size:9.5px;font-weight:700;letter-spacing:.02em}
+.cs-st.on span{color:var(--text)}
+.cs-topics{margin:10px 0 0 34px;display:flex;flex-direction:column;gap:7px}
+@media (prefers-reduced-motion: no-preference){ .cs-row{animation:jyRise .35s both} .cs-ring.full b{animation:jyPop .4s both} }
 /* ── v191 Revision planner ── */
 .rv-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .rv-sc{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 10px 9px;display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -12790,6 +12827,7 @@ function startBackgroundPoll(){
         reconcileMoneyFromRemote(_mr);
         if(S.view==='money') moneyVaultSync({minAgeMs:20000}); // v144: another phone of mine may have changed my Money
         if(refreshOtherProfileDataFromRemote(_mr)) changed = true;
+        reconcileOwnSlicesFromRemote(remote, _mr); // v191: a change made on another device of mine
         if(changed){
           renderNav();
           // Timer page needs to reflect the other profile's freshly-polled live status too,
@@ -12904,6 +12942,7 @@ async function refreshPartnerTimerNow(){
       reconcileMoneyFromRemote(_mr); // v129
       moneyVaultSync({minAgeMs:30000}); // v144
       if(refreshOtherProfileDataFromRemote(_mr)){ saveShared(null, {skipDrivePush:true}); renderNav(); onPartnerTimerChanged(); }
+      reconcileOwnSlicesFromRemote(remote, _mr); // v191: coming back to the app -- pick up what I changed on my other device
     }
   }catch(e){ console.warn('Partner timer refresh failed', e); }
   finally{ _partnerRefreshBusy = false; }
@@ -19504,6 +19543,14 @@ function wsChaptersSortList(profileId, paperId, chs){
       </div>`).join('')}
   </div>`;
 }
+const CS_STAGES = [
+  {flag:'lecDone', cat:'chapters', label:'Lecture', long:'Lecture', color:'var(--active-accent,var(--umang))'},
+  {flag:'rev1', cat:'rev1', label:'Rev 1', long:'Revision 1', color:'var(--green)'},
+  {flag:'rev2', cat:'rev2', label:'Rev 2', long:'Revision 2', color:'var(--amber)'},
+  {flag:'mock', cat:'mock', label:'Mock', long:'Mock test', color:'var(--purple)'},
+];
+// From a chapter's status row to that chapter's date sheet in the Revision tab.
+function rvFromChapter(paperId, chId, cat){ S.workspacePaper = paperId; S.workspaceTab = 'notes'; renderApp(); rvOpen(paperId, chId, cat); }
 function wsChapters(profileId, paperId, editable){
   const chs = chaptersFor(profileId, paperId);
   const sorting = editable && isChapterSortMode(profileId, paperId);
@@ -19513,36 +19560,54 @@ function wsChapters(profileId, paperId, editable){
     ${editable?`<button class="ch-pen ${sorting?'on':''}" type="button" onclick="toggleChapterSort('${profileId}','${paperId}')" title="${sorting?'Finish editing sequence':'Edit chapter sequence'}" aria-label="${sorting?'Done editing sequence':'Edit chapter sequence'}">${sorting?'✓ Done':'✏️ Edit sequence'}</button>`:''}
   </div>`;
   if(sorting) return bar + wsChaptersSortList(profileId, paperId, chs);
-  return bar + `
-  <div class="card" style="padding:0;overflow:hidden">
-    ${chs.map((c,i)=>{
+  // v191: the Chapters tab is a status list. Each chapter shows how far it has got through the four stages (Lecture, Rev 1, Rev 2, Mock)
+  // as a stepper plus a completion ring. Revision dates and ticks are planned in the Revision tab, so Rev 1 / Rev 2 / Mock here only
+  // open that chapter's date sheet; the Lecture stage can still be ticked here.
+  const stages = CS_STAGES, pctOf = c => stages.filter(st=>c[st.flag]).length * 25;
+  const status = c => { const n = pctOf(c); return n===100 ? 'done' : (n>0 ? 'prog' : 'none'); };
+  const cnt = {done:0, prog:0, none:0}; chs.forEach(c=>cnt[status(c)]++);
+  const f = S.csFilter || 'all';
+  const shown = chs.map((c,i)=>({c,i})).filter(x=> f==='all' || status(x.c)===f);
+  const overall = chs.length ? Math.round(chs.reduce((a,c)=>a+pctOf(c),0)/chs.length) : 0;
+  const chip = (id,l,n)=>`<button type="button" class="rv-f${f===id?' on':''}" onclick="S.csFilter='${id}';renderApp()">${l} <em>${n}</em></button>`;
+  const head = `
+  <div class="card cs-sum">
+    <div class="cs-ring big${overall===100?' full':''}" style="--p:${overall}"><b>${overall}%</b></div>
+    <div class="cs-sum-r">
+      <div class="cs-sum-t">${cnt.done} of ${chs.length} chapter${chs.length===1?'':'s'} complete</div>
+      <div class="cs-sum-s">${stages.map(st=>`<span style="--c:${st.color}"><i></i>${st.label} <b>${chs.filter(c=>c[st.flag]).length}</b></span>`).join('')}</div>
+    </div>
+  </div>
+  <div class="rv-fs cs-fs">${chip('all','All',chs.length)}${chip('prog','In progress',cnt.prog)}${chip('none','Not started',cnt.none)}${chip('done','Complete',cnt.done)}</div>`;
+  const stageBtn = (c, st)=>{
+    const on = !!c[st.flag], clk = editable ? (st.flag==='lecDone' ? `toggleChapterFlag('${profileId}','${paperId}','${c.id}','lecDone')` : `rvFromChapter('${paperId}','${c.id}','${st.cat}')`) : '';
+    const label = `${st.long}: ${on?'done':'not done'}`;
+    return editable
+      ? `<button type="button" class="cs-st${on?' on':''}" style="--c:${st.color}" aria-label="${escChat(c.name)} — ${label}" onclick="event.stopPropagation();${clk}"><i>${on?'✓':''}</i><span>${st.label}</span></button>`
+      : `<span class="cs-st${on?' on':''}" style="--c:${st.color}" role="img" aria-label="${escChat(c.name)} — ${label}"><i>${on?'✓':''}</i><span>${st.label}</span></span>`;
+  };
+  return bar + head + `
+  <div class="card cs-list" style="padding:0;overflow:hidden">
+    ${shown.length ? shown.map(({c,i})=>{
       const expanded = !!(S.expandedChapters && S.expandedChapters[c.id]);
-      const topics = c.topics||[];
+      const topics = c.topics||[], pc = pctOf(c), stt = status(c);
       return `
-      <div class="ch-row" style="flex-direction:column;align-items:stretch;gap:0;padding:0">
-        <div style="display:flex;align-items:center;gap:10px;padding:11px 14px">
-          <div style="flex:1;cursor:pointer;display:flex;align-items:center;gap:7px;min-width:0" onclick="toggleChapterExpand('${c.id}')">
-            <span style="font-size:10px;color:var(--text-faint);display:inline-block;flex-shrink:0;transform:rotate(${expanded?'90':'0'}deg);transition:transform .15s">›</span>
-            <span style="font-size:12px;font-weight:600;line-height:1.35">${i+1}. ${chapterNameHtml(c.name)}</span>
-            ${topics.length?`<span style="font-size:9.5px;color:var(--text-faint);flex-shrink:0">(${topics.length})</span>`:''}
-          </div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;flex-shrink:0">
-            ${wsChip('Lec', c.lecDone, editable, `toggleChapterFlag('${profileId}','${paperId}','${c.id}','lecDone')`)}
-            ${wsChip('R1', c.rev1, editable, `toggleChapterFlag('${profileId}','${paperId}','${c.id}','rev1')`)}
-            ${wsChip('R2', c.rev2, editable, `toggleChapterFlag('${profileId}','${paperId}','${c.id}','rev2')`)}
-            ${wsChip('Mock', c.mock, editable, `toggleChapterFlag('${profileId}','${paperId}','${c.id}','mock')`)}
-          </div>
+      <div class="cs-row ${stt}">
+        <div class="cs-top" onclick="toggleChapterExpand('${c.id}')">
+          <span class="cs-no">${i+1}</span>
+          <div class="cs-name"><span>${chapterNameHtml(c.name)}</span>${topics.length?`<small>${topics.length} topic${topics.length===1?'':'s'}</small>`:''}</div>
+          <div class="cs-ring${pc===100?' full':''}" style="--p:${pc}"><b>${pc===100?'✓':pc+'%'}</b></div>
+          <span class="cs-chev" style="transform:rotate(${expanded?'90':'0'}deg)">›</span>
         </div>
+        <div class="cs-steps">${stages.map(st=>stageBtn(c, st)).join('')}</div>
         ${expanded?`
-        <div style="padding:0 14px 12px 34px;display:flex;flex-direction:column;gap:7px;background:var(--surface2)">
+        <div class="cs-topics">
           ${topics.length===0?`<div style="font-size:11px;color:var(--text-faint);padding:6px 0">No topics added yet for this chapter.</div>`:''}
           ${topics.map(t=>`
             <div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px dashed var(--border)">
               <div style="flex:1;font-size:11.5px;color:var(--text-muted);min-width:0">${escChat(t.name)}</div>
-              <div style="display:flex;gap:4px;flex-wrap:wrap;flex-shrink:0">
+              <div style="display:flex;gap:4px;flex-shrink:0">
                 ${wsChip('Lec', t.lecDone, editable, `toggleTopicFlag('${profileId}','${paperId}','${c.id}','${t.id}','lecDone')`)}
-                ${wsChip('R1', t.rev1, editable, `toggleTopicFlag('${profileId}','${paperId}','${c.id}','${t.id}','rev1')`)}
-                ${wsChip('R2', t.rev2, editable, `toggleTopicFlag('${profileId}','${paperId}','${c.id}','${t.id}','rev2')`)}
                 ${editable?`<button class="icon-btn" style="width:22px;height:22px;font-size:9px" onclick="deleteTopic('${profileId}','${paperId}','${c.id}','${t.id}')">✕</button>`:''}
               </div>
             </div>`).join('')}
@@ -19553,7 +19618,7 @@ function wsChapters(profileId, paperId, editable){
           </div>`:''}
         </div>`:''}
       </div>`;
-    }).join('')}
+    }).join('') : `<div class="rv-empty">${chs.length ? 'No chapters in this group.' : 'No chapters yet.'}</div>`}
   </div>
   ${editable?`
   <div class="card" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
@@ -23404,6 +23469,7 @@ async function doSync(manual){
       const _prevShared = S.shared;
       S.shared = loaded;
       moneyKeepLocalOnAdopt(S.shared, _prevShared);
+      ownBaseStamp(); // v191
       moneyVaultSync(); // v144
       if(typeof window.moneyExternalChange === 'function') window.moneyExternalChange();
       // Persist what was just adopted — without this, a successful manual sync updated
@@ -23820,6 +23886,52 @@ function verifyOwnSlicesOnDrive(attempt){
 var _lastOwnSliceRepairs = 0, _ownSliceAttemptN = 0;
 // consecutive verify rounds that found a rollback: stops after 3 so two devices can never fight forever
 function _ownSliceAttempt(){ return _ownSliceAttemptN; }
+// ═══ v191: the SAME person on a second device ═══════════════════════════════════════════════════════════════════════════════
+// Everything above assumes one device per person: a phone refreshed only the PARTNER's part of the file from Drive and never its own,
+// and every upload carried its own (possibly hours-old) copy of my part. So a change made on another device of mine (a Planner edit,
+// a ticked chapter) reached Drive but this phone never took it in -- and, worse, the next thing this phone saved could put its older copy back.
+// This is a three-way check per kind of data (SINGLE_OWNER_SHARED_KEYS): what Drive holds now ("remote"), what this phone holds ("mine"),
+// and what this phone last agreed with Drive on ("base", stored in S.local.ownBase after every upload / adoption).
+//   remote == mine                  -> nothing to do (and it becomes the new base)
+//   mine == base, remote differs    -> another device changed it and this one did not: take Drive's copy
+//   mine != base                    -> this phone changed it: keep mine (it is uploaded as before)
+// States this phone itself uploaded earlier (a simultaneous save put them back) are never taken -- verifyOwnSlicesOnDrive() repairs those.
+// With no base yet (first run of this version) a phone with nothing waiting to upload counts as unchanged.
+let _ownAdopted = {};
+function ownBaseStamp(){ try{ if(S.local && S.local.myProfile){ S.local.ownBase = ownSliceDigests(S.shared); saveLocal(); } }catch(e){} }
+function reconcileOwnSlicesFromRemote(rawRemote, migratedRemote, inSave){
+  try{
+    const me = S.local && S.local.myProfile;
+    if(!me || !rawRemote || !migratedRemote) return false;
+    if(!inSave && (_syncPending || _driveSavePromise)) return false; // something of mine is on its way
+    if(!sharedDataHasContent(migratedRemote)) return false;
+    const rem = ownSliceDigests(rawRemote), remM = ownSliceDigests(migratedRemote), mine = ownSliceDigests(S.shared), base = S.local.ownBase || null;
+    const take = [];
+    Object.keys(rem).forEach(k=>{
+      if(rem[k] === mine[k] || remM[k] === mine[k]){ if(base && base[k] !== mine[k]) base[k] = mine[k]; return; } // same state (as Drive wrote it, or after the app's own reshaping)
+      if(_ownAdopted[k] === rem[k]) return;
+      if((_ownSliceHist[k]||[]).includes(rem[k]) || (_ownSliceHist[k]||[]).includes(remM[k])) return;
+      const edited = base ? (mine[k] !== base[k]) : !!(S.local.driveDirty);
+      if(!edited) take.push(k);
+    });
+    if(!take.length){ if(base) saveLocal(); return false; }
+    take.forEach(k=>{
+      const v = migratedRemote[k] && migratedRemote[k][me];
+      if(v === undefined) return;
+      if(!S.shared[k]) S.shared[k] = {};
+      S.shared[k][me] = JSON.parse(JSON.stringify(v));
+      _ownAdopted[k] = rem[k];
+    });
+    const after = ownSliceDigests(S.shared);
+    S.local.ownBase = Object.assign({}, S.local.ownBase || {}, after);
+    saveShared(null, {skipDrivePush:true}); // Drive's own data coming in: local only
+    console.info('Took in changes made on another device of mine:', take.join(', '));
+    try{ if(typeof showToast === 'function') showToast('Updated from your other device'); }catch(e){}
+    try{ if(document.getElementById('rv-overlay') && typeof rvPaint === 'function') rvPaint(); }catch(e){}
+    redrawAfterAdopt(0);
+    return true;
+  }catch(e){ console.warn('reconcileOwnSlicesFromRemote failed', e); return false; }
+}
 async function performDriveSaveOnce(){
   _syncPending = false;
   S.syncStatus = 'syncing'; renderNav();
@@ -23840,6 +23952,7 @@ async function performDriveSaveOnce(){
       const remote = await driveSyncLoad();
       if(remote){
         const migratedRemote = migrateShared(remote); // same shape S.shared expects — see doSync()/initAfterLogin()
+        reconcileOwnSlicesFromRemote(remote, migratedRemote, true); // v191: another device of mine may have changed something this phone has not seen -- take it BEFORE uploading, so it is not rolled back
         ownSliceHistoryAdd(remote); // v132 (raw copy -- migrateShared() is not idempotent on lectures/tasks): what Drive held just before this upload -- the older states a simultaneous save could put back
         const chatChanged = mergeChatFromRemote(migratedRemote);
         // v129: Money -- Chinnu's phone takes Drive's copy here (it must never upload an old one); Umang's merges by record id
@@ -23855,8 +23968,10 @@ async function performDriveSaveOnce(){
     } catch(e){ console.warn('Pre-save refresh failed, proceeding with local copy:', e); }
     await yieldToMain();
     const snapshotAt = Date.now(), seq = _driveSaveSeq; // both taken in the same tick the body is serialised in
+    const _baseNow = ownSliceDigests(S.shared); // v191: exactly what this upload carries
     const postResp = await appSyncRequest('POST', null, moneyFreeShared()); // v144: without Money once it is safely in the person's own private file
     _lastPostSnapshotAt = snapshotAt; _lastPostDoneAt = Date.now();
+    if(S.local){ S.local.ownBase = _baseNow; saveLocal(); } // v191: this phone and Drive agree on these
     // v131: Drive now holds exactly what was just uploaded (needs a server that returns modifiedTime; otherwise the next read is simply a full one)
     _known = (postResp && postResp.modifiedTime && _lastPostPayloadStr) ? { mt: postResp.modifiedTime, text: '{"data":' + _lastPostPayloadStr + ',"modifiedTime":' + JSON.stringify(postResp.modifiedTime) + '}' } : null;
     _lastPostPayloadStr = null;
@@ -24052,10 +24167,12 @@ async function initAfterLogin(){
     // v131: Drive's copy was just adopted, so there is nothing to upload -- unless something of this phone's was folded back in. (This used to upload the
     // entire file on EVERY app open, with the "Saving…" badge and a full round trip competing with everything else the app does while it starts.)
     await saveShared(null, _foldedBack ? undefined : {skipDrivePush:true});
+    ownBaseStamp(); // v191
   } else {
     S.shared = await loadShared();
     if(migratedDrive){ reconcileMoneyFromRemote(migratedDrive, {skipPersist:true}); } // v129: Money from Drive (Chinnu: adopt; Umang: merge)
     if(migratedDrive) mergeChatFromRemote(migratedDrive); // v128: show her latest messages straight away rather than at the first poll
+    if(migratedDrive) reconcileOwnSlicesFromRemote(driveData, migratedDrive, true); // v191
     // Local was ahead — push it back up now instead of leaving Drive stale until the next
     // unrelated change happens to trigger a save.
     if(localIsNewer) driveSyncSaveNow();
@@ -24131,12 +24248,14 @@ async function bootReconcileWithDrive(bootSaveAt){
       folded = moneyKeepLocalOnAdopt(S.shared, mine) || folded;
       if(typeof window.moneyExternalChange === 'function') window.moneyExternalChange();
       await saveShared(null, folded ? undefined : {skipDrivePush:true}); // v131: nothing to upload unless something of this phone's was folded back in
+      ownBaseStamp(); // v191
       adopted = true;
     } else if(migratedDrive){
       reconcileMoneyFromRemote(migratedDrive, {skipPersist:true});
       mergeChatFromRemote(migratedDrive);
       // her logs / targets / timer, which the first poll would otherwise bring in 15 s from now (only from a Drive copy that has real content)
       if(sharedDataHasContent(migratedDrive) && refreshOtherProfileDataFromRemote(migratedDrive)) onPartnerTimerChanged();
+      if(reconcileOwnSlicesFromRemote(driveData, migratedDrive, true)) adopted = true; // v191: before any upload below, so another device's change is not rolled back
       if(localIsNewer || changedSinceDraw) driveSyncSaveNow();
     }
   }catch(e){ console.warn('bootReconcileWithDrive failed', e); }
