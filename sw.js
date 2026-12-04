@@ -309,7 +309,8 @@
 // v188 — Journey: slider box removed (swipe the graph, ‹ › arrows for far jumps), solo legend, duplicate sprint-card row and future medals removed.
 // v189 — Journey motion: staggered scroll-reveal, count-ups, ring tip + live flame, goal-met shimmer/confetti, animated Together bars and medals.
 // v190 — Home: decluttered (no repeated today/sprint bars, no Timer/Planner tiles, no duplicate charts or footnote; page ~22% shorter) + scroll-reveal motion, ring sweeps, runners, growing bars, target-hit state.
-const CACHE_VERSION = 'olympus-v190';
+// v191 — Revision planner: dated Rev 1 / Rev 2 / Mock matrix linked to Planner & Timer; Practice and scored mock tests retired.
+const CACHE_VERSION = 'olympus-v191';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the

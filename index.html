@@ -2868,6 +2868,122 @@ body.jy-sheet-open{overflow:hidden}
 .hh-g{height:20px;border-radius:5px;background:var(--surface2);color:var(--text-faint);font-size:9.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .hh-g.g-A{background:var(--good);color:#fff}.hh-g.g-B{background:var(--active-accent,var(--umang));color:#fff}.hh-g.g-C{background:var(--amber);color:#fff}.hh-g.g-D{background:var(--bad);color:#fff}.hh-g.cur{outline:1.5px solid var(--text);outline-offset:1px}
 .hh-note{font-size:11.5px;color:var(--text-faint);font-weight:600;line-height:1.5;margin-top:6px}
+/* ── v191 Revision planner ── */
+.rv-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.rv-sc{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 10px 9px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.rv-sc span{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--c)}
+.rv-sc b{font-size:20px;font-weight:800;line-height:1.1;font-family:var(--mono,inherit)}
+.rv-sc b em{font-size:11px;font-style:normal;color:var(--text-muted);font-weight:700}
+.rv-sc i{display:block;height:4px;border-radius:3px;background:color-mix(in srgb,var(--c) 16%,var(--border));overflow:hidden}
+.rv-sc i u{display:block;height:100%;background:var(--c);border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.rv-sc small{font-size:10px;color:var(--text-muted);font-weight:600}
+.rv-up{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px 6px 6px;margin-bottom:12px}
+.rv-up-h{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);padding:0 8px 4px}
+.rv-up-r{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:7px 8px;border-radius:10px;font:inherit;font-size:12.5px;cursor:pointer}
+.rv-up-r:active{background:color-mix(in srgb,var(--text) 6%,transparent)}
+.rv-up-r i{width:4px;align-self:stretch;border-radius:2px;flex-shrink:0}
+.rv-up-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-up-n b{font-weight:800;margin-right:4px}
+.rv-up-d{font-size:11px;font-weight:800;color:var(--text-muted);flex-shrink:0}
+.rv-up-r.today .rv-up-d{color:var(--green)}
+.rv-up-r.over .rv-up-d{color:var(--red,#e5484d)}
+.rv-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.rv-fs{display:flex;gap:6px}
+.rv-f{padding:6px 11px;border-radius:16px;font-size:11.5px;font-weight:700;border:1.5px solid var(--border);background:var(--surface);color:var(--text-muted);cursor:pointer}
+.rv-f em{font-style:normal;opacity:.7;margin-left:2px}
+.rv-f.on{color:var(--text);border-color:var(--active-accent,var(--umang));background:color-mix(in srgb,var(--active-accent,var(--umang)) 14%,var(--surface))}
+.rv-auto{padding:7px 13px;border-radius:16px;font-size:11.5px;font-weight:800;border:0;color:#fff;background:linear-gradient(135deg,var(--active-accent,var(--umang)),color-mix(in srgb,var(--active-accent,var(--umang)) 60%,#7c5cff));cursor:pointer}
+.rv-tbl{padding:4px 0 6px;overflow:hidden}
+.rv-h,.rv-r{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,58px);gap:6px;align-items:center;padding:6px 10px}
+.rv-h{position:sticky;top:0;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);padding-top:8px;border-bottom:1px solid var(--border)}
+.rv-h button,.rv-h span:not(:first-child){text-align:center;background:none;border:0;font:inherit;color:var(--c);cursor:pointer;padding:2px 0}
+.rv-r+.rv-r{border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.rv-n{font-size:12.5px;font-weight:600;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.rv-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:44px;border-radius:11px;border:1.5px dashed color-mix(in srgb,var(--text) 18%,transparent);background:none;color:var(--text-muted);font:inherit;cursor:pointer;padding:0;min-width:0;transition:transform .15s,background .2s}
+.rv-c b{font-size:12px;font-weight:800;line-height:1.1}
+.rv-c small{font-size:9px;font-weight:700;opacity:.85;line-height:1}
+button.rv-c:active{transform:scale(.93)}
+.rv-c.none b{font-size:17px;font-weight:600;opacity:.55}
+.rv-c.plan{border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);color:var(--text)}
+.rv-c.today{border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--text)}
+.rv-c.over{border:1.5px solid var(--red,#e5484d);background:color-mix(in srgb,var(--red,#e5484d) 14%,transparent);color:var(--text)}
+.rv-c.over small{color:var(--red,#e5484d)}
+.rv-c.done{border:1.5px solid var(--c);background:var(--c);color:#fff}
+.rv-c.done b{font-size:15px}
+.rv-empty{padding:22px 14px;text-align:center;font-size:13px;color:var(--text-muted)}
+.rv-hint{font-size:11px;color:var(--text-muted);line-height:1.5;margin:10px 4px 14px}
+.rv-notes-h{display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:10px}
+.rv-notes-h em{font-style:normal;font-size:11px;color:var(--text-muted);margin-left:4px}
+.rv-notes-h i{font-style:normal;font-size:18px;transition:transform .2s;color:var(--text-muted)}
+.rv-sheet{max-height:86vh;overflow-y:auto}
+.rv-sub{display:block;font-size:11.5px;font-weight:600;color:var(--text-muted);margin-top:2px;white-space:normal}
+.rv-body{padding:2px 16px 20px}
+.rv-mark{width:100%;padding:13px;border-radius:14px;border:0;background:var(--c);color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:6px}
+.rv-done{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-radius:14px;background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--green);font-weight:800;font-size:13.5px;margin-bottom:6px}
+.rv-done button{background:none;border:1.5px solid currentColor;color:inherit;border-radius:12px;padding:4px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.rv-sec{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin:14px 0 6px}
+.rv-none{font-size:12.5px;color:var(--text-muted);padding:6px 0}
+.rv-s{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.rv-s:first-of-type{border-top:0}
+.rv-s-ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);background:none;color:#fff;font-size:13px;font-weight:800;cursor:pointer;flex-shrink:0;padding:0}
+.rv-s-ck.on{background:var(--green);border-color:var(--green)}
+.rv-s-d{flex:1;min-width:0}
+.rv-s-d b{display:block;font-size:13.5px}
+.rv-s-d small{font-size:11px;color:var(--text-muted);font-weight:600}
+.rv-s-d small.bad{color:var(--red,#e5484d)}
+.rv-s.done .rv-s-d b{text-decoration:line-through;opacity:.6}
+.rv-s-chg,.rv-pick{position:relative;overflow:hidden;font-size:11.5px;font-weight:800;color:var(--active-accent,var(--umang));cursor:pointer;padding:6px 8px;border-radius:10px}
+.rv-s-chg input,.rv-pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.rv-s-x{width:28px;height:28px;border-radius:50%;border:0;background:none;color:var(--text-muted);font-size:13px;cursor:pointer}
+.rv-chips{display:flex;flex-wrap:wrap;gap:7px}
+.rv-chips button,.rv-pick{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.rv-chips button small{font-size:10px;color:var(--text-muted);font-weight:600}
+.rv-chips button:active{transform:scale(.95)}
+.rv-pick{justify-content:center;border-style:dashed;color:var(--active-accent,var(--umang))}
+.rv-foot{font-size:11px;color:var(--text-muted);line-height:1.5;margin-top:14px}
+.rv-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.rv-seg button{padding:9px 4px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);color:var(--text-muted);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.rv-seg button.on{border-color:var(--c);color:var(--text);background:color-mix(in srgb,var(--c) 16%,var(--surface))}
+.rv-fr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent);font-size:13px;font-weight:600}
+.rv-fr input[type=date]{font:inherit;font-size:13px;padding:6px 8px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.rv-step{display:inline-flex;align-items:center;gap:10px}
+.rv-step button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-size:16px;font-weight:800;cursor:pointer;padding:0}
+.rv-step button:disabled{opacity:.35}
+.rv-step b{min-width:16px;text-align:center;font-size:15px}
+.rv-chk{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.rv-prev{margin-top:6px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--active-accent,var(--umang)) 10%,var(--surface));font-size:12.5px;line-height:1.5}
+.rv-prev.none{color:var(--text-muted);background:var(--surface);border:1px dashed var(--border)}
+.rv-prev em{font-style:normal;color:var(--text-muted)}
+.rv-prev-l{display:flex;flex-direction:column;gap:3px;margin-top:7px;font-size:12px}
+.rv-prev-l i{font-style:normal;font-weight:800;display:inline-block;min-width:46px;color:var(--text-muted)}
+.rv-prev-l .more{color:var(--text-muted)}
+.rv-warn{margin-top:8px;font-size:11.5px;font-weight:700;color:var(--amber)}
+.rv-go{width:100%;margin-top:12px;padding:13px;border-radius:14px;border:0;background:var(--active-accent,var(--umang));color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.rv-go:disabled{opacity:.4}
+.rv-cal{border:1px solid var(--border);border-radius:16px;padding:10px 10px 8px;background:var(--surface)}
+.rv-cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:13.5px}
+.rv-cal-h button{width:32px;height:32px;border-radius:50%;border:0;background:none;color:var(--text);font-size:20px;cursor:pointer;padding:0}
+.rv-cal-h button:disabled{opacity:.25}
+.rv-cal-w,.rv-cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.rv-cal-w span{font-size:10px;font-weight:800;color:var(--text-muted);padding:2px 0 4px}
+.rv-d{aspect-ratio:1;max-height:42px;border-radius:50%;border:1.5px solid transparent;background:none;color:var(--text);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0;position:relative;transition:transform .12s,background .15s}
+.rv-d:active{transform:scale(.88)}
+.rv-d.now{border-color:color-mix(in srgb,var(--text) 40%,transparent)}
+.rv-d.rest::after{content:'';position:absolute;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--amber)}
+.rv-d.sel{background:var(--active-accent,var(--umang));border-color:var(--active-accent,var(--umang));color:#fff;font-weight:800}
+.rv-d.dn{background:var(--green);border-color:var(--green);color:#fff;font-weight:800}
+.rv-d.off{opacity:.28;cursor:default}
+.rv-cal-k{display:flex;gap:14px;justify-content:center;margin-top:8px;font-size:10.5px;color:var(--text-muted);font-weight:600}
+.rv-cal-k span{display:flex;align-items:center;gap:5px}
+.rv-cal-k .k{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--amber)}
+.rv-cal-k .k.sel{background:var(--active-accent,var(--umang))}.rv-cal-k .k.dn{background:var(--green)}
+@media (prefers-reduced-motion: no-preference){
+  .rv-r{animation:jyRise .35s both}
+  .rv-r:nth-child(2){animation-delay:.02s}.rv-r:nth-child(3){animation-delay:.04s}.rv-r:nth-child(4){animation-delay:.06s}.rv-r:nth-child(5){animation-delay:.08s}.rv-r:nth-child(6){animation-delay:.1s}
+  .rv-c.today{animation:rvPulse 2.4s ease-in-out infinite}
+  .rv-c.done b{animation:jyPop .4s both}
+}
+@keyframes rvPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 40%,transparent)}50%{box-shadow:0 0 0 5px transparent}}
 </style>
 <!-- Money (Umang-only) — html2canvas and jsPDF previously loaded here as blocking
      <script src> tags (~2 MB combined, fetched synchronously on every page load for
@@ -4693,7 +4809,7 @@ function checkMilestones(profileId, paperId, chId){
   if(chId){
     const c = chapterById(profileId, paperId, chId);
     if(maybeAutoScheduleRevision(profileId, paperId, c)) changed = true;
-    if(c && ['lecDone','practice','rev1','rev2'].every(k=>c[k])){
+    if(c && ['lecDone','rev1','rev2','mock'].every(k=>c[k])){
       const key = `chapter:${profileId}:${paperId}:${chId}`;
       if(!seen[key]){
         seen[key] = true; changed = true;
@@ -4826,7 +4942,7 @@ async function checkAchievementBadges(profileId){
 
 const TASK_CATEGORIES = [
   {id:'lectures', label:'Lectures'}, {id:'chapters', label:'Chapters'},
-  {id:'practice', label:'Practice'}, {id:'rev1', label:'Revision 1'}, {id:'rev2', label:'Revision 2'},
+  {id:'rev1', label:'Revision 1'}, {id:'rev2', label:'Revision 2'}, {id:'mock', label:'Mock test'},
   {id:'custom', label:'Custom reminder'},
 ];
 const PRIORITIES = [{id:'high',label:'High'},{id:'med',label:'Medium'},{id:'low',label:'Low'}];
@@ -4835,8 +4951,9 @@ function addOneDay(iso){
   d.setDate(d.getDate()+1);
   return localDateStr(d);
 }
-const CATEGORY_FLAG = {chapters:'lecDone', practice:'practice', rev1:'rev1', rev2:'rev2'};
-const FLAG_TO_CATEGORY = {lecDone:'chapters', practice:'practice', rev1:'rev1', rev2:'rev2'};
+// v191: Practice is gone from the workspace; its entries stay here only so a Planner task made earlier still ticks the flag it always did.
+const CATEGORY_FLAG = {chapters:'lecDone', rev1:'rev1', rev2:'rev2', mock:'mock', practice:'practice'};
+const FLAG_TO_CATEGORY = {lecDone:'chapters', rev1:'rev1', rev2:'rev2', mock:'mock', practice:'practice'};
 // Keeps a linked Planner task's checked state in sync when its source item is toggled
 // directly in the Lecture Tracker or Chapters tab (rather than from the Planner itself).
 function syncPlannerTaskFromSource(linkType, linkCategory, profileId, paperId, refId, doneState){
@@ -4919,7 +5036,7 @@ const CHETNA_IDT_LECTURE_SCHEDULE = [
 ];
 
 function blankPaperStats(){
-  return {lecTotal:0, lecDone:0, chTotal:0, rev1:0, rev2:0, practicePct:0, mockAvg:0};
+  return {lecTotal:0, lecDone:0, chTotal:0, rev1:0, rev2:0, mockPct:0};
 }
 // ═══════════════════════════════════════════════════════════
 // TIMER STATE — S.shared.timerState[profileId]. Schema as specified: status
@@ -4959,8 +5076,8 @@ function timerSubjectLabel(paperId, category, itemLabel){
 }
 function defaultChaptersFor(paperId){
   return DEFAULT_CHAPTERS[paperId].map(name=>({
-    id:uid(), name, lecDone:false, rev1:false, rev2:false, practice:false, autoRevScheduled:false,
-    topics:(DEFAULT_TOPICS[name]||[]).map(tn=>({id:uid(), name:tn, lecDone:false, rev1:false, rev2:false, practice:false}))
+    id:uid(), name, lecDone:false, rev1:false, rev2:false, mock:false, autoRevScheduled:false,
+    topics:(DEFAULT_TOPICS[name]||[]).map(tn=>({id:uid(), name:tn, lecDone:false, rev1:false, rev2:false}))
   }));
 }
 function buildDefaultShared(){
@@ -5126,14 +5243,14 @@ function migrateFrChapters(data, profileId){
   const assets = byOldName[FR_OLD_ASSETS];
   const newToOld = {}; Object.keys(FR_OLD_TO_NEW).forEach(o=>{ if(byOldName[o]) newToOld[FR_OLD_TO_NEW[o]] = byOldName[o]; });
   const carriedIds = new Set(Object.values(newToOld).map(c=>c.id));
-  const blank = name => ({id:frChapterId(name), name, lecDone:false, rev1:false, rev2:false, practice:false, autoRevScheduled:false, topics:[]});
+  const blank = name => ({id:frChapterId(name), name, lecDone:false, rev1:false, rev2:false, mock:false, autoRevScheduled:false, topics:[]});
   const fresh = DEFAULT_CHAPTERS.fr.map(name=>{
     const old = newToOld[name];
     if(old) return Object.assign({}, old, {name, topics: old.topics||[]});        // same chapter: keep id, ticks, topics
     const ch = blank(name);
     const m = /^Ind AS (\d+)\b/.exec(name);                                        // a standard the old Assets chapter tracked as a topic
     const topic = m && assets && (assets.topics||[]).find(t=>new RegExp('^Ind AS '+m[1]+'\\b').test(t.name));
-    if(topic){ ch.lecDone = !!topic.lecDone; ch.rev1 = !!topic.rev1; ch.rev2 = !!topic.rev2; ch.practice = !!topic.practice; }
+    if(topic){ ch.lecDone = !!topic.lecDone; ch.rev1 = !!topic.rev1; ch.rev2 = !!topic.rev2; }
     return ch;
   });
   const custom = cur.filter(c=>!oldKnown(c.name));                                 // chapters the user added by hand stay, at the end
@@ -5616,18 +5733,18 @@ function paperComponents(profileId, paperId){
     lecDone = chs.filter(c=>c.lecDone).length;
     lecPct = pct('lecDone');
   }
-  const rev1Pct = pct('rev1'), rev2Pct = pct('rev2'), practicePct = pct('practice');
-  const scores = mockScoresFor(profileId, paperId) || [];
-  const mockAvg = scores.length ? Math.round(scores.reduce((s,x)=>s+Number(x.score||0),0)/scores.length) : 0;
-  const prepScore = Math.round((lecPct+rev1Pct+rev2Pct+practicePct+mockAvg)/5);
-  return {lecPct, rev1Pct, rev2Pct, practicePct, mockAvg, prepScore, total, done:lecDone, lecTotal, usesLectureTracker:trackerInUse};
+  // v191: practice and the scored mock list are gone. A paper's preparation is the average of four things: lectures, revision 1, revision 2 and
+  // the chapter-wise mock test (the "Mock" column of the Revision planner). `mockAvg` is the same number under its old name, for older call sites.
+  const rev1Pct = pct('rev1'), rev2Pct = pct('rev2'), mockPct = pct('mock');
+  const prepScore = Math.round((lecPct+rev1Pct+rev2Pct+mockPct)/4);
+  return {lecPct, rev1Pct, rev2Pct, mockPct, mockAvg:mockPct, prepScore, total, done:lecDone, lecTotal, usesLectureTracker:trackerInUse};
 }
 function overallPrep(profileId){
   const comps = PAPERS.map(p=>paperComponents(profileId,p.id));
   const avg = k => Math.round(comps.reduce((s,c)=>s+c[k],0)/comps.length);
   return {
     lecPct:avg('lecPct'), rev1Pct:avg('rev1Pct'), rev2Pct:avg('rev2Pct'),
-    practicePct:avg('practicePct'), mockAvg:avg('mockAvg'),
+    mockPct:avg('mockPct'), mockAvg:avg('mockPct'),
     prepScore: avg('prepScore'),
   };
 }
@@ -5910,7 +6027,7 @@ function radarMetrics(profileId){
     {label:'Study Hrs', value:hoursScore},
     {label:'Lectures', value:op.lecPct},
     {label:'Revision', value:Math.round((op.rev1Pct+op.rev2Pct)/2)},
-    {label:'Practice', value:Math.round((op.practicePct+op.mockAvg)/2)},
+    {label:'Mock', value:op.mockPct},
     {label:'Streak', value:streakScore},
     {label:'Consistency', value:consistencyScore},
   ];
@@ -10521,9 +10638,10 @@ const TARGET_TYPES = [
   {id:'chapters', label:'Chapter completion', flag:'lecDone', short:'Chapters (first study)'},
   {id:'rev1', label:'Revision (1st)', flag:'rev1', short:'Revision 1'},
   {id:'rev2', label:'Revision (2nd)', flag:'rev2', short:'Revision 2'},
-  {id:'practice', label:'Practice / Questions', flag:'practice', short:'Practice / questions'},
+  {id:'practice', label:'Practice / Questions', flag:'practice', short:'Practice / questions', legacy:true},   // v191: retired — no longer offered; targets made earlier still read
   {id:'hours', label:'Study hours', short:'Study hours'},                     // v136: hours logged (any paper, or one paper) between the start and the deadline
-  {id:'mock', label:'Mock test average', short:'Mock average (score %)'},     // v136: the paper's mock-score average reaching a score
+  {id:'mock', label:'Mock test average', short:'Mock average (score %)', legacy:true},     // v136 score target; v191: retired (scores are no longer entered)
+  {id:'chmock', label:'Chapter mock tests', flag:'mock', cat:'mock', short:'Chapter mocks'},
   {id:'overall', label:'Percentage completion (overall paper)', short:'Overall readiness'},
   {id:'custom', label:'Custom milestone', short:'Custom (track by hand)'},
 ];
@@ -10892,7 +11010,7 @@ function planThisTarget(profileId, targetId){
     }
   } else {
     const flag = info.flag;
-    const linkCategory = t.type==='lectures' ? 'lectures' : t.type;
+    const linkCategory = t.type==='lectures' ? 'lectures' : (info.cat || t.type);
     let pendingItems;
     if(t.type==='lectures'){
       pendingItems = lecturesFor(profileId, t.paperId).filter(l=>l.status!=='done')
@@ -11211,7 +11329,7 @@ function targetSuggestions(profileId){
     let type = null, what = '';
     if(c.lecTotal>0 && c.lecPct<100){ type='lectures'; what='lectures'; }
     else if(c.total>0 && c.rev1Pct<100){ type='rev1'; what='1st revision'; }
-    else if(c.total>0 && c.practicePct<100){ type='practice'; what='practice'; }
+    else if(c.total>0 && c.rev2Pct<100){ type='rev2'; what='2nd revision'; }
     if(!type) return;
     if(have.some(t=>!t.completedAt && t.paperId===p.id && t.type===type)) return; // already chasing that one
     out.push({paperId:p.id, type, unit:'percent', value:100, days:14, label:`${p.nick} ${what} · 2 weeks`});
@@ -11254,7 +11372,7 @@ function targetFormHtml(profileId, existing, draft){
       <div class="mt-form-row" style="flex:1"><label>Paper</label>
         <select id="mtc-paper" onchange="refreshTargetFormPreview()"><option value="" id="mtc-allpapers" ${paperId===''?'selected':''}>All papers</option>${PAPERS.map(p=>`<option value="${p.id}" ${p.id===paperId?'selected':''}>${p.code} — ${p.nick}</option>`).join('')}</select></div>
       <div class="mt-form-row" style="flex:1"><label>What to finish</label>
-        <select id="mtc-type" onchange="onTargetTypeChange()">${TARGET_TYPES.map(t=>`<option value="${t.id}" ${t.id===type?'selected':''}>${t.short}</option>`).join('')}</select></div>
+        <select id="mtc-type" onchange="onTargetTypeChange()">${TARGET_TYPES.filter(t=>!t.legacy || t.id===type).map(t=>`<option value="${t.id}" ${t.id===type?'selected':''}>${t.short}</option>`).join('')}</select></div>
     </div>
     <div class="mt-form-row"><label id="mtc-goal-label">${tgFormGoalLabel(kind)}</label>
       <div class="mt-chips" id="mtc-goal-chips">${tgGoalChipsHtml(kind)}</div>
@@ -11303,7 +11421,7 @@ function autoTargetTitle(d){
   const p = paperById(d.paperId); const nick = p ? p.nick : '';
   if(d.type==='hours') return `${p ? nick : 'All papers'}: ${d.targetValue} study hours`;
   if(d.type==='mock') return `${nick} mock average to ${d.targetValue}%`;
-  const what = {lectures:'lectures', chapters:'chapters', rev1:'revision 1', rev2:'revision 2', practice:'practice', overall:'overall readiness', custom:'milestone'}[d.type] || 'target';
+  const what = {lectures:'lectures', chapters:'chapters', rev1:'revision 1', rev2:'revision 2', chmock:'chapter mocks', practice:'practice', overall:'overall readiness', custom:'milestone'}[d.type] || 'target';
   return d.unit==='percent' ? `${nick} ${what} to ${d.targetValue}%` : `${nick}: ${d.targetValue} ${what}`;
 }
 function onTargetTypeChange(){
@@ -11597,7 +11715,7 @@ function targetDetailHtml(profileId, targetId){
     <div class="mt-chips">${[[3,'+3 days'],[7,'+1 week'],[14,'+2 weeks']].map(([n,l])=>`<button type="button" class="mt-chip" onclick="extendTargetDeadline('${profileId}','${t.id}',${n})">${l}</button>`).join('')}</div>
   </div>` : '';
   const openSyllabus = (b.paper && b.info)
-    ? `<button class="btn" onclick="exitTargetsPopup();openWorkspaceFor('${profileId}','${b.paper.id}','${t.type==='lectures'?'lectures':'chapters'}')">Open ${b.paper.nick} in Syllabus</button>` : '';
+    ? `<button class="btn" onclick="exitTargetsPopup();openWorkspaceFor('${profileId}','${b.paper.id}','${t.type==='lectures'?'lectures':(['rev1','rev2','chmock'].includes(t.type)?'notes':'chapters')}')">Open ${b.paper.nick} in Syllabus</button>` : '';
   const actions = b.completed ? `
   <div class="mt-stack" style="margin-bottom:8px">
     <button class="btn" onclick="reopenTarget('${profileId}','${t.id}')">↺ Reopen</button>
@@ -12086,7 +12204,7 @@ function targetsReadinessHtml(profileId){
       </div>
       <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin:9px 0 4px"><span>Lectures <b style="color:var(--text)">${c.done}/${c.lecTotal}</b></span><span style="color:var(--${other.color})">${other.nick} ${r.co.lecTotal>0 ? Math.round(r.co.done/r.co.lecTotal*100) : r.co.lecPct}%</span></div>
       ${gauge(bar, 'var(--'+prof.color+')')}
-      <div style="display:flex;gap:10px;font-size:10.5px;color:var(--text-faint);margin-top:8px;flex-wrap:wrap"><span>Rev 1 <b style="color:var(--text-muted)">${c.rev1Pct}%</b></span><span>Rev 2 <b style="color:var(--text-muted)">${c.rev2Pct}%</b></span><span>Practice <b style="color:var(--text-muted)">${c.practicePct}%</b></span><span>Mock avg <b style="color:var(--text-muted)">${c.mockAvg}%</b></span><span style="margin-left:auto">Prep <b style="color:var(--text)">${c.prepScore}%</b></span></div>
+      <div style="display:flex;gap:10px;font-size:10.5px;color:var(--text-faint);margin-top:8px;flex-wrap:wrap"><span>Rev 1 <b style="color:var(--text-muted)">${c.rev1Pct}%</b></span><span>Rev 2 <b style="color:var(--text-muted)">${c.rev2Pct}%</b></span><span>Mock <b style="color:var(--text-muted)">${c.mockPct}%</b></span><span>Mock avg <b style="color:var(--text-muted)">${c.mockAvg}%</b></span><span style="margin-left:auto">Prep <b style="color:var(--text)">${c.prepScore}%</b></span></div>
       <div style="font-size:11px;color:var(--text-muted);margin-top:8px;line-height:1.5">${
         r.state==='done' ? 'All lectures are done.' :
         r.finish ? `${tgFmt(r.pace)}/day recently → finish ~${fmtShortDate(r.finish.date)}${r.finish.afterExam ? ' (after the exam)' : ''}. To finish by ${fmtShortDate(R.lecDeadline)} you need ${tgFmt(r.needPerDay)}/day.` :
@@ -12094,7 +12212,7 @@ function targetsReadinessHtml(profileId){
         r.state==='untracked' ? 'This paper is tracked by chapter, not by dated lectures, so there is no pace to project.' : ''}</div>
     </div>`;
   }).join('')}
-  <div class="mt-note" style="text-align:center">Pace = lectures finished in the last 14 days ÷ 14. Revision and practice have no dates, so they show progress only.</div>`;
+  <div class="mt-note" style="text-align:center">Pace = lectures finished in the last 14 days ÷ 14. Revision and mocks show progress only.</div>`;
 }
 
 // Summary strip at the top of the Targets page (this is the Targets page, not Home).
@@ -15381,7 +15499,7 @@ function timerStop(){
   }
 }
 function offerMarkItemComplete(profileId, paperId, category, itemId, itemLabel){
-  const catLabel = {lectures:'lecture', chapters:'chapter', practice:'practice', rev1:'Revision 1', rev2:'Revision 2'}[category] || category;
+  const catLabel = {lectures:'lecture', chapters:'chapter', mock:'Mock test', rev1:'Revision 1', rev2:'Revision 2'}[category] || category;
   if(!confirm(`Mark "${itemLabel||catLabel}" as done (${catLabel})?`)) return;
   if(category==='lectures'){
     const l = lecturesFor(profileId, paperId).find(x=>x.id===itemId);
@@ -15390,9 +15508,12 @@ function offerMarkItemComplete(profileId, paperId, category, itemId, itemLabel){
     const flag = CATEGORY_FLAG[category];
     const c = flag && chapterById(profileId, paperId, itemId);
     if(c && !c[flag]){
-      c[flag] = true;
-      syncPlannerTaskFromSource('chapter', category, profileId, paperId, itemId, true);
-      saveShared(); checkMilestones(profileId, paperId, itemId); renderApp();
+      if(REV_CATS.includes(category)) revMarkSession(profileId, paperId, category, itemId);
+      else {
+        c[flag] = true;
+        syncPlannerTaskFromSource('chapter', category, profileId, paperId, itemId, true);
+        saveShared(); checkMilestones(profileId, paperId, itemId); renderApp();
+      }
     }
   }
 }
@@ -15595,11 +15716,11 @@ let _lastLiveTargetCheck = 0;
 function stopTimerTick(){ if(_timerTickInterval){ clearInterval(_timerTickInterval); _timerTickInterval=null; } }
 
 // ── Category + item picker (Feature 2 expansion: "what specifically are you studying") ──
-const TIMER_CATEGORY_LABELS = {lectures:'Lectures', chapters:'Chapters', practice:'Practice', rev1:'Revision 1', rev2:'Revision 2'};
+const TIMER_CATEGORY_LABELS = {lectures:'Lectures', chapters:'Chapters', rev1:'Revision 1', rev2:'Revision 2', mock:'Mock test', practice:'Practice'}; // 'practice' stays only to label sessions logged before v191
 function timerCategoriesFor(paperId){
   const cats = [];
   if(LECTURE_TRACKER_PAPERS.includes(paperId)) cats.push({id:'lectures', label:'Lectures'});
-  cats.push({id:'chapters', label:'Chapters'}, {id:'rev1', label:'Revision 1'}, {id:'rev2', label:'Revision 2'}, {id:'practice', label:'Practice'});
+  cats.push({id:'chapters', label:'Chapters'}, {id:'rev1', label:'Revision 1'}, {id:'rev2', label:'Revision 2'}, {id:'mock', label:'Mock test'});
   return cats;
 }
 function timerCategoryItemsFor(profileId, paperId, category){
@@ -15876,7 +15997,9 @@ function pendingItemsFor(profileId){
       items.push({paperId:t.paperId, itemId:t.refId, label:t.title, date:t.date, category:t.linkType==='lecture'?'lectures':t.linkCategory});
     }
   });
-  return items.sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8);
+  // v191: a revision planned on several dates shows once (its earliest due date) — doing it closes that one date
+  const seen = new Set();
+  return items.sort((a,b)=>a.date.localeCompare(b.date)).filter(it=>{ const k = it.paperId+'|'+it.category+'|'+it.itemId; if(seen.has(k)) return false; seen.add(k); return true; }).slice(0,8);
 }
 function pendingPlanSection(){
   const me = S.local.myProfile;
@@ -16352,7 +16475,7 @@ function jySelIdx(ph){
 // ── chapter tick dates ────────────────────────────────────────────────────────────────────────────────────────
 // Every place that ticks a chapter flag ends in saveShared()+renderApp(); renderApp() calls this for the signed-in profile, so a tick (from the
 // workspace, the Planner, or anywhere else) is dated the day it was first seen, without touching any of those code paths.
-const JY_FLAGS = ['lecDone','rev1','rev2','practice'];
+const JY_FLAGS = ['lecDone','rev1','rev2','mock'];
 function jySyncStamps(){
   const me = jyMe(); if(!me || !S.shared || !S.shared.chapters || !S.shared.chapters[me]) return;
   const j = jyStore(me, true), first = !j.base, today = todayStr();
@@ -16382,7 +16505,7 @@ function jyIndex(pid){
   LECTURE_TRACKER_PAPERS.forEach(p=> lecturesFor(pid, p).forEach(l=>{
     if(l.status==='done' && l.completionDate){ const d = studyDayOf(l.completionDate); if(d >= JY_START) lec.push({d, p}); }
   }));
-  const ch = {lecDone:[], rev1:[], rev2:[], practice:[]};
+  const ch = {lecDone:[], rev1:[], rev2:[], mock:[]};
   PAPERS.forEach(pp=>{
     const viaLec = jyUsesLectures(pid, pp.id);
     chaptersFor(pid, pp.id).forEach(c=>{
@@ -16394,7 +16517,8 @@ function jyIndex(pid){
       });
     });
   });
-  const mocks = [];
+  // chapter mocks (stamped when ticked) plus any scored mocks logged before v191, so earlier sprints keep their count
+  const mocks = ch.mock.map(x=>x.d);
   PAPERS.forEach(pp=> mockScoresFor(pid, pp.id).forEach(m=>{ if(m && m.date){ const d = studyDayOf(m.date); if(d >= JY_START) mocks.push(d); } }));
   return {hrs, lec, ch, mocks};
 }
@@ -18770,9 +18894,8 @@ function hhBody(range){
   const pc = v=>Math.round(v)+'%', pts = v=>{ const n = Math.round(v); return n+(n===1?' pt':' pts'); };
   syl.push(hhRow('Lectures', A.prep.lecPct, B.prep.lecPct, pc, {pctScale:true, eps:0.5, diffFmt:pts}));
   syl.push(hhRow('Revision', Math.round((A.prep.rev1Pct+A.prep.rev2Pct)/2), Math.round((B.prep.rev1Pct+B.prep.rev2Pct)/2), pc, {pctScale:true, eps:0.5, diffFmt:pts}));
-  syl.push(hhRow('Practice', A.prep.practicePct, B.prep.practicePct, pc, {pctScale:true, eps:0.5, diffFmt:pts}));
-  syl.push(hhRow('Mock average', A.prep.mockAvg, B.prep.mockAvg, pc, {pctScale:true, eps:0.5, diffFmt:pts}));
-  const sylEmpty = [A.prep.lecPct, B.prep.lecPct, A.prep.practicePct, B.prep.practicePct, A.prep.mockAvg, B.prep.mockAvg, A.prep.rev1Pct, A.prep.rev2Pct, B.prep.rev1Pct, B.prep.rev2Pct].every(v=>!(v>0));
+  syl.push(hhRow('Mock tests', A.prep.mockPct, B.prep.mockPct, pc, {pctScale:true, eps:0.5, diffFmt:pts}));
+  const sylEmpty = [A.prep.lecPct, B.prep.lecPct, A.prep.mockPct, B.prep.mockPct, A.prep.rev1Pct, A.prep.rev2Pct, B.prep.rev1Pct, B.prep.rev2Pct].every(v=>!(v>0));
   const papEmpty = PAPERS.every(p=> !(paperComponents(a.id, p.id).prepScore > 0) && !(paperComponents(b.id, p.id).prepScore > 0));
   const all = sylEmpty ? effort : effort.concat(syl); // empty syllabus rows are not "level" measures
   const wa = all.filter(r=>r.lead===1).length, wb = all.filter(r=>r.lead===2).length, tie = all.length - wa - wb;
@@ -18790,7 +18913,7 @@ function hhBody(range){
   <div class="hh-sec">Effort · ${HH_RANGES.find(r=>r.k===range).l}</div>
   ${effort.map(r=>r.html).join('')}
   <div class="hh-sec">Syllabus · overall</div>
-  ${sylEmpty ? `<div class="hh-note">Nothing logged yet — lectures, revision, practice and mocks show here as you go.</div>` : syl.map(r=>r.html).join('')}
+  ${sylEmpty ? `<div class="hh-note">Nothing logged yet — lectures, revision and mocks show here as you go.</div>` : syl.map(r=>r.html).join('')}
   <div class="hh-sec">Readiness by paper <em>prep score</em></div>
   ${papEmpty ? `<div class="hh-note">No paper has a prep score yet.</div>` : hhPaperRows()}
   <div class="hh-sec">Road to 1 May · sprint grades</div>
@@ -19014,8 +19137,7 @@ function timerComparisonBlock(){
 // ═══════════════════════════════════════════════════════════
 const WS_TABS_BASE = [
   {id:'chapters', label:'Chapters'}, {id:'lectures', label:'Lectures'},
-  {id:'notes', label:'Revision'}, {id:'practice', label:'Practice'},
-  {id:'mock', label:'Mock Tests'},
+  {id:'notes', label:'Revision'},
 ];
 // v119: Paper 3 (Audit) added -- no pre-seeded schedule, lectures are added by hand (per profile, independent,
 // NOT mirrored like DT). Drives the Workspace Lectures tab, Timer/Planner pickers, Stats, Home picker, targets.
@@ -19038,9 +19160,7 @@ function viewWorkspace(){
   let body = '';
   if(S.workspaceTab==='chapters') body = wsChapters(vp, paper.id, isMe);
   else if(S.workspaceTab==='lectures') body = wsLectures(vp, paper.id, isMe);
-  else if(S.workspaceTab==='notes') body = wsNotes(paper.id, isMe);
-  else if(S.workspaceTab==='practice') body = wsPractice(vp, paper.id);
-  else if(S.workspaceTab==='mock') body = wsMock(vp, paper.id, isMe);
+  else if(S.workspaceTab==='notes') body = wsRevision(vp, paper.id, isMe);
 
   return `
   <div>
@@ -19071,6 +19191,290 @@ function swipeToPaper(dir){
   const tab = S.workspaceTab;
   openWorkspace(PAPERS[next].id);
   S.workspaceTab = tab; renderApp();
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// v191 — REVISION PLANNER (workspace → Revision)
+// One row per chapter (exactly the Chapters tab's list and order), three columns: Revision 1, Revision 2, Mock test.
+// A cell is DONE (the chapter's rev1 / rev2 / mock flag), PLANNED (one or more dates) or empty. Tap a cell to set its dates.
+//
+// The dates are NOT stored in a second place. Each planned date is a normal Planner task (linkType 'chapter', linkCategory rev1/rev2/mock,
+// refId = the chapter) — the same kind of task the Planner's "+ Add Task" and the automatic +3 / +7 day reminders already create. So the
+// cell simply reads those tasks, and everything that already runs on tasks works with no extra wiring: the Planner day list, the Timer's
+// "Today's Plan", missed dates rolling forward to today, the daily push reminders, Home's overdue notice, Targets' "Plan this target".
+// Moving or deleting a date in the Planner changes the cell, and the other way round. A revision with several dates is done when its LAST
+// date is ticked (a single date, the usual case, behaves exactly as before).
+// ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+const REV_COLS = [
+  {cat:'rev1', label:'Rev 1', long:'Revision 1', color:'var(--green)',  gap:0},
+  {cat:'rev2', label:'Rev 2', long:'Revision 2', color:'var(--amber)',  gap:7, after:'rev1'},   // suggested: a week after Revision 1
+  {cat:'mock', label:'Mock',  long:'Mock test',  color:'var(--purple)', gap:3, after:'rev2'},   // suggested: three days after Revision 2
+];
+const REV_CATS = REV_COLS.map(c=>c.cat);
+function revCol(cat){ return REV_COLS.find(c=>c.cat===cat); }
+function revIndex(pid){
+  const m = {};
+  manualTasksFor(pid).forEach(t=>{
+    if(t.linkType==='chapter' && REV_CATS.includes(t.linkCategory)) (m[t.paperId+'|'+t.refId+'|'+t.linkCategory] = m[t.paperId+'|'+t.refId+'|'+t.linkCategory] || []).push(t);
+  });
+  Object.keys(m).forEach(k=> m[k].sort((a,b)=>(a.date||'').localeCompare(b.date||'')));
+  return m;
+}
+function revCell(idx, paperId, c, cat){
+  const flag = CATEGORY_FLAG[cat], all = idx[paperId+'|'+c.id+'|'+cat] || [], open = all.filter(t=>!t.done);
+  const st = c.stamp && c.stamp[flag];
+  return {done:!!c[flag], all, open, next:open[0] || null, doneOn: st && st!=='base' ? st : ''};
+}
+function revPlannedCount(pid, paperId){
+  let n = 0; const today = todayStr();
+  manualTasksFor(pid).forEach(t=>{ if(t.linkType==='chapter' && REV_CATS.includes(t.linkCategory) && t.paperId===paperId && !t.done && t.date && t.date>=today) n++; });
+  return n;
+}
+function revShort(iso){ return new Date(iso+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
+function revLong(iso){ return new Date(iso+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}); }
+// What a cell shows: a class for its look, a main line and a small line.
+function revCellView(cell){
+  const today = todayStr();
+  if(cell.done) return {cls:'done', top:'✓', sub: cell.doneOn ? revShort(cell.doneOn) : 'done', desc:'done'};
+  if(cell.next){
+    const d = cell.next.date, diff = daysBetweenDates(today, d), more = cell.open.length - 1;
+    const cls = diff < 0 ? 'over' : (diff === 0 ? 'today' : 'plan');
+    return {cls, top: diff===0 ? 'Today' : revShort(d), sub: more>0 ? `+${more} more` : (diff===1 ? 'Tomorrow' : (diff>1 ? `in ${diff}d` : (diff===0 ? 'due' : `${-diff}d late`))), desc:`planned ${plRelDay(d).toLowerCase()}`};
+  }
+  return {cls:'none', top:'＋', sub:'', desc:'not planned'};
+}
+function revNextDay(d, skip){ do{ d = jyAdd(d, 1); }while(skip && ['10','20','30'].includes(d.slice(8))); return d; }
+// Drops one date onto a chapter's cell (never twice on the same day).
+function revAddDate(pid, paperId, c, cat, date){
+  if(!date) return false;
+  const tasks = S.shared.tasks[pid] || (S.shared.tasks[pid] = []);
+  if(tasks.some(t=>t.linkType==='chapter' && t.linkCategory===cat && t.paperId===paperId && t.refId===c.id && !t.done && t.date===date)) return false;
+  const paper = paperById(paperId);
+  tasks.push({id:uid(), title:`${paper.code} — ${revCol(cat).long}: ${c.name}`, date, done:false, linkType:'chapter', linkCategory:cat, paperId, refId:c.id, priority:'', notes:''});
+  return true;
+}
+// One planned date was ticked / un-ticked (Planner, Timer prompt, or the sheet): the chapter's flag follows the LAST open date.
+function revApplyTask(pid, t, done){
+  const c = chapterById(pid, t.paperId, t.refId), flag = CATEGORY_FLAG[t.linkCategory]; if(!c || !flag) return;
+  if(done) c[flag] = !manualTasksFor(pid).some(x=>x!==t && x.linkType==='chapter' && x.linkCategory===t.linkCategory && x.paperId===t.paperId && x.refId===t.refId && !x.done);
+  else c[flag] = false;
+}
+// The timer's "mark done?" prompt after a session: close the earliest due date; the revision is done once none are left.
+function revMarkSession(pid, paperId, cat, chId){
+  const open = revTasksOf(pid, paperId, chId, cat).filter(t=>!t.done).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  const today = todayStr(), t = open.find(x=>x.date && x.date<=today) || open[0];
+  if(t){ t.done = true; delete t.rolledFrom; revApplyTask(pid, t, true); }
+  else { const c = chapterById(pid, paperId, chId), flag = CATEGORY_FLAG[cat]; if(c && flag) c[flag] = true; }
+  saveShared(); checkMilestones(pid, paperId, chId); renderApp(); checkPlannerDayCelebration(pid);
+}
+function revTasksOf(pid, paperId, chId, cat){ return manualTasksFor(pid).filter(t=>t.linkType==='chapter' && t.linkCategory===cat && t.paperId===paperId && t.refId===chId); }
+
+// ── the tab ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+function wsRevision(vp, paperId, isMe){
+  const chs = chaptersFor(vp, paperId), idx = revIndex(vp), today = todayStr();
+  const f = S.rvFilter || 'all';
+  const rows = chs.map((c,i)=>({c, i, cells:REV_COLS.map(col=>revCell(idx, paperId, c, col.cat))}));
+  const stat = REV_COLS.map((col,k)=>{ const done = rows.filter(r=>r.cells[k].done).length, planned = rows.filter(r=>!r.cells[k].done && r.cells[k].open.length).length; return {col, done, planned, left:chs.length-done-planned}; });
+  const isDue = r => r.cells.some(x=>!x.done && x.next && x.next.date<=today);
+  const needsPlan = r => r.cells.some(x=>!x.done && !x.open.length);
+  const shown = rows.filter(r=> f==='due' ? isDue(r) : (f==='plan' ? needsPlan(r) : true));
+  const dueN = rows.filter(isDue).length, planN = rows.filter(needsPlan).length;
+  const upcoming = [];
+  rows.forEach(r=>r.cells.forEach((x,k)=>{ if(!x.done && x.next) upcoming.push({r, col:REV_COLS[k], t:x.next}); }));
+  upcoming.sort((a,b)=>a.t.date.localeCompare(b.t.date));
+  const chip = (id, lbl, n)=>`<button type="button" class="rv-f${f===id?' on':''}" onclick="rvSetFilter('${id}')">${lbl}${n!=null?` <em>${n}</em>`:''}</button>`;
+  const cellHtml = (r, k)=>{
+    const col = REV_COLS[k], v = revCellView(r.cells[k]);
+    const label = `${col.long}: ${r.c.name} — ${v.desc}`;
+    const inner = `<b>${v.top}</b>${v.sub?`<small>${v.sub}</small>`:''}`;
+    return isMe ? `<button type="button" class="rv-c ${v.cls}" style="--c:${col.color}" aria-label="${escChat(label)}" onclick="rvOpen('${paperId}','${r.c.id}','${col.cat}')">${inner}</button>`
+                : `<span class="rv-c ${v.cls}" style="--c:${col.color}" role="img" aria-label="${escChat(label)}">${inner}</span>`;
+  };
+  return `
+  <div class="rv-sum">
+    ${stat.map(s=>`<div class="rv-sc" style="--c:${s.col.color}"><span>${s.col.long}</span><b>${s.done}<em>/${chs.length}</em></b><i><u style="width:${chs.length?Math.round(s.done/chs.length*100):0}%"></u></i><small>${s.planned ? `${s.planned} planned` : (s.done===chs.length && chs.length ? 'all done' : `${s.left} to plan`)}</small></div>`).join('')}
+  </div>
+  ${upcoming.length ? `<div class="rv-up"><div class="rv-up-h">Coming up</div>${upcoming.slice(0,3).map(u=>{ const d = daysBetweenDates(today, u.t.date); return `<${isMe?'button type="button"':'div'} class="rv-up-r${d<0?' over':(d===0?' today':'')}" ${isMe?`onclick="rvOpen('${paperId}','${u.r.c.id}','${u.col.cat}')"`:''}><i style="background:${u.col.color}"></i><span class="rv-up-n"><b>${u.col.label}</b> ${chapterNameHtml(u.r.c.name)}</span><span class="rv-up-d">${d===0?'Today':(d<0?`${-d}d late`:revShort(u.t.date))}</span></${isMe?'button':'div'}>`; }).join('')}</div>` : ''}
+  <div class="rv-bar">
+    <div class="rv-fs">${chip('all','All',chs.length)}${chip('due','Due',dueN)}${chip('plan','To plan',planN)}</div>
+    ${isMe ? `<button type="button" class="rv-auto" onclick="rvOpenFill()">✨ Auto-plan</button>` : ''}
+  </div>
+  <div class="card rv-tbl">
+    <div class="rv-h"><span>Chapter</span>${REV_COLS.map(col=>`<${isMe?'button type="button"':'span'} style="--c:${col.color}" ${isMe?`onclick="rvOpenFill('${col.cat}')" title="Auto-plan ${col.long}"`:''}>${col.label}</${isMe?'button':'span'}>`).join('')}</div>
+    ${shown.length ? shown.map(r=>`<div class="rv-r"><div class="rv-n">${r.i+1}. ${chapterNameHtml(r.c.name)}</div>${REV_COLS.map((col,k)=>cellHtml(r,k)).join('')}</div>`).join('')
+      : `<div class="rv-empty">${chs.length ? (f==='due' ? 'Nothing due — you are on top of it. 🎉' : 'Every chapter has its dates. 🎉') : 'No chapters yet — add them in the Chapters tab.'}</div>`}
+  </div>
+  <div class="rv-hint">${isMe ? 'Tap a cell to set the date or dates for that revision. They appear in your Planner and in the Timer’s Today’s Plan, and a missed date moves to the next day by itself.' : 'Read-only — this is their revision plan.'}</div>
+  ${(notesFor(paperId).length || isMe) ? `<button type="button" class="rv-notes-h" onclick="S.rvNotesOpen=!S.rvNotesOpen;renderApp()"><span>Notes & links${notesFor(paperId).length?` <em>${notesFor(paperId).length}</em>`:''}</span><i style="transform:rotate(${S.rvNotesOpen?90:0}deg)">›</i></button>${S.rvNotesOpen ? wsNotes(paperId, isMe) : ''}` : ''}
+  `;
+}
+function rvSetFilter(f){ S.rvFilter = f; renderApp(); }
+
+// ── sheet: one cell's dates, or the auto-plan form ───────────────────────────────────────────────────────────────────────
+function rvOpen(paperId, chId, cat){ S._rv = {mode:'cell', paperId, chId, cat}; rvShow(); }
+function rvOpenFill(cat){
+  const paperId = S.workspacePaper, me = S.local.myProfile;
+  if(!cat){ const idx = revIndex(me), chs = chaptersFor(me, paperId); cat = REV_COLS.find(col=>chs.some(c=>{ const x = revCell(idx, paperId, c, col.cat); return !x.done && !x.open.length; })); cat = cat ? cat.cat : 'rev1'; }
+  S._rv = {mode:'fill', paperId, cat, per:1, skip:true, start:rvSuggestStart(me, paperId, cat)};
+  rvShow();
+}
+function rvSuggestStart(pid, paperId, cat){
+  const col = revCol(cat), today = todayStr(), tomorrow = jyAdd(today, 1);
+  if(!col.after) return tomorrow;
+  const prev = revCol(col.after), idx = revIndex(pid);
+  let last = '';
+  chaptersFor(pid, paperId).forEach(c=>{ const x = revCell(idx, paperId, c, prev.cat); x.open.forEach(t=>{ if(t.date > last) last = t.date; }); if(x.doneOn && x.doneOn > last) last = x.doneOn; });
+  const d = last ? jyAdd(last, col.gap) : tomorrow;
+  return d < tomorrow ? tomorrow : d;
+}
+function rvShow(){
+  rvClose();
+  const o = document.createElement('div');
+  o.className = 'lec-edit-overlay'; o.id = 'rv-overlay';
+  o.innerHTML = `<div class="lec-edit-sheet rv-sheet" id="rv-sheet"><div class="oly-sheet-handle"></div><div id="rv-sheet-in"></div></div>`;
+  o.addEventListener('pointerdown', e=>{ if(e.target===o) rvClose(); });
+  document.body.appendChild(o);
+  olyAttachSheetDrag(document.getElementById('rv-sheet'), o, rvClose);
+  rvPaint();
+}
+function rvClose(){ const el = document.getElementById('rv-overlay'); if(el) el.remove(); }
+function rvPaint(){
+  const host = document.getElementById('rv-sheet-in'), st = S._rv; if(!host || !st) return;
+  const sh = document.getElementById('rv-sheet'), top = sh ? sh.scrollTop : 0;
+  host.innerHTML = st.mode==='fill' ? rvFillHtml() : rvCellHtml();
+  if(sh) sh.scrollTop = top;
+}
+// everything the sheet changes ends here: save, redraw the page behind it, redraw the sheet
+function rvCommit(){ saveShared(); renderApp(); rvPaint(); }
+function rvCellHtml(){
+  const me = S.local.myProfile, st = S._rv, col = revCol(st.cat), c = chapterById(me, st.paperId, st.chId);
+  if(!c){ rvClose(); return ''; }
+  const cell = revCell(revIndex(me), st.paperId, c, st.cat), today = todayStr();
+  const exam = jyExam();
+  const sessions = cell.all.slice();
+  if(!st.month){ const nx = cell.open[0]; st.month = (nx ? nx.date : today).slice(0,7); }
+  return `
+  <div class="lec-edit-header"><span class="lec-edit-title" style="min-width:0;padding-right:10px"><span style="color:${col.color}">${col.long}</span><small class="rv-sub">${paperById(st.paperId).code} · ${chapterNameHtml(c.name)}</small></span>
+    <button class="icon-btn" style="width:28px;height:28px;font-size:13px;flex-shrink:0" onclick="rvClose()">✕</button></div>
+  <div class="rv-body">
+    ${cell.done
+      ? `<div class="rv-done"><span>✓ Done${cell.doneOn ? ' on '+revLong(cell.doneOn) : ''}</span><button type="button" onclick="rvUndo()">Undo</button></div>`
+      : `<button type="button" class="rv-mark" style="--c:${col.color}" onclick="rvMarkDone()">✓ Mark ${col.long} as done</button>`}
+    <div class="rv-sec">Tap dates to plan them</div>
+    ${rvCalendar(cell, c)}
+    <div class="rv-sec">${sessions.length ? `Planned (${sessions.length})` : 'Planned dates'}</div>
+    ${sessions.length ? sessions.map(t=>{ const d = t.date, diff = daysBetweenDates(today, d); return `<div class="rv-s${t.done?' done':''}">
+      <button type="button" class="rv-s-ck${t.done?' on':''}" aria-label="${t.done?'Mark not done':'Mark this date done'}" onclick="rvToggleSession('${t.id}')">${t.done?'✓':''}</button>
+      <div class="rv-s-d"><b>${revLong(d)}</b><small class="${!t.done && diff<0?'bad':''}">${t.done ? 'done' : plRelDay(d)}${d>exam?' · after the exam':''}${t.rolledFrom && !t.done ? ' · moved from '+revShort(t.rolledFrom) : ''}</small></div>
+      <button type="button" class="rv-s-x" aria-label="Remove this date" onclick="rvRemoveDate('${t.id}')">✕</button></div>`; }).join('')
+      : `<div class="rv-none">No date yet — tap days on the calendar.</div>`}
+    <div class="rv-foot">Pick as many days as you like. Each becomes a task in your Planner and shows in the Timer’s Today’s Plan on that day. A revision with several dates is done when the last one is ticked.</div>
+  </div>`;
+}
+function rvCalendar(cell, c){
+  const st = S._rv, today = todayStr(), exam = jyExam();
+  const [y, m] = st.month.split('-').map(Number);
+  const first = new Date(y, m-1, 1), lead = (first.getDay()+6)%7, n = new Date(y, m, 0).getDate();
+  const planned = {}, done = {};
+  cell.all.forEach(t=>{ (t.done ? done : planned)[t.date] = true; });
+  const prev = m===1 ? `${y-1}-12` : `${y}-${String(m-1).padStart(2,'0')}`, next = m===12 ? `${y+1}-01` : `${y}-${String(m+1).padStart(2,'0')}`;
+  const canPrev = prev >= today.slice(0,7), canNext = next <= exam.slice(0,7);
+  let cells = '';
+  for(let i=0;i<lead;i++) cells += '<i></i>';
+  for(let d=1; d<=n; d++){
+    const iso = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isP = planned[iso], isD = done[iso], past = iso < today, after = iso > exam, rest = ['10','20','30'].includes(iso.slice(8));
+    const off = !isP && !isD && (past || after);
+    cells += `<button type="button" class="rv-d${isP?' sel':''}${isD?' dn':''}${iso===today?' now':''}${rest?' rest':''}${off?' off':''}" ${off?'disabled':''} aria-label="${revLong(iso)}${isP?', planned':''}${isD?', done':''}" aria-pressed="${isP?'true':'false'}" onclick="rvDay('${iso}')">${d}</button>`;
+  }
+  return `<div class="rv-cal"><div class="rv-cal-h"><button type="button" aria-label="Previous month" ${canPrev?'':'disabled'} onclick="rvMonth('${prev}')">‹</button><b>${first.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</b><button type="button" aria-label="Next month" ${canNext?'':'disabled'} onclick="rvMonth('${next}')">›</button></div>
+    <div class="rv-cal-w">${['M','T','W','T','F','S','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="rv-cal-g">${cells}</div>
+    <div class="rv-cal-k"><span><i class="k sel"></i>Planned</span><span><i class="k dn"></i>Done</span><span><i class="k rest"></i>Rest day</span></div></div>`;
+}
+function rvMonth(ym){ if(S._rv){ S._rv.month = ym; rvPaint(); } }
+function rvDay(date){
+  const {me, st, c} = rvCtx(); if(!c) return;
+  const t = revTasksOf(me, st.paperId, c.id, st.cat).find(x=>!x.done && x.date===date);
+  if(t) rvRemoveDate(t.id); else rvPick(date);
+}
+function rvCtx(){ const me = S.local.myProfile, st = S._rv; return {me, st, c: st && chapterById(me, st.paperId, st.chId)}; }
+function rvPick(date){
+  const {me, st, c} = rvCtx(); if(!c || !date) return;
+  if(c[CATEGORY_FLAG[st.cat]]){ showToast(`${revCol(st.cat).long} is already done — undo it first to plan again.`); return; }
+  if(!revAddDate(me, st.paperId, c, st.cat, date)){ showToast('That date is already planned.'); return; }
+  jyHaptic(6); rvCommit();
+}
+function rvMoveDate(taskId, date){
+  const {me} = rvCtx(); const t = manualTasksFor(me).find(x=>x.id===taskId); if(!t || !date) return;
+  if(manualTasksFor(me).some(x=>x!==t && !x.done && x.linkType===t.linkType && x.linkCategory===t.linkCategory && x.paperId===t.paperId && x.refId===t.refId && x.date===date)){ showToast('That date is already planned.'); return; }
+  t.date = date; delete t.rolledFrom; rvCommit();
+}
+function rvRemoveDate(taskId){
+  const {me} = rvCtx(); S.shared.tasks[me] = manualTasksFor(me).filter(x=>x.id!==taskId); rvCommit();
+}
+function rvToggleSession(taskId){
+  const {me} = rvCtx(); const t = manualTasksFor(me).find(x=>x.id===taskId); if(!t) return;
+  t.done = !t.done; if(t.done) delete t.rolledFrom;
+  revApplyTask(me, t, t.done);
+  rvCommit();
+  if(t.done){ checkMilestones(me, t.paperId, t.refId); checkPlannerDayCelebration(me); }
+}
+function rvMarkDone(){
+  const {me, st, c} = rvCtx(); if(!c) return;
+  const flag = CATEGORY_FLAG[st.cat], today = todayStr();
+  c[flag] = true;
+  // dates still ahead are no longer needed; today's / past ones count as done
+  S.shared.tasks[me] = manualTasksFor(me).filter(t=>!(t.linkType==='chapter' && t.linkCategory===st.cat && t.paperId===st.paperId && t.refId===c.id && !t.done && t.date>today));
+  revTasksOf(me, st.paperId, c.id, st.cat).forEach(t=>{ if(!t.done){ t.done = true; delete t.rolledFrom; } });
+  rvCommit(); checkMilestones(me, st.paperId, c.id); checkPlannerDayCelebration(me);
+}
+function rvUndo(){
+  const {st, c} = rvCtx(); if(!c) return;
+  c[CATEGORY_FLAG[st.cat]] = false; rvCommit();
+}
+
+// ── Auto-plan: give every not-done, undated chapter in a column a date, in chapter order ──────────────────────────────────
+function rvFillPlan(){
+  const me = S.local.myProfile, st = S._rv, flag = CATEGORY_FLAG[st.cat], idx = revIndex(me);
+  const list = chaptersFor(me, st.paperId).filter(c=>!c[flag] && !revCell(idx, st.paperId, c, st.cat).open.length);
+  const out = []; let d = st.start, used = 0;
+  if(st.skip && ['10','20','30'].includes(d.slice(8))) d = revNextDay(d, true);
+  list.forEach(c=>{ if(used >= st.per){ d = revNextDay(d, st.skip); used = 0; } out.push({c, date:d}); used++; });
+  return out;
+}
+function rvFillSet(k, v){
+  const st = S._rv; if(!st || st.mode!=='fill') return;
+  if(k==='cat'){ st.cat = v; st.start = rvSuggestStart(S.local.myProfile, st.paperId, v); }
+  else if(k==='per') st.per = Math.max(1, Math.min(6, st.per + v));
+  else if(k==='skip') st.skip = !!v;
+  else if(k==='start' && v) st.start = v;
+  rvPaint();
+}
+function rvFillHtml(){
+  const st = S._rv, today = todayStr(), plan = rvFillPlan(), col = revCol(st.cat), exam = jyExam();
+  const last = plan.length ? plan[plan.length-1].date : '', days = plan.length ? daysBetweenDates(plan[0].date, last)+1 : 0;
+  return `
+  <div class="lec-edit-header"><span class="lec-edit-title">Auto-plan<small class="rv-sub">${paperById(st.paperId).code} · ${paperById(st.paperId).nick}</small></span>
+    <button class="icon-btn" style="width:28px;height:28px;font-size:13px;flex-shrink:0" onclick="rvClose()">✕</button></div>
+  <div class="rv-body">
+    <div class="rv-seg">${REV_COLS.map(x=>`<button type="button" class="${x.cat===st.cat?'on':''}" style="--c:${x.color}" onclick="rvFillSet('cat','${x.cat}')">${x.long}</button>`).join('')}</div>
+    <div class="rv-fr"><label>Start on</label><input type="date" value="${st.start}" min="${today}" onchange="rvFillSet('start', this.value)"></div>
+    <div class="rv-fr"><label>Chapters a day</label><span class="rv-step"><button type="button" onclick="rvFillSet('per',-1)" ${st.per<=1?'disabled':''}>−</button><b>${st.per}</b><button type="button" onclick="rvFillSet('per',1)" ${st.per>=6?'disabled':''}>＋</button></span></div>
+    <label class="rv-chk"><input type="checkbox" ${st.skip?'checked':''} onchange="rvFillSet('skip', this.checked)"> Skip rest days (10th, 20th, 30th)</label>
+    <div class="rv-prev${plan.length?'':' none'}">${plan.length
+      ? `<b>${plan.length} chapter${plan.length>1?'s':''}</b> · ${revShort(plan[0].date)} → ${revShort(last)} <em>(${days} day${days>1?'s':''})</em>
+         <div class="rv-prev-l">${plan.slice(0,3).map(p=>`<span><i>${revShort(p.date)}</i>${chapterNameHtml(p.c.name)}</span>`).join('')}${plan.length>3?`<span class="more">…and ${plan.length-3} more</span>`:''}</div>
+         ${last>exam ? `<div class="rv-warn">⚠ Runs past the exam on ${revShort(exam)}. Raise “chapters a day” or start earlier.</div>` : ''}`
+      : `Nothing to plan — every chapter in ${col.long} is done or already has a date.`}</div>
+    <button type="button" class="rv-go" ${plan.length?'':'disabled'} onclick="rvFillGo()">Plan ${plan.length||''} chapter${plan.length===1?'':'s'}</button>
+    <div class="rv-foot">Only chapters with no date are filled — dates you set yourself are never changed. Each one is a task in your Planner, so you can still move any of them there.</div>
+  </div>`;
+}
+function rvFillGo(){
+  const me = S.local.myProfile, st = S._rv, plan = rvFillPlan(); if(!plan.length) return;
+  let n = 0; plan.forEach(p=>{ if(revAddDate(me, st.paperId, p.c, st.cat, p.date)) n++; });
+  saveShared(); rvClose(); renderApp();
+  showToast(`Planned ${n} chapter${n===1?'':'s'} for ${revCol(st.cat).long} — ${revShort(plan[0].date)} to ${revShort(plan[plan.length-1].date)}. They are in your Planner too.`);
 }
 
 // ---- Chapters tab ----
@@ -19124,9 +19528,9 @@ function wsChapters(profileId, paperId, editable){
           </div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;flex-shrink:0">
             ${wsChip('Lec', c.lecDone, editable, `toggleChapterFlag('${profileId}','${paperId}','${c.id}','lecDone')`)}
-            ${wsChip('Prac', c.practice, editable, `toggleChapterFlag('${profileId}','${paperId}','${c.id}','practice')`)}
             ${wsChip('R1', c.rev1, editable, `toggleChapterFlag('${profileId}','${paperId}','${c.id}','rev1')`)}
             ${wsChip('R2', c.rev2, editable, `toggleChapterFlag('${profileId}','${paperId}','${c.id}','rev2')`)}
+            ${wsChip('Mock', c.mock, editable, `toggleChapterFlag('${profileId}','${paperId}','${c.id}','mock')`)}
           </div>
         </div>
         ${expanded?`
@@ -19137,7 +19541,6 @@ function wsChapters(profileId, paperId, editable){
               <div style="flex:1;font-size:11.5px;color:var(--text-muted);min-width:0">${escChat(t.name)}</div>
               <div style="display:flex;gap:4px;flex-wrap:wrap;flex-shrink:0">
                 ${wsChip('Lec', t.lecDone, editable, `toggleTopicFlag('${profileId}','${paperId}','${c.id}','${t.id}','lecDone')`)}
-                ${wsChip('Prac', t.practice, editable, `toggleTopicFlag('${profileId}','${paperId}','${c.id}','${t.id}','practice')`)}
                 ${wsChip('R1', t.rev1, editable, `toggleTopicFlag('${profileId}','${paperId}','${c.id}','${t.id}','rev1')`)}
                 ${wsChip('R2', t.rev2, editable, `toggleTopicFlag('${profileId}','${paperId}','${c.id}','${t.id}','rev2')`)}
                 ${editable?`<button class="icon-btn" style="width:22px;height:22px;font-size:9px" onclick="deleteTopic('${profileId}','${paperId}','${c.id}','${t.id}')">✕</button>`:''}
@@ -19274,7 +19677,7 @@ function addTopic(profileId, paperId, chId){
   if(!name){ showToast('Enter a topic name.'); return; }
   const c = chapterById(profileId, paperId, chId); if(!c) return;
   if(!c.topics) c.topics = [];
-  c.topics.push({id:uid(), name, lecDone:false, rev1:false, rev2:false, practice:false});
+  c.topics.push({id:uid(), name, lecDone:false, rev1:false, rev2:false});
   saveShared(); renderApp();
 }
 function deleteTopic(profileId, paperId, chId, topicId){
@@ -19285,7 +19688,7 @@ function deleteTopic(profileId, paperId, chId, topicId){
 function addChapterWs(profileId, paperId){
   const name = document.getElementById('new-ch-name').value.trim();
   if(!name){ showToast('Enter a chapter name.'); return; }
-  chaptersFor(profileId,paperId).push({id:uid(), name, lecDone:false, rev1:false, rev2:false, practice:false, autoRevScheduled:false, topics:[]});
+  chaptersFor(profileId,paperId).push({id:uid(), name, lecDone:false, rev1:false, rev2:false, mock:false, autoRevScheduled:false, topics:[]});
   saveShared(); renderApp();
 }
 
@@ -20355,9 +20758,12 @@ function toggleManualTask(profileId, taskId){
     // Catches any older duplicate task for the same lecture too.
     syncPlannerTaskFromSource('lecture', 'lectures', profileId, t.paperId, t.refId, t.done);
   } else if(t.linkType==='chapter'){
-    const c = chapterById(profileId, t.paperId, t.refId);
-    if(c){ const flag = CATEGORY_FLAG[t.linkCategory]; if(flag) c[flag] = t.done; }
-    syncPlannerTaskFromSource('chapter', t.linkCategory, profileId, t.paperId, t.refId, t.done);
+    if(REV_CATS.includes(t.linkCategory)) revApplyTask(profileId, t, t.done); // v191: a revision with several dates is done when its last date is ticked
+    else {
+      const c = chapterById(profileId, t.paperId, t.refId);
+      if(c){ const flag = CATEGORY_FLAG[t.linkCategory]; if(flag) c[flag] = t.done; }
+      syncPlannerTaskFromSource('chapter', t.linkCategory, profileId, t.paperId, t.refId, t.done);
+    }
   }
   saveShared(); renderApp();
   if(t.done && t.linkType) checkMilestones(profileId, t.paperId, t.linkType==='chapter' ? t.refId : null);
@@ -20469,8 +20875,8 @@ function setTaskStatus(profileId, taskId, status){
       saveShared();
       checkMilestones(profileId, t.paperId, null);
     } else if(t.linkType==='chapter'){
-      const c = chapterById(profileId, t.paperId, t.refId);
-      if(c){ const flag = CATEGORY_FLAG[t.linkCategory]; if(flag) c[flag] = true; }
+      if(REV_CATS.includes(t.linkCategory)) revApplyTask(profileId, t, true);
+      else { const c = chapterById(profileId, t.paperId, t.refId); if(c){ const flag = CATEGORY_FLAG[t.linkCategory]; if(flag) c[flag] = true; } }
       saveShared();
       checkMilestones(profileId, t.paperId, t.refId);
     } else {
@@ -21029,12 +21435,12 @@ function statsHoursByPaper(profileId, days){
   return {rows, unassigned: Number(unassigned.toFixed(1)), total: Number(total.toFixed(1))};
 }
 
-// Hours grouped by activity type (lectures / chapters / rev1 / rev2 / practice). Answers
+// Hours grouped by activity type (lectures / chapters / rev1 / rev2 / mock). Answers
 // "am I actually revising, or just consuming lectures?" — a question the old stats page
 // couldn't touch even though the data was already being recorded on every timer session.
 function statsHoursByCategory(profileId, days, paperId){
-  const order = ['lectures','chapters','rev1','rev2','practice'];
-  const colors = {lectures:'var(--purple)', chapters:'var(--umang)', rev1:'var(--green)', rev2:'var(--amber)', practice:'var(--chetna)'};
+  const order = ['lectures','chapters','rev1','rev2','mock','practice'];
+  const colors = {lectures:'var(--purple)', chapters:'var(--umang)', rev1:'var(--green)', rev2:'var(--amber)', mock:'var(--chetna)', practice:'var(--text-faint)'};
   const buckets = {}; order.forEach(k=>{ buckets[k]=0; });
   let untagged = 0, total = 0;
   statsLogsInRange(profileId, days).forEach(l=>{
@@ -21044,7 +21450,7 @@ function statsHoursByCategory(profileId, days, paperId){
     if(l.category && buckets.hasOwnProperty(l.category)) buckets[l.category] += h;
     else untagged += h;
   });
-  const rows = order.map(k=>({
+  const rows = order.filter(k=> k!=='practice' || buckets.practice>0).map(k=>({  // 'practice' only shows when old sessions were logged under it
     id:k, label: TIMER_CATEGORY_LABELS[k] || k, color: colors[k],
     hours: Number(buckets[k].toFixed(1)),
     share: total>0 ? Math.round(buckets[k]/total*100) : 0,
@@ -21145,9 +21551,20 @@ function statsPaperWeeklyHours(profileId, paperId, weeks){
   return out;
 }
 
+// v191: per-paper Revision 1 / Revision 2 / Mock progress, used by both Stats overviews.
+function statsRevisionBars(pid){
+  const col = {rev1:'var(--green)', rev2:'var(--amber)', mock:'var(--chetna)'};
+  const rows = PAPERS.map(p=>{ const c = paperComponents(pid, p.id); return {p, c}; });
+  if(!rows.some(r=>r.c.total>0)) return `<div style="font-size:12px;color:var(--text-faint)">No chapters yet.</div>`;
+  return `<div style="display:grid;grid-template-columns:42px repeat(3,1fr);gap:7px 8px;align-items:center;font-size:10.5px">
+    <span></span><b style="color:${col.rev1};font-size:9.5px;letter-spacing:.05em;text-transform:uppercase">Rev 1</b><b style="color:${col.rev2};font-size:9.5px;letter-spacing:.05em;text-transform:uppercase">Rev 2</b><b style="color:${col.mock};font-size:9.5px;letter-spacing:.05em;text-transform:uppercase">Mock</b>
+    ${rows.map(({p, c})=>`<b style="color:var(--text-muted)">${p.nick}</b>`+['rev1','rev2','mock'].map(k=>{ const v = k==='mock' ? c.mockPct : c[k+'Pct']; return `<span style="display:flex;align-items:center;gap:5px"><span style="flex:1;height:6px;border-radius:3px;background:var(--surface2);overflow:hidden"><i style="display:block;height:100%;width:${v}%;background:${col[k]};border-radius:3px"></i></span><em style="font-style:normal;font-variant-numeric:tabular-nums;color:var(--text-faint);width:28px;text-align:right">${v}%</em></span>`; }).join('')).join('')}
+  </div>`;
+}
 // Mock scores in chronological order. Reused for both the per-paper history chart and the
 // all-papers overview trend; `hours` is the score (keeps the trendChartSVG contract).
 function statsMockSeries(profileId, paperId){
+  return []; // v191: scored mock tests were retired; chapter mocks are a done/not-done column (see paperComponents.mockPct)
   return mockScoresFor(profileId, paperId)
     .filter(s=>s && s.date)
     .slice()
@@ -21158,6 +21575,7 @@ function statsMockSeries(profileId, paperId){
     });
 }
 function statsAllMockSeries(profileId){
+  return []; // v191: see statsMockSeries
   const all = [];
   PAPERS.forEach(p=>{
     mockScoresFor(profileId, p.id).forEach(s=>{
@@ -21177,15 +21595,15 @@ function statsChapterFunnel(profileId, paperId){
   const chs = chaptersFor(profileId, paperId) || [];
   const t = chs.length;
   const n = key => chs.filter(c=>c[key]).length;
-  const fullyDone = chs.filter(c=>c.lecDone && c.practice && c.rev1 && c.rev2).length;
-  const untouched = chs.filter(c=>!c.lecDone && !c.practice && !c.rev1 && !c.rev2).length;
+  const fullyDone = chs.filter(c=>c.lecDone && c.rev1 && c.rev2 && c.mock).length;
+  const untouched = chs.filter(c=>!c.lecDone && !c.rev1 && !c.rev2 && !c.mock).length;
   return {
     total: t,
     stages: [
       {id:'lecDone',  label:'Lectures done', count:n('lecDone'),  color:'var(--purple)'},
-      {id:'practice', label:'Practice done', count:n('practice'), color:'var(--chetna)'},
       {id:'rev1',     label:'Revision 1',    count:n('rev1'),     color:'var(--green)'},
       {id:'rev2',     label:'Revision 2',    count:n('rev2'),     color:'var(--amber)'},
+      {id:'mock',     label:'Mock test',     count:n('mock'),     color:'var(--chetna)'},
     ],
     fullyDone, untouched,
     inProgress: Math.max(0, t - fullyDone - untouched),
@@ -21362,10 +21780,9 @@ function setStatsPaper(id){
 function statsCompBars(comp){
   const rows = [
     {label:'Lectures',   v:comp.lecPct,      color:'var(--purple)'},
-    {label:'Practice',   v:comp.practicePct, color:'var(--chetna)'},
     {label:'Revision 1', v:comp.rev1Pct,     color:'var(--green)'},
     {label:'Revision 2', v:comp.rev2Pct,     color:'var(--amber)'},
-    {label:'Mock avg',   v:comp.mockAvg,     color:'var(--umang)'},
+    {label:'Mock tests', v:comp.mockPct,     color:'var(--chetna)'},
   ];
   return rows.map(r=>statsHBar(r.label, r.v, 100, r.color, r.v+'%', {labelWidth:'72px', valueWidth:'38px'})).join('');
 }
@@ -21464,26 +21881,19 @@ function statsInsights(pid){
       else add(0, 'Lectures are on pace to finish in time', `${rd.totalLeft} left at about ${per.toFixed(1)} a day.`);
     }
   }catch(e){}
-  // 7. Mocks
-  const mocks = statsAllMockSeries(pid);
-  if(!mocks.length) add(1, 'No mock scores yet', 'One mock shows which paper needs the most work. Add a score from the paper page.');
-  else {
-    const weak = PAPERS.map(p=>{ const sc = mockScoresFor(pid,p.id); return sc.length ? {p, avg:Math.round(sc.reduce((s,x)=>s+safeChartNum(x.score),0)/sc.length), n:sc.length} : null; }).filter(Boolean).sort((a,b)=>a.avg-b.avg)[0];
-    if(weak && weak.avg<50) add(2, `${weak.p.nick} is the weakest in mocks`, `Average ${weak.avg}% over ${weak.n} mock${weak.n>1?'s':''}. Worth a focused revision round.`, {paper:weak.p.id});
-    if(mocks.length>=4){
-      const last3 = mocks.slice(-3).reduce((s,m)=>s+m.hours,0)/3, prev = mocks.slice(-6,-3); 
-      if(prev.length){ const d = Math.round(last3 - prev.reduce((s,m)=>s+m.hours,0)/prev.length);
-        if(d>=5) add(0, `Mock scores rising (+${d} pts)`, 'The last three mocks beat the three before.');
-        else if(d<=-5) add(2, `Mock scores falling (${d} pts)`, 'The last three mocks are below the three before. Check which paper dragged them down.'); }
-    }
-  }
-  // 8. Time spent on lectures versus revision / practice (last 30 days)
+  // 7. Chapters studied but with no Revision 1 date yet (links to the Revision planner)
+  try{
+    const idx = revIndex(pid);
+    const gaps = PAPERS.map(p=>({p, n:(chaptersFor(pid,p.id)||[]).filter(c=>c.lecDone && !c.rev1 && !revCell(idx,p.id,c,'rev1').open.length).length})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n)[0];
+    if(gaps) add(1, `${gaps.n} ${gaps.p.nick} chapter${gaps.n>1?'s':''} studied but not planned for Revision 1`, 'Open the Revision tab and tap a cell, or use Auto-plan, to give them dates.', {paper:gaps.p.id});
+  }catch(e){}
+  // 8. Time spent on lectures versus revision / mocks (last 30 days)
   const mix = statsHoursByCategory(pid, 30);
   const tagged = mix.total - mix.untagged;
   if(tagged>=8){
     const lecShare = Math.round(mix.rows.find(r=>r.id==='lectures').hours/tagged*100);
-    const revPr = Math.round((mix.rows.filter(r=>['rev1','rev2','practice'].includes(r.id)).reduce((s,r)=>s+r.hours,0))/tagged*100);
-    if(lecShare>=65 && revPr<=15) add(2, `${lecShare}% of recent study is lectures`, `Only ${revPr}% went to revision and practice. Add some revision sessions before the pile-up grows.`);
+    const revPr = Math.round((mix.rows.filter(r=>['rev1','rev2','mock'].includes(r.id)).reduce((s,r)=>s+r.hours,0))/tagged*100);
+    if(lecShare>=65 && revPr<=15) add(2, `${lecShare}% of recent study is lectures`, `Only ${revPr}% went to revision and mocks. Plan some revision dates in the Revision tab before the pile-up grows.`);
   }
   // 9. Streak and consistency
   const st = liveStreak(pid);
@@ -21553,8 +21963,8 @@ function statsOverview(vp, prof){
   const mixLine = (()=>{
     if(mixTagged < 3) return 'Not enough timed sessions with an activity type yet.';
     const g = id=>mix.rows.find(r=>r.id===id).hours;
-    const rev = g('rev1')+g('rev2'), pr = g('practice'), lec = g('lectures')+g('chapters');
-    return `${Math.round(lec/mixTagged*100)}% learning new material (lectures and chapters), ${Math.round(rev/mixTagged*100)}% revising, ${Math.round(pr/mixTagged*100)}% practising.`;
+    const rev = g('rev1')+g('rev2'), pr = g('mock'), lec = g('lectures')+g('chapters');
+    return `${Math.round(lec/mixTagged*100)}% learning new material (lectures and chapters), ${Math.round(rev/mixTagged*100)}% revising, ${Math.round(pr/mixTagged*100)}% on mock tests.`;
   })();
   const allMocks = statsAllMockSeries(vp);
   const mockAvg = allMocks.length ? Math.round(allMocks.reduce((s,m)=>s+m.hours,0)/allMocks.length) : null;
@@ -21608,7 +22018,7 @@ function statsOverview(vp, prof){
         <div style="font-size:10.5px;color:var(--text-faint);margin-top:5px;padding-left:57px">${statsFmtH(r.hours)} studied${totalR>0?` (${r.share}% of time)`:''} · ${statsAgoText(r.lastStudied.daysAgo)}${r.comp.lecTotal?` · ${r.comp.done}/${r.comp.lecTotal} lectures`:''}</div>
       </div>`;
     }).join('')}
-    <div style="font-size:10px;color:var(--text-faint);margin-top:9px;line-height:1.5">Progress = the average of lectures done, practice done, revision 1, revision 2 and the mock average for that paper. “Neglected” means no study for 7+ days; “Behind” means more than 10 points under your overall progress.</div>
+    <div style="font-size:10px;color:var(--text-faint);margin-top:9px;line-height:1.5">Progress = the average of lectures done, revision 1, revision 2 and chapter mock tests for that paper. “Neglected” means no study for 7+ days; “Behind” means more than 10 points under your overall progress.</div>
   </div>
 
   <div class="section-title">How study time is spent</div>
@@ -21617,14 +22027,9 @@ function statsOverview(vp, prof){
     ${statsStackedBar(mix.rows, mix.total)}
   </div>
 
-  <div class="section-title">Mock tests</div>
+  <div class="section-title">Revision & mocks</div>
   <div class="card" style="margin-bottom:14px">
-    ${allMocks.length ? `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:${allMocks.length>=2?12:0}px">
-        ${tile(`${mockAvg}%`, 'Average score', `${allMocks.length} mock${allMocks.length>1?'s':''} taken`, mockAvg>=50?'var(--good)':(mockAvg>=40?'var(--warn)':'var(--bad)'))}
-        ${tile(`${lastMock}%`, 'Latest score', '')}
-        ${tile(`${Math.max(...allMocks.map(m=>m.hours))}%`, 'Best score', '')}
-      </div>${allMocks.length>=2 ? trendChartSVG(allMocks, 110, 'var(--green)', '%') : ''}`
-      : `<div style="font-size:12px;color:var(--text-faint)">No mock scores yet. Open a paper above and add one to see how you are really doing.</div>`}
+    ${statsRevisionBars(vp)}
   </div>
 
   <details class="stats-more" style="margin-bottom:14px">
@@ -21687,7 +22092,7 @@ function statsOverviewDetail(vp, prof){
       ${circleProgress(overall.prepScore, 84, 9, accent, true)}
       <div style="flex:1;min-width:0">
         <div style="font-weight:800;font-size:15px">Overall preparation</div>
-        <div style="font-size:11.5px;color:var(--text-faint);margin-bottom:7px">Mean of lectures, practice, both revisions and mock average, across all 6 papers</div>
+        <div style="font-size:11.5px;color:var(--text-faint);margin-bottom:7px">Mean of lectures, both revisions and mock tests, across all 6 papers</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           ${statsDeltaBadge(mom.dir, `${mom.delta>0?'+':''}${mom.delta}h vs last week`)}
           ${proj.daysLeft>0 ? `<span style="font-size:10.5px;font-weight:800;color:var(--text-muted);background:var(--surface2);padding:3px 8px;border-radius:20px">${proj.daysLeft}d to exam</span>` : ''}
@@ -21795,36 +22200,14 @@ function statsOverviewDetail(vp, prof){
 
   <div class="section-title">Activity Mix — last 30 days</div>
   <div class="card" style="margin-bottom:14px">
-    <div style="font-size:11px;color:var(--text-faint);margin-bottom:11px">How recent study time split across activity types. A mix dominated by lectures with little revision or practice is the classic first-pass trap.</div>
+    <div style="font-size:11px;color:var(--text-faint);margin-bottom:11px">How recent study time split across activity types. A mix dominated by lectures with little revision or mock testing is the classic first-pass trap.</div>
     ${statsStackedBar(mix.rows, mix.total)}
     ${mix.untagged > 0 ? `<div style="margin-top:10px;font-size:10.5px;color:var(--text-faint)"><b class="mono">${mix.untagged}h</b> logged without an activity type.</div>` : ''}
   </div>
 
-  <div class="section-title">Mock Performance</div>
+  <div class="section-title">Revision & mocks</div>
   <div class="card" style="margin-bottom:14px">
-    <div class="stat-grid" style="margin-bottom:14px">
-      ${statsKpi(mockAvgAll, 'Average score', {suffix:'%'})}
-      ${statsKpi(bestMock, 'Best score', {suffix:'%'})}
-      ${statsKpi(allMocks.length, 'Mocks taken')}
-      ${statsKpi(PAPERS.filter(p=>mockScoresFor(vp,p.id).length>0).length, 'Papers tested', {sub:`of ${PAPERS.length}`})}
-    </div>
-    ${allMocks.length >= 2
-      ? `<div style="margin-bottom:8px">${trendChartSVG(allMocks, 118, 'var(--green)', '%')}</div>
-         <div style="font-size:10.5px;color:var(--text-faint);display:flex;align-items:center;gap:8px">
-           ${statsDeltaBadge(mockDir, mockDeltaTxt)}
-           <span>every mock across all papers, oldest to newest</span>
-         </div>`
-      : `<div style="font-size:11.5px;color:var(--text-faint)">Log at least two mock scores to see a performance trend.</div>`}
-    ${allMocks.length ? `<div style="margin-top:13px;padding-top:11px;border-top:1px solid var(--border)">
-      <div style="font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px">Average by paper</div>
-      ${PAPERS.map(p=>{
-        const sc = mockScoresFor(vp,p.id);
-        if(!sc.length) return '';
-        const avg = Math.round(sc.reduce((s,x)=>s+safeChartNum(x.score),0)/sc.length);
-        const col = avg>=60?'var(--good)':(avg>=40?'var(--amber)':'var(--bad)');
-        return statsHBar(p.nick, avg, 100, col, `${avg}%`, {sub:`${sc.length} mock${sc.length>1?'s':''}`, labelWidth:'46px', valueWidth:'40px'});
-      }).join('')}
-    </div>` : ''}
+    ${statsRevisionBars(vp)}
   </div>
 
   ${statsLecturePipelineBlock(vp, accent)}
@@ -21913,8 +22296,7 @@ function statsCompareRows(vp, other, prof, otherProf){
     {label:'Lectures',       av:a.lecPct,                    bv:b.lecPct,                    suffix:'%'},
     {label:'Revision 1',     av:a.rev1Pct,                   bv:b.rev1Pct,                   suffix:'%'},
     {label:'Revision 2',     av:a.rev2Pct,                   bv:b.rev2Pct,                   suffix:'%'},
-    {label:'Practice',       av:a.practicePct,               bv:b.practicePct,               suffix:'%'},
-    {label:'Mock average',   av:a.mockAvg,                   bv:b.mockAvg,                   suffix:'%'},
+    {label:'Mock tests',     av:a.mockPct,                   bv:b.mockPct,                   suffix:'%'},
     {label:'Hours — 30d',    av:Number(liveHoursInRange(vp,30).toFixed(1)),   bv:Number(liveHoursInRange(other,30).toFixed(1)),   suffix:'h', raw:true},
     {label:'Current streak', av:liveStreak(vp),              bv:liveStreak(other),              suffix:'d', raw:true},
   ];
@@ -21998,10 +22380,9 @@ function statsSubjectView(vp, prof, paperId){
   // this page can say, and it's derived, not hardcoded.
   const compList = [
     {k:'lectures',   label:'first-pass lectures', v:comp.lecPct},
-    {k:'practice',   label:'practice questions',  v:comp.practicePct},
     {k:'rev1',       label:'first revision',      v:comp.rev1Pct},
     {k:'rev2',       label:'second revision',     v:comp.rev2Pct},
-    {k:'mock',       label:'mock tests',          v:comp.mockAvg},
+    {k:'mock',       label:'chapter mock tests',  v:comp.mockPct},
   ].sort((a,b)=>a.v-b.v);
   const focus = compList[0];
 
@@ -22031,8 +22412,8 @@ function statsSubjectView(vp, prof, paperId){
     ${statsKpi(hours30, 'Hours — last 30d', {decimals:1, suffix:'h'})}
     ${statsKpi(sessions, 'Sessions logged')}
     ${statsKpi(funnel.total, 'Chapters tracked', {sub:`${funnel.fullyDone} fully complete`})}
-    ${statsKpi(mockAvg, 'Mock average', {suffix:'%', sub: mocks.length?`${mocks.length} taken`:'none yet'})}
-    ${statsKpi(bestMock, 'Best mock', {suffix:'%'})}
+    ${statsKpi(Math.round(funnel.stages.find(x=>x.id==='mock').count), 'Mocks done', {sub:`of ${funnel.total} chapters`})}
+    ${statsKpi(revPlannedCount(vp, paperId), 'Revision dates planned', {sub:'upcoming'})}
   </div>
 
   <div class="section-title">Preparation Breakdown</div>
@@ -22071,21 +22452,21 @@ function statsSubjectView(vp, prof, paperId){
       <div style="flex:1">Chapter</div>
       <div style="width:106px;display:flex;gap:6px;justify-content:flex-end">
         <span style="width:20px;text-align:center">Lec</span>
-        <span style="width:20px;text-align:center">Prc</span>
         <span style="width:20px;text-align:center">R1</span>
         <span style="width:20px;text-align:center">R2</span>
+        <span style="width:20px;text-align:center">Mk</span>
       </div>
     </div>
     ${chs.map(c=>{
       const dot = (on,col)=>`<span style="width:20px;display:flex;justify-content:center"><span style="width:11px;height:11px;border-radius:50%;background:${on?col:'var(--surface2)'};border:1.5px solid ${on?col:'var(--border)'};box-shadow:${on?`0 0 5px color-mix(in srgb, ${col} 60%, transparent)`:'none'}"></span></span>`;
-      const doneCount = [c.lecDone,c.practice,c.rev1,c.rev2].filter(Boolean).length;
+      const doneCount = [c.lecDone,c.rev1,c.rev2,c.mock].filter(Boolean).length;
       return `<div style="display:flex;align-items:center;gap:8px;padding:9px 13px;border-bottom:1px solid var(--border)">
         <div style="flex:1;min-width:0;font-size:11.5px;${doneCount===4?'color:var(--text-faint)':''}">
           ${escChat(c.name)}
           ${doneCount===4?'<span style="color:var(--good);margin-left:5px">✓</span>':''}
         </div>
         <div style="width:106px;display:flex;gap:6px;justify-content:flex-end">
-          ${dot(c.lecDone,'var(--purple)')}${dot(c.practice,'var(--chetna)')}${dot(c.rev1,'var(--green)')}${dot(c.rev2,'var(--amber)')}
+          ${dot(c.lecDone,'var(--purple)')}${dot(c.rev1,'var(--green)')}${dot(c.rev2,'var(--amber)')}${dot(c.mock,'var(--chetna)')}
         </div>
       </div>`;
     }).join('')}
@@ -22114,26 +22495,6 @@ function statsSubjectView(vp, prof, paperId){
     ${trendChartSVG(weeklyLectureTrendDataForPaper(vp, paperId, 8), 96, accent, '')}
   </div>` : ''}
 
-  <div class="section-title">Mock History</div>
-  <div class="card" style="margin-bottom:14px">
-    ${mocks.length >= 2
-      ? `${trendChartSVG(mocks, 118, 'var(--green)', '%')}
-         <div style="margin-top:12px;padding-top:11px;border-top:1px solid var(--border)">
-           ${mocks.slice().reverse().map(m=>{
-             const col = m.hours>=60?'var(--good)':(m.hours>=40?'var(--amber)':'var(--bad)');
-             return `<div style="display:flex;align-items:center;gap:9px;padding:6px 0;font-size:11px">
-               <span class="mono" style="color:var(--text-faint);width:46px">${m.raw.date.slice(5)}</span>
-               <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escChat(m.raw.label||'Mock')}</span>
-               <span class="mono" style="font-weight:800;color:${col}">${m.hours}%</span>
-             </div>`;
-           }).join('')}
-         </div>`
-      : (mocks.length === 1
-          ? `<div style="font-size:11.5px;color:var(--text-muted)">One mock recorded: <b class="mono">${mocks[0].hours}%</b> on ${mocks[0].raw.date}. A second gives you a trend.</div>`
-          : `<div style="font-size:11.5px;color:var(--text-faint)">No mocks logged for this paper yet — mock average currently counts as 0 in the ${comp.prepScore}% preparation score above.</div>`)}
-    ${lastMock!==null && mocks.length>=2 ? `<div style="margin-top:10px;font-size:10.5px;color:var(--text-faint)">Latest <b class="mono" style="color:var(--text-muted)">${lastMock}%</b> · best <b class="mono" style="color:var(--text-muted)">${bestMock}%</b> · average <b class="mono" style="color:var(--text-muted)">${mockAvg}%</b></div>` : ''}
-  </div>
-
   <div class="section-title">Time Invested — ${paper.nick}</div>
   <div class="card" style="margin-bottom:14px">
     <div style="font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Weekly hours — last 8 weeks</div>
@@ -22152,10 +22513,9 @@ function statsSubjectView(vp, prof, paperId){
       const rows = [
         {label:'Preparation', av:comp.prepScore,   bv:otherComp.prepScore,   suffix:'%'},
         {label:'Lectures',    av:comp.lecPct,      bv:otherComp.lecPct,      suffix:'%'},
-        {label:'Practice',    av:comp.practicePct, bv:otherComp.practicePct, suffix:'%'},
         {label:'Revision 1',  av:comp.rev1Pct,     bv:otherComp.rev1Pct,     suffix:'%'},
         {label:'Revision 2',  av:comp.rev2Pct,     bv:otherComp.rev2Pct,     suffix:'%'},
-        {label:'Mock average',av:comp.mockAvg,     bv:otherComp.mockAvg,     suffix:'%'},
+        {label:'Mock tests',  av:comp.mockPct,     bv:otherComp.mockPct,     suffix:'%'},
         {label:'Hours',       av:hoursAll,         bv:statsPaperHours(other,paperId,null), suffix:'h', raw:true},
       ];
       return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:11px;font-size:10.5px;font-weight:800">
@@ -22420,7 +22780,7 @@ function settingsSectionAbout(){
       <div style="font-weight:800;font-size:14.5px;margin-bottom:4px">A complete CA Final companion — built for two, not just one</div>
       <div style="font-size:12.5px;line-height:1.7;color:var(--text-muted);margin-bottom:14px">Olympus is a shared study-performance tracker for CA Final under the ICAI New Scheme, built and used together by Mangu and Chinnu. Every session, chapter, and reflection either of you logs syncs instantly through one shared file — so this isn't two separate apps side by side, it's one shared source of truth for where you both actually stand.</div>
     </div>
-    ${aboutFeatureGroup('📚', 'Full Syllabus Tracking', 'All six papers — FR, AFM, Audit, DT, IDT, IBS — with chapters, lectures, two-stage revision (R1/R2), practice, and mock score tracking, right down to individual lecture durations and pacing.')}
+    ${aboutFeatureGroup('📚', 'Full Syllabus Tracking', 'All six papers — FR, AFM, Audit, DT, IDT, IBS — with chapters, lectures, a dated two-stage revision planner (R1/R2) plus a chapter-wise mock column linked to the Planner and Timer, right down to individual lecture durations and pacing.')}
     ${aboutFeatureGroup('⏱️', 'Study Timer', 'Focused-session timing with live partner status, so you can see the moment the other person starts studying or takes a break — not just after the fact.')}
     ${aboutFeatureGroup('📅', 'Planner & Milestone Targets', 'Auto-scheduled revision reminders, deadline-based targets with pace tracking, and a daily to-do list that stays in sync with your lecture schedule automatically.')}
     ${aboutFeatureGroup('📔', 'Diary', 'A daily performance review — auto-pulled session summary, planned-vs-actual, and structured reflection (energy, focus, mood) that carries unfinished work straight into tomorrow\'s plan.')}
@@ -22742,8 +23102,8 @@ function buildProfileSummaryForAI(profileId){
     const weakChapters = chs.filter(c=>c.lecDone && !c.rev1).map(c=>c.name).slice(0,5);
     const notStarted = chs.filter(c=>!c.lecDone).map(c=>c.name).slice(0,5);
     return {code:p.code, name:p.name, prepScore:comp.prepScore, lecturesDonePct:comp.lecPct,
-      revision1Pct:comp.rev1Pct, revision2Pct:comp.rev2Pct, practicePct:comp.practicePct,
-      mockAvgPct:comp.mockAvg, chaptersAwaitingRevision:weakChapters, chaptersNotStarted:notStarted};
+      revision1Pct:comp.rev1Pct, revision2Pct:comp.rev2Pct,
+      chapterMockPct:comp.mockPct, chaptersAwaitingRevision:weakChapters, chaptersNotStarted:notStarted};
   });
   return {
     daysToExam: daysUntilExam(),
@@ -23006,7 +23366,7 @@ function sharedDataHasContent(data){
     // whether a paper "looksSeeded"/"hasRealProgress" (status flipped or a completion date) —
     // that's what actually distinguishes real activity from the untouched default schedule.
     Object.values(data.lectures?.[p.id]||{}).some(a=>(a||[]).some(l=>l && (l.status!=='pending'||l.completionDate))) ||
-    Object.values(data.chapters?.[p.id]||{}).some(chs=>(chs||[]).some(c=>c.lecDone||c.rev1||c.rev2||c.practice)) ||
+    Object.values(data.chapters?.[p.id]||{}).some(chs=>(chs||[]).some(c=>c.lecDone||c.rev1||c.rev2||c.mock||c.practice)) ||
     (data.mockScores?.[p.id]||[]).length > 0 ||
     (data.notes?.[p.id]||[]).length > 0 ||
     !!(data.profileInfo?.[p.id] && Object.keys(data.profileInfo[p.id]).length > 0) ||
