@@ -2881,29 +2881,32 @@ body.jy-sheet-open{overflow:hidden}
   background:conic-gradient(var(--active-accent,var(--umang)) calc(var(--p)*1%), color-mix(in srgb,var(--text) 12%,transparent) 0)}
 .cs-ring::before{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--surface)}
 .cs-ring b{position:relative;font-size:10px;font-weight:800;font-family:var(--mono,inherit)}
-.cs-ring.big{--sz:62px}.cs-ring.big::before{inset:6px}.cs-ring.big b{font-size:14px}
+.cs-ring.big{--sz:54px}.cs-ring.big::before{inset:5px}.cs-ring.big b{font-size:12.5px}
 .cs-ring.full{background:conic-gradient(var(--green) 100%,var(--green) 0)}
 .cs-ring.full b{color:var(--green)}
-.cs-row{padding:12px 14px 12px;border-top:1px solid color-mix(in srgb,var(--border) 70%,transparent)}
-.cs-row:first-child{border-top:0}
-.cs-top{display:flex;align-items:center;gap:10px;cursor:pointer}
-.cs-no{width:24px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text-muted);font-size:11px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
-.cs-row.done .cs-no{background:var(--green);color:#fff}
-.cs-name{flex:1;min-width:0;font-size:12.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.cs-name small{display:block;font-size:10px;color:var(--text-faint);font-weight:600;margin-top:1px}
-.cs-chev{font-size:15px;color:var(--text-faint);transition:transform .15s;flex-shrink:0}
-.cs-steps{display:grid;grid-template-columns:repeat(4,1fr);margin:11px 0 0 34px;position:relative}
-.cs-st{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;font:inherit;color:var(--text-faint);cursor:default;position:relative;min-width:0}
+.cs-hd,.cs-line{display:grid;grid-template-columns:16px minmax(0,1fr) repeat(4,24px);gap:2px;align-items:center;padding:0 8px 0 7px}
+.cs-hd{white-space:nowrap;letter-spacing:0;font-size:9px;padding-top:9px;padding-bottom:7px;border-bottom:1px solid var(--border);font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted)}
+.cs-hd span:not(:first-child):not(:nth-child(2)){text-align:center;color:var(--c)}
+.cs-row{position:relative;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.cs-hd + .cs-row{border-top:0}
+.cs-row::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:var(--pc);background:var(--active-accent,var(--umang));opacity:.55;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.cs-row.done::after{background:var(--green);opacity:.9}
+.cs-line{min-height:44px}
+.cs-no{font-size:9.5px;font-weight:800;color:var(--text-faint);text-align:center}
+.cs-row.done .cs-no{color:var(--green)}
+.cs-name .ch-tag{background:none;border:0;padding:0;margin:0 3px 0 0;font-size:10px;font-weight:700;color:var(--text-muted)}
+.cs-name .ch-tag::after{content:' ·'}
+.cs-name{min-width:0;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;padding:12px 0;display:flex;align-items:center;gap:0}
+.cs-name .ch-tag{flex-shrink:0}
+.cs-name small{margin-left:5px;flex-shrink:0;font-size:9px;font-weight:700;color:var(--text-faint);border:1px solid var(--border);border-radius:8px;padding:0 5px;line-height:14px}
+.cs-st{display:grid;place-items:center;height:44px;background:none;border:0;padding:0;font:inherit;cursor:default}
 button.cs-st{cursor:pointer}
-button.cs-st:active i{transform:scale(.88)}
-.cs-st::before{content:'';position:absolute;top:10px;right:50%;width:100%;height:3px;border-radius:2px;background:color-mix(in srgb,var(--text) 12%,transparent);z-index:0}
-.cs-st:first-child::before{display:none}
-.cs-st.on::before{background:var(--c)}
-.cs-st i{position:relative;z-index:1;width:21px;height:21px;border-radius:50%;border:2px solid color-mix(in srgb,var(--text) 20%,var(--surface));background:var(--surface);color:#fff;font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center;transition:transform .15s,background .2s}
+button.cs-st:active i{transform:scale(.85)}
+.cs-st i{width:18px;height:18px;border-radius:50%;border:2px solid color-mix(in srgb,var(--text) 20%,var(--surface));background:transparent;color:#fff;font-style:normal;font-size:10px;font-weight:800;display:grid;place-items:center;transition:transform .15s,background .2s}
 .cs-st.on i{background:var(--c);border-color:var(--c)}
-.cs-st span{font-size:9.5px;font-weight:700;letter-spacing:.02em}
-.cs-st.on span{color:var(--text)}
-.cs-topics{margin:10px 0 0 34px;display:flex;flex-direction:column;gap:7px}
+.cs-topics{padding:0 12px 12px 36px;display:flex;flex-direction:column;gap:7px;background:color-mix(in srgb,var(--text) 3%,transparent)}
+.cs-full{font-size:12px;font-weight:600;line-height:1.4;padding-top:10px;overflow-wrap:anywhere}
+.cs-full b{color:var(--text-muted);font-weight:700}
 @media (prefers-reduced-motion: no-preference){ .cs-row{animation:jyRise .35s both} .cs-ring.full b{animation:jyPop .4s both} }
 /* ── v191 Revision planner ── */
 .rv-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
@@ -4845,7 +4848,6 @@ function checkMilestones(profileId, paperId, chId){
   let changed = false;
   if(chId){
     const c = chapterById(profileId, paperId, chId);
-    if(maybeAutoScheduleRevision(profileId, paperId, c)) changed = true;
     if(c && ['lecDone','rev1','rev2','mock'].every(k=>c[k])){
       const key = `chapter:${profileId}:${paperId}:${chId}`;
       if(!seen[key]){
@@ -4867,33 +4869,17 @@ function checkMilestones(profileId, paperId, chId){
   if(changed) saveShared();
   checkAchievementBadges(profileId);
 }
-// Feature 4 — auto spaced-revision scheduler. Fires once per chapter, right when its lecture
-// flag is marked done, and creates R1/R2 Planner tasks at +3/+7 days — the same linked-task
-// shape the Planner's own "+ Add Task" flow already creates for chapter reminders (see
-// addManualTask), so these show up as completely normal, editable Planner tasks. Guarded by
-// c.autoRevScheduled so it only ever fires once per chapter, and by each profile's own
-// opt-out toggle in Settings.
-function maybeAutoScheduleRevision(profileId, paperId, c){
-  if(!c || !c.lecDone || c.autoRevScheduled) return false;
-  const prefs = S.shared.prefs && S.shared.prefs[profileId];
-  c.autoRevScheduled = true; // only ever consider a chapter once, opted in or not
-  if(prefs && prefs.autoRevisionEnabled===false) return true;
-  const paper = paperById(paperId);
-  if(!paper) return true;
-  if(!S.shared.tasks[profileId]) S.shared.tasks[profileId] = [];
-  const tasks = S.shared.tasks[profileId];
-  const already = (cat)=> tasks.some(t=>t.linkType==='chapter' && t.linkCategory===cat && t.paperId===paperId && t.refId===c.id);
-  const base = new Date(todayStr()+'T00:00:00');
-  const dateAt = (days)=>{ const d=new Date(base); d.setDate(d.getDate()+days); return localDateStr(d); };
-  if(!c.rev1 && !already('rev1')){
-    tasks.push({id:uid(), title:`${paper.code} — Revision 1: ${c.name}`, date:dateAt(3), done:false,
-      linkType:'chapter', linkCategory:'rev1', paperId, refId:c.id, priority:'', notes:'Auto-scheduled 3 days after the lecture'});
-  }
-  if(!c.rev2 && !already('rev2')){
-    tasks.push({id:uid(), title:`${paper.code} — Revision 2: ${c.name}`, date:dateAt(7), done:false,
-      linkType:'chapter', linkCategory:'rev2', paperId, refId:c.id, priority:'', notes:'Auto-scheduled 7 days after the lecture'});
-  }
-  return true;
+// v191: the automatic "Revision 1 after 3 days / Revision 2 after 7 days" scheduler is gone. Revision dates are chosen by hand (or with Auto-plan)
+// in the Revision tab. removeAutoRevisionTasksOnce() clears the reminders the old scheduler had already put in the Planner (open ones only).
+function removeAutoRevisionTasksOnce(){
+  try{
+    const me = S.local && S.local.myProfile;
+    if(!me || S.local.autoRevCleaned191) return;
+    S.local.autoRevCleaned191 = true; saveLocal();
+    const list = (S.shared.tasks && S.shared.tasks[me]) || [];
+    const keep = list.filter(t=>!(t.linkType==='chapter' && (t.linkCategory==='rev1' || t.linkCategory==='rev2') && !t.done && typeof t.notes==='string' && /^Auto-scheduled \d+ days after the lecture/.test(t.notes)));
+    if(keep.length !== list.length){ S.shared.tasks[me] = keep; saveShared(); }
+  }catch(e){ console.warn('removeAutoRevisionTasksOnce failed', e); }
 }
 
 // ── Feature 3: Today's Target ────────────────────────────────
@@ -19583,25 +19569,25 @@ function wsChapters(profileId, paperId, editable){
     const on = !!c[st.flag], clk = editable ? (st.flag==='lecDone' ? `toggleChapterFlag('${profileId}','${paperId}','${c.id}','lecDone')` : `rvFromChapter('${paperId}','${c.id}','${st.cat}')`) : '';
     const label = `${st.long}: ${on?'done':'not done'}`;
     return editable
-      ? `<button type="button" class="cs-st${on?' on':''}" style="--c:${st.color}" aria-label="${escChat(c.name)} — ${label}" onclick="event.stopPropagation();${clk}"><i>${on?'✓':''}</i><span>${st.label}</span></button>`
-      : `<span class="cs-st${on?' on':''}" style="--c:${st.color}" role="img" aria-label="${escChat(c.name)} — ${label}"><i>${on?'✓':''}</i><span>${st.label}</span></span>`;
+      ? `<button type="button" class="cs-st${on?' on':''}" style="--c:${st.color}" aria-label="${escChat(c.name)} — ${label}" onclick="event.stopPropagation();${clk}"><i>${on?'✓':''}</i></button>`
+      : `<span class="cs-st${on?' on':''}" style="--c:${st.color}" role="img" aria-label="${escChat(c.name)} — ${label}"><i>${on?'✓':''}</i></span>`;
   };
   return bar + head + `
   <div class="card cs-list" style="padding:0;overflow:hidden">
+    <div class="cs-hd"><span></span><span>Chapter</span>${stages.map(st=>`<span style="--c:${st.color}">${st.flag==='lecDone'?'Lec':(st.flag==='mock'?'Mock':st.label.replace('Rev ','R'))}</span>`).join('')}</div>
     ${shown.length ? shown.map(({c,i})=>{
       const expanded = !!(S.expandedChapters && S.expandedChapters[c.id]);
       const topics = c.topics||[], pc = pctOf(c), stt = status(c);
       return `
-      <div class="cs-row ${stt}">
-        <div class="cs-top" onclick="toggleChapterExpand('${c.id}')">
+      <div class="cs-row ${stt}${expanded?' open':''}" style="--pc:${pc}%">
+        <div class="cs-line">
           <span class="cs-no">${i+1}</span>
-          <div class="cs-name"><span>${chapterNameHtml(c.name)}</span>${topics.length?`<small>${topics.length} topic${topics.length===1?'':'s'}</small>`:''}</div>
-          <div class="cs-ring${pc===100?' full':''}" style="--p:${pc}"><b>${pc===100?'✓':pc+'%'}</b></div>
-          <span class="cs-chev" style="transform:rotate(${expanded?'90':'0'}deg)">›</span>
+          <div class="cs-name" onclick="toggleChapterExpand('${c.id}')" title="${escChat(c.name)}">${chapterNameHtml(c.name)}${topics.length?`<small>${topics.length}</small>`:''}</div>
+          ${stages.map(st=>stageBtn(c, st)).join('')}
         </div>
-        <div class="cs-steps">${stages.map(st=>stageBtn(c, st)).join('')}</div>
         ${expanded?`
         <div class="cs-topics">
+          <div class="cs-full">${chapterNameHtml(c.name)} <b>· ${pc}%</b></div>
           ${topics.length===0?`<div style="font-size:11px;color:var(--text-faint);padding:6px 0">No topics added yet for this chapter.</div>`:''}
           ${topics.map(t=>`
             <div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px dashed var(--border)">
@@ -22690,7 +22676,6 @@ function settingsSectionProfile(){
     <div class="settings-row"><div><div class="settings-row-lbl">Exam date</div><div class="settings-row-sub">Shared — affects both profiles</div></div>
       <input type="date" value="${S.shared.examDate}" onchange="setExamDate(this.value)"></div>
     ${prefToggleRow('countBreakTime', "Count break time toward today's total", prefs.countBreakTime)}
-    ${prefToggleRow('autoRevisionEnabled', 'Auto-schedule R1/R2 revision reminders', prefs.autoRevisionEnabled)}
     <div class="settings-row"><div><div class="settings-row-lbl">Reset future planner</div><div class="settings-row-sub">Deletes every Planner task from today onward. Past days (and anything you've already completed today) stay untouched.</div></div>
       <button class="btn" style="background:var(--bad-tint);color:var(--bad);border:1px solid var(--bad);flex-shrink:0" onclick="resetFuturePlanner()">Reset Planner</button></div>
   </div>`;
@@ -22847,7 +22832,7 @@ function settingsSectionAbout(){
     </div>
     ${aboutFeatureGroup('📚', 'Full Syllabus Tracking', 'All six papers — FR, AFM, Audit, DT, IDT, IBS — with chapters, lectures, a dated two-stage revision planner (R1/R2) plus a chapter-wise mock column linked to the Planner and Timer, right down to individual lecture durations and pacing.')}
     ${aboutFeatureGroup('⏱️', 'Study Timer', 'Focused-session timing with live partner status, so you can see the moment the other person starts studying or takes a break — not just after the fact.')}
-    ${aboutFeatureGroup('📅', 'Planner & Milestone Targets', 'Auto-scheduled revision reminders, deadline-based targets with pace tracking, and a daily to-do list that stays in sync with your lecture schedule automatically.')}
+    ${aboutFeatureGroup('📅', 'Planner & Milestone Targets', 'Deadline-based targets with pace tracking, and a daily to-do list that stays in sync with your lecture schedule automatically.')}
     ${aboutFeatureGroup('📔', 'Diary', 'A daily performance review — auto-pulled session summary, planned-vs-actual, and structured reflection (energy, focus, mood) that carries unfinished work straight into tomorrow\'s plan.')}
     ${aboutFeatureGroup('✅', 'Daily Habits', 'Simple check-off habits, time-linked habits with real on-time detection, and an auto-tracking habit that ticks itself once you hit your daily study target — no manual entry needed.')}
     ${aboutFeatureGroup('🤖', 'AI Tools', 'An AI Coach, Doubt Solver, Daily Plan generator, Summary Generator, and Study Chat — all tailored to your own logged progress and the preferences you set, not generic advice.')}
@@ -24225,6 +24210,7 @@ function bootStartBackgroundWork(){
     ensureArchiveLoaded(); // fire-and-forget; makes archived (30+ day old) history visible app-wide once it lands
     ensureMcqBankLoaded(); // fire-and-forget; loads the question bank file (and runs its one-time migration off S.shared) without waiting for someone to open Practice/Mock Tests
   }, 3000);
+  removeAutoRevisionTasksOnce(); // v191
   maybeRolloverOverdueTasks(); // same convention — rolls overdue incomplete tasks onto today
   refreshAllTargets(S.local.myProfile); // snapshots progress + fires completion celebrations on every load (own targets only -- see checkTargetCompletion)
   applyPendingTimerActionFromUrl();
