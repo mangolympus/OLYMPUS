@@ -89,6 +89,15 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;
 /* v142 ROOT CAUSE of 'snow not working' (the canvas stays BEHIND all content, as in the original design -- flakes never overlap a card or button): a <canvas> is a replaced element, so inset:0 does not stretch it, and contain:strict (size containment) makes its
    intrinsic size 0x0 -- the flakes were being drawn into a canvas that occupied no space on screen. The explicit width/height above give it the full viewport. */
 
+/* v196 INFERNO firelight: a warm flickering glow laid over the lower part of the page, plus a rim of ember light on cards. Only while the Inferno theme + "Firelight on screen" are on (html[data-fx]). */
+html[data-fx="inferno"]::after,html[data-fx="inferno-day"]::after{content:'';position:fixed;left:0;right:0;bottom:0;height:64vh;pointer-events:none;z-index:90;
+  background:radial-gradient(ellipse 95% 100% at 50% 120%, rgba(255,112,30,.30), rgba(255,72,20,.10) 46%, rgba(255,60,10,0) 76%);mix-blend-mode:screen;animation:infFirelight 3.6s ease-in-out infinite}
+html[data-fx="inferno-day"]::after{background:radial-gradient(ellipse 95% 100% at 50% 120%, rgba(255,120,40,.16), rgba(255,120,40,0) 70%);mix-blend-mode:normal}
+@keyframes infFirelight{0%,100%{opacity:.78}22%{opacity:1}47%{opacity:.84}71%{opacity:.96}}
+html[data-fx="inferno"] .card{border-color:color-mix(in srgb,#ff7a30 17%,var(--border));box-shadow:var(--shadow),inset 0 -20px 30px -26px rgba(255,100,30,.34),0 0 0 1px rgba(255,110,40,.04)}
+html[data-fx="inferno-day"] .card{border-color:color-mix(in srgb,#ff7a30 22%,var(--border))}
+@media(prefers-reduced-motion:reduce){html[data-fx]::after{animation:none}}
+
 /* VIEW SWITCH TRANSITION */
 @keyframes viewFadeSlide{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 #app-root.view-enter{animation:viewFadeSlide .28s cubic-bezier(.22,.8,.4,1)}
@@ -3710,7 +3719,7 @@ function teardownBgCanvas(){
 }
 function resizeBgCanvas(){
   if(!_bgCanvas || !_bgCtx) return;
-  _bgDpr = Math.min(_bgThemeKey==='inferno' ? 1 : 2, window.devicePixelRatio||1); // Inferno is soft light: 1x pixels keep it smooth on phones
+  _bgDpr = Math.min(_bgThemeKey==='inferno' ? 1.5 : 2, window.devicePixelRatio||1); // v196: Inferno at up to 1.5x pixels: crisper sparks, streaks and smoke edges (the adaptive quality still steps particles down on slow phones)
   _bgCanvas.width = Math.round(window.innerWidth*_bgDpr);
   _bgCanvas.height = Math.round(window.innerHeight*_bgDpr);
   _bgCtx.setTransform(_bgDpr,0,0,_bgDpr,0,0);
@@ -3926,15 +3935,21 @@ function drawRageStaticFrame(){
 //  • Everything is pooled: fixed arrays, no per-frame allocation, sprites built once per init. Canvas is drawn at 1× pixel ratio (fire is soft).
 // ═══════════════════════════════════════════════════════════
 const INF_LEVELS = {
-  gentle: {flameH:0.20, flames:70,  sparks:120, burstEvery:[4.5,9],   burstSparks:8,  glow:0.55, bright:0.80},
-  intense:{flameH:0.34, flames:125, sparks:260, burstEvery:[2.4,5.5], burstSparks:16, glow:0.82, bright:0.96},
-  inferno:{flameH:0.52, flames:190, sparks:420, burstEvery:[1.1,2.8], burstSparks:30, glow:1.00, bright:1.14},
+  gentle: {flameH:0.20, flames:78,  sparks:120, burstEvery:[4.5,9],   burstSparks:8,  glow:0.55, bright:0.80, smoke:8,  ash:9},
+  intense:{flameH:0.34, flames:140, sparks:260, burstEvery:[2.4,5.5], burstSparks:16, glow:0.82, bright:0.96, smoke:15, ash:16},
+  inferno:{flameH:0.52, flames:210, sparks:420, burstEvery:[1.1,2.8], burstSparks:30, glow:1.00, bright:1.14, smoke:24, ash:26},
 };
 const INF_STAGES = { // flame colour over its life: white-hot → yellow → amber → orange → crimson → dark red
   night:[[255,248,222],[255,216,98],[255,150,40],[255,96,24],[214,38,16],[130,16,10]],
   day:  [[255,226,120],[255,190,60],[255,130,30],[240,80,20],[200,36,16],[130,16,10]],
 };
-function infOpts(){ const o = (S.local && S.local.inferno) || {}; return {level: INF_LEVELS[o.level] ? o.level : 'intense'}; }
+function infOpts(){ const o = (S.local && S.local.inferno) || {}; return {level: INF_LEVELS[o.level] ? o.level : 'intense', detail: o.detail !== false, cards: o.cards !== false}; }
+// v196: extra switches — smoke / ash / glowing coals (detail) and the firelight on the cards (cards). Both on by default; turning detail off saves battery.
+function setInfernoOption(key, val){
+  if(!S.local) return;
+  S.local.inferno = Object.assign({}, S.local.inferno || {}, {[key]: !!val});
+  saveLocal(); applyBgTheme(); renderApp();
+}
 function setInfernoLevel(level){
   if(!S.local || !INF_LEVELS[level]) return;
   S.local.inferno = Object.assign({}, S.local.inferno || {}, {level});
@@ -3944,13 +3959,19 @@ let _inf = null;
 function infRgba(c, a){ return `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
 // A flame tongue drawn per-pixel: teardrop outline (round hot base, tapering tip) bent a little by `bend`, bright at the base and fading toward the tip,
 // with a hotter core line. Three bends per colour stage give the fire its variety. Built once; drawn with drawImage.
-function infFlameSprite(c, a, bend){
-  const w = 72, h = 144, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+function infHash(x, y){ let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263))|0; h = Math.imul(h ^ (h>>>13), 1274126177); return ((h ^ (h>>>16))>>>0)/4294967295; }
+function infNoise(x, y){ // smooth value noise: gives each tongue wispy, uneven edges and licks of brighter/darker fire instead of a perfect teardrop
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf*xf*(3 - 2*xf), v = yf*yf*(3 - 2*yf);
+  const a = infHash(xi, yi), b = infHash(xi+1, yi), c = infHash(xi, yi+1), d = infHash(xi+1, yi+1);
+  return a + (b - a)*u + (c - a)*v + (a - b - c + d)*u*v;
+}
+function infFlameSprite(c, a, bend, seed){
+  const w = 96, h = 192, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
   const x = cv.getContext('2d'), img = x.createImageData(w, h), D = img.data;
   for(let py=0; py<h; py++){
     const s = py/(h-1);                                           // 0 = tip, 1 = base
     let W = Math.pow(s, 0.85)*0.5; if(s > 0.66){ const q = (s-0.66)/0.34; W *= Math.sqrt(Math.max(0, 1 - q*q*0.92)); }
-    const cx = 0.5 + bend*Math.pow(1 - s, 1.6);                    // the tip leans, the base stays put
+    const cx = 0.5 + bend*Math.pow(1 - s, 1.6) + 0.035*(infNoise(seed*3.1, py/26) - 0.5)*(1 - s); // the tip leans and wavers, the base stays put
     const vert = 0.18 + 0.82*Math.pow(s, 0.7);
     for(let px=0; px<w; px++){
       const dx = Math.abs(px/(w-1) - cx), dH = dx/(W*1.9 + 0.03);
@@ -3959,10 +3980,40 @@ function infFlameSprite(c, a, bend){
       let I = (d < 1 ? Math.pow(1 - d*d, 0.95)*0.62 : 0)*vert;
       I += Math.pow(1 - dH*dH, 2)*vert*0.42;                        // soft halo: no hard edges, tongues melt into each other
       I *= 1 + 0.5*Math.max(0, 0.4 - d)*2.5*s;                      // hotter core
+      const nz = infNoise(px/8 + seed*7.7, py/12 - seed*3.3)*0.65 + infNoise(px/3.2 - seed, py/4.5 + seed*2)*0.35;
+      I *= 1 + (nz - 0.5)*(0.55 + 0.9*Math.min(1, dH));            // wisps and licks, strongest toward the edges
+      const eg = Math.min(1, (0.5 - Math.abs(px/(w-1) - 0.5))/0.16); I *= eg*eg*(3 - 2*eg); const bf = Math.min(1, (1 - s)/0.2); I *= bf*bf*(3 - 2*bf); // fade out before the sprite's own side edges: no box outlines where tongues overlap
       const o = (py*w + px)*4; D[o] = c[0]; D[o+1] = c[1]; D[o+2] = c[2]; D[o+3] = Math.max(0, Math.min(255, I*a*255));
     }
   }
   x.putImageData(img, 0, 0);
+  return cv;
+}
+// v196 extra sprites: smoke puff (irregular, built from overlapping blobs), warm underside of the smoke, ash flake, 4-point glint
+function infSmokeSprite(col){
+  const n = 128, cv = document.createElement('canvas'); cv.width = cv.height = n; const x = cv.getContext('2d');
+  let seed = 11; const rnd = ()=>{ seed = (seed*16807) % 2147483647; return seed/2147483647; };
+  for(let i=0;i<10;i++){
+    const bx = n/2 + (rnd()-0.5)*n*0.36, by = n/2 + (rnd()-0.5)*n*0.36, r = n*(0.14 + rnd()*0.13), g = x.createRadialGradient(bx,by,0,bx,by,r);
+    g.addColorStop(0, infRgba(col, .5)); g.addColorStop(.55, infRgba(col, .2)); g.addColorStop(1, infRgba(col, 0)); x.fillStyle = g; x.fillRect(0,0,n,n);
+  }
+  x.globalCompositeOperation = 'destination-in'; // fade everything to nothing before the square edge, so a puff never shows a box outline
+  const m = x.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2); m.addColorStop(0,'rgba(0,0,0,1)'); m.addColorStop(.6,'rgba(0,0,0,.9)'); m.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle = m; x.fillRect(0,0,n,n);
+  return cv;
+}
+function infAshSprite(c){
+  const cv = document.createElement('canvas'); cv.width = 16; cv.height = 16; const x = cv.getContext('2d');
+  const g = x.createRadialGradient(8,8,0,8,8,8); g.addColorStop(0, infRgba(c, 1)); g.addColorStop(.6, infRgba(c, .8)); g.addColorStop(1, infRgba(c, 0));
+  x.fillStyle = g; x.beginPath(); x.ellipse(8,8,8,5.2,0.5,0,6.283); x.fill();
+  return cv;
+}
+function infGlintSprite(){
+  const n = 64, cv = document.createElement('canvas'); cv.width = cv.height = n; const x = cv.getContext('2d'); x.translate(n/2, n/2);
+  for(const [sx, sy] of [[1,0.06],[0.06,1]]){
+    x.save(); x.scale(sx, sy); const g = x.createRadialGradient(0,0,0,0,0,n/2);
+    g.addColorStop(0, 'rgba(255,250,235,1)'); g.addColorStop(.35, 'rgba(255,205,125,.45)'); g.addColorStop(1, 'rgba(255,150,60,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(0,0,n/2,0,6.283); x.fill(); x.restore();
+  }
   return cv;
 }
 function infSparkSprite(c){
@@ -3973,16 +4024,21 @@ function infSparkSprite(c){
   return cv;
 }
 function infInit(mode){
-  const day = mode === 'day', lvl = infOpts().level, cfg = INF_LEVELS[lvl], cw = window.innerWidth, ch = window.innerHeight;
+  const day = mode === 'day', oo = infOpts(), lvl = oo.level, detail = oo.detail, cfg = INF_LEVELS[lvl], cw = window.innerWidth, ch = window.innerHeight;
   const st = INF_STAGES[day ? 'day' : 'night'], aMul = day ? 0.7 : 1;
   const maxF = Math.round(cfg.flames*1.8), maxS = Math.round(cfg.sparks*1.8);
   _inf = {
     day, lvl, cfg, t:0, acc:0, q:1, emitF:0, emitS:0, bursts:[], nextBurst:1.2, wind:0, slowN:0, fastN:0, ema:0.016, glow:null, glowFor:'',
-    sprF: st.map((c,i)=> [-0.16,0,0.16].map(bd=> infFlameSprite(c, [0.8,0.82,0.8,0.74,0.56,0.36][i]*aMul, bd))),
+    sprF: st.map((c,i)=> [-0.2,-0.1,0,0.1,0.2].map((bd,j)=> infFlameSprite(c, [0.8,0.82,0.8,0.74,0.56,0.36][i]*aMul, bd, j + 1 + i*0.37))),
     sprS: [[255,226,120],[255,150,40],[225,60,20]].map(c=> infSparkSprite(c)),
     flames: Array.from({length:maxF}, ()=>({a:0})), sparks: Array.from({length:maxS}, ()=>({a:0})), ff:0, sf:0,
+    detail, glint: infGlintSprite(),
+    smokeS: infSmokeSprite(day ? [118,108,104] : [62,42,40]), smokeW: infSmokeSprite([150,58,26]), ashH: infAshSprite([255,150,60]), ashC: infAshSprite(day ? [96,84,80] : [92,80,78]),
+    smoke: Array.from({length: detail ? Math.round(cfg.smoke*1.4) : 0}, ()=>({a:0})), ash: Array.from({length: detail ? Math.round(cfg.ash*1.4) : 0}, ()=>({a:0})), sm:0, as:0, emitSm:0, emitAs:0,
+    coals: detail ? Array.from({length: Math.max(14, Math.round(cw/15))}, ()=>({x:Math.random()*cw, ph:Math.random()*6.283, sp:0.8 + Math.random()*2.6, sz:9 + Math.random()*16, dy:2 + Math.random()*9})) : [],
+    edgeFor:'', edgeL:null, edgeR:null, bedFor:'', bed:null,
   };
-  for(let i=0;i<40;i++) infStep(0.03); // warm-up: the fire is already burning on the first frame
+  for(let i=0;i<130;i++) infStep(0.045); // warm-up: the fire is already burning (and smoke already rising) on the first frame
 }
 function infArea(){ return Math.max(0.8, Math.min(1.8, (window.innerWidth*window.innerHeight)/(390*844))); }
 function infScale(){ return Math.max(0.85, Math.min(1.6, window.innerWidth/420)); }
@@ -4005,12 +4061,13 @@ function infFree(arr, key){
 }
 function infSpawnFlame(cw, ch){
   const p = infFree(_inf.flames, 'ff'); if(!p) return false;
-  const {x, h} = infPick(cw), sz = infScale(), Hpx = ch*_inf.cfg.flameH*h;
-  p.a = 1; p.age = 0; p.life = 0.8 + Math.random()*0.75;
-  p.x0 = x; p.off = (Math.random()-0.5)*34*sz; p.y = ch + 4 - Math.random()*8;
+  const {x, h} = infPick(cw), sz = infScale(), r = Math.random(), L = r < 0.24 ? 0 : (r > 0.76 ? 2 : 1); // 0 = dark back flames, 1 = body of the fire, 2 = short white-hot core
+  const Hpx = ch*_inf.cfg.flameH*h*(L===0 ? 1.22 : (L===2 ? 0.52 : 1));
+  p.a = 1; p.age = 0; p.L = L; p.life = (0.8 + Math.random()*0.75)*(L===0 ? 1.25 : (L===2 ? 0.72 : 1));
+  p.x0 = x; p.off = (Math.random()-0.5)*(L===0 ? 54 : 34)*sz; p.y = ch + 4 - Math.random()*8;
   p.v0 = Hpx/(0.7*p.life)*(0.8 + Math.random()*0.28);
-  p.size = (26 + Math.random()*28)*sz*(0.85 + 0.25*Math.min(1.4, h)); p.ph = Math.random()*6.283; p.f = 3 + Math.random()*4;
-  p.al = 0.5 + Math.random()*0.35; p.hd = Math.random()*0.1 - 0.03; p.v = Math.floor(Math.random()*3);
+  p.size = (26 + Math.random()*28)*sz*(0.85 + 0.25*Math.min(1.4, h))*(L===0 ? 1.45 : (L===2 ? 0.68 : 1)); p.ph = Math.random()*6.283; p.f = 3 + Math.random()*4;
+  p.al = (0.5 + Math.random()*0.35)*(L===0 ? 0.6 : (L===2 ? 1.2 : 1)); p.hd = Math.random()*0.1 - 0.03 + (L===0 ? 0.2 : (L===2 ? -0.24 : 0)); p.v = Math.floor(Math.random()*5);
   return true;
 }
 function infSpawnSpark(cw, ch, bx, bw, boost){
@@ -4028,6 +4085,21 @@ function infSpawnSpark(cw, ch, bx, bw, boost){
   p.al = (kind===1 ? 0.7 : 0.55) + Math.random()*0.4;
   return true;
 }
+function infSpawnSmoke(cw, ch){
+  const p = infFree(_inf.smoke, 'sm'); if(!p) return false;
+  const q = infPick(cw), sz = infScale(), hs = Math.max(0.8, Math.min(1.6, ch/844));
+  p.a = 1; p.age = 0; p.life = 4 + Math.random()*3.2; p.x = q.x + (Math.random()-0.5)*30; p.y = ch - ch*_inf.cfg.flameH*q.h*(0.6 + Math.random()*0.35);
+  p.vy = -(16 + Math.random()*22)*hs; p.s0 = (64 + Math.random()*46)*sz; p.gr = 1.6 + Math.random()*1.3; p.rot = Math.random()*6.283; p.spin = (Math.random()-0.5)*0.5;
+  p.pk = (_inf.day ? 0.22 : 0.34)*(0.7 + Math.random()*0.5); p.ph = Math.random()*6.283;
+  return true;
+}
+function infSpawnAsh(cw, ch){
+  const p = infFree(_inf.ash, 'as'); if(!p) return false;
+  const q = infPick(cw), hs = Math.max(0.8, Math.min(1.6, ch/844));
+  p.a = 1; p.age = 0; p.life = 5 + Math.random()*4.5; p.x = q.x; p.y = ch - Math.random()*ch*0.12;
+  p.vx = (Math.random()-0.5)*30; p.vy = -(34 + Math.random()*80)*hs; p.sz = 2.2 + Math.random()*3.2; p.ph = Math.random()*6.283; p.tum = 2 + Math.random()*4; p.rot = Math.random()*6.283; p.al = 0.6 + Math.random()*0.4;
+  return true;
+}
 function infStep(dt){
   const I = _inf, cw = window.innerWidth, ch = window.innerHeight, cfg = I.cfg, area = infArea();
   I.t += dt; I.wind = Math.sin(I.t*0.37)*0.6 + Math.sin(I.t*0.91 + 2)*0.4;
@@ -4043,11 +4115,24 @@ function infStep(dt){
   }
   for(let i=I.bursts.length-1;i>=0;i--){ const b = I.bursts[i]; b.age += dt; if(b.age >= b.dur) I.bursts.splice(i,1); }
   // emission
-  I.emitF += cfg.flames*area*I.q/1.15*dt;
+  I.emitF += cfg.flames*area*I.q/1.0*dt;
   while(I.emitF >= 1){ I.emitF -= 1; if(!infSpawnFlame(cw, ch)){ I.emitF = 0; break; } }
   let sr = cfg.sparks*area*I.q/2.3; if(I.bursts.length) sr *= 1.5;
   I.emitS += sr*dt;
   while(I.emitS >= 1){ I.emitS -= 1; if(!infSpawnSpark(cw, ch)){ I.emitS = 0; break; } }
+  if(I.detail){ // smoke above the flame tips, ash drifting up out of the fire
+    I.emitSm += cfg.smoke/5.5*I.q*Math.min(1.4, area)*dt; while(I.emitSm >= 1){ I.emitSm -= 1; if(!infSpawnSmoke(cw, ch)){ I.emitSm = 0; break; } }
+    I.emitAs += cfg.ash/7*I.q*Math.min(1.4, area)*dt;   while(I.emitAs >= 1){ I.emitAs -= 1; if(!infSpawnAsh(cw, ch)){ I.emitAs = 0; break; } }
+    for(const p of I.smoke){
+      if(!p.a) continue; p.age += dt; if(p.age >= p.life){ p.a = 0; continue; }
+      p.y += p.vy*dt; p.x += (I.wind*16 + Math.sin(p.ph + p.age*0.8)*10)*dt; p.rot += p.spin*dt;
+    }
+    for(const p of I.ash){
+      if(!p.a) continue; p.age += dt; if(p.age >= p.life || p.y < -10){ p.a = 0; continue; }
+      p.vx += (Math.sin(p.y*0.015 + I.t*1.4 + p.ph)*46 + I.wind*14)*dt; p.vx *= (1 - 0.9*dt); p.vy *= (1 - 0.12*dt);
+      p.x += p.vx*dt; p.y += p.vy*dt; p.rot += 1.2*dt; if(p.x < -10) p.x = cw + 10; else if(p.x > cw + 10) p.x = -10;
+    }
+  }
   const sz = infScale(), w = I.wind;
   for(const p of I.flames){
     if(!p.a) continue;
@@ -4073,36 +4158,91 @@ function infGlowGrad(cw, ch){
   g.addColorStop(0, 'rgba(255,96,24,.50)'); g.addColorStop(.3, 'rgba(200,40,12,.31)'); g.addColorStop(.65, 'rgba(110,14,10,.13)'); g.addColorStop(1, 'rgba(60,6,8,0)');
   _inf.glow = g; _inf.glowFor = key; return g;
 }
+function infEdgeGrads(cw, ch){ // crimson light spilling in from both side edges, cached per size
+  const key = cw + 'x' + ch;
+  if(_inf.edgeFor !== key){
+    const wd = cw*0.2, L = _bgCtx.createLinearGradient(0,0,wd,0), R = _bgCtx.createLinearGradient(cw,0,cw-wd,0);
+    for(const g of [L, R]){ g.addColorStop(0, 'rgba(190,34,12,.30)'); g.addColorStop(.5, 'rgba(120,16,8,.10)'); g.addColorStop(1, 'rgba(80,8,6,0)'); }
+    _inf.edgeL = L; _inf.edgeR = R; _inf.edgeFor = key;
+  }
+}
+function infBedGrad(cw, ch){ // the glowing line of embers along the bottom edge
+  const key = ch + ''; if(_inf.bed && _inf.bedFor === key) return _inf.bed;
+  const h = Math.max(24, ch*0.05), g = _bgCtx.createLinearGradient(0, ch, 0, ch - h);
+  g.addColorStop(0, 'rgba(255,170,70,.85)'); g.addColorStop(.35, 'rgba(255,100,28,.42)'); g.addColorStop(1, 'rgba(200,40,12,0)');
+  _inf.bed = g; _inf.bedFor = key; return g;
+}
 function infDraw(){
   const I = _inf, c = _bgCtx, d = _bgDpr, cw = window.innerWidth, ch = window.innerHeight, cfg = I.cfg, k = cfg.bright*(I.day ? 0.85 : 1);
   c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,cw,ch);
-  const flick = 0.5 + 0.5*Math.sin(I.t*13)*Math.sin(I.t*7.3);
+  const flick = 0.5 + 0.5*Math.sin(I.t*13)*Math.sin(I.t*7.3), breathe = 0.9 + 0.1*Math.sin(I.t*0.8);
   c.globalCompositeOperation = 'source-over';
-  c.globalAlpha = Math.min(1, cfg.glow*(0.82 + 0.18*flick)*(I.day ? 0.45 : 1));
+  c.globalAlpha = Math.min(1, cfg.glow*(0.82 + 0.18*flick)*breathe*(I.day ? 0.45 : 1));
   c.fillStyle = infGlowGrad(cw, ch); c.fillRect(0,0,cw,ch);
   c.globalCompositeOperation = 'lighter';
+  if(I.detail){ // side-edge firelight, and the bed of coals: glowing strip + pulsing hot spots
+    infEdgeGrads(cw, ch);
+    c.globalAlpha = Math.min(1, (0.5 + 0.5*flick)*cfg.glow*(I.day ? 0.4 : 0.9)); c.fillStyle = I.edgeL; c.fillRect(0, 0, cw*0.2, ch); c.fillStyle = I.edgeR; c.fillRect(cw*0.8, 0, cw*0.2, ch);
+    const bh = Math.max(24, ch*0.05); c.globalAlpha = Math.min(1, (0.55 + 0.3*flick)*k*(I.day ? 0.5 : 0.8)); c.fillStyle = infBedGrad(cw, ch); c.fillRect(0, ch - bh, cw, bh);
+    for(const q of I.coals){
+      const pulse = 0.5 + 0.5*Math.sin(q.ph + I.t*q.sp), pulse2 = 0.5 + 0.5*Math.sin(q.ph*1.7 - I.t*q.sp*0.6), a = (0.25 + 0.75*pulse*pulse2)*k*(I.day ? 0.5 : 0.8);
+      const s = q.sz*(0.8 + 0.4*pulse); c.globalAlpha = a > 1 ? 1 : a; c.drawImage(I.sprS[pulse > 0.75 ? 0 : 1], q.x - s/2, ch - q.dy - s*0.3, s, s*0.62);
+    }
+  }
   for(const b of I.bursts){ // a surge lights the screen around it
     const e = Math.sin(Math.PI*Math.min(1, b.age/b.dur)), s = b.w*3.2;
     c.globalAlpha = Math.min(1, 0.26*e*k); c.drawImage(I.sprS[1], b.x - s*0.6, ch - s*0.9, s*1.2, s*1.2);
   }
+  if(I.detail){ // smoke: dark billows over the glow, lit orange from underneath where it is still close to the fire
+    c.globalCompositeOperation = 'source-over';
+    for(const p of I.smoke){
+      if(!p.a) continue;
+      const t = p.age/p.life, e = Math.sin(Math.PI*t), a = p.pk*Math.pow(e, 1.15), s = p.s0*(1 + (p.gr - 1)*t); if(a < 0.01) continue;
+      const cs = Math.cos(p.rot)*d, sn = Math.sin(p.rot)*d; c.setTransform(cs, sn, -sn, cs, p.x*d, p.y*d);
+      c.globalAlpha = a > 1 ? 1 : a; c.drawImage(I.smokeS, -s/2, -s/2, s, s);
+      const lit = Math.max(0, 1 - t*1.7)*(I.day ? 0.5 : 1)*Math.min(1, cfg.glow);
+      if(lit > 0.05){ c.globalCompositeOperation = 'lighter'; c.globalAlpha = Math.min(1, a*lit*0.9); c.drawImage(I.smokeW, -s/2, -s/2, s, s); c.globalCompositeOperation = 'source-over'; }
+    }
+    c.setTransform(d,0,0,d,0,0); c.globalCompositeOperation = 'lighter';
+  }
   const sprF = I.sprF, sprS = I.sprS;
-  for(const p of I.flames){
-    if(!p.a) continue;
-    const t = p.age/p.life, stage = Math.max(0, Math.min(5, Math.floor((t + p.hd)*5.6)));
-    const a = p.al*Math.min(1, t*7)*(1 - t)*k; if(a < 0.01) continue;
-    const w = p.size*(1 - 0.4*t)*(0.92 + 0.12*Math.sin(p.ph + p.age*9)), h = w*(2.4 + 1.3*t);
-    const ang = Math.cos(p.ph + p.age*p.f)*0.25*t + I.wind*0.15*t, cs = Math.cos(ang)*d, sn = Math.sin(ang)*d;
-    c.setTransform(cs, sn, -sn, cs, p.x*d, p.y*d); c.globalAlpha = a > 1 ? 1 : a;
-    c.drawImage(sprF[stage][p.v], -w/2, -h*0.62, w, h);
+  for(let L=0; L<3; L++){ // back flames first, then the body of the fire, then the white-hot core on top
+    for(const p of I.flames){
+      if(!p.a || p.L !== L) continue;
+      const t = p.age/p.life, stage = Math.max(0, Math.min(5, Math.floor((t + p.hd)*5.6)));
+      const a = p.al*Math.min(1, t*7)*(1 - t)*k; if(a < 0.01) continue;
+      const w = p.size*(1 - 0.4*t)*(0.92 + 0.12*Math.sin(p.ph + p.age*9)), h = w*(2.4 + 1.3*t);
+      const ang = Math.cos(p.ph + p.age*p.f)*0.25*t + I.wind*0.15*t, cs = Math.cos(ang)*d, sn = Math.sin(ang)*d;
+      c.setTransform(cs, sn, -sn, cs, p.x*d, p.y*d); c.globalAlpha = a > 1 ? 1 : a;
+      c.drawImage(sprF[stage][p.v], -w/2, -h*0.62, w, h);
+    }
   }
   c.setTransform(d,0,0,d,0,0);
   for(const p of I.sparks){
     if(!p.a) continue;
     const t = p.age/p.life;
     const ci = p.kind===2 ? (t < 0.5 ? 0 : 1) : (p.kind===1 ? (t < 0.45 ? 1 : 2) : (t < 0.3 ? 0 : (t < 0.65 ? 1 : 2)));
-    const a = p.al*(0.55 + 0.45*Math.sin(p.ph + p.age*p.tw))*Math.pow(1 - t, 0.9)*Math.min(1, p.age*8)*k; if(a < 0.02) continue;
+    const tw = Math.sin(p.ph + p.age*p.tw);
+    const a = p.al*(0.55 + 0.45*tw)*Math.pow(1 - t, 0.9)*Math.min(1, p.age*8)*k; if(a < 0.02) continue;
     const s = p.size*(1 - 0.7*t)*(p.kind===1 ? 5.5 : 4.6); if(s < 0.8) continue;
-    c.globalAlpha = a > 1 ? 1 : a; c.drawImage(sprS[ci], p.x - s/2, p.y - s/2, s, s);
+    const sp = Math.sqrt(p.vx*p.vx + p.vy*p.vy);
+    if(p.kind > 0 && sp > 55){ // motion streak: the bright ones are stretched along their direction of travel
+      const th = Math.atan2(-p.vx, p.vy), cs = Math.cos(th)*d, sn = Math.sin(th)*d, len = s*(1 + Math.min(2.4, sp/95));
+      c.setTransform(cs, sn, -sn, cs, p.x*d, p.y*d); c.globalAlpha = a > 1 ? 1 : a; c.drawImage(sprS[ci], -s/2, -len/2, s, len); c.setTransform(d,0,0,d,0,0);
+    } else { c.globalAlpha = a > 1 ? 1 : a; c.drawImage(sprS[ci], p.x - s/2, p.y - s/2, s, s); }
+    if(p.kind===2 && tw > 0.82){ const g = s*3.4; c.globalAlpha = Math.min(1, a*0.8); c.drawImage(I.glint, p.x - g/2, p.y - g/2, g, g); } // glint on the white-hot ones
+  }
+  if(I.detail){ // ash: charred grey flecks that glow orange while close to the flames and go dark as they climb
+    const hotH = ch*0.62;
+    for(const p of I.ash){
+      if(!p.a) continue;
+      const t = p.age/p.life, fade = Math.min(1, p.age*3)*Math.min(1, (1 - t)*3)*p.al, hot = Math.max(0, Math.min(1, (p.y - (ch - hotH))/hotH));
+      const sx = p.sz*3.2, sy = sx*(0.25 + 0.75*Math.abs(Math.cos(p.ph + p.age*p.tum))), cs = Math.cos(p.rot)*d, sn = Math.sin(p.rot)*d;
+      c.setTransform(cs, sn, -sn, cs, p.x*d, p.y*d);
+      if(hot > 0.05){ c.globalCompositeOperation = 'lighter'; c.globalAlpha = Math.min(1, fade*hot*k*0.95); c.drawImage(I.ashH, -sx/2, -sy/2, sx, sy); }
+      c.globalCompositeOperation = 'source-over'; c.globalAlpha = Math.min(1, fade*(1 - hot*0.7)*(I.day ? 0.6 : 0.5)); c.drawImage(I.ashC, -sx/2, -sy/2, sx, sy);
+    }
+    c.setTransform(d,0,0,d,0,0);
   }
   c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
 }
@@ -4543,6 +4683,7 @@ function applyBgTheme(){
   // v142: Day mode gets blue snow instead of nothing. v176: Inferno also runs by day (warmer, lighter-touch palette); the other motion themes stay Night-only.
   _bgThemeKey = isDark ? pick : (pick === 'snow' ? 'snowday' : (pick === 'inferno' ? 'inferno' : 'off'));
   teardownBgCanvas();
+  try{ document.documentElement.dataset.fx = (_bgThemeKey==='inferno' && infOpts().cards) ? (isDark ? 'inferno' : 'inferno-day') : ''; }catch(e){}
   if(!_bgCanvas) _bgCanvas = document.getElementById('bg-canvas');
   if(!_bgCanvas) return;
   const themeCfg = BG_THEMES[_bgThemeKey];
@@ -25031,13 +25172,21 @@ function snowSettingsBlock(){
 }
 function infernoSettingsBlock(){
   const o = infOpts(), chip = bgChip;
-  const desc = {gentle:'Low, calm flames and a few drifting embers.', intense:'Strong flames with plenty of rising fire flakes.', inferno:'Maximum flame height, spark density and brightness.'}[o.level];
+  const desc = {gentle:'Low, calm flames and a few drifting embers.', intense:'Strong flames with plenty of rising fire flakes.', inferno:'Maximum flame height, spark density, smoke and brightness.'}[o.level];
   return `<div style="margin-top:14px">
     <div style="font-size:11px;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Fire intensity</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
       ${chip(o.level==='gentle','🕯 Gentle',"setInfernoLevel('gentle')")}${chip(o.level==='intense','🔥 Intense',"setInfernoLevel('intense')")}${chip(o.level==='inferno','🌋 Inferno',"setInfernoLevel('inferno')")}
     </div>
     <div class="settings-row-sub" style="padding:8px 0 0">${desc}</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px">
+      <div><div class="settings-row-lbl">Smoke, ash &amp; coals</div><div class="settings-row-sub" style="padding:0">Smoke above the flames, drifting ash and a bed of glowing coals. Turn off to save battery.</div></div>
+      <button class="chl-sw ${o.detail?'on':''}" style="--c1:var(--active-accent,var(--umang))" role="switch" aria-checked="${o.detail}" aria-label="Smoke, ash and coals" onclick="setInfernoOption('detail',${!o.detail})"></button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px">
+      <div><div class="settings-row-lbl">Firelight on screen</div><div class="settings-row-sub" style="padding:0">A warm, flickering glow on the cards near the bottom, as if the fire lights them.</div></div>
+      <button class="chl-sw ${o.cards?'on':''}" style="--c1:var(--active-accent,var(--umang))" role="switch" aria-checked="${o.cards}" aria-label="Firelight on screen" onclick="setInfernoOption('cards',${!o.cards})"></button>
+    </div>
   </div>`;
 }
 function bgThemeSettingsRow(){
