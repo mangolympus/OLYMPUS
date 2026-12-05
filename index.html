@@ -2337,6 +2337,7 @@ textarea.pl-in{resize:vertical;min-height:64px}
 .pl-cal .cal-cell.hot{color:#fff}
 .pl-cal .cal-cell:not([style*="background"]){color:var(--text-muted)}
 .pl-cal .cal-daynum{font-size:12.5px}.pl-cal .cal-hrs{font-size:9px;font-weight:700;opacity:.85;margin-top:1px}
+.pl-cal .cal-cell.cal-act{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--green) 55%,transparent)}.pl-cal .cal-cell.cal-act .cal-hrs{color:var(--green);font-weight:800}
 .pl-cal .cal-cell.today{border:0;box-shadow:inset 0 0 0 1.5px var(--active-accent,var(--umang))}
 .pl-cal .cal-cell.today .cal-daynum{color:var(--active-accent,var(--umang));font-weight:800}
 .pl-cal .cal-cell.today.hot .cal-daynum{color:#fff}
@@ -5801,7 +5802,9 @@ function logsFor(profileId){
   if(hit && hit.base===base && hit.baseLen===base.length && hit.arch===arch && hit.archLen===arch.length){
     return hit.merged;
   }
-  const merged = base.concat(arch);
+  // v193: a session that is in BOTH places (kept on this phone after another device's copy was taken in, or recovered) counts once
+  const baseIds = new Set(base.map(l=>l.id));
+  const merged = base.concat(arch.filter(l=>!l.id || !baseIds.has(l.id)));
   _logsForCache[profileId] = {base, baseLen:base.length, arch, archLen:arch.length, merged};
   return merged;
 }
@@ -21013,6 +21016,15 @@ function saveEditTask(profileId, taskId){
   S.plannerEditingTaskId = null;
   renderApp();
 }
+// v195: when a day has no saved study-hour sessions, lectures ticked off and tasks done that day still show on the calendar
+// (they live in the main data file, which is intact even where older session logs are missing).
+function calDoneMap(profileId, year, month){
+  const pre = `${year}-${String(month+1).padStart(2,'0')}-`, map = {};
+  const bump = (d,k)=>{ if(d && d.startsWith(pre)){ const e = map[d] || (map[d]={lec:0,task:0}); e[k]++; } };
+  PAPERS.forEach(p=> (lecturesFor(profileId,p.id)||[]).forEach(l=>{ if(l.status==='done' && l.completionDate) bump(l.completionDate,'lec'); }));
+  manualTasksFor(profileId).forEach(t=>{ if(t.done && t.linkType!=='lecture') bump(t.date,'task'); });
+  return map;
+}
 function calendarGrid(profileId, isMe){
   const now = studyNow();
   const year = S.calYear ?? now.getFullYear();
@@ -21030,12 +21042,15 @@ function calendarGrid(profileId, isMe){
 
   const taskDates = new Set(); manualTasksFor(profileId).forEach(t=>{ if(t.date && !t.done) taskDates.add(t.date); });
   let monthHours = 0, activeDays = 0, bestH = 0, bestD = 0;
+  const doneMap = calDoneMap(profileId, year, month); let doneLec = 0, doneTask = 0;
   let cells = '';
   for(let i=0;i<startDow;i++) cells += `<div class="cal-cell blank"></div>`;
   for(let d=1; d<=daysInMonth; d++){
     const iso = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const hrs = hoursOnDate(profileId, iso);
     if(hrs>0){ monthHours += hrs; activeDays++; if(hrs > bestH){ bestH = hrs; bestD = d; } }
+    const dn = doneMap[iso]; if(dn){ doneLec += dn.lec; doneTask += dn.task; }
+    const act = !(hrs>0) && dn ? dn.lec+dn.task : 0;
     const isToday = iso===todayIso;
     const isSelected = S.selectedCalDay===iso;
     // text colour follows how strong the tint is: light tints get normal text (white-on-pale was unreadable in the light theme)
@@ -21045,8 +21060,8 @@ function calendarGrid(profileId, isMe){
     if(lectureDates.has(iso)) dots.push(`<span class="cal-dot lec"></span>`);
     if(mockDates.has(iso)) dots.push(`<span class="cal-dot mock"></span>`);
     if(taskDates.has(iso)) dots.push(`<span class="cal-dot task"></span>`);
-    cells += `<button type="button" class="cal-cell ${isToday?'today':''} ${isSelected?'selected':''}${strong?' hot':''}" style="${bg?`background:${bg}`:''}" aria-label="${d} ${monthName}${hrs>0?', '+hrs.toFixed(1)+' hours':''}" aria-pressed="${isSelected}" onclick="selectCalDay('${iso}')">
-      <span class="cal-daynum">${d}</span>${hrs>0?`<span class="cal-hrs">${hrs.toFixed(1)}</span>`:''}
+    cells += `<button type="button" class="cal-cell ${isToday?'today':''} ${isSelected?'selected':''}${strong?' hot':''}${act?' cal-act':''}" style="${bg?`background:${bg}`:''}" aria-label="${d} ${monthName}${hrs>0?', '+hrs.toFixed(1)+' hours':(act?', '+act+' lectures or tasks done':'')}" aria-pressed="${isSelected}" onclick="selectCalDay('${iso}')">
+      <span class="cal-daynum">${d}</span>${hrs>0?`<span class="cal-hrs">${hrs.toFixed(1)}</span>`:(act?`<span class="cal-hrs">✓${act}</span>`:'')}
       <span class="cal-dots">${dots.join('')}</span>
     </button>`;
   }
@@ -21058,6 +21073,7 @@ function calendarGrid(profileId, isMe){
   if(monthEnd < archiveCutoffStr() && S.appSession && isHosted()){
     const ast = recStatus();
     if(ast.state!=='ok') archNote = `<div class="rv-hint" style="margin:0 0 10px;padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--amber) 14%,transparent)">Older months come from the history archive, which hasn't loaded on this phone. <button type="button" class="btn btn-sm" style="margin-left:6px" onclick="recReload()">Load it</button></div>`;
+    else if(monthHours===0 && (doneLec||doneTask)) archNote = `<div class="rv-hint" style="margin:0 0 10px">No study-hour sessions are saved for this month, so no hours show. Days marked <b>✓</b> are lectures (${doneLec}) and tasks (${doneTask}) you completed. To look for the hours: Settings → Data & Backup → <b>Scan Drive for missing history</b>.</div>`;
     else if(monthHours===0) archNote = `<div class="rv-hint" style="margin:0 0 10px">No sessions recorded for this month. If you expect some: Settings → Data & Backup → <b>Scan Drive for missing history</b>.</div>`;
   }
   return `
@@ -21077,7 +21093,7 @@ function calendarGrid(profileId, isMe){
     ${cells}
   </div>
   <div class="cal-legend">
-    <span><i class="cal-dot lec"></i>Lecture due</span><span><i class="cal-dot mock"></i>Mock</span><span><i class="cal-dot task"></i>Task pending</span>
+    <span><i class="cal-dot lec"></i>Lecture due</span><span><i class="cal-dot mock"></i>Mock</span><span><i class="cal-dot task"></i>Task pending</span><span><b style="color:var(--green)">✓</b> Done, no hours saved</span>
     <span class="scale">Less<i></i><i></i><i></i><i></i>More</span>
   </div>
   ${detail}
@@ -21100,6 +21116,7 @@ function calDayDetail(profileId, iso, isMe){
   });
   const mocks = [];
   PAPERS.forEach(p=>{ mockScoresFor(profileId,p.id).forEach(s=>{ if(s.date===iso) mocks.push(`${p.code}: ${s.label||'Mock'} — ${s.score}%`); }); });
+  const doneTasks = manualTasksFor(profileId).filter(t=>t.date===iso && t.done && t.linkType!=='lecture').map(t=>t.title||'Task');
   const dateLabel = new Date(iso+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long', day:'numeric', month:'long'});
   const isArchivedDate = iso < archiveCutoffStr();
   const showArchiveLoader = isArchivedDate && !S._archiveChecked && logs.length===0 && completedLectures.length===0 && mocks.length===0;
@@ -21109,7 +21126,7 @@ function calDayDetail(profileId, iso, isMe){
       <b>${dateLabel}</b>
       <button class="icon-btn" style="width:26px;height:26px" onclick="selectCalDay('${iso}')" aria-label="Close day details">✕</button>
     </div>
-    ${logs.length===0 && completedLectures.length===0 && mocks.length===0 ? (showArchiveLoader
+    ${logs.length===0 && completedLectures.length===0 && mocks.length===0 && doneTasks.length===0 ? (showArchiveLoader
       ? `<div class="placeholder-note">📦 This date is more than 30 days old — history that far back lives in the archive.<br><button class="btn btn-sm" style="margin-top:8px" onclick="loadArchiveForDate('${profileId}','${iso}')">Load archived history</button></div>`
       : emptyState('📅','Nothing logged this day.')
     ) : `
@@ -21125,6 +21142,7 @@ function calDayDetail(profileId, iso, isMe){
       </div>`;
     }).join('')}
     ${completedLectures.length?`<div class="cal-line">✓ Lectures completed: ${completedLectures.map(escChat).join(', ')}</div>`:''}
+    ${doneTasks.length?`<div class="cal-line">☑ Tasks done: ${doneTasks.slice(0,12).map(escChat).join(' · ')}${doneTasks.length>12?` · +${doneTasks.length-12} more`:''}</div>`:''}
     ${mocks.length?`<div class="cal-line">📝 ${mocks.map(escChat).join(' · ')}</div>`:''}
     `}
   ${isMe?plannerDayActionsHtml(profileId, iso):''}
@@ -22827,7 +22845,7 @@ function recStatus(){
 function recoveryCardHtml(){
   const st = recStatus(), R = S._rec || {phase:'idle'};
   const fmt = iso => iso ? new Date(iso+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : '';
-  const line = st.state==='ok' ? (st.n ? `On this phone: <b>${st.n}</b> sessions on <b>${st.days}</b> days older than 30 days, back to <b>${fmt(st.oldest)}</b>.` : `On this phone: <b>no sessions older than 30 days</b> found.`)
+  const line = st.state==='ok' ? (st.n ? `In the history archive: <b>${st.n}</b> sessions on <b>${st.days}</b> days, back to <b>${fmt(st.oldest)}</b>.` : `The history archive on this phone holds <b>no sessions</b>. Hours per month (all sessions on this phone):`)
     : (st.state==='failed' ? `Older history could not be read from Drive just now.` : `Older history has not been loaded on this phone yet.`);
   let body = '';
   if(R.phase==='scanning') body = `<div class="settings-row-sub">Looking through Drive… ${R.progress||''}</div>`;
@@ -22837,12 +22855,21 @@ function recoveryCardHtml(){
     body = t.total
       ? `<div class="settings-row-sub" style="margin-bottom:8px">Found in ${R.scanned} Drive copies: <b>${t.logs}</b> missing session${t.logs===1?'':'s'}${t.habit?`, <b>${t.habit}</b> habit day${t.habit===1?'':'s'}`:''}${t.chat?`, <b>${t.chat}</b> chat message${t.chat===1?'':'s'}`:''}${t.tasks?`, <b>${t.tasks}</b> completed planner task${t.tasks===1?'':'s'}`:''}${t.oldest?` — back to <b>${fmt(t.oldest)}</b>`:''}.</div>
          <button class="btn btn-accent" onclick="recApply()">Add them back</button> <button class="btn" onclick="S._rec=null;renderApp()">Cancel</button>`
-      : `<div class="settings-row-sub">Scanned ${R.scanned} Drive copies — nothing is missing from what this phone already has.${R.err?` (${R.err})`:''}</div><button class="btn" onclick="S._rec=null;renderApp()">OK</button>`;
+      : `<div class="settings-row-sub">${R.fromFile?'That file':`Looked at ${R.nFiles} Drive file${R.nFiles===1?'':'s'}, ${R.nVers} saved version${R.nVers===1?'':'s'} and ${R.nLocal} safety cop${R.nLocal===1?'y':'ies'} on this phone`} — nothing is missing from what this phone already has. ${R.oldestSeen?`The oldest session in any of them is from <b>${fmt(R.oldestSeen)}</b>.`:'None of them holds any session.'}${R.err?` (${R.err})`:''}</div><button class="btn" onclick="S._rec=null;renderApp()">OK</button>`;
   } else if(R.phase==='done') body = `<div class="settings-row-sub" style="color:var(--good)">${R.msg}</div><button class="btn" onclick="S._rec=null;renderApp()">OK</button>`;
-  else body = `<div class="btn-row"><button class="btn btn-accent" onclick="recScan()">Scan Drive for missing history</button><button class="btn" onclick="recReload()">Reload older history</button></div>`;
+  else body = `<div class="btn-row"><button class="btn btn-accent" onclick="recScan()">Scan Drive for missing history</button><button class="btn" onclick="recReload()">Reload older history</button><button class="btn" onclick="document.getElementById('rec-file').click()">Add from an export file</button><input type="file" id="rec-file" accept=".json" style="display:none" onchange="recFromFile(event)"></div>`;
   return `<div class="card settings-group" style="margin-bottom:12px">
     <div style="font-weight:800;font-size:13px;margin-bottom:4px">Older history (July, August… before the last 30 days)</div>
-    <div class="settings-row-sub" style="margin-bottom:10px">${line}</div>${body}</div>`;
+    <div class="settings-row-sub" style="margin-bottom:6px">${line}</div>${recMonthsHtml()}${body}</div>`;
+}
+// Hours per month on this phone (live + archive), last 8 months -- so "is July really empty here?" is visible at a glance.
+function recMonthsHtml(){
+  try{
+    const me = S.local.myProfile, by = {}; logsFor(me).forEach(l=>{ const k = (l.date||'').slice(0,7); if(k) by[k] = (by[k]||0) + Number(l.hours||0); });
+    const now = new Date(todayStr()+'T00:00:00'), out = [];
+    for(let i=7;i>=0;i--){ const d = new Date(now.getFullYear(), now.getMonth()-i, 1), k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; out.push(`<span style="display:inline-block;margin:0 10px 6px 0"><span style="color:var(--text-faint)">${d.toLocaleDateString('en-IN',{month:'short'})}</span> <b>${by[k]?by[k].toFixed(0)+'h':'—'}</b></span>`); }
+    return `<div class="settings-row-sub" style="margin-bottom:8px">${out.join('')}</div>`;
+  }catch(e){ return ''; }
 }
 async function recReload(){
   S.sharedArchive = null; _archiveLoadPromise = null;
@@ -22852,52 +22879,84 @@ async function recReload(){
   const st = recStatus();
   showToast(st.state==='ok' ? `Loaded ${st.n} older sessions.` : 'Still could not read it — check your connection and try again.');
 }
+// Gathers what one source holds (Drive copy, on-phone safety copy, or an export file) into `found`.
+function recCollect(found, d, me, cutoff){
+  Object.keys(d.logs||{}).forEach(pid=>{ (d.logs[pid]||[]).forEach(l=>{ if(!l || !l.date) return; if(!found.oldest || l.date < found.oldest) found.oldest = l.date;
+    if(l.date < cutoff){ (found.logs[pid] = found.logs[pid] || {})[recMyLogKey(l)] = l; } }); });
+  Object.keys(d.habitLog||{}).forEach(pid=>{ Object.keys(d.habitLog[pid]||{}).forEach(dt=>{ if(dt < cutoff){ (found.habit[pid] = found.habit[pid] || {})[dt] = d.habitLog[pid][dt]; } }); });
+  (d.chat||[]).forEach(m=>{ if(m && m.id && m.createdAt && todayStr(new Date(m.createdAt)) < cutoff) (found.chat.all = found.chat.all || {})[m.id] = m; });
+  ((d.tasks && d.tasks[me]) || []).forEach(t=>{ if(t && t.id && t.date && t.date < todayStr()) (found.tasks[me] = found.tasks[me] || {})[t.id] = t; });
+}
+// What of `found` is not already here.
+function recDiff(found, archive){
+  const me = S.local.myProfile;
+  const have = archive && !archive.__readFailed ? archive : blankArchive();
+  const add = {logs:{}, habit:{}, chat:[], tasks:[]}; const t = {logs:0, habit:0, chat:0, tasks:0, oldest:'', total:0};
+  const bump = d => { if(d && (!t.oldest || d < t.oldest)) t.oldest = d; };
+  Object.keys(found.logs).forEach(pid=>{
+    const seen = new Set(((have.logs||{})[pid]||[]).map(recMyLogKey)); (S.shared.logs[pid]||[]).forEach(l=>seen.add(recMyLogKey(l)));
+    const miss = Object.keys(found.logs[pid]).filter(k=>!seen.has(k)).map(k=>found.logs[pid][k]);
+    if(miss.length){ add.logs[pid] = miss; t.logs += miss.length; miss.forEach(l=>bump(l.date)); }
+  });
+  Object.keys(found.habit).forEach(pid=>{
+    const miss = Object.keys(found.habit[pid]).filter(dt=>!((have.habitLog||{})[pid]||{})[dt] && !(((S.shared.habitLog||{})[pid])||{})[dt]);
+    if(miss.length){ add.habit[pid] = {}; miss.forEach(dt=>{ add.habit[pid][dt] = found.habit[pid][dt]; bump(dt); }); t.habit += miss.length; }
+  });
+  { const seen = new Set((have.chat||[]).map(m=>m.id)); (S.shared.chat.messages||[]).forEach(m=>seen.add(m.id));
+    add.chat = Object.values(found.chat.all||{}).filter(m=>!seen.has(m.id)); t.chat = add.chat.length; }
+  { const seen = new Set(manualTasksFor(me).map(x=>x.id)); add.tasks = Object.values(found.tasks[me]||{}).filter(x=>!seen.has(x.id)); t.tasks = add.tasks.length; add.tasks.forEach(x=>bump(x.date)); }
+  t.total = t.logs + t.habit + t.chat + t.tasks;
+  return {add, t};
+}
 async function recScan(){
   const me = S.local.myProfile;
   S._rec = {phase:'scanning', progress:'listing copies'}; renderApp();
+  const found = {logs:{}, habit:{}, chat:{}, tasks:{}, oldest:''}; const cutoff = archiveCutoffStr();
+  let scanned = 0, err = '', nFiles = 0, nVers = 0, nLocal = 0, archive = S.sharedArchive;
   try{
+    // on-phone safety copies first (no network)
+    try{ const b = await fcGet('backup:own'); ((b && b.list) || []).forEach(x=>{ if(x.me===me){ nLocal++;
+      recCollect(found, {logs:{[me]:x.logs}, habitLog:{[me]:x.habitLog}, tasks:{[me]:x.tasks}}, me, cutoff); } }); }catch(e){}
     const list = (await appSyncRequest('GET', undefined, undefined, {query:'recover=list'})).candidates || [];
     const arch = list.filter(c=>c.name==='olympus-archive.json'), main = list.filter(c=>c.name!=='olympus-archive.json');
     const pick = arch.slice(0, 20).concat(main.slice(0, 12));
-    let archive = S.sharedArchive; if(!archive || archive.__readFailed){ try{ S.sharedArchive = null; _archiveLoadPromise = null; archive = await loadArchive(); }catch(e){} }
-    const found = {logs:{}, habit:{}, chat:{}, tasks:{}}; // pid -> id -> item
-    const cutoff = archiveCutoffStr(); let scanned = 0, err = '';
+    nFiles = new Set(list.map(c=>c.fileId)).size; nVers = list.filter(c=>c.rev).length;
+    if(!archive || archive.__readFailed){ try{ S.sharedArchive = null; _archiveLoadPromise = null; archive = await loadArchive(); }catch(e){} }
     for(const c of pick){
       S._rec.progress = `${scanned+1} of ${pick.length}`; renderApp();
       try{
         const q = `recover=get&fileId=${encodeURIComponent(c.fileId)}${c.rev?`&rev=${encodeURIComponent(c.rev)}`:''}`;
         const d = await appSyncRequest('GET', undefined, undefined, {query:q});
         scanned++;
-        if(d.unreadable) continue;
-        Object.keys(d.logs||{}).forEach(pid=>{ (d.logs[pid]||[]).forEach(l=>{ if(l && l.date && l.date < cutoff){ (found.logs[pid] = found.logs[pid] || {})[recMyLogKey(l)] = l; } }); });
-        Object.keys(d.habitLog||{}).forEach(pid=>{ Object.keys(d.habitLog[pid]||{}).forEach(dt=>{ if(dt < cutoff){ (found.habit[pid] = found.habit[pid] || {})[dt] = d.habitLog[pid][dt]; } }); });
-        (d.chat||[]).forEach(m=>{ if(m && m.id && m.createdAt && todayStr(new Date(m.createdAt)) < cutoff) (found.chat.all = found.chat.all || {})[m.id] = m; });
-        (d.tasks && d.tasks[me] || []).forEach(t=>{ if(t && t.id && t.date && t.date < todayStr()) (found.tasks[me] = found.tasks[me] || {})[t.id] = t; });
+        if(!d.unreadable) recCollect(found, d, me, cutoff);
       }catch(e){ err = 'some copies could not be read'; }
     }
-    // what is NOT already here
-    const have = archive && !archive.__readFailed ? archive : blankArchive();
-    const add = {logs:{}, habit:{}, chat:[], tasks:[]}; const t = {logs:0, habit:0, chat:0, tasks:0, oldest:'', total:0};
-    const bump = d => { if(d && (!t.oldest || d < t.oldest)) t.oldest = d; };
-    Object.keys(found.logs).forEach(pid=>{
-      const seen = new Set(((have.logs||{})[pid]||[]).map(recMyLogKey)); (S.shared.logs[pid]||[]).forEach(l=>seen.add(recMyLogKey(l)));
-      const miss = Object.keys(found.logs[pid]).filter(k=>!seen.has(k)).map(k=>found.logs[pid][k]);
-      if(miss.length){ add.logs[pid] = miss; t.logs += miss.length; miss.forEach(l=>bump(l.date)); }
-    });
-    Object.keys(found.habit).forEach(pid=>{
-      const miss = Object.keys(found.habit[pid]).filter(dt=>!((have.habitLog||{})[pid]||{})[dt] && !(((S.shared.habitLog||{})[pid])||{})[dt]);
-      if(miss.length){ add.habit[pid] = {}; miss.forEach(dt=>{ add.habit[pid][dt] = found.habit[pid][dt]; bump(dt); }); t.habit += miss.length; }
-    });
-    { const seen = new Set((have.chat||[]).map(m=>m.id)); (S.shared.chat.messages||[]).forEach(m=>seen.add(m.id));
-      add.chat = Object.values(found.chat.all||{}).filter(m=>!seen.has(m.id)); t.chat = add.chat.length; }
-    { const seen = new Set(manualTasksFor(me).map(x=>x.id)); add.tasks = Object.values(found.tasks[me]||{}).filter(x=>!seen.has(x.id)); t.tasks = add.tasks.length; add.tasks.forEach(x=>bump(x.date)); }
-    t.total = t.logs + t.habit + t.chat + t.tasks;
-    S._rec = {phase:'ready', scanned, add, totals:t, err};
   }catch(e){
     console.warn('recovery scan failed', e);
-    S._rec = {phase:'ready', scanned:0, add:{logs:{},habit:{},chat:[],tasks:[]}, totals:{logs:0,habit:0,chat:0,tasks:0,total:0}, err:'Could not reach Drive — check your connection (and that api/sync.js is the latest version)'};
+    err = 'Could not reach Drive for its copies — check your connection (and that api/sync.js is the latest version)';
   }
+  const {add, t} = recDiff(found, archive);
+  S._rec = {phase:'ready', scanned, add, totals:t, err, nFiles, nVers, nLocal, oldestSeen:found.oldest};
   renderApp();
+}
+// Add sessions from an Export file made with "Export <name>'s Data" (Settings → Data & Backup). Only adds what is missing.
+function recFromFile(ev){
+  const file = ev.target.files && ev.target.files[0]; if(!file) return;
+  const me = S.local.myProfile, reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const parsed = JSON.parse(reader.result);
+      if(parsed.kind !== 'olympus-profile-export' || !parsed.data){ showToast('This does not look like an Olympus export file.'); return; }
+      if(parsed.profileId !== me){ showToast('This export belongs to the other profile.'); return; }
+      const found = {logs:{}, habit:{}, chat:{}, tasks:{}, oldest:''};
+      recCollect(found, {logs:{[me]:parsed.data.logs||[]}, habitLog:{[me]:parsed.data.habitLog||{}}, tasks:{[me]:(parsed.data.tasks||[]).filter(t=>t&&t.done)}}, me, archiveCutoffStr());
+      const {add, t} = recDiff(found, S.sharedArchive);
+      S._rec = {phase:'ready', scanned:1, add, totals:t, err:'', nFiles:0, nVers:0, nLocal:0, oldestSeen:found.oldest, fromFile:true};
+      renderApp();
+    }catch(e){ showToast('That file could not be read.'); }
+    ev.target.value = '';
+  };
+  reader.readAsText(file);
 }
 async function recApply(){
   const R = S._rec; if(!R || R.phase!=='ready') return;
@@ -24034,6 +24093,28 @@ function _ownSliceAttempt(){ return _ownSliceAttemptN; }
 //   mine != base                    -> this phone changed it: keep mine (it is uploaded as before)
 // States this phone itself uploaded earlier (a simultaneous save put them back) are never taken -- verifyOwnSlicesOnDrive() repairs those.
 // With no base yet (first run of this version) a phone with nothing waiting to upload counts as unchanged.
+// v193: a small safety copy of MY sessions / habit days / done tasks kept on this phone (IndexedDB): one a day, and one just before anything
+// from another device replaces them. The recovery scan in Settings reads these too. Latest 6 are kept.
+async function ownBackupPush(label){
+  try{
+    const me = S.local && S.local.myProfile; if(!me || !S.shared) return;
+    const logs = (S.shared.logs && S.shared.logs[me]) || [];
+    const rec = (await fcGet('backup:own')) || {list:[]};
+    const last = rec.list[rec.list.length-1];
+    if(last && last.logs.length === logs.length && label==='daily') return;
+    rec.list.push({at:Date.now(), label, me, logs:JSON.parse(JSON.stringify(logs)), habitLog:JSON.parse(JSON.stringify((S.shared.habitLog && S.shared.habitLog[me]) || {})),
+      tasks:JSON.parse(JSON.stringify(manualTasksFor(me).filter(t=>t.done)))});
+    while(rec.list.length > 6) rec.list.shift();
+    await fcSet('backup:own', rec);
+  }catch(e){ console.warn('ownBackupPush failed', e); }
+}
+async function ownBackupDaily(){
+  try{
+    const today = todayStr(); if(S.local.ownBackupDay === today) return;
+    S.local.ownBackupDay = today; saveLocal();
+    await ownBackupPush('daily');
+  }catch(e){}
+}
 let _ownAdopted = {};
 function ownBaseStamp(){ try{ if(S.local && S.local.myProfile){ S.local.ownBase = ownSliceDigests(S.shared); saveLocal(); } }catch(e){} }
 function reconcileOwnSlicesFromRemote(rawRemote, migratedRemote, inSave){
@@ -24052,11 +24133,23 @@ function reconcileOwnSlicesFromRemote(rawRemote, migratedRemote, inSave){
       if(!edited) take.push(k);
     });
     if(!take.length){ if(base) saveLocal(); return false; }
+    ownBackupPush('before taking in changes from another device');
     take.forEach(k=>{
       const v = migratedRemote[k] && migratedRemote[k][me];
       if(v === undefined) return;
       if(!S.shared[k]) S.shared[k] = {};
-      S.shared[k][me] = JSON.parse(JSON.stringify(v));
+      let nv = JSON.parse(JSON.stringify(v));
+      // v193: sessions / habit days OLDER than 30 days that this phone has and the other copy lacks are KEPT (the other copy may simply never have
+      // had them -- they are swept to the archive and the next upload carries them). Newer ones follow the other device, so deletions there still apply.
+      try{
+        const cut = archiveCutoffStr(), cur = S.shared[k][me];
+        if(k==='logs' && Array.isArray(cur) && Array.isArray(nv)){
+          const ids = new Set(nv.map(recMyLogKey)); nv = nv.concat(cur.filter(l=>l && l.date < cut && !ids.has(recMyLogKey(l))));
+        } else if(k==='habitLog' && cur && typeof cur==='object' && nv && typeof nv==='object'){
+          Object.keys(cur).forEach(d=>{ if(d < cut && nv[d]===undefined) nv[d] = cur[d]; });
+        }
+      }catch(e){}
+      S.shared[k][me] = nv;
       _ownAdopted[k] = rem[k];
     });
     const after = ownSliceDigests(S.shared);
@@ -24354,6 +24447,7 @@ function bootStartBackgroundWork(){
   flushDriveIfDirty();          // v128: anything left over from a previous session that Drive never confirmed
   reconcilePushSubscription();  // v128: repair a dropped / renewed push address
   startReminderTicker();        // v139: reminders no longer wait for Home to redraw
+  ownBackupDaily(); // v193: one small safety copy a day, kept on this phone
   maybeSweepArchive(); // fire-and-forget; gated to once/day/device internally, never blocks load
   moneyVaultSync();    // v144: this person's private Money file (merge, and move Umang's old in-file Money across the first time)
   // v131: these two big files used to start downloading the instant the app opened, in competition with the main data and with any save. They now
