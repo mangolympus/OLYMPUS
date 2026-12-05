@@ -311,7 +311,8 @@
 // v190 — Home: decluttered (no repeated today/sprint bars, no Timer/Planner tiles, no duplicate charts or footnote; page ~22% shorter) + scroll-reveal motion, ring sweeps, runners, growing bars, target-hit state.
 // v191 — Revision planner (calendar dates, linked to Planner & Timer); Chapters tab is a status list; changes made on a second device of the same person are now picked up; Practice and scored mock tests retired.
 // v192 — automatic 3/7-day revision removed; compact Chapters status list; second-device sync fix; revision calendar picker.
-const CACHE_VERSION = 'olympus-v192';
+// v193 — history protection: archive never overwritten by a smaller one, sweep only removes after the archive is saved; Settings → Data → Scan Drive for missing history.
+const CACHE_VERSION = 'olympus-v193';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
