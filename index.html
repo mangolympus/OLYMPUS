@@ -2367,7 +2367,8 @@ textarea.pl-in{resize:vertical;min-height:64px}
 .cal-detail{margin-top:14px;background:var(--surface2)!important;padding:14px!important;border-radius:16px!important;box-shadow:none!important}
 .cal-detail-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.cal-detail-head b{font-size:14px;font-weight:800}
 .cal-total{font-size:12.5px;margin-bottom:6px}
-.cal-log{display:flex;align-items:center;gap:8px;padding:8px 0;font-size:12px}.cal-log+.cal-log{border-top:1px solid var(--border)}
+.cal-log{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:12px}.cal-log+.cal-log{border-top:1px solid var(--border)}
+.cal-log-t.tap{cursor:pointer;border-radius:8px}.cal-log-t.tap:active{background:var(--surface2)}
 .cal-line{font-size:12px;margin-top:8px;line-height:1.5}
 .cal-actions{border-top:1px solid var(--border);margin-top:12px;padding-top:12px}
 /* AI cards */
@@ -21180,7 +21181,7 @@ function calendarGrid(profileId, isMe){
   for(let i=0;i<startDow;i++) cells += `<div class="cal-cell blank"></div>`;
   for(let d=1; d<=daysInMonth; d++){
     const iso = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const hrs = hoursOnDate(profileId, iso);
+    const hrs = iso===todayIso ? liveHoursOnDate(profileId, iso) : hoursOnDate(profileId, iso); // v199: the Timer's own figure (a running session counts)
     if(hrs>0){ monthHours += hrs; activeDays++; if(hrs > bestH){ bestH = hrs; bestD = d; } }
     const dn = doneMap[iso]; if(dn){ doneLec += dn.lec; doneTask += dn.task; }
     const act = !(hrs>0) && dn ? dn.lec+dn.task : 0;
@@ -21241,8 +21242,11 @@ function selectCalDay(iso){
   renderApp();
 }
 function calDayDetail(profileId, iso, isMe){
-  const logs = logsFor(profileId).filter(l=>l.date===iso);
-  const totalH = logs.reduce((s,l)=>s+Number(l.hours||0),0);
+  const logs = logsFor(profileId).filter(l=>l.date===iso).sort((a,b)=> (a.startTime||'￿').localeCompare(b.startTime||'￿'));
+  // v199: the Timer is the primary record -- same live-aware figure it shows, and a running session is listed too (LIVE), exactly like Today's Sessions
+  const liveInfo = liveSessionInfo(profileId), live = (liveInfo && liveInfo.date===iso) ? liveInfo : null;
+  const totalH = logs.reduce((s,l)=>s+Number(l.hours||0),0) + (live ? live.hours : 0);
+  const sessionCount = logs.length + (live ? 1 : 0);
   const completedLectures = [];
   LECTURE_TRACKER_PAPERS.forEach(pid=>{
     lecturesFor(profileId,pid).forEach(l=>{ if(l.completionDate===iso) completedLectures.push(`${paperById(pid).code} Lecture ${l.num}`); });
@@ -21259,21 +21263,13 @@ function calDayDetail(profileId, iso, isMe){
       <b>${dateLabel}</b>
       <button class="icon-btn" style="width:26px;height:26px" onclick="selectCalDay('${iso}')" aria-label="Close day details">✕</button>
     </div>
-    ${logs.length===0 && completedLectures.length===0 && mocks.length===0 && doneTasks.length===0 ? (showArchiveLoader
+    ${sessionCount===0 && completedLectures.length===0 && mocks.length===0 && doneTasks.length===0 ? (showArchiveLoader
       ? `<div class="placeholder-note">📦 This date is more than 30 days old — history that far back lives in the archive.<br><button class="btn btn-sm" style="margin-top:8px" onclick="loadArchiveForDate('${profileId}','${iso}')">Load archived history</button></div>`
       : emptyState('📅','Nothing logged this day.')
     ) : `
-    ${totalH>0?`<div class="cal-total">📚 <b>${formatHoursAsHM(totalH)}</b> studied${logs.length?` across ${logs.length} session${logs.length>1?'s':''}`:''}</div>`:''}
-    ${logs.map(l=>{
-      if(S.editingLogId===l.id) return editLogFormHtml(profileId, l.id);
-      const paper = paperById(l.paperId);
-      const ch = l.chapterId ? chapterById(profileId, l.paperId, l.chapterId) : null;
-      return `<div class="cal-log">
-        <div style="flex:1"><b>${formatHoursAsHM(l.hours)}</b> — ${paper?`${paper.code} · ${paper.nick}`:'General'}${ch?` · ${ch.name}`:(l.chapterNameLegacy?` · ${escChat(l.chapterNameLegacy)}`:'')}</div>
-        ${isMe?`<button class="icon-btn" style="width:22px;height:22px" onclick="openEditLog('${profileId}','${l.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
-        <button class="icon-btn" style="width:22px;height:22px" onclick="if(confirm('Delete this log entry?')) deleteLog('${profileId}','${l.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`:''}
-      </div>`;
-    }).join('')}
+    ${totalH>0?`<div class="cal-total">📚 <b>${formatHoursAsHM(totalH)}</b> studied${sessionCount?` across ${sessionCount} session${sessionCount>1?'s':''}`:''}</div>`:''}
+    ${live ? calLiveRowHtml(live) : ''}
+    ${logs.map(l=> S.editingLogId===l.id ? editLogFormHtml(profileId, l.id) : calLogRowHtml(profileId, l, isMe)).join('')}
     ${completedLectures.length?`<div class="cal-line">✓ Lectures completed: ${completedLectures.map(escChat).join(', ')}</div>`:''}
     ${doneTasks.length?`<div class="cal-line">☑ Tasks done: ${doneTasks.slice(0,12).map(escChat).join(' · ')}${doneTasks.length>12?` · +${doneTasks.length-12} more`:''}</div>`:''}
     ${mocks.length?`<div class="cal-line">📝 ${mocks.map(escChat).join(' · ')}</div>`:''}
@@ -21373,6 +21369,37 @@ function addDayLog(profileId, dateStr){
   S.shared.logs[profileId].push({id:uid(), date:dateStr, paperId, chapterId, hours});
   saveShared(); renderApp();
 }
+// v199: a day's sessions look like the Timer page's "Today's Sessions": what you studied, the real clock times, the length on the right.
+// Tap a session to edit it (no separate pencil button).
+function calLogTitle(profileId, l){
+  const paper = l.paperId ? paperById(l.paperId) : null;
+  const cat = TIMER_CATEGORY_LABELS[l.category] || '';
+  const ch = l.chapterId ? chapterById(profileId, l.paperId, l.chapterId) : null;
+  const item = l.itemLabel ? escChat(l.itemLabel) : (ch ? escChat(ch.name) : (l.chapterNameLegacy ? escChat(l.chapterNameLegacy) : ''));
+  return `${paper?paper.code:'General'}${cat?' · '+cat:''}${item?' · '+item:''}`;
+}
+function calLogRowHtml(profileId, l, isMe){
+  const range = (l.startTime && l.endTime) ? `${fmtMsgTime(l.startTime)} – ${fmtMsgTime(l.endTime)}` : 'Added manually';
+  return `<div class="cal-log cal-log-t${isMe?' tap':''}" ${isMe?`role="button" tabindex="0" onclick="openEditLog('${profileId}','${l.id}')" onkeydown="if(event.key==='Enter')openEditLog('${profileId}','${l.id}')" aria-label="Edit this session"`:''}>
+    <div style="flex:1;min-width:0">
+      <div style="font-weight:600">${calLogTitle(profileId, l)}</div>
+      <div style="font-size:10px;color:var(--text-faint)">${range}</div>
+    </div>
+    <div style="font-weight:700;font-variant-numeric:tabular-nums;flex-shrink:0">${formatHoursAsHM(l.hours)}</div>
+    ${isMe?`<span style="color:var(--text-faint);flex-shrink:0">›</span>`:''}
+  </div>`;
+}
+function calLiveRowHtml(live){
+  const ts = live.ts, paper = ts.paperId ? paperById(ts.paperId) : null, catLabel = TIMER_CATEGORY_LABELS[ts.category] || '';
+  const title = ts.countdownTargetMs>0 ? 'Strict Countdown' : `${paper?paper.code:'General'}${catLabel?' · '+catLabel:''}${ts.itemLabel?' · '+escChat(ts.itemLabel):''}`;
+  return `<div class="cal-log cal-log-t">
+    <div style="flex:1;min-width:0">
+      <div style="font-weight:600">${title} <span style="color:${ts.status==='break'?'var(--amber)':'var(--good)'};font-size:9.5px;font-weight:800;letter-spacing:.04em">● ${ts.status==='break'?'ON BREAK':'LIVE'}</span></div>
+      <div style="font-size:10px;color:var(--text-faint)">${fmtMsgTime(new Date(ts.startTime).toISOString())} – now</div>
+    </div>
+    <div style="font-weight:700;font-variant-numeric:tabular-nums;flex-shrink:0">${formatHoursAsHM(live.hours)}</div>
+  </div>`;
+}
 function openEditLog(profileId, logId){
   S.editingLogId = logId;
   renderApp();
@@ -21386,49 +21413,85 @@ function renderEditLogChapterOptions(profileId, keepChapterId){
   const sel = document.getElementById('el-chapter');
   if(!sel) return;
   sel.innerHTML = `<option value="">General (no specific chapter)</option>` +
-    chaptersFor(profileId, paperId).map(c=>`<option value="${c.id}" ${c.id===keepChapterId?'selected':''}>${c.name}</option>`).join('');
+    chaptersFor(profileId, paperId).map(c=>`<option value="${c.id}" ${c.id===keepChapterId?'selected':''}>${escChat(c.name)}</option>`).join('');
+}
+function elHM(d){ return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+// the "ends at" line follows what is typed: start + length (+ any break time the original session had)
+function elRefreshEnd(){
+  const out = document.getElementById('el-end'); if(!out) return;
+  const st = document.getElementById('el-start'), du = document.getElementById('el-hours');
+  const m = (du && du.value || '').trim().match(/^(\d+):(\d{1,2})$/);
+  if(!st || !st.value || !m || parseInt(m[2],10) > 59){ out.textContent = '—'; return; }
+  const [hh, mm] = st.value.split(':').map(Number), gap = Number(out.dataset.gap||0);
+  const end = new Date(2000,0,1,hh,mm + parseInt(m[1],10)*60 + parseInt(m[2],10) + gap);
+  out.textContent = end.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});
 }
 function editLogFormHtml(profileId, logId){
   const log = logsFor(profileId).find(l=>l.id===logId); if(!log) return '';
+  const hasTimes = !!(log.startTime && log.endTime);
+  const gapMin = hasTimes ? Math.max(0, Math.round(((new Date(log.endTime)-new Date(log.startTime)) - Number(log.hours||0)*3600000)/60000)) : 0;
+  const inp = 'border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:var(--surface2);color:var(--text);font-size:13px;width:100%;box-sizing:border-box';
+  const lbl = 'font-size:10px;color:var(--text-faint);font-weight:700;letter-spacing:.03em;text-transform:uppercase';
   return `
-  <div class="card" style="margin:6px 0;background:var(--surface);display:flex;flex-direction:column;gap:8px">
-    <div style="font-weight:800;font-size:12px">Edit Log</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:10px;color:var(--text-faint)">Date</label>
-        <input type="date" id="el-date" value="${log.date}" style="border:1px solid var(--border);border-radius:6px;padding:6px 8px;background:var(--surface2);color:var(--text)"></div>
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:10px;color:var(--text-faint)">Paper</label>
-        <select id="el-paper" onchange="renderEditLogChapterOptions('${profileId}','${log.chapterId||''}')" style="border:1px solid var(--border);border-radius:6px;padding:6px 8px;background:var(--surface2);color:var(--text)">
-          ${PAPERS.map(p=>`<option value="${p.id}" ${p.id===log.paperId?'selected':''}>${p.code}</option>`).join('')}
+  <div class="card" style="margin:8px 0;background:var(--surface);display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;align-items:center;justify-content:space-between"><div style="font-weight:800;font-size:13px">Edit session</div><div style="font-size:10.5px;color:var(--text-faint)">${calLogTitle(profileId, log)}</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="${lbl}">Date</label>
+        <input type="date" id="el-date" value="${log.date}" style="${inp}"></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="${lbl}">Length (h:mm)</label>
+        <input type="text" inputmode="numeric" id="el-hours" value="${formatHoursAsHM(log.hours)}" oninput="elRefreshEnd()" style="${inp}"></div>
+      ${hasTimes?`<div style="display:flex;flex-direction:column;gap:4px"><label style="${lbl}">Started at</label>
+        <input type="time" id="el-start" value="${elHM(new Date(log.startTime))}" oninput="elRefreshEnd()" style="${inp}"></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="${lbl}">Ends at</label>
+        <div id="el-end" data-gap="${gapMin}" style="${inp};display:flex;align-items:center;color:var(--text-muted)">${fmtMsgTime(log.endTime)}</div></div>`:''}
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="${lbl}">Paper</label>
+        <select id="el-paper" onchange="renderEditLogChapterOptions('${profileId}','')" style="${inp}">
+          ${PAPERS.map(p=>`<option value="${p.id}" ${p.id===log.paperId?'selected':''}>${p.code} — ${p.nick}</option>`).join('')}
         </select></div>
-      <div style="display:flex;flex-direction:column;gap:4px;min-width:140px"><label style="font-size:10px;color:var(--text-faint)">Chapter</label>
-        <select id="el-chapter" style="border:1px solid var(--border);border-radius:6px;padding:6px 8px;background:var(--surface2);color:var(--text)">
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="${lbl}">Chapter</label>
+        <select id="el-chapter" style="${inp}">
           <option value="">General (no specific chapter)</option>
-          ${chaptersFor(profileId, log.paperId).map(c=>`<option value="${c.id}" ${c.id===log.chapterId?'selected':''}>${c.name}</option>`).join('')}
+          ${chaptersFor(profileId, log.paperId).map(c=>`<option value="${c.id}" ${c.id===log.chapterId?'selected':''}>${escChat(c.name)}</option>`).join('')}
         </select></div>
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:10px;color:var(--text-faint)">Time (h:mm)</label>
-        <input type="text" id="el-hours" value="${formatHoursAsHM(log.hours)}" style="width:70px;border:1px solid var(--border);border-radius:6px;padding:6px 8px;background:var(--surface2);color:var(--text)"></div>
     </div>
+    ${gapMin>0?`<div style="font-size:10.5px;color:var(--text-faint)">Includes ${gapMin} min of break between start and end; the length above is study time only.</div>`:''}
     <div style="display:flex;gap:8px">
       <button class="btn btn-accent" style="flex:1" onclick="saveEditLog('${profileId}','${logId}')">Save</button>
-      <button class="btn btn-sm" onclick="closeEditLog()">Cancel</button>
+      <button class="btn" onclick="closeEditLog()">Cancel</button>
+      <button class="btn" style="color:var(--bad)" onclick="if(confirm('Delete this session?')){ S.editingLogId=null; deleteLog('${profileId}','${logId}'); }" aria-label="Delete this session">Delete</button>
     </div>
   </div>`;
 }
 function saveEditLog(profileId, logId){
-  const log = logsFor(profileId).find(l=>l.id===logId); if(!log) return;
+  let log = (S.shared.logs[profileId]||[]).find(l=>l.id===logId);
+  if(!log){ // an older session still held only in the (retired) archive copy: bring it into the main data first so the edit is saved
+    const arc = S.sharedArchive && S.sharedArchive.logs && S.sharedArchive.logs[profileId], src = arc && arc.find(l=>l.id===logId);
+    if(!src) return;
+    log = Object.assign({}, src); if(!S.shared.logs[profileId]) S.shared.logs[profileId] = []; S.shared.logs[profileId] = S.shared.logs[profileId].concat([log]);
+  }
   const rawTime = (document.getElementById('el-hours')?.value||'').trim();
   const m = rawTime.match(/^(\d+):(\d{1,2})$/);
   if(!m || parseInt(m[2],10) > 59){ showToast('Use h:mm format, e.g. 2:30 for 2h 30m (minutes 00–59).'); return; }
-  const hours = parseDurationToHours(rawTime);
+  const unchanged = rawTime === formatHoursAsHM(log.hours); // untouched length keeps its exact seconds
+  const hours = unchanged ? Number(log.hours) : parseDurationToHours(rawTime);
   if(!hours || hours<=0){ showToast('Enter a time greater than 0.'); return; }
-  log.date    = document.getElementById('el-date')?.value    || log.date;
+  const newDate = document.getElementById('el-date')?.value || log.date;
+  if(log.startTime && log.endTime){
+    const oldStart = new Date(log.startTime), gapMs = Math.max(0, (new Date(log.endTime) - oldStart) - Number(log.hours||0)*3600000);
+    const dayDiff = Math.round((new Date(newDate+'T00:00:00') - new Date(log.date+'T00:00:00'))/86400000);
+    const stVal = document.getElementById('el-start')?.value;
+    let start = new Date(oldStart.getTime()); start.setDate(start.getDate() + dayDiff);
+    if(stVal && stVal !== elHM(oldStart)){ const [hh, mm] = stVal.split(':').map(Number); start.setHours(hh, mm, 0, 0); }
+    log.startTime = start.toISOString(); log.endTime = new Date(start.getTime() + hours*3600000 + gapMs).toISOString();
+  }
+  log.date    = newDate;
   log.paperId = document.getElementById('el-paper')?.value   || log.paperId;
   log.chapterId = document.getElementById('el-chapter')?.value || null;
   log.hours   = hours;
   saveShared();
   S.editingLogId = null;
   renderApp();
-  showToast('✓ Log updated');
+  showToast('✓ Session updated');
 }
 function calNav(dir){
   const now = studyNow();
