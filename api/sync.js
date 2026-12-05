@@ -533,6 +533,12 @@ export default async function handler(req, res) {
         }
       }
       if (jsonString === null) jsonString = JSON.stringify(payload);
+      // v197: the 30-day archive is retired -- the main file holds everything. The archive file stays on Drive untouched (still readable), but
+      // nothing may write to it any more, so a phone still running an older version cannot move history out of the main file into it again.
+      if (fileName === ARCHIVE_FILE_NAME) {
+        res.status(409).json({ error: 'Archive is retired: history now lives in the main data file' });
+        return;
+      }
       if (fileName === ARCHIVE_FILE_NAME && body.allowShrink !== true) {
         const existing = await withDriveToken(async (accessToken) => {
           const f = await resolveFile(accessToken, fileName);
