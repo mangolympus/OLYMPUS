@@ -302,6 +302,102 @@ let _mainNoMoneyAt = 0;
 const MAIN_NO_MONEY_TTL_MS = 5 * 60 * 1000;
 function mainKnownMoneyFree() { return _mainNoMoneyAt > 0 && Date.now() - _mainNoMoneyAt < MAIN_NO_MONEY_TTL_MS; }
 
+
+// ═══ v192: HISTORY PROTECTION + RECOVERY ═══════════════════════════════════════════════════════════════════════════════
+// Everything older than 30 days lives in olympus-archive.json. Two ways it could silently shrink or be replaced:
+//  * a phone read it back as "missing" (a Drive search that momentarily came back empty) and then wrote a nearly empty archive over it;
+//  * a write that found no file (same empty search) created a SECOND file of the same name and every later read followed the newer one.
+// So: (1) an archive upload that would hold FEWER sessions / habit days / chat messages than the file it replaces is refused (409) unless the
+// phone says it is a deliberate removal (allowShrink); (2) before creating the archive or main file, the search is repeated once; and
+// (3) ?recover=list / ?recover=get let the app look through every same-named file and Drive's own saved versions of them and merge what is
+// missing back in (the app only ever ADDS, never removes).
+const ARCHIVE_FILE_NAME = 'olympus-archive.json';
+const RECOVERY_NAMES = [ARCHIVE_FILE_NAME, DEFAULT_FILE_NAME];
+function histCounts(o) {
+  let logs = 0, habit = 0, chat = 0;
+  if (o && typeof o === 'object') {
+    if (o.logs && typeof o.logs === 'object') Object.values(o.logs).forEach((a) => { if (Array.isArray(a)) logs += a.length; });
+    if (o.habitLog && typeof o.habitLog === 'object') Object.values(o.habitLog).forEach((m) => { if (m && typeof m === 'object') habit += Object.keys(m).length; });
+    const c = Array.isArray(o.chat) ? o.chat : (o.chat && Array.isArray(o.chat.messages) ? o.chat.messages : []);
+    chat = c.length;
+  }
+  return { logs, habit, chat };
+}
+async function listAllFiles(accessToken, fileName, retried) {
+  const q = encodeURIComponent(`name='${fileName}' and '${FOLDER_ID}' in parents and trashed=false`);
+  const resp = await fetch(
+    `https://www.googleapis.com/drive/v3/files?q=${q}&fields=${encodeURIComponent('files(id,name,modifiedTime,size)')}&orderBy=modifiedTime%20desc&pageSize=20`,
+    { headers: { Authorization: `Bearer ${accessToken}` } }
+  );
+  if (!resp.ok) throw driveError(`Drive search failed: ${resp.status}`, resp.status);
+  const files = (await resp.json()).files || [];
+  if (!files.length && !retried) { await new Promise((r) => setTimeout(r, 800)); return listAllFiles(accessToken, fileName, true); } // an empty answer is looked at twice
+  return files;
+}
+async function listRevisions(accessToken, fileId) {
+  try {
+    const resp = await fetch(
+      `https://www.googleapis.com/drive/v3/files/${fileId}/revisions?fields=${encodeURIComponent('revisions(id,modifiedTime,size)')}&pageSize=200`,
+      { headers: { Authorization: `Bearer ${accessToken}` } }
+    );
+    if (!resp.ok) return [];
+    return (await resp.json()).revisions || [];
+  } catch (e) { return []; }
+}
+// What a candidate holds, reduced to the parts the app can merge (no photos), so the answer stays small.
+function extractHistory(o) {
+  const out = { counts: histCounts(o), logs: {}, habitLog: {}, chat: [], tasks: {} };
+  if (!o || typeof o !== 'object') return out;
+  if (o.logs && typeof o.logs === 'object') Object.keys(o.logs).forEach((k) => { if (Array.isArray(o.logs[k])) out.logs[k] = o.logs[k]; });
+  if (o.habitLog && typeof o.habitLog === 'object') Object.keys(o.habitLog).forEach((k) => { if (o.habitLog[k] && typeof o.habitLog[k] === 'object') out.habitLog[k] = o.habitLog[k]; });
+  const c = Array.isArray(o.chat) ? o.chat : (o.chat && Array.isArray(o.chat.messages) ? o.chat.messages : []);
+  out.chat = c.map((m) => { if (!m || typeof m !== 'object') return m; const { imageData, thumbData, ...rest } = m; return rest; });
+  if (o.tasks && typeof o.tasks === 'object' && !Array.isArray(o.tasks)) Object.keys(o.tasks).forEach((k) => { if (Array.isArray(o.tasks[k])) out.tasks[k] = o.tasks[k].filter((t) => t && t.done); });
+  return out;
+}
+async function handleRecover(req, res) {
+  const mode = req.query.recover;
+  try {
+    if (mode === 'list') {
+      const candidates = await withDriveToken(async (accessToken) => {
+        const list = [];
+        for (const name of RECOVERY_NAMES) {
+          const files = await listAllFiles(accessToken, name);
+          for (const f of files) {
+            list.push({ name, fileId: f.id, rev: null, modifiedTime: f.modifiedTime, size: Number(f.size) || 0, current: f === files[0] });
+            const revs = await listRevisions(accessToken, f.id);
+            revs.forEach((r) => list.push({ name, fileId: f.id, rev: r.id, modifiedTime: r.modifiedTime, size: Number(r.size) || 0, current: false }));
+          }
+        }
+        return list;
+      });
+      res.status(200).json({ candidates });
+      return;
+    }
+    if (mode === 'get') {
+      const fileId = String(req.query.fileId || ''), rev = req.query.rev ? String(req.query.rev) : '';
+      if (!/^[A-Za-z0-9_-]{10,80}$/.test(fileId) || (rev && !/^[A-Za-z0-9_.~-]{1,120}$/.test(rev))) { res.status(400).json({ error: 'Bad request' }); return; }
+      const raw = await withDriveToken(async (accessToken) => {
+        let known = false;
+        for (const name of RECOVERY_NAMES) { if ((await listAllFiles(accessToken, name)).some((f) => f.id === fileId)) { known = true; break; } }
+        if (!known) return null;
+        const url = rev ? `https://www.googleapis.com/drive/v3/files/${fileId}/revisions/${encodeURIComponent(rev)}?alt=media` : `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`;
+        const resp = await fetch(url, { headers: { Authorization: `Bearer ${accessToken}` } });
+        if (!resp.ok) throw driveError(`Drive download failed: ${resp.status}`, resp.status);
+        return resp.text();
+      });
+      if (raw === null) { res.status(404).json({ error: 'Not one of the app files' }); return; }
+      let data; try { data = JSON.parse(raw); } catch (e) { res.status(200).json({ unreadable: true }); return; }
+      res.status(200).json(extractHistory(data));
+      return;
+    }
+    res.status(400).json({ error: 'Bad request' });
+  } catch (err) {
+    console.error('recover failed:', err);
+    res.status(500).json({ error: 'Recovery lookup failed' });
+  }
+}
+
 export default async function handler(req, res) {
   const authHeader = req.headers.authorization || '';
   const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : null;
@@ -319,6 +415,8 @@ export default async function handler(req, res) {
     return;
   }
 
+  if (req.method === 'GET' && req.query && req.query.recover) { await handleRecover(req, res); return; }
+
   if (req.method === 'GET') {
     const fileName = req.query && req.query.file ? req.query.file : DEFAULT_FILE_NAME;
     if (!isValidFileName(fileName)) {
@@ -334,6 +432,11 @@ export default async function handler(req, res) {
     try {
       const result = await withDriveToken(async (accessToken) => {
         let file = await resolveFile(accessToken, fileName);
+        if (!file && (fileName === ARCHIVE_FILE_NAME || fileName.toLowerCase() === DEFAULT_FILE_NAME)) {
+          // v192: a momentarily empty search must not read as "no file" (the phone would then treat the archive as empty) -- look once more
+          await new Promise((r) => setTimeout(r, 1200));
+          file = await resolveFile(accessToken, fileName);
+        }
         if (!file) return null;
         try {
           if (since) {
@@ -430,6 +533,21 @@ export default async function handler(req, res) {
         }
       }
       if (jsonString === null) jsonString = JSON.stringify(payload);
+      if (fileName === ARCHIVE_FILE_NAME && body.allowShrink !== true) {
+        const existing = await withDriveToken(async (accessToken) => {
+          const f = await resolveFile(accessToken, fileName);
+          if (!f) return null;
+          try { return JSON.parse(await readFileContent(accessToken, f.id)); } catch (e) { return null; }
+        });
+        if (existing) {
+          const ec = histCounts(existing), nc = histCounts(payload);
+          if (nc.logs < ec.logs || nc.habit < ec.habit || nc.chat < ec.chat) {
+            console.warn('Archive upload refused: it would hold less than the stored archive', { stored: ec, incoming: nc });
+            res.status(409).json({ error: 'Archive would shrink', stored: ec, incoming: nc });
+            return;
+          }
+        }
+      }
       const saved = await withDriveToken(async (accessToken) => {
         let file = await resolveFile(accessToken, fileName);
         if (file) {
@@ -451,6 +569,16 @@ export default async function handler(req, res) {
         // if this fires on what should already exist, it almost always means the Drive-
         // sharing setup step above wasn't done. For the photos/archive files, it's normal
         // the first time either feature is ever used.
+        if (fileName === ARCHIVE_FILE_NAME || fileName.toLowerCase() === DEFAULT_FILE_NAME) {
+          // v192: "not found" can be a search that momentarily came back empty -- look once more before creating a second copy.
+          await new Promise((r) => setTimeout(r, 1500));
+          const again = await findFile(accessToken, fileName);
+          if (again) {
+            rememberFileId(fileName, again.id);
+            const r = await updateFileContent(accessToken, again.id, jsonString);
+            return { modifiedTime: (r && r.modifiedTime) || null };
+          }
+        }
         const created = await createFile(accessToken, fileName, jsonString);
         rememberFileId(fileName, created && created.id);
         return { modifiedTime: (created && created.modifiedTime) || null };
