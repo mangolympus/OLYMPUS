@@ -14058,7 +14058,7 @@ function chatSheetHtml(){
 // are always older, but sorted explicitly by createdAt rather than assumed, since a future
 // sweep could in principle run mid-session while messages are already rendered.
 function chatAllMessagesIncludingArchive(){
-  let archived = (S.sharedArchive && S.sharedArchive.chat) || [];
+  let archived = (S.local && S.local.archiveFolded) ? [] : ((S.sharedArchive && S.sharedArchive.chat) || []); // v197: once folded, every message is in the live file
   const clr = S.shared.chat && S.shared.chat.clearedAt; // v140: a copy of the archive loaded before the other phone cleared the chat
   if(clr){ const cm = new Date(clr).getTime(); archived = archived.filter(m=> new Date(m.createdAt).getTime() > cm); }
   if(!archived.length) return S.shared.chat.messages || [];
@@ -14090,7 +14090,7 @@ function chatMessageSegments(){
   // that's exactly the case where older history might exist only in the archive and hasn't
   // been checked yet. S._archiveChecked flips true after the one lazy fetch (see
   // loadOlderMessages()) so this stops offering once there's genuinely nothing more.
-  const mightHaveArchive = !S._archiveChecked && S.appSession && isHosted();
+  const mightHaveArchive = !S._archiveChecked && !(S.local && S.local.archiveFolded) && S.appSession && isHosted();
   const hasMore = !S._chatStarredFilter && (windowSize < total || mightHaveArchive);
   const groups = buildChatGroups(slice);
   const segs = [];
@@ -14522,7 +14522,7 @@ async function loadOlderMessages(){
     });
     return;
   }
-  if(S._archiveChecked || !S.appSession || !isHosted()) return;
+  if(S._archiveChecked || (S.local && S.local.archiveFolded) || !S.appSession || !isHosted()) return;
   _loadingOlderChat = true;
   S._archiveChecked = true; // set before the await — a rapid double-scroll can't fire this twice
   const loadingEl = msgList && !document.getElementById('chat-archive-loading')
@@ -14575,7 +14575,7 @@ async function jumpToChatId(id){
   let all = chatAllMessagesIncludingArchive();
   let idx = all.findIndex(m=>m.id===id);
   // Not found yet — try loading the archive once if we haven't already
-  if(idx < 0 && !S._archiveChecked && S.appSession && isHosted()){
+  if(idx < 0 && !S._archiveChecked && !(S.local && S.local.archiveFolded) && S.appSession && isHosted()){
     S._archiveChecked = true;
     try{ await loadArchive(); }catch(e){ console.warn('Archive load for jump failed:', e); }
     all = chatAllMessagesIncludingArchive();
@@ -14848,76 +14848,42 @@ function archiveCutoffStr(){
   d.setDate(d.getDate()-30);
   return localDateStr(d);
 }
-// The actual sweep: moves anything older than the cutoff out of S.shared and into
-// S.sharedArchive, then saves both files. Dedupes against whatever's already archived (by
-// message/log id, or by date for habitLog) so two devices sweeping around the same moment
-// can't double up entries. Idempotent — safe to call repeatedly; it only ever does work when
-// there's actually something past the cutoff still sitting in the live file.
-async function sweepToArchive(){
-  const cutoff = archiveCutoffStr();
-  const archive = await loadArchive();
-  if(archive && archive.__readFailed) return 0; // v154: couldn't read the real archive -- sweeping into an empty one would lose data; try again another day
-  // v192: work out what moves WITHOUT touching anything, write the archive, and only once that upload has really succeeded take the
-  // entries out of the live file. (Before, they were removed from the live file first and the archive upload could fail afterwards --
-  // the entries were then in neither place.)
-  const plan = {msgIds:new Set(), logIds:{}, habitDates:{}};
-  const next = {chat:(archive.chat||[]).slice(), logs:{}, habitLog:{}};
-  Object.keys(archive.logs||{}).forEach(k=>{ next.logs[k] = (archive.logs[k]||[]).slice(); });
-  Object.keys(archive.habitLog||{}).forEach(k=>{ next.habitLog[k] = Object.assign({}, archive.habitLog[k]); });
-  let moved = 0;
-
-  const msgs = S.shared.chat.messages || [];
-  // Pinned messages are excluded from the sweep regardless of age — sweeping a pinned
-  // message would silently remove it from pinnedMessages() (which only reads the live array)
-  // and break jumpToPinned(), making the pin strip disappear with no explanation.
-  const moveMsgs = msgs.filter(m=> todayStr(new Date(m.createdAt)) < cutoff && !m.pinned);
-  if(moveMsgs.length){
-    const seen = new Set(next.chat.map(m=>m.id));
-    next.chat = next.chat.concat(moveMsgs.filter(m=>!seen.has(m.id)));
-    moveMsgs.forEach(m=>plan.msgIds.add(m.id));
-    moved += moveMsgs.length;
+// v197: THE 30-DAY ARCHIVE IS RETIRED. Nothing is ever moved out of the main data file any more (no sweep, no second file to write).
+// What the old sweep had already moved into olympus-archive.json is copied BACK into the main file, once per device, the first time this version
+// opens: this person's sessions and habit days, plus the chat (shared). Additions only -- matched by id / date, nothing replaced or removed.
+// The archive file on Drive is left exactly as it is (nothing writes to it any more); it is still READ so the other person's older sessions stay
+// visible on this phone until their own phone has copied them into the main file the same way.
+async function foldArchiveIntoMain(){
+  if(!S.appSession || !isHosted() || !S.local) return;
+  if(S.local.archiveFolded){ S._archiveChecked = true; return; }
+  const me = S.local.myProfile; if(!me) return;
+  let a; try{ a = await loadArchive(); }catch(e){ return; }
+  if(!a || a.__readFailed) return; // could not read it just now -- tried again at the next open, nothing is touched
+  let nLogs = 0, nHabit = 0, nChat = 0;
+  const myLogs = S.shared.logs[me] || [], have = new Set(myLogs.map(recMyLogKey));
+  const addLogs = ((a.logs && a.logs[me]) || []).filter(l=> l && l.date && !have.has(recMyLogKey(l)));
+  if(addLogs.length){ S.shared.logs[me] = myLogs.concat(addLogs); nLogs = addLogs.length; }
+  const arcHab = (a.habitLog && a.habitLog[me]) || {};
+  if(Object.keys(arcHab).length){
+    if(!S.shared.habitLog[me]) S.shared.habitLog[me] = {};
+    Object.keys(arcHab).forEach(d=>{ if(S.shared.habitLog[me][d] === undefined){ S.shared.habitLog[me][d] = arcHab[d]; nHabit++; } });
   }
-  PROFILES.forEach(p=>{
-    const moveL = (S.shared.logs[p.id] || []).filter(l=> l.date < cutoff);
-    if(moveL.length){
-      if(!next.logs[p.id]) next.logs[p.id] = [];
-      const seen = new Set(next.logs[p.id].map(l=>l.id));
-      next.logs[p.id] = next.logs[p.id].concat(moveL.filter(l=>!seen.has(l.id)));
-      plan.logIds[p.id] = new Set(moveL.map(l=>l.id));
-      moved += moveL.length;
-    }
-    const log = S.shared.habitLog[p.id] || {};
-    Object.keys(log).forEach(dateStr=>{
-      if(dateStr < cutoff){
-        if(!next.habitLog[p.id]) next.habitLog[p.id] = {};
-        next.habitLog[p.id][dateStr] = log[dateStr];
-        (plan.habitDates[p.id] = plan.habitDates[p.id] || []).push(dateStr);
-        moved++;
-      }
-    });
-  });
-  if(!moved) return 0;
-  const before = S.sharedArchive;
-  S.sharedArchive = Object.assign({}, archive, next);
-  if(!(await saveArchiveNow(false))){ S.sharedArchive = before; return 0; } // not on Drive: leave everything where it is and try again next time
-  S.local.archiveSeen = true; saveLocal();
-  if(plan.msgIds.size) S.shared.chat.messages = (S.shared.chat.messages||[]).filter(m=>!plan.msgIds.has(m.id));
-  PROFILES.forEach(p=>{
-    if(plan.logIds[p.id]) S.shared.logs[p.id] = (S.shared.logs[p.id]||[]).filter(l=>!plan.logIds[p.id].has(l.id));
-    (plan.habitDates[p.id]||[]).forEach(d=>{ if(S.shared.habitLog[p.id]) delete S.shared.habitLog[p.id][d]; });
-  });
-  saveShared();
-  return moved;
-}
-// Runs at most once per study-day per device (S.local.lastArchiveSweepDate) — this is
-// maintenance, not something that needs checking on every render. Fire-and-forget from
-// initAfterLogin(); a slow/failed sweep should never hold up app load.
-async function maybeSweepArchive(){
-  if(!S.appSession || !isHosted()) return; // downloaded-file mode has no Drive to archive to
-  if(!S.local || S.local.lastArchiveSweepDate === todayStr()) return;
-  S.local.lastArchiveSweepDate = todayStr();
-  saveLocal();
-  try{ await sweepToArchive(); }catch(e){ console.warn('Archive sweep failed:', e); }
+  const clr = S.shared.chat && S.shared.chat.clearedAt, clrMs = clr ? new Date(clr).getTime() : 0;
+  const liveIds = new Set(((S.shared.chat && S.shared.chat.messages) || []).map(m=>m.id));
+  const addMsgs = (a.chat || []).filter(m=> m && m.id && !liveIds.has(m.id) && !(clrMs && new Date(m.createdAt).getTime() <= clrMs));
+  if(addMsgs.length){
+    S.shared.chat.messages = (S.shared.chat.messages || []).concat(addMsgs).sort((x,y)=> (x.createdAt||'').localeCompare(y.createdAt||''));
+    nChat = addMsgs.length;
+  }
+  const empty = !(a.chat||[]).length && !Object.values(a.logs||{}).some(x=>x&&x.length) && !Object.values(a.habitLog||{}).some(x=>x&&Object.keys(x).length);
+  if(empty){ S.local.archiveEmptyReads = (S.local.archiveEmptyReads||0) + 1; if(S.local.archiveEmptyReads >= 3) S.local.archiveFolded = true; saveLocal(); return; } // an empty read is only trusted after three opens
+  if(nLogs || nHabit || nChat){
+    try{ ownBackupPush('before copying older history into the main file'); }catch(e){}
+    await saveShared();
+    try{ showToast(`Older history is back in your main data (${nLogs} sessions${nChat?`, ${nChat} chat messages`:''})`); }catch(e){}
+  }
+  S.local.archiveFolded = true; S._archiveChecked = true; saveLocal();
+  try{ renderAppSoon(); }catch(e){}
 }
 
 // Rolls any still-incomplete Planner task dated before today forward onto today, so an
@@ -14925,7 +14891,7 @@ async function maybeSweepArchive(){
 // by construction (once a task's date === today it no longer matches "date < today", so
 // running this again the same day, or from the other profile's device, is a no-op) — the
 // once-per-day gate below is purely to avoid a pointless full scan+save on every single
-// load, same convention as maybeSweepArchive() above. Touches BOTH profiles' task lists
+// load, same convention as the other daily gates. Touches BOTH profiles' task lists
 // (not just whichever profile is logged in on this device) so behavior doesn't depend on
 // which of the two devices happens to open the app first each day.
 function rolloverOverdueTasks(){
@@ -15131,7 +15097,7 @@ async function clearChatHistory(){
   // Also clear the archive's chat array — without this, "Load earlier messages" immediately
   // brings all the history back, making the confirmation dialog's claim ("clear the entire
   // chat history") silently false. Load the archive first if it hasn't been fetched yet.
-  if(S.appSession && isHosted()){
+  if(false){ // v197: the archive file is retired and never written; clearedAt already hides anything older in it
     try{
       const archive = await loadArchive();
       if(archive && !archive.__readFailed){   // v154: if the archive couldn't be read, leave it alone (clearedAt already hides its older messages)
@@ -21212,8 +21178,8 @@ function calendarGrid(profileId, isMe){
   const monthEnd = `${year}-${String(month+1).padStart(2,'0')}-${String(daysInMonth).padStart(2,'0')}`;
   let archNote = '';
   if(monthEnd < archiveCutoffStr() && S.appSession && isHosted()){
-    const ast = recStatus();
-    if(ast.state!=='ok') archNote = `<div class="rv-hint" style="margin:0 0 10px;padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--amber) 14%,transparent)">Older months come from the history archive, which hasn't loaded on this phone. <button type="button" class="btn btn-sm" style="margin-left:6px" onclick="recReload()">Load it</button></div>`;
+    const ast = recStatus(), folded = !!(S.local && S.local.archiveFolded);
+    if(!folded && ast.state!=='ok') archNote = `<div class="rv-hint" style="margin:0 0 10px;padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--amber) 14%,transparent)">Older months come from the history archive, which hasn't loaded on this phone. <button type="button" class="btn btn-sm" style="margin-left:6px" onclick="recReload()">Load it</button></div>`;
     else if(monthHours===0 && (doneLec||doneTask)) archNote = `<div class="rv-hint" style="margin:0 0 10px">No study-hour sessions are saved for this month, so no hours show. Days marked <b>✓</b> are lectures (${doneLec}) and tasks (${doneTask}) you completed. To look for the hours: Settings → Data & Backup → <b>Scan Drive for missing history</b>.</div>`;
     else if(monthHours===0) archNote = `<div class="rv-hint" style="margin:0 0 10px">No sessions recorded for this month. If you expect some: Settings → Data & Backup → <b>Scan Drive for missing history</b>.</div>`;
   }
@@ -21260,7 +21226,7 @@ function calDayDetail(profileId, iso, isMe){
   const doneTasks = manualTasksFor(profileId).filter(t=>t.date===iso && t.done && t.linkType!=='lecture').map(t=>t.title||'Task');
   const dateLabel = new Date(iso+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long', day:'numeric', month:'long'});
   const isArchivedDate = iso < archiveCutoffStr();
-  const showArchiveLoader = isArchivedDate && !S._archiveChecked && logs.length===0 && completedLectures.length===0 && mocks.length===0;
+  const showArchiveLoader = isArchivedDate && !S._archiveChecked && !(S.local && S.local.archiveFolded) && logs.length===0 && completedLectures.length===0 && mocks.length===0;
   return `
   <div class="card cal-detail cal-detail-enter">
     <div class="cal-detail-head">
@@ -22998,9 +22964,9 @@ function recoveryCardHtml(){
          <button class="btn btn-accent" onclick="recApply()">Add them back</button> <button class="btn" onclick="S._rec=null;renderApp()">Cancel</button>`
       : `<div class="settings-row-sub">${R.fromFile?'That file':`Looked at ${R.nFiles} Drive file${R.nFiles===1?'':'s'}, ${R.nVers} saved version${R.nVers===1?'':'s'} and ${R.nLocal} safety cop${R.nLocal===1?'y':'ies'} on this phone`} — nothing is missing from what this phone already has. ${R.oldestSeen?`The oldest session in any of them is from <b>${fmt(R.oldestSeen)}</b>.`:'None of them holds any session.'}${R.err?` (${R.err})`:''}</div><button class="btn" onclick="S._rec=null;renderApp()">OK</button>`;
   } else if(R.phase==='done') body = `<div class="settings-row-sub" style="color:var(--good)">${R.msg}</div><button class="btn" onclick="S._rec=null;renderApp()">OK</button>`;
-  else body = `<div class="btn-row"><button class="btn btn-accent" onclick="recScan()">Scan Drive for missing history</button><button class="btn" onclick="recReload()">Reload older history</button><button class="btn" onclick="document.getElementById('rec-file').click()">Add from an export file</button><input type="file" id="rec-file" accept=".json" style="display:none" onchange="recFromFile(event)"></div>`;
+  else body = `<div class="btn-row"><button class="btn btn-accent" onclick="recScan()">Scan Drive for missing history</button><button class="btn" onclick="document.getElementById('rec-file').click()">Add from an export file</button><input type="file" id="rec-file" accept=".json" style="display:none" onchange="recFromFile(event)"></div>`;
   return `<div class="card settings-group" style="margin-bottom:12px">
-    <div style="font-weight:800;font-size:13px;margin-bottom:4px">Older history (July, August… before the last 30 days)</div>
+    <div style="font-weight:800;font-size:13px;margin-bottom:4px">Recover older history</div>
     <div class="settings-row-sub" style="margin-bottom:6px">${line}</div>${recMonthsHtml()}${body}</div>`;
 }
 // Hours per month on this phone (live + archive), last 8 months -- so "is July really empty here?" is visible at a glance.
@@ -23034,12 +23000,12 @@ function recDiff(found, archive){
   const have = archive && !archive.__readFailed ? archive : blankArchive();
   const add = {logs:{}, habit:{}, chat:[], tasks:[]}; const t = {logs:0, habit:0, chat:0, tasks:0, oldest:'', total:0};
   const bump = d => { if(d && (!t.oldest || d < t.oldest)) t.oldest = d; };
-  Object.keys(found.logs).forEach(pid=>{
+  Object.keys(found.logs).filter(pid=>pid===me).forEach(pid=>{
     const seen = new Set(((have.logs||{})[pid]||[]).map(recMyLogKey)); (S.shared.logs[pid]||[]).forEach(l=>seen.add(recMyLogKey(l)));
     const miss = Object.keys(found.logs[pid]).filter(k=>!seen.has(k)).map(k=>found.logs[pid][k]);
     if(miss.length){ add.logs[pid] = miss; t.logs += miss.length; miss.forEach(l=>bump(l.date)); }
   });
-  Object.keys(found.habit).forEach(pid=>{
+  Object.keys(found.habit).filter(pid=>pid===me).forEach(pid=>{
     const miss = Object.keys(found.habit[pid]).filter(dt=>!((have.habitLog||{})[pid]||{})[dt] && !(((S.shared.habitLog||{})[pid])||{})[dt]);
     if(miss.length){ add.habit[pid] = {}; miss.forEach(dt=>{ add.habit[pid][dt] = found.habit[pid][dt]; bump(dt); }); t.habit += miss.length; }
   });
@@ -23103,20 +23069,13 @@ async function recApply(){
   const R = S._rec; if(!R || R.phase!=='ready') return;
   const me = S.local.myProfile; S._rec = Object.assign({}, R, {phase:'merging'}); renderApp();
   try{
-    let archive = S.sharedArchive;
-    if(!archive || archive.__readFailed){ S.sharedArchive = null; _archiveLoadPromise = null; archive = await loadArchive(); }
-    // an explicit recovery may rebuild an archive that reads back empty; the server still refuses anything that would shrink the stored one
-    if(!archive || archive.__readFailed){ archive = blankArchive(); }
-    const next = Object.assign(blankArchive(), archive); delete next.__readFailed;
-    next.logs = Object.assign({}, next.logs); next.habitLog = Object.assign({}, next.habitLog);
-    Object.keys(R.add.logs).forEach(pid=>{ next.logs[pid] = (next.logs[pid]||[]).concat(R.add.logs[pid]); });
-    Object.keys(R.add.habit).forEach(pid=>{ next.habitLog[pid] = Object.assign({}, next.habitLog[pid]||{}, R.add.habit[pid]); });
-    next.chat = (next.chat||[]).concat(R.add.chat);
-    S.sharedArchive = next;
-    const ok = await saveArchiveNow(false);
-    if(!ok){ S._rec = {phase:'done', msg:'Could not save to Drive — nothing was changed. Check your connection and try again.'}; S.sharedArchive = archive.__readFailed ? archive : S.sharedArchive; renderApp(); return; }
-    if(R.add.tasks.length){ if(!S.shared.tasks[me]) S.shared.tasks[me] = []; S.shared.tasks[me] = S.shared.tasks[me].concat(R.add.tasks); saveShared(); }
-    S.local.archiveSeen = true; saveLocal();
+    // v197: recovered history goes straight into the main data file (this person's own slice), then uploads like any other change
+    ownBackupPush('before adding back older history');
+    if((R.add.logs[me]||[]).length) S.shared.logs[me] = (S.shared.logs[me]||[]).concat(R.add.logs[me]);
+    if(R.add.habit[me]){ if(!S.shared.habitLog[me]) S.shared.habitLog[me] = {}; Object.keys(R.add.habit[me]).forEach(d=>{ if(S.shared.habitLog[me][d]===undefined) S.shared.habitLog[me][d] = R.add.habit[me][d]; }); }
+    if((R.add.chat||[]).length){ S.shared.chat.messages = (S.shared.chat.messages||[]).concat(R.add.chat).sort((x,y)=> (x.createdAt||'').localeCompare(y.createdAt||'')); }
+    if(R.add.tasks.length){ if(!S.shared.tasks[me]) S.shared.tasks[me] = []; S.shared.tasks[me] = S.shared.tasks[me].concat(R.add.tasks); }
+    await saveShared();
     const t = R.totals;
     S._rec = {phase:'done', msg:`Added back ${t.logs} session${t.logs===1?'':'s'}${t.habit?`, ${t.habit} habit day${t.habit===1?'':'s'}`:''}${t.chat?`, ${t.chat} chat message${t.chat===1?'':'s'}`:''}${t.tasks?`, ${t.tasks} planner task${t.tasks===1?'':'s'}`:''}. Open the Planner calendar to see them.`};
   }catch(e){
@@ -24589,7 +24548,7 @@ function bootStartBackgroundWork(){
   reconcilePushSubscription();  // v128: repair a dropped / renewed push address
   startReminderTicker();        // v139: reminders no longer wait for Home to redraw
   ownBackupDaily(); // v193: one small safety copy a day, kept on this phone
-  maybeSweepArchive(); // fire-and-forget; gated to once/day/device internally, never blocks load
+  foldArchiveIntoMain(); // v197: copies the retired archive back into the main file, once; nothing is moved out any more
   moneyVaultSync();    // v144: this person's private Money file (merge, and move Umang's old in-file Money across the first time)
   // v131: these two big files used to start downloading the instant the app opened, in competition with the main data and with any save. They now
   // start a few seconds later (and come from the local copy unless they changed -- see readDriveFile), and share ONE redraw.
