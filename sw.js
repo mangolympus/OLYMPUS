@@ -320,7 +320,9 @@
 // v195 — Planner calendar shows lectures and tasks you completed on days with no saved study hours (July–Sept recovery from data that is intact).
 // v194 — older sessions are never dropped when another device's copy is taken in; safety copies on the phone; recovery scan also reads those and Export files; month-by-month hours in Settings → Data.
 // v201 — Journey sprint graph: hours only, taller chart, today's-milestone gap, motion graphics, fling/double-tap gestures.
-const CACHE_VERSION = 'olympus-v201';
+// v202 — Planner: AI Daily Plan removed. Sprint graph: hatched ghosts, bar shine/cap/%, live glow, pause-off-screen & drag perf.
+// v203 — Comparison graph: grouped bars with crowns, +lead per sprint, share bar, day-by-day race chart.
+const CACHE_VERSION = 'olympus-v203';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the

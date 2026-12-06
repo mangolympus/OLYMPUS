@@ -2755,7 +2755,38 @@ body.jy-sheet-open{overflow:hidden}
 .jy-pacetri{transform-box:fill-box;transform-origin:center;animation:jyNudge 1.6s ease-in-out infinite}
 .jy-sheen{fill:rgba(255,255,255,.34);animation:jySheen 3.4s ease-in-out infinite}
 .jy-twk{fill:var(--good);transform-box:fill-box;transform-origin:center;animation:jyTwk 1.9s ease-in-out var(--d,0s) infinite}
-.jy-col.sel .jy-barfill{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--active-accent,var(--umang)) 55%,transparent))}
+.jy-vlab.cmp{font-size:8.4px!important}.jy-crown{font-size:8.5px;pointer-events:none}
+.jy-delta{font-size:7.8px;font-weight:900}.jy-delta.lvl{fill:var(--text-faint);font-weight:800}
+.jy-tug{position:relative;display:flex;height:12px;border-radius:7px;overflow:hidden;margin:10px 1px 2px;background:var(--surface2);border:1px solid var(--border)}
+.jy-tug i{display:block;height:100%;transition:width .5s cubic-bezier(.22,.8,.4,1);box-shadow:inset -10px 0 14px -10px rgba(255,255,255,.55)}
+.jy-tug b{display:block;flex:1;height:100%;box-shadow:inset 10px 0 14px -10px rgba(255,255,255,.45)}
+.jy-tug u{position:absolute;left:50%;top:-1px;bottom:-1px;width:1.5px;background:var(--surface);opacity:.7}
+.jy-tug span{position:absolute;top:0;line-height:10px;font-size:8.5px;font-weight:900;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}.jy-tug .l{left:7px}.jy-tug .r{right:7px}
+.jy-race{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.jy-race-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.jy-race-hd span{font-size:12px;font-weight:900;letter-spacing:.02em}.jy-race-hd small{font-size:10px;color:var(--text-faint);font-weight:700}
+.jy-race-svg{width:100%;height:auto;display:block;overflow:visible}
+.jy-race-none{font-size:12px;color:var(--text-faint);text-align:center;padding:26px 10px;border:1px dashed var(--border);border-radius:14px}
+.jy-raceline{stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.jy-racepace{stroke-width:1;stroke-dasharray:3 3;opacity:.5}
+.jy-racearea{pointer-events:none}
+.jy-today-ln{stroke:var(--text-faint);stroke-width:.8;stroke-dasharray:2 3}
+.jy-racedot{transform-box:fill-box;transform-origin:center;animation:jyNudgeDot 1.8s ease-in-out infinite}
+.jy-race-foot{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:10.5px;font-weight:700;color:var(--text-muted);margin-top:4px}
+.jy-race-foot i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:2px}
+.jy-race-foot i.pcl{background:none!important;border-top:1.5px dashed var(--text-faint);height:0}
+@keyframes jyNudgeDot{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.jy-glow{opacity:0;transition:opacity .25s;pointer-events:none}.jy-col.sel .jy-glow,.jy-col.st-current .jy-glow{opacity:.14}.jy-col.sel.st-current .jy-glow{opacity:.22}
+.jy-shine{pointer-events:none}.jy-cap{stroke:#fff;stroke-opacity:.55;stroke-width:1.3;stroke-linecap:round;pointer-events:none}
+.jy-pct{font-size:8.4px;font-weight:900;fill:#fff;fill-opacity:.82;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.28);stroke-width:2px}
+.jy-unit{font-size:6.4px;font-weight:900;letter-spacing:.12em;fill:var(--text-faint)}
+.jy-livegl{pointer-events:none;transform-box:fill-box;transform-origin:center;animation:jyBreathe 3.2s ease-in-out infinite}
+.jy-ghost.fut{stroke:var(--text-faint);opacity:.55}.jy-ghost.miss{stroke:var(--bad);opacity:.6}
+.jy-col.sel .jy-ghost{opacity:.95}
+.jy-paused *,.jy-hidden .jy-graph *{animation-play-state:paused!important}
+.jy-dragging .jy-sheen,.jy-dragging .jy-today,.jy-dragging .jy-pacetri,.jy-dragging .jy-livegl,.jy-dragging .jy-twk{animation:none}
+.jy-dragging .jy-glow{transition:none}
+@keyframes jyBreathe{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}
 .jy-col.st-current .jy-barfill{animation-fill-mode:both}
 .jy-grid{animation:jyGridIn .9s ease both}
 .jy-slide-r .jy-col,.jy-slide-r .jy-avg{animation:jySlideR .3s cubic-bezier(.22,.8,.4,1) both}
@@ -4787,7 +4818,6 @@ window.addEventListener('resize', ()=>{
 // ═══════════════════════════════════════════════════════════
 const AI_INFO = {
   coach:     {title:'🤖 AI Coach',        body:'Reads all your logged hours, lecture progress, mock scores and streak, then gives you honest written feedback — like a study mentor. Best used once a week, not after every session. Tap Generate and give it 10–15 seconds.'},
-  plan:      {title:'📋 AI Daily Plan',    body:'Checks your remaining study hours today and your most overdue lectures/chapters, then suggests a practical list of what to cover today. Best tapped in the morning. Takes about 5–10 seconds.'},
   doubt:     {title:'❓ Doubt Solver',     body:'Paste any CA concept, question, or topic you\'re confused about and Gemini will explain it clearly. Works best with specific questions — e.g. "Explain deferred tax with an example" or "What\'s the difference between Ind AS 16 and AS 10?". Results are not from your ICAI material, so verify important details.'},
   summary:   {title:'📝 AI Summary',       body:'Type a chapter name or topic and Gemini generates a structured revision summary with key points, formulas and memory tips. Great for quick revision before a test. You can also paste your own notes and ask it to condense them.'},
   chat:      {title:'💬 AI Study Chat',    body:'A back-and-forth chat powered by Gemini. Ask anything about your CA syllabus, concepts, exam strategy, or study tips. Each conversation starts fresh — it doesn\'t remember previous chats. Keep questions focused for best results. Each message uses one Gemini API call.'},
@@ -16918,7 +16948,7 @@ function jyToGo(m, f, state){
 }
 
 // v201: a much taller chart (was 188 tall) so the bars and the gaps between them can actually be read
-function jyDims(cmp){ return cmp ? {yt:30, yb:228, H:302} : {yt:38, yb:236, H:318}; }
+function jyDims(cmp){ return cmp ? {yt:34, yb:226, H:318} : {yt:38, yb:236, H:318}; }
 function jyGraphInner(b, ctx){
   const metric = jyMetric(), cmp = b.mode==='compare', cols = jyColors(b), fmt = jyMFmt(metric);
   const k = jyWinSize(), w = b.win, vis = b.series.slice(w, w + k);
@@ -16928,26 +16958,18 @@ function jyGraphInner(b, ctx){
   const past = b.series.filter(it=>it.state==='past').map(it=>jyMetricOf(it.list[0], metric).v).filter(v=>v>0);
   const avg = (!cmp && past.length >= 2) ? past.reduce((a,c)=>a+c, 0)/past.length : 0;
   let max = 0;
-  vis.forEach(it=> it.list.forEach(st=>{ const m = jyMetricOf(st, metric); max = Math.max(max, m.v, cmp ? 0 : (m.g||0)); }));
+  vis.forEach(it=> it.list.forEach(st=>{ const m = jyMetricOf(st, metric); max = Math.max(max, m.v, m.g||0); }));
   max = jyNiceMax(Math.max(max, avg));
   const Y = v => yb - (Math.max(0, v)/max)*(yb - yt);
   const gid = `jyg${ctx||'x'}`;
-  let o = `<defs>` + cols.map((c,j)=>`<linearGradient id="${gid}${j}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${c};stop-opacity:${cmp?.22:1}"/><stop offset="1" style="stop-color:${c};stop-opacity:${cmp?0:.55}"/></linearGradient>`).join('') + `</defs>`;
+  let o = `<defs>` + cols.map((c,j)=>`<linearGradient id="${gid}${j}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${c};stop-opacity:1"/><stop offset="1" style="stop-color:${c};stop-opacity:.55"/></linearGradient>`).join('')
+    + (`<linearGradient id="${gid}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".42" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>`
+      + ['am:--amber','fa:--text-faint','bd:--bad'].map(x=>{ const [n, v] = x.split(':'); return `<pattern id="${gid}${n}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" style="stroke:var(${v});stroke-width:1;opacity:.42"/></pattern>`; }).join('')
+      + `<radialGradient id="${gid}r"><stop offset="0" style="stop-color:${cols[0]};stop-opacity:.55"/><stop offset="1" style="stop-color:${cols[0]};stop-opacity:0"/></radialGradient>`)
+    + `</defs>`;
+  if(true) o += `<text x="${x0-5}" y="${yt-14}" class="jy-unit" text-anchor="end">HRS</text>`;
   [0, 0.25, 0.5, 0.75, 1].forEach(fr=>{ const y = Y(max*fr); o += `<line x1="${x0}" x2="${x1}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="jy-grid${fr===0?' base':''}"/><text x="${x0-5}" y="${(y+2.6).toFixed(1)}" class="jy-ytxt" text-anchor="end">${jyNum(max*fr)}</text>`; });
   if(avg){ const ya = Y(avg); o += `<line x1="${x0}" x2="${x1}" y1="${ya.toFixed(1)}" y2="${ya.toFixed(1)}" class="jy-avg"/><text x="${x1}" y="${(ya-3).toFixed(1)}" class="jy-avgtxt" text-anchor="end">avg ${lab(avg)}</text>`; }
-  // curves (Comparison): only the six on show
-  if(cmp){
-    [1,0].forEach(j=>{
-      const pst = [], cur = [];
-      vis.forEach(it=>{ const v = jyMetricOf(it.list[j], metric).v, pt = [X(it.i), Y(v)]; if(it.state==='past') pst.push(pt); else if(it.state==='current') cur.push(pt); });
-      const c = cols[j];
-      if(pst.length >= 2){
-        const d = jyMonoPath(pst), a = pst[pst.length-1];
-        o += `<path d="${d}" fill="none" stroke="${c}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="chart-animate trend-line${JY_PLAY()}" stroke-dasharray="1000" style="--dash-len:1000"/>`;
-      }
-      if(cur.length && pst.length){ const a = pst[pst.length-1], q = cur[0]; o += `<path d="M${a[0].toFixed(1)},${a[1].toFixed(1)} L${q[0].toFixed(1)},${q[1].toFixed(1)}" fill="none" stroke="${c}" stroke-width="1.9" stroke-dasharray="3 3" stroke-linecap="round" opacity=".85"/>`; }
-    });
-  }
   vis.forEach(it=>{
     const sel = it.i === b.sel, mid = X(it.i), cur = it.state==='current';
     o += `<g class="jy-col st-${it.state}${sel?' sel':''}" data-i="${it.i}"><rect x="${(x0+cw*(it.i-w)+1).toFixed(1)}" y="${yt-26}" width="${(cw-2).toFixed(1)}" height="${H-yt+22}" rx="8" class="jy-selbg"/>`;
@@ -16957,11 +16979,16 @@ function jyGraphInner(b, ctx){
       // today's milestone (live sprint): where the pace line says you should be by the END of today
       const mark = (cur && g && st.consDays > 0) ? g*Math.min(1, st.elapsed/st.consDays) : 0, ym = mark ? Y(mark) : 0, need = mark ? mark - v : 0;
       // the ghost: how far there is still to go (up to the goal)
-      if(g && (it.state==='future' || v < g)) o += `<path d="${jyBarPath(bx, yg, bw, yb-yg, 6)}" class="jy-ghost${it.state==='past'?' miss':''}"/>`;
+      if(g && (it.state==='future' || v < g)){ const pn = it.state==='past' ? 'bd' : (it.state==='future' ? 'fa' : 'am'); o += `<path d="${jyBarPath(bx, yg, bw, yb-yg, 7)}" class="jy-ghost ${it.state==='past'?'miss':(it.state==='future'?'fut':'')}" style="fill:url(#${gid}${pn})"/>`; }
       if(it.state !== 'future'){
         if(v > 0){
-          const bp = jyBarPath(bx, yv, bw, yb-yv, 6);
+          const bp = jyBarPath(bx, yv, bw, yb-yv, 7);
+          if(cur) o += `<ellipse cx="${mid.toFixed(1)}" cy="${yb}" rx="${(bw*0.95).toFixed(1)}" ry="9" fill="url(#${gid}r)" class="jy-livegl"/>`;
+          o += `<rect x="${(bx-4).toFixed(1)}" y="${(yv-4).toFixed(1)}" width="${(bw+8).toFixed(1)}" height="${(yb-yv+4).toFixed(1)}" rx="10" fill="url(#${gid}0)" class="jy-glow"/>`;
           o += `<path d="${bp}" fill="url(#${gid}0)" class="jy-barfill chart-animate summit-fill${JY_PLAY()}" style="animation-delay:${((it.i-w)*0.05).toFixed(2)}s"/>`;
+          o += `<path d="${bp}" fill="url(#${gid}s)" class="jy-shine chart-animate summit-fill${JY_PLAY()}" style="animation-delay:${((it.i-w)*0.05).toFixed(2)}s"/>`;
+          if(yb-yv > 6) o += `<line x1="${(bx+5).toFixed(1)}" x2="${(bx+bw-5).toFixed(1)}" y1="${(yv+.9).toFixed(1)}" y2="${(yv+.9).toFixed(1)}" class="jy-cap"/>`;
+          if(g && yb-yv >= 26) o += `<text x="${mid.toFixed(1)}" y="${(yb-8).toFixed(1)}" class="jy-pct" text-anchor="middle">${Math.round(v/g*100)}%</text>`;
           if(cur){ const cid = `${gid}c${it.i}`; o += `<clipPath id="${cid}"><path d="${bp}"/></clipPath><g clip-path="url(#${cid})"><rect x="${bx.toFixed(1)}" y="${yv.toFixed(1)}" width="${bw.toFixed(1)}" height="34" class="jy-sheen" style="--from:${(yb-yv+6).toFixed(0)}px;--to:-40px"/></g>`; }
         } else o += `<rect x="${bx.toFixed(1)}" y="${yb-1.8}" width="${bw.toFixed(1)}" height="1.8" rx=".9" fill="${c}" opacity=".35"/>`;
         if(g && v >= g){
@@ -16988,20 +17015,33 @@ function jyGraphInner(b, ctx){
       if(it.state !== 'future' && st.elapsed > 0) o += `<text x="${mid.toFixed(1)}" y="${yb+38}" class="jy-perday" text-anchor="middle">${lab(v/st.elapsed)}/day</text>`;
       o += jyGradeCircles(st, mid.toFixed(1), yb+58, 9, 9.8);
     } else {
-      const vs = it.list.map(st=>jyMetricOf(st, metric).v), ys = vs.map(Y);
-      if(it.state !== 'future'){
-        it.list.forEach((st, j)=>{
-          const c = cols[j], hollow = cur;
-          o += `<circle cx="${mid.toFixed(1)}" cy="${ys[j].toFixed(1)}" r="6" fill="none" stroke="${c}" stroke-width="1.4" class="jy-rsel"/><circle cx="${mid.toFixed(1)}" cy="${ys[j].toFixed(1)}" r="3.2" fill="${hollow?'var(--surface)':c}" stroke="${hollow?c:'var(--surface)'}" stroke-width="${hollow?1.7:1.4}"/>`;
-          const above = (j===0) === (ys[0] <= ys[1]);
-          o += `<text x="${mid.toFixed(1)}" y="${(ys[j] + (above ? -9 : 15)).toFixed(1)}" class="jy-vlab" text-anchor="middle" fill="${c}">${lab(vs[j])}</text>`;
-        });
-      }
-      it.list.forEach((st, j)=>{ o += jyGradeCircles(st, mid.toFixed(1), yb+48+j*16, 6.2, 6.8); });
+      // v203 Comparison: two bars per sprint (side by side), each with its own goal still to go, a crown on whoever leads
+      const vs = it.list.map(st=>jyMetricOf(st, metric).v), gs = it.list.map(st=>{ const m = jyMetricOf(st, metric); return m.g > 0 ? m.g : 0; });
+      const gap2 = 3, bw2 = Math.min(19, (cw*0.82 - gap2)/2), bx0 = mid - (bw2*2 + gap2)/2, fut = it.state==='future';
+      const diff = vs[0] - vs[1], lead = (fut || Math.abs(diff) < 1e-6) ? -1 : (diff > 0 ? 0 : 1);
+      it.list.forEach((st, j)=>{
+        const c = cols[j], bx = bx0 + j*(bw2 + gap2), v = vs[j], g = gs[j], yv = Y(v), yg = g ? Y(g) : yb, dl = ((it.i-w)*0.05 + j*0.07).toFixed(2);
+        if(g && (fut || v < g)){ const pn = it.state==='past' ? 'bd' : (fut ? 'fa' : 'am'); o += `<path d="${jyBarPath(bx, yg, bw2, yb-yg, 5)}" class="jy-ghost ${it.state==='past'?'miss':(fut?'fut':'')}" style="fill:url(#${gid}${pn})"/>`; }
+        if(!fut){
+          if(v > 0){
+            const bp = jyBarPath(bx, yv, bw2, yb-yv, 5);
+            o += `<path d="${bp}" fill="url(#${gid}${j})" class="jy-barfill chart-animate summit-fill${JY_PLAY()}" style="animation-delay:${dl}s"/><path d="${bp}" fill="url(#${gid}s)" class="jy-shine chart-animate summit-fill${JY_PLAY()}" style="animation-delay:${dl}s"/>`;
+            if(yb-yv > 6) o += `<line x1="${(bx+4).toFixed(1)}" x2="${(bx+bw2-4).toFixed(1)}" y1="${(yv+.9).toFixed(1)}" y2="${(yv+.9).toFixed(1)}" class="jy-cap"/>`;
+            if(cur){ const cid = `${gid}c${it.i}_${j}`; o += `<clipPath id="${cid}"><path d="${bp}"/></clipPath><g clip-path="url(#${cid})"><rect x="${bx.toFixed(1)}" y="${yv.toFixed(1)}" width="${bw2.toFixed(1)}" height="30" class="jy-sheen" style="--from:${(yb-yv+6).toFixed(0)}px;--to:-40px"/></g>`; }
+          } else o += `<rect x="${bx.toFixed(1)}" y="${yb-1.8}" width="${bw2.toFixed(1)}" height="1.8" rx=".9" fill="${c}" opacity=".35"/>`;
+          if(g && v >= g) o += `<line x1="${(bx-2).toFixed(1)}" x2="${(bx+bw2+2).toFixed(1)}" y1="${yg.toFixed(1)}" y2="${yg.toFixed(1)}" class="jy-goal"/>`;
+          if(cur && g && st.consDays > 0){ const ym = Y(g*Math.min(1, st.elapsed/st.consDays)); o += `<line x1="${(bx-3).toFixed(1)}" x2="${(bx+bw2+3).toFixed(1)}" y1="${ym.toFixed(1)}" y2="${ym.toFixed(1)}" class="jy-pace"/>`; }
+          const ty = Math.min(yv, g ? yg : yv) - 5;
+          o += `<text x="${(bx+bw2/2).toFixed(1)}" y="${ty.toFixed(1)}" class="jy-vlab cmp" text-anchor="middle" fill="${c}">${lab(v)}</text>`;
+          if(lead === j) o += `<text x="${(bx+bw2/2).toFixed(1)}" y="${(ty-10).toFixed(1)}" class="jy-crown" text-anchor="middle">👑</text>`;
+        } else if(g) o += `<text x="${(bx+bw2/2).toFixed(1)}" y="${(yg-5).toFixed(1)}" class="jy-vlab cmp jy-vg" text-anchor="middle">${lab(g)}</text>`;
+      });
+      if(!fut) o += `<text x="${mid.toFixed(1)}" y="${yb+39}" class="jy-delta${lead<0?' lvl':''}" text-anchor="middle"${lead>=0?` fill="${cols[lead]}"`:''}>${lead<0?'level':'+'+lab(Math.abs(diff))}</text>`;
+      it.list.forEach((st, j)=>{ o += jyGradeCircles(st, mid.toFixed(1), yb+56+j*16, 6.2, 6.8); });
     }
     o += `<text x="${mid.toFixed(1)}" y="${yb+16}" class="jy-xtxt${sel?' sel':''}${cur?' cur':''}" text-anchor="middle" data-i="${it.i}">S${it.n}</text><text x="${mid.toFixed(1)}" y="${yb+27}" class="jy-datetxt" text-anchor="middle">${jyRange(it.sp)}</text></g>`;
   });
-  if(cmp) b.pids.forEach((p,j)=>{ const pr = profileById(p); o += `<text x="${x0-8}" y="${yb+51+j*16}" class="jy-ini" text-anchor="end" fill="${cols[j]}">${pr ? pr.nick.charAt(0) : ''}</text>`; });
+  if(cmp) b.pids.forEach((p,j)=>{ const pr = profileById(p); o += `<text x="${x0-8}" y="${yb+59+j*16}" class="jy-ini" text-anchor="end" fill="${cols[j]}">${pr ? pr.nick.charAt(0) : ''}</text>`; });
   return o;
 }
 function jyGraphSvg(b, ctx){
@@ -17049,12 +17089,45 @@ function jyChartHeadInner(b){
   };
   const when = cur ? `<span class="jy-tag soft">⏳ ${plural(left,'day')} left · ${plural(sLeft,'study day')}</span>` : fut ? `<span class="jy-tag soft">Starts in ${plural(toStart,'day')}</span>` : `<span class="jy-tag soft">Ended ${jyFmtDay(sp.end)}</span>`;
   const who = fut ? '' : (lead < 0 ? `<span class="jy-tag soft">Level</span>` : `<span class="jy-tag" style="color:${cols[lead]};border-color:${cols[lead]}">${profileById(b.pids[lead]).nick} ahead by ${f(Math.abs(diff))}</span>`);
-  return `<div class="jy-hd">${top}<div class="jy-hd-cells two">${cell(0)}${cell(1)}</div><div class="jy-hd-tags">${when}${who}</div></div>`;
+  const tot = ms[0].v + ms[1].v, sh0 = tot > 0 ? ms[0].v/tot*100 : 50;
+  const tug = (fut || tot <= 0) ? '' : `<div class="jy-tug" role="img" aria-label="Share of the combined ${lbl.toLowerCase()}: ${profileById(b.pids[0]).nick} ${Math.round(sh0)} percent, ${profileById(b.pids[1]).nick} ${Math.round(100-sh0)} percent"><i style="width:${sh0.toFixed(1)}%;background:${cols[0]}"></i><b style="background:${cols[1]}"></b><u></u><span class="l" style="color:${cols[0]}">${Math.round(sh0)}%</span><span class="r" style="color:${cols[1]}">${Math.round(100-sh0)}%</span></div>`;
+  return `<div class="jy-hd">${top}<div class="jy-hd-cells two">${cell(0)}${cell(1)}</div>${tug}<div class="jy-hd-tags">${when}${who}</div></div>`;
 }
 function jyMetricPills(){ return ''; } // v201: hours only, so there is nothing to switch
+// ── v203 Comparison: the day-by-day race of the selected sprint (cumulative hours, both of you, against each one's pace) ──
+function jyRaceHtml(b){
+  if(b.mode !== 'compare') return '';
+  const it = b.series[b.sel], sp = it.sp, cols = jyColors(b), today = todayStr();
+  const head = `<div class="jy-race-hd"><span>Day-by-day race</span><small>Sprint ${it.n} · cumulative hours</small></div>`;
+  if(it.state === 'future') return `<div class="jy-race">${head}<div class="jy-race-none">Starts in ${Math.max(1, daysBetweenDates(today, sp.start))} day(s) — the race appears here once the sprint begins.</div></div>`;
+  const last = it.state==='past' ? sp.days - 1 : Math.max(0, Math.min(sp.days - 1, daysBetweenDates(sp.start, today)));
+  const cum = it.list.map((st, j)=>{ const ix = b.ix[b.pids[j]]; let a = 0; return Array.from({length:last+1}, (_, k)=>{ a += (ix && ix.hrs[jyAdd(sp.start, k)]) || 0; return a; }); });
+  const pace = it.list.map(st=>{ let n = 0; return Array.from({length:sp.days}, (_, k)=>{ if(jyAdd(sp.start, k) !== sp.rest) n++; return st.hoursGoal * n / Math.max(1, st.consDays); }); });
+  const W = 340, x0 = 30, x1 = 326, yt = 22, yb = 132, H = 168, nd = Math.max(1, sp.days - 1);
+  const mx = jyNiceMax(Math.max(...cum.map(a=>a[a.length-1]), ...pace.map(a=>a[a.length-1]), 1));
+  const X = k => x0 + (x1 - x0)*k/nd, Y = v => yb - Math.max(0, v)/mx*(yb - yt);
+  const gid = 'jyr'; let o = '<defs>' + cols.map((c, j)=>`<linearGradient id="${gid}${j}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${c};stop-opacity:.34"/><stop offset="1" style="stop-color:${c};stop-opacity:0"/></linearGradient>`).join('') + '</defs>';
+  [0, .25, .5, .75, 1].forEach(fr=>{ const y = Y(mx*fr); o += `<line x1="${x0}" x2="${x1}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="jy-grid${fr===0?' base':''}"/><text x="${x0-5}" y="${(y+2.6).toFixed(1)}" class="jy-ytxt" text-anchor="end">${jyNum(mx*fr)}</text>`; });
+  for(let k=0; k<sp.days; k++){ const d = jyAdd(sp.start, k); if(k===0 || k===sp.days-1 || (k+1)%5===0) o += `<text x="${X(k).toFixed(1)}" y="${yb+13}" class="jy-datetxt" text-anchor="middle">${parseInt(d.slice(8), 10)}</text>`; if(d === sp.rest) o += `<text x="${X(k).toFixed(1)}" y="${yb+24}" class="jy-datetxt" text-anchor="middle">☾</text>`; }
+  if(it.state==='current'){ const tx = X(last); o += `<line x1="${tx.toFixed(1)}" x2="${tx.toFixed(1)}" y1="${yt-6}" y2="${yb}" class="jy-today-ln"/><text x="${tx.toFixed(1)}" y="${yt-9}" class="jy-todaylbl" text-anchor="middle">TODAY</text>`; }
+  [1, 0].forEach(j=>{ o += `<path d="${pace[j].map((v, k)=>(k?'L':'M') + X(k).toFixed(1) + ',' + Y(v).toFixed(1)).join('')}" fill="none" stroke="${cols[j]}" class="jy-racepace"/>`; });
+  [1, 0].forEach(j=>{
+    const pts = cum[j].map((v, k)=>[X(k), Y(v)]), d = jyMonoPath(pts), a = pts[pts.length-1];
+    o += `<path d="${d}L${a[0].toFixed(1)},${yb}L${pts[0][0].toFixed(1)},${yb}Z" fill="url(#${gid}${j})" class="jy-racearea"/>`;
+    o += `<path d="${d}" fill="none" stroke="${cols[j]}" class="jy-raceline chart-animate trend-line${JY_PLAY()}" stroke-dasharray="1000" style="--dash-len:1000"/>`;
+  });
+  const ends = cum.map(a=>a[a.length-1]), close = Math.abs(Y(ends[0]) - Y(ends[1])) < 11;
+  [0, 1].forEach(j=>{
+    const a = [X(cum[j].length-1), Y(ends[j])], up = (j===0) === (ends[0] >= ends[1]);
+    o += `<circle cx="${a[0].toFixed(1)}" cy="${a[1].toFixed(1)}" r="3.4" fill="${it.state==='current'?'var(--surface)':cols[j]}" stroke="${cols[j]}" stroke-width="1.8" class="${it.state==='current'?'jy-racedot':''}"/>`;
+    o += `<text x="${Math.min(a[0], x1-6).toFixed(1)}" y="${(a[1] + (close ? (up ? -8 : 14) : -8)).toFixed(1)}" class="jy-vlab cmp" text-anchor="middle" fill="${cols[j]}">${jyNum(ends[j])}</text>`;
+  });
+  const d = ends[0] - ends[1], who = Math.abs(d) < 1e-6 ? 'Dead level' : `${profileById(b.pids[d>0?0:1]).nick} leads by ${jyNum(Math.abs(d))}h`;
+  return `<div class="jy-race">${head}<svg class="jy-race-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative hours across Sprint ${it.n}: ${who}">${o}</svg><div class="jy-race-foot"><span><i style="background:${cols[0]}"></i>${profileById(b.pids[0]).nick} ${jyNum(ends[0])}h</span><span><i style="background:${cols[1]}"></i>${profileById(b.pids[1]).nick} ${jyNum(ends[1])}h</span><span class="pc"><i class="pcl"></i>pace</span></div></div>`;
+}
 function jyLegend(b){
   const cols = jyColors(b);
-  if(b.mode==='compare') return `<div class="jy-legend">${b.pids.map((p,k)=>`<span><i class="ln" style="background:${cols[k]}"></i>${profileById(p).nick}</span>`).join('')}<span><i class="dash"></i>sprint in progress</span></div>`;
+  if(b.mode==='compare') return `<div class="jy-legend">${b.pids.map((p,k)=>`<span><i style="background:${cols[k]}"></i>${profileById(p).nick}</span>`).join('')}<span><i class="togo"></i>goal still to go</span><span><i class="pace"></i>pace today</span></div>`;
   return ''; // My performance reads without a key: the dashed capsule is what is left, the notch is today's pace (header bar)
 }
 
@@ -17106,7 +17179,7 @@ function jyPaintSel(i){
     svg.querySelectorAll('.jy-col').forEach(g=> g.classList.toggle('sel', +g.dataset.i === i));
     svg.querySelectorAll('.jy-xtxt').forEach(t=> t.classList.toggle('sel', +t.dataset.i === i));
   });
-  if(_jyB){ document.querySelectorAll('.jy-ch-host').forEach(el=>{ el.innerHTML = jyChartHeadInner(_jyB); }); jyWinPaint(_jyB); }
+  if(_jyB){ document.querySelectorAll('.jy-ch-host').forEach(el=>{ el.innerHTML = jyChartHeadInner(_jyB); }); document.querySelectorAll('.jy-race-host').forEach(el=>{ el.innerHTML = jyRaceHtml(_jyB); }); jyWinPaint(_jyB); }
 }
 (function jyGraphInit(){
   if(window._jyScrubBound) return; window._jyScrubBound = true;
@@ -17119,7 +17192,7 @@ function jyPaintSel(i){
   document.addEventListener('pointerdown', e=>{
     if(e.pointerType==='mouse' && e.button!==0) return;
     const svg = e.target.closest && e.target.closest('svg.jy-graph');
-    if(svg && _jyB){ gp = {svg, x:e.clientX, y:e.clientY, w0:_jyB.win, moved:false, t:e.timeStamp, lx:e.clientX, lt:e.timeStamp, v:0, raf:0, want:_jyB.win}; window._jyDrag = true; try{ svg.setPointerCapture(e.pointerId); }catch(_){} return; }
+    if(svg && _jyB){ gp = {svg, x:e.clientX, y:e.clientY, w0:_jyB.win, moved:false, t:e.timeStamp, lx:e.clientX, lt:e.timeStamp, v:0, raf:0, want:_jyB.win}; window._jyDrag = true; document.documentElement.classList.add('jy-dragging'); try{ svg.setPointerCapture(e.pointerId); }catch(_){} return; }
   });
   document.addEventListener('pointermove', e=>{
     if(gp){
@@ -17134,7 +17207,7 @@ function jyPaintSel(i){
   });
   const done = (e, cancel)=>{
     if(!gp) return;
-    window._jyDrag = false;
+    window._jyDrag = false; document.documentElement.classList.remove('jy-dragging');
     try{ done2(e, cancel); } finally { if(window._jyDragPend){ window._jyDragPend = false; jyRefresh(false); } }
   };
   const done2 = (e, cancel)=>{
@@ -17284,6 +17357,7 @@ function jyGraphCardHtml(b, ctx){
     <div class="jy-ch-host">${jyChartHeadInner(b)}</div>
     <div class="jy-graph-wrap" data-noswipe>${jyGraphSvg(b, ctx)}${jyWinHtml(b)}</div>
     ${jyLegend(b)}
+    ${b.mode==='compare' ? `<div class="jy-race-host">${jyRaceHtml(b)}</div>` : ''}
   </div>
   ${jySprintCardHtml(b, ctx)}`;
 }
@@ -17991,6 +18065,20 @@ function jyCountUps(scope){
   });
 }
 // Replays the "inner" motion (header bar fill, tags, count-ups, hero shine) — on arrival and when the metric / view switches.
+// v202 performance: the graph's endless animations only run while the graph is actually on screen
+// (and the tab is visible), and the heavier effects pause during a drag.
+let _jyVisIO = null, _jyVisMO = null;
+function jyWatchVisible(){
+  if(!('IntersectionObserver' in window)) return;
+  if(!_jyVisIO) _jyVisIO = new IntersectionObserver(es=>{ es.forEach(e=>e.target.classList.toggle('jy-paused', !e.isIntersecting)); }, {threshold: 0});
+  document.querySelectorAll('svg.jy-graph:not([data-obs])').forEach(svg=>{ svg.setAttribute('data-obs', '1'); _jyVisIO.observe(svg); });
+}
+(function(){
+  let q = 0;
+  const kick = ()=>{ if(q) return; q = requestAnimationFrame(()=>{ q = 0; if(document.querySelector('svg.jy-graph:not([data-obs])')) jyWatchVisible(); }); };
+  try{ _jyVisMO = new MutationObserver(kick); _jyVisMO.observe(document.body || document.documentElement, {childList:true, subtree:true}); }catch(_){}
+  document.addEventListener('visibilitychange', ()=>{ document.documentElement.classList.toggle('jy-hidden', document.hidden); });
+})();
 function jyPlayFx(){
   if(prefersReducedMotion()) return;
   const page = document.getElementById('jy-page'); if(!page) return;
@@ -20871,30 +20959,10 @@ function viewPlanner(){
   const cal = `
   <div class="section-title">Calendar — ${nick}</div>
   <div class="card pl-cal">${calendarGrid(vp, isMe)}</div>`;
-  const plan = `
-  <div class="section-title"><span>AI Daily Plan</span><button class="ai-info-btn" onclick="showAiInfo('plan')" title="How to use" aria-label="How to use AI Daily Plan">ⓘ</button></div>
-  <div class="card pl-ai">
-    ${isMe ? `
-      <div class="pl-ai-note">A quick plan for the rest of today, based on overdue lectures and weak chapters. Uses one small AI call.</div>
-      <div class="pl-ai-actions">
-        <button class="btn btn-accent" onclick="generateAiDailyPlan()" ${S.aiPlanLoading?'disabled':''}>${S.local.aiDailyPlan?'Regenerate Plan':'Generate Plan'}</button>
-        <button type="button" class="pl-chip${aiPlanFocusIsSet()?' on':''}" onclick="toggleAiPlanFocus()">🎯 ${aiPlanFocusIsSet()?'Focus set · edit':'Focus on something'}</button>
-      </div>
-      ${S.aiPlanFocusOpen?`<div class="pl-focus">
-        <select class="pl-in" onchange="setAiPlanFocusPaper(this.value)">
-          <option value="">Any paper</option>
-          ${PAPERS.map(p=>`<option value="${p.id}" ${(S.aiPlanFocus&&S.aiPlanFocus.paper===p.id)?'selected':''}>${paperLabel(p)}</option>`).join('')}
-        </select>
-        <input type="text" class="pl-in" placeholder="What specifically? (optional)" value="${escChat((S.aiPlanFocus&&S.aiPlanFocus.text)||'')}" onchange="setAiPlanFocusText(this.value)">
-        ${aiPlanFocusIsSet()?`<button class="btn btn-sm" onclick="clearAiPlanFocus()">Clear focus</button>`:''}
-      </div>`:''}
-      <div class="pl-ai-out">${aiDailyPlanBlock()}</div>
-    ` : `<div class="pl-ai-note" style="margin:0">Switch to your own profile to generate your daily plan.</div>`}
-  </div>`;
   const chat = `
   <div class="section-title"><span>AI Study Chat</span><button class="ai-info-btn" onclick="showAiInfo('chat')" title="How to use" aria-label="How to use AI Study Chat">ⓘ</button></div>
   <div class="card pl-chat">${aiChatBlock()}</div>`;
-  return `<div class="pl-page">${blk('todo',todo)}${blk('cal',cal)}${blk('plan',plan)}${blk('chat',chat)}</div>`;
+  return `<div class="pl-page">${blk('todo',todo)}${blk('cal',cal)}${blk('chat',chat)}</div>`;
 }
 function openAddTask(){ S.plannerAddOpen = true; renderApp(); }
 function closeAddTask(){ S.plannerAddOpen = false; renderApp(); }
@@ -23705,74 +23773,7 @@ function aiInsightsBlock(){
   `;
 }
 
-// ---- AI Daily Plan (Planner tab) ----
-async function generateAiDailyPlan(){
-  const vp = S.viewingProfile;
-  if(vp !== S.local.myProfile){ showToast('Switch to your own profile first.'); return; }
-  S.aiPlanLoading = true; S.aiPlanError = null; renderApp();
-  try{
-    const summary = buildProfileSummaryForAI(vp);
-    const remaining = Math.max(0, effectiveTodayTarget(vp) - hoursOnDate(vp, todayStr()));
-    const overdue = autoTasksFor(vp).slice(0,5).map(t=>t.title);
-    let prompt = `${profileInfoPromptBlock(vp)}You are a study planner for a CA Final student (ICAI new scheme, exam date ${S.shared.examDate}). They have about ${remaining.toFixed(1)} study hours left today toward their daily target. Overdue lecture tasks: ${JSON.stringify(overdue)}. Per-paper progress: ${JSON.stringify(summary.papers.map(p=>({code:p.code,prepScore:p.prepScore,chaptersAwaitingRevision:p.chaptersAwaitingRevision})))}.`;
-    if(aiPlanFocusIsSet()){
-      const paperName = S.aiPlanFocus.paper ? paperLabel(paperById(S.aiPlanFocus.paper)) : '';
-      const focusBits = [paperName, S.aiPlanFocus.text].filter(Boolean).join(' — ');
-      prompt += ` The student has specifically asked to focus on: ${focusBits}. Prioritize this while staying realistic about the ${remaining.toFixed(1)} hours available and the other context above.`;
-    }
-    prompt += `\nPropose a short, realistic plan for the REST OF TODAY ONLY. Respond with ONLY valid JSON, no markdown:\n{"items":["specific task with a rough time allocation","...3 to 5 items that together roughly fit ${remaining.toFixed(1)} hours"]}`;
-    const text = await callClaudeAI(prompt);
-    const parsed = parseAiJson(text);
-    S.local.aiDailyPlan = {items: parsed.items||[], generatedAt:new Date().toISOString()};
-    await saveLocal();
-  }catch(e){
-    console.error('AI daily plan failed', e);
-    S.aiPlanError = `Couldn't generate plan: ${e.message}`;
-  }finally{
-    S.aiPlanLoading = false; renderApp();
-  }
-}
-// Optional "focus on something specific" nudge for the AI Daily Plan — deliberately kept
-// session-only (plain S fields, not S.local/S.shared) rather than a persisted preference,
-// since it's meant as a one-off nudge rather than a standing setting.
-function aiPlanFocusIsSet(){ return !!(S.aiPlanFocus && (S.aiPlanFocus.paper || S.aiPlanFocus.text)); }
-function toggleAiPlanFocus(){ S.aiPlanFocusOpen = !S.aiPlanFocusOpen; renderApp(); }
-function setAiPlanFocusPaper(paperId){
-  if(!S.aiPlanFocus) S.aiPlanFocus = {paper:'', text:''};
-  S.aiPlanFocus.paper = paperId || '';
-  renderApp();
-}
-function setAiPlanFocusText(text){
-  if(!S.aiPlanFocus) S.aiPlanFocus = {paper:'', text:''};
-  S.aiPlanFocus.text = text || '';
-  renderApp();
-}
-function clearAiPlanFocus(){
-  S.aiPlanFocus = {paper:'', text:''};
-  S.aiPlanFocusOpen = false;
-  renderApp();
-}
-function aiDailyPlanBlock(){
-  if(S.aiPlanLoading) return loadingPulse("Thinking through today's plan…");
-  if(S.aiPlanError) return `<div class="pl-ai-err">${escChat(String(S.aiPlanError))}</div>`;
-  const plan = S.local.aiDailyPlan;
-  if(!plan) return `<div class="pl-ai-none">No plan yet — tap Generate Plan.</div>`;
-  const items = (plan.items||[]).map(i=>escChat(String(i))); // AI text — always escaped
-  const when = new Date(plan.generatedAt).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
-  return `
-    <ol class="pl-plan">${items.map(i=>`<li>${i}</li>`).join('')}</ol>
-    <div class="pl-plan-foot"><button class="btn btn-sm" onclick="addAiPlanToTasks()">+ Add these to my To-Dos</button><span>Generated ${when}</span></div>
-  `;
-}
-function addAiPlanToTasks(){
-  const plan = S.local.aiDailyPlan;
-  if(!plan || !S.local.myProfile) return;
-  const vp = S.local.myProfile;
-  plan.items.forEach(item=> S.shared.tasks[vp].push({id:uid(), title:item, date:todayStr(), done:false}));
-  saveShared();
-  showToast('Added to your To-Do list below.');
-  renderApp();
-}
+// v202: the AI Daily Plan (Planner tab) was removed at the user's request.
 
 // ═══════════════════════════════════════════════════════════
 // GLOBAL SEARCH
