@@ -312,13 +312,15 @@
 // v191 — Revision planner (calendar dates, linked to Planner & Timer); Chapters tab is a status list; changes made on a second device of the same person are now picked up; Practice and scored mock tests retired.
 // v192 — automatic 3/7-day revision removed; compact Chapters status list; second-device sync fix; revision calendar picker.
 // v193 — history protection: archive never overwritten by a smaller one, sweep only removes after the archive is saved; Settings → Data → Scan Drive for missing history.
+// v200 — Planner calendar sessions: 3 at a time in a scroller, what was studied leads, press-and-hold to edit.
 // v199 — calendar day sessions look like the Timer's (clock times, length), tap to edit, live-aware totals.
 // v198 — August and early-September sessions recovered from a 5 Sep backup are added once on each phone (own person only).
 // v197 — the 30-day archive is retired: nothing moves out of the main data file; old archive contents are copied back into it once.
 // v196 — Inferno theme upgrade: layered flames with a white-hot core, smoke, ash, glowing coals, streaking sparks with glints, firelight on cards.
 // v195 — Planner calendar shows lectures and tasks you completed on days with no saved study hours (July–Sept recovery from data that is intact).
 // v194 — older sessions are never dropped when another device's copy is taken in; safety copies on the phone; recovery scan also reads those and Export files; month-by-month hours in Settings → Data.
-const CACHE_VERSION = 'olympus-v199';
+// v201 — Journey sprint graph: hours only, taller chart, today's-milestone gap, motion graphics, fling/double-tap gestures.
+const CACHE_VERSION = 'olympus-v201';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
