@@ -322,7 +322,10 @@
 // v201 — Journey sprint graph: hours only, taller chart, today's-milestone gap, motion graphics, fling/double-tap gestures.
 // v202 — Planner: AI Daily Plan removed. Sprint graph: hatched ghosts, bar shine/cap/%, live glow, pause-off-screen & drag perf.
 // v203 — Comparison graph: grouped bars with crowns, +lead per sprint, share bar, day-by-day race chart.
-const CACHE_VERSION = 'olympus-v203';
+// v204 — Challenges rebuilt from scratch: 6 fixed strict daily challenges (Wake Up auto-tick, Exercise, Meditation, Daily Hours auto, Detox Junk, private No Fap), streaks, progress + together analysis.
+// v206 — Challenges on ONE page: profile-theme colour for every challenge (green once done), streak in each list row, My progress | Compare switch, only essential graphs.
+// v205 — Challenges Today screen: compact numbered list with a tick circle on the right (was large cards).
+const CACHE_VERSION = 'olympus-v206';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
