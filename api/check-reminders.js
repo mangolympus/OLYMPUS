@@ -131,50 +131,48 @@ function habitsIncompleteReasons(data, profileId, todayStr) {
   }];
 }
 
-// v159: Challenges (the rebuilt feature in index.html). A trimmed port of chlEval() -- only what a reminder needs. Only ACTIVE challenges that are
-// still winnable are returned; one that already lost (too many missed days) or ran out is left for the app to close out on its next open.
-// hitOn(d) must say whether the profile met the challenge on study day d; todayHit uses the same rule as the app.
+// v204: Challenges (rebuilt, six fixed daily challenges -- see CHALLENGES in index.html). A trimmed port of the app's evaluation: what is still open today,
+// what has lapsed (Wake Up window closed) and each challenge's running streak. Data: data.chl2[profileId]. A profile that has never opened the new
+// Challenges screen has no record, so it gets no reminder. The private No Fap challenge (umang only) is named "Daily check-in" so a lock screen never shows it.
+function fmtH(h) { return (Math.round(h * 10) / 10).toString().replace(/\.0$/, '') + 'h'; }
 function challengeSnapshot(data, profileId, todayStr, hoursFn, targetToday) {
-  const list = (data.challenges && data.challenges[profileId] && data.challenges[profileId].list) || [];
-  const logs = (data.logs && data.logs[profileId]) || [];
-  const tasks = (data.tasks && data.tasks[profileId]) || [];
+  const d = data.chl2 && data.chl2[profileId];
+  if (!d || !d.since) return [];
+  const addDays = (ds, n) => { const x = new Date(ds + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
   const baseTarget = Number((data.targets && data.targets[profileId]) || 4);
-  const addDays = (ds, n) => { const d = new Date(ds + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-  const hitOn = (ch, d) => {
-    if (ch.res && ch.res[d]) return true;
-    if (ch.kind === 'hours') return hoursFn(d) >= Number(ch.goal || 0) - 0.005;
-    if (ch.kind === 'target') return hoursFn(d) >= (d === todayStr ? targetToday : baseTarget) - 0.005;
-    if (ch.kind === 'plan') { const ts = tasks.filter((t) => t.date === d); return ts.length > 0 && ts.every((t) => t.done); }
-    if (ch.kind === 'sessions') return logs.filter((l) => l.date === d).length >= Number(ch.goal || 1);
-    return false; // 'manual' counts only what was ticked (ch.res)
-  };
-  // v163: Early Bird is time-locked (ch.wake = minutes after midnight, ch.grace = buffer minutes). Once the window has closed the day is lapsed, so it counts as
-  // a miss and must not be nudged. IST clock, study day starting at 5 AM -- same as the cron's own todayStr.
+  const at = (arr, date, def) => { let v = def; if (Array.isArray(arr)) for (const e of arr) if (date >= e.from) v = e.v; return v; };
+  const mins = (kind, day) => { const e = d[kind] && d[kind][day]; return Array.isArray(e) ? e.reduce((a, x) => a + (Number(x.m) || 0), 0) : 0; };
   const istNow = new Date(Date.now() + 5.5 * 3600 * 1000);
   const sinceMin = (((istNow.getUTCHours() * 60 + istNow.getUTCMinutes() - 300) % 1440) + 1440) % 1440;
-  const wakeOn = (ch, d) => ch.wake != null && (!ch.wakeFrom || d >= ch.wakeFrom);
-  const wakeClosed = (ch) => sinceMin > (ch.wake - 300) + (ch.grace != null ? ch.grace : 10);
+  const wakeT = at(d.wk, todayStr, 420);
+  const wakeClosed = sinceMin > (wakeT - 300) + 10;
   const clock = (m) => { const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'}`; };
-  const goalText = (ch) => ch.kind === 'hours' ? `Study ${ch.goal}h` : ch.kind === 'target' ? 'Reach your daily target'
-    : ch.kind === 'plan' ? 'Finish every planner task' : ch.kind === 'sessions' ? `Log ${ch.goal}+ study sessions` : (ch.wake != null ? `Wake up before ${clock(ch.wake)}` : (ch.blurb || ch.name));
-  const out = [];
-  list.forEach((ch) => {
-    if (!ch || ch.status !== 'active' || !ch.start || !(ch.days > 0)) return;
-    let hits = 0, misses = 0, todayHit = false, lapsed = false;
-    for (let i = 0; i < ch.days; i++) {
-      const d = addDays(ch.start, i);
-      if (d > todayStr) break;
-      const h = hitOn(ch, d);
-      if (d === todayStr) { todayHit = h; if (h) hits++; else if (wakeOn(ch, d) && wakeClosed(ch)) { misses++; lapsed = true; } } else if (h) hits++; else misses++;
-    }
-    const rest = ch.rest | 0;
-    if (misses > rest || todayStr > addDays(ch.start, ch.days - 1) || todayStr < ch.start) return;
-    const dayNo = Math.round((new Date(todayStr + 'T00:00:00Z') - new Date(ch.start + 'T00:00:00Z')) / 864e5) + 1;
-    out.push({ name: String(ch.name || 'Challenge'), icon: ch.icon || '🏁', goalText: goalText(ch), days: ch.days, dayNo, hits, need: ch.days - rest, todayHit, lapsed,
-      atRisk: !todayHit && rest > 0 && misses === rest });
+  const hit = (id, day) => {
+    if (id === 'wake') return !!(d.wl && d.wl[day] != null);
+    if (id === 'ex') return mins('ex', day) >= at(d.et, day, 60);
+    if (id === 'med') return mins('med', day) >= 30;
+    if (id === 'hrs') return !!(d.hz && d.hz[day]) || hoursFn(day) >= (day === todayStr ? targetToday : baseTarget) - 0.005;
+    if (id === 'dtx') return !!(d.dt && d.dt[day]);
+    if (id === 'nf') return !!(d.nf && d.nf[day]) && !(d.sl && d.sl[day]);
+    return false;
+  };
+  const defs = [
+    { id: 'wake', icon: '🌅', name: 'Wake Up', goal: `be up by ${clock(wakeT)} — just open the app` },
+    { id: 'ex', icon: '💪', name: 'Exercise', goal: `${at(d.et, todayStr, 60)} min of exercise` },
+    { id: 'med', icon: '🧘', name: 'Meditation', goal: '30 min of meditation' },
+    { id: 'hrs', icon: '🔥', name: 'Daily Hours', goal: `reach today's target (${fmtH(targetToday)})` },
+    { id: 'dtx', icon: '🧹', name: 'Detox Junk', goal: 'tick Detox Junk' },
+  ];
+  if (profileId === 'umang') defs.push({ id: 'nf', icon: '🛡', name: 'Daily check-in', goal: 'tick your daily check-in' });
+  return defs.filter((c) => !(c.id === 'wake' && todayStr < (d.wf || todayStr))).map((c) => {
+    const todayHit = hit(c.id, todayStr) && !(c.id === 'nf' && d.sl && d.sl[todayStr]);
+    const lapsed = !todayHit && ((c.id === 'wake' && wakeClosed) || (c.id === 'nf' && !!(d.sl && d.sl[todayStr])));
+    let streak = todayHit ? 1 : 0;
+    if (!lapsed) for (let i = 1, day = addDays(todayStr, -1); i < 400 && day >= d.since; i++, day = addDays(day, -1)) { if (hit(c.id, day)) streak++; else break; }
+    return { id: c.id, name: c.name, icon: c.icon, goalText: c.goal, todayHit, lapsed, streak };
   });
-  return out;
 }
+
 // Builds the full list of reasons a profile should be reminded today — same conditions as
 // computeNotifications() client-side, so a device that never opens the PWA still gets
 // pushed the same things an open tab would show as in-app banners.
@@ -230,11 +228,14 @@ function buildReminderReasons(data, profileId, todayIST) {
   if (!chlPrefOff) {
     const open = challengeSnapshot(data, profileId, todayIST, (d) => hoursOnDate(data, profileId, d), target).filter((c) => !c.todayHit && !c.lapsed);
     if (open.length) {
-      const risky = open.filter((c) => c.atRisk);
-      const warn = risky.length ? ` ⚠️ ${risky.length === 1 ? risky[0].name + ' has' : 'Some have'} no rest days left — a miss today ends the run.` : '';
-      reasons.push(open.length === 1
-        ? { title: `${open[0].icon} ${open[0].name} isn't done yet today`, body: `${open[0].goalText}.${warn}` }
-        : { title: `🏁 ${open.length} challenges still open today`, body: open.map((c) => c.name).join(', ') + '.' + warn });
+      const detox = open.find((c) => c.id === 'dtx');
+      const rest = open.filter((c) => c !== detox);
+      const risky = open.filter((c) => c.streak >= 2).sort((a, b) => b.streak - a.streak)[0];
+      const warn = risky ? ` 🔥 ${risky.streak}-day ${risky.name} streak ends tonight if you skip it.` : '';
+      reasons.push(detox
+        ? { title: '🧹 Tick Detox Junk before you sleep', body: (rest.length ? `Still open: ${rest.map((c) => c.name).join(', ')}. ` : '') + 'The day closes at 5 AM — no extensions.' + warn }
+        : { title: open.length === 1 ? `${open[0].icon} ${open[0].name} isn't done yet` : `🏁 ${open.length} challenges still open today`,
+            body: open.map((c) => c.name).join(', ') + '. The day closes at 5 AM — no extensions.' + warn });
     }
   }
   const habitPrefOff = data.pushPrefs && data.pushPrefs[profileId] && data.pushPrefs[profileId].habitReminder === false;
