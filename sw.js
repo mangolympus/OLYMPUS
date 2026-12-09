@@ -325,7 +325,9 @@
 // v204 — Challenges rebuilt from scratch: 6 fixed strict daily challenges (Wake Up auto-tick, Exercise, Meditation, Daily Hours auto, Detox Junk, private No Fap), streaks, progress + together analysis.
 // v206 — Challenges on ONE page: profile-theme colour for every challenge (green once done), streak in each list row, My progress | Compare switch, only essential graphs.
 // v205 — Challenges Today screen: compact numbered list with a tick circle on the right (was large cards).
-const CACHE_VERSION = 'olympus-v206';
+// v207 — Challenges quality pass: segmented hero ring, progress ring around each icon, streak tiers, drawn tick + burst, sliding sticky switch, staged entrance; only changed rows redraw (no flicker, scroll kept).
+// v208 — Journey: catch-up box and Milestones section removed; motion pass (aurora + orbit hero, popping stat tiles, section-title reveal, sprung card entrance, plan chips, Together avatars, All-sprints open animation, live dot).
+const CACHE_VERSION = 'olympus-v208';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the

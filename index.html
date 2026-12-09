@@ -1408,6 +1408,82 @@ body.daily-challenges-mode #daily-challenges-root{display:flex}
 .c2-nfbox .c2-nf{margin-top:0}.c2-nfbox .c2-nf-n b{font-size:32px}
 .c2-nfbox .chl-cue{margin:8px 0 0;font-size:12px}.c2-nfbox .c2-nf-btns{margin-top:8px}.c2-nfbox .c2-nf-btns button{padding:9px 8px}
 @media (prefers-reduced-motion:reduce){.c2-tick.on{animation:none}}
+/* v207: challenges quality pass — segmented hero ring, ring-around-icon rows, streak tiers, drawn ticks, sliding switch, staged entrance */
+@keyframes c2In{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes c2Cell{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes c2Grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes c2Seg{from{opacity:0;stroke-width:1}to{opacity:1}}
+@keyframes c2Sheen{from{left:-70%}to{left:130%}}
+@keyframes c2SwL{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes c2SwR{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes c2Burst{from{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(1.6)}}
+@keyframes c2Flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good,#22D3A0) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+@keyframes c2Draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes c2Ring{from{stroke-dasharray:0 120}}
+@keyframes c2Bump{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes c2Beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes c2Flame{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.15) rotate(3deg)}}
+.c2-hero{position:relative;overflow:hidden;padding:14px 16px;gap:8px 14px;border-radius:24px;margin:2px 0 2px}
+.c2-hero::before{content:"";position:absolute;right:-46px;top:-56px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--tone) 24%,transparent),transparent 70%);pointer-events:none}
+.c2-hero>*{position:relative}
+.c2-hero.perfect{border-color:color-mix(in srgb,#F5B93A 55%,var(--border));background:linear-gradient(150deg,color-mix(in srgb,#F5B93A 20%,var(--surface)),color-mix(in srgb,var(--good,#22D3A0) 10%,var(--surface)))}
+.c2-hero.perfect::after{content:"";position:absolute;top:0;bottom:0;width:55%;left:-70%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-18deg);animation:c2Sheen 1.4s .6s ease-out 1 both;pointer-events:none}
+.c2-hring{width:82px;height:82px}.c2-hring svg{width:82px;height:82px}
+.c2-hring.bump{animation:c2Bump .5s cubic-bezier(.3,1.5,.5,1)}
+.c2-hring b{font-size:23px}.c2-hring b small{font-size:12px}
+.c2-hring .sg{fill:none;stroke-width:6;stroke-linecap:round;stroke:var(--surface2);transition:stroke .4s}
+.c2-hring .sg.open{stroke:color-mix(in srgb,var(--tone) 30%,var(--surface2))}
+.c2-hring .sg.hit{stroke:var(--good,#22D3A0)}
+.c2-hring .sg.miss{stroke:color-mix(in srgb,var(--danger,#d33) 75%,var(--surface2))}
+.c2-hh{font-size:18px;letter-spacing:-.01em}
+.c2-chip2{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:4px 10px;border-radius:12px;font-size:11.5px;font-weight:800;background:color-mix(in srgb,var(--tone) 14%,var(--surface2));color:var(--text)}
+.c2-chip2 em{font-style:normal}
+.c2-swrap{position:sticky;top:-1px;z-index:4;margin:8px -16px 0;padding:10px 16px 6px;background:linear-gradient(var(--bg) 80%,transparent)}
+.c2-tabs{position:relative;margin:0;gap:0;padding:4px;overflow:hidden}
+.c2-tabs button{position:relative;z-index:1}
+.c2-tabs button.on{background:none;box-shadow:none;color:#fff}
+.c2-pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:12px;background:linear-gradient(135deg,var(--active-accent,var(--umang)),var(--active-accent-2,var(--umang-2)));box-shadow:0 4px 14px color-mix(in srgb,var(--active-accent,var(--umang)) 35%,transparent);transition:transform .38s cubic-bezier(.3,1.25,.4,1)}
+.c2-tabs[data-v="duo"] .c2-pill{transform:translateX(100%)}
+.c2-prog.swl{animation:c2SwL .4s cubic-bezier(.22,.8,.4,1)}.c2-prog.swr{animation:c2SwR .4s cubic-bezier(.22,.8,.4,1)}
+.c2-item{min-height:58px;padding:8px 10px 8px 8px;will-change:auto}
+.c2-ic{position:relative;flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:none;font-size:18px}
+.c2-ic svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.c2-ic circle{fill:none;stroke-width:3}
+.c2-ic .trk{stroke:var(--surface2)}
+.c2-ic .fg{stroke:var(--c1);stroke-linecap:round}
+.c2-item.miss .c2-ic .trk{stroke:color-mix(in srgb,var(--danger,#d33) 45%,var(--surface2))}
+.c2-ic i{font-style:normal;position:relative}
+.c2-st{display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.c2-st.t2{background:color-mix(in srgb,#FF9A3D 18%,var(--surface2));color:var(--text)}
+.c2-st.t3{background:linear-gradient(135deg,color-mix(in srgb,#FF8A3D 30%,var(--surface2)),color-mix(in srgb,#FF4D6D 24%,var(--surface2)));color:var(--text)}
+.c2-st.t4{background:linear-gradient(135deg,#F5B93A,#FF8A3D);color:#2a1500;box-shadow:0 0 12px rgba(245,185,58,.45)}
+.c2-st .fl{display:inline-block;transform-origin:50% 90%}
+.c2-st.t3 .fl,.c2-st.t4 .fl{animation:c2Flame 1.8s ease-in-out infinite}
+.c2-tick{position:relative}
+.c2-tick.on{animation:none}
+.c2-ck{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.c2-ck path{stroke-dasharray:24}
+.c2-item.just{animation:c2Flash .8s ease-out}
+.c2-item.just .c2-tick.on{animation:c2Pop .45s cubic-bezier(.3,1.6,.5,1)}
+.c2-item.just .c2-tick.on::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--good,#22D3A0);animation:c2Burst .65s ease-out forwards;pointer-events:none}
+.c2-item.just .c2-ck path{animation:c2Draw .4s .08s ease-out both}
+.c2-item.just .c2-ic .fg{animation:c2Ring .7s cubic-bezier(.22,.8,.4,1)}
+.c2-item:active:not(.lp){transform:scale(.99)}
+.c2-enter .c2-item{animation:c2In .55s cubic-bezier(.22,.8,.4,1) both;animation-delay:calc(var(--i,0)*60ms + 120ms)}
+.c2-enter .c2-hero{animation:c2In .55s cubic-bezier(.22,.8,.4,1) both}
+.c2-enter .c2-hring .sg{animation:c2Seg .5s both;animation-delay:calc(var(--i,0)*75ms + 200ms)}
+.c2-enter .c2-ic .fg{animation:c2Ring .8s .25s cubic-bezier(.22,.8,.4,1) both}
+.c2-enter .c2-ck path{animation:c2Draw .4s .5s ease-out both}
+.c2-enter .c2-hc{animation:c2Cell .38s cubic-bezier(.22,.8,.4,1) both;animation-delay:calc(var(--d,0)*9ms + 60ms)}
+.c2-enter .chl-bar i{transform-origin:left;animation:c2Grow .8s .1s cubic-bezier(.22,.8,.4,1) both}
+.c2-enter .c2-nfbox,.c2-enter .chl-hint{animation:c2In .55s .45s cubic-bezier(.22,.8,.4,1) both}
+.c2-hc.open{animation:c2Beat 2.4s ease-in-out infinite}
+.c2-enter .c2-hc.open{animation:c2Cell .38s cubic-bezier(.22,.8,.4,1) both,c2Beat 2.4s 1s ease-in-out infinite;animation-delay:calc(var(--d,0)*9ms + 60ms),0s}
+.c2-share{height:7px;border-radius:4px;background:var(--chetna);overflow:hidden;margin-top:9px}
+.c2-share i{display:block;height:100%;border-radius:4px;background:var(--umang);transform-origin:left;transition:width .7s cubic-bezier(.22,.8,.4,1)}
+.c2-enter .c2-share i{animation:c2Grow .9s .15s cubic-bezier(.22,.8,.4,1) both}
+@media (prefers-reduced-motion:reduce){.c2-enter *,.c2-item.just,.c2-item.just *,.c2-st .fl,.c2-hc.open,.c2-prog,.c2-hring{animation:none!important}.c2-pill,.c2-share i,.c2-hring .sg{transition:none}.c2-hero.perfect::after{display:none}}
+
 
 
 body.fullscreen-timer-mode header,
@@ -2894,6 +2970,58 @@ body.jy-sheet-open{overflow:hidden}
 .jy-medal.cur{position:relative}
 .jy-medal.cur::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--active-accent,var(--umang));animation:jyRingOut 1.9s ease-out infinite;pointer-events:none}
 .jy-banner.jy-anim .e{display:inline-block;transform-origin:50% 12%;animation:jyShake .9s ease calc(var(--d,0s) + .7s) 1 backwards}
+/* ═══ v208 — Journey motion pass (cosmetic only; the global reduced-motion rule switches all of it off) ═══ */
+@keyframes jyRise2{0%{opacity:0;transform:translateY(30px) scale(.955)}55%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes jyTitleIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes jyBarIn{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes jyAurora{0%{transform:translate3d(-6%,-4%,0) scale(1)}50%{transform:translate3d(5%,3%,0) scale(1.12)}100%{transform:translate3d(-2%,6%,0) scale(1.04)}}
+@keyframes jySpin{to{transform:rotate(360deg)}}
+@keyframes jyAccIn{from{opacity:0;transform:translateY(-10px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes jyArIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes jyChev{from{transform:rotate(-90deg) scale(.7)}to{transform:none}}
+@keyframes jyBtnSheen{0%{transform:translateX(-140%) skewX(-18deg)}38%,100%{transform:translateX(320%) skewX(-18deg)}}
+@keyframes jyDotRing{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+.jy-page.jy-rvl .card.jy-anim,.jy-page.jy-rvl .jy-banner.jy-anim{animation:jyRise2 .75s cubic-bezier(.2,.85,.3,1) var(--d,0s) backwards}
+.jy-page.jy-rvl .section-title:not(.jy-vis){opacity:0}
+.jy-page.jy-rvl .section-title.jy-anim{animation:jyTitleIn .55s cubic-bezier(.22,.8,.4,1) backwards}
+.jy-page.jy-rvl .section-title.jy-anim::before{animation:jyBarIn .5s .1s cubic-bezier(.3,1.4,.5,1) backwards;transform-origin:bottom}
+/* hero: drifting aurora, slow orbit around the ring, tiles that pop in one by one */
+.jy-hero>*{position:relative;z-index:1}
+.jy-hero::after{z-index:2}
+.jy-hero::before{content:'';position:absolute;inset:-35%;z-index:0;pointer-events:none;background:radial-gradient(circle at 18% 30%,color-mix(in srgb,var(--active-accent,var(--umang)) 26%,transparent),transparent 46%),radial-gradient(circle at 86% 78%,color-mix(in srgb,var(--active-accent-2,var(--umang-2)) 22%,transparent),transparent 44%);animation:jyAurora 16s ease-in-out infinite alternate;will-change:transform}
+.jy-orbit{fill:none;stroke:var(--active-accent,var(--umang));stroke-opacity:.45;stroke-width:1.1;stroke-dasharray:.5 4.3;stroke-linecap:round;transform-origin:40px 40px;animation:jySpin 30s linear infinite}
+.jy-play .jy-hero-t{animation:jyRise .55s cubic-bezier(.22,.8,.4,1) .15s backwards}
+.jy-play .jy-hero-s{animation:jyRise .55s cubic-bezier(.22,.8,.4,1) .25s backwards}
+.jy-play .jy-hs{animation:jyPop .6s cubic-bezier(.3,1.4,.5,1) .35s backwards}
+.jy-play .jy-hs:nth-child(2){animation-delay:.45s}.jy-play .jy-hs:nth-child(3){animation-delay:.55s}
+.jy-hs{transition:transform .2s}.jy-hs:active{transform:scale(.95)}
+.jy-hidden .jy-hero::before,.jy-hidden .jy-orbit,.jy-hidden .jy-pc-btn::after{animation-play-state:paused}
+/* plan card */
+.jy-plancard.jy-anim .jy-pc-ic{animation:jyPop .6s cubic-bezier(.3,1.4,.5,1) calc(var(--d,0s) + .2s) backwards}
+.jy-plancard.jy-anim .jy-pc-t{animation:jyRise .5s cubic-bezier(.22,.8,.4,1) calc(var(--d,0s) + .28s) backwards}
+.jy-plancard.jy-anim .jy-pc-chip{animation:jyPop .5s cubic-bezier(.3,1.4,.5,1) calc(var(--d,0s) + .45s) backwards}
+.jy-plancard.jy-anim .jy-pc-chip:nth-child(2){animation-delay:calc(var(--d,0s) + .52s)}.jy-plancard.jy-anim .jy-pc-chip:nth-child(3){animation-delay:calc(var(--d,0s) + .59s)}.jy-plancard.jy-anim .jy-pc-chip:nth-child(4){animation-delay:calc(var(--d,0s) + .66s)}.jy-plancard.jy-anim .jy-pc-chip:nth-child(n+5){animation-delay:calc(var(--d,0s) + .72s)}
+.jy-pc-btn{position:relative;overflow:hidden;transition:transform .15s}
+.jy-pc-btn:active{transform:scale(.94)}
+.jy-pc-btn.btn-accent::after{content:'';position:absolute;top:0;bottom:0;left:0;width:36%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-140%) skewX(-18deg);animation:jyBtnSheen 5.2s ease-in-out 2.4s infinite;pointer-events:none}
+/* together */
+.jy-pb.jy-anim .jy-pb-who i{animation:jyPop .6s cubic-bezier(.3,1.5,.5,1) calc(var(--d,0s) + .05s) backwards}
+.jy-pb.jy-anim .jy-pb-who>div:last-child i{animation-delay:calc(var(--d,0s) + .15s)}
+.jy-pb.jy-anim .jy-tw{animation:jyRise .5s cubic-bezier(.22,.8,.4,1) calc(var(--d,0s) + .12s + var(--r,0)*.07s) backwards}
+.jy-pb.jy-anim .jy-pb-v{animation:jyRise .6s cubic-bezier(.22,.8,.4,1) calc(var(--d,0s) + .7s) backwards}
+/* all sprints: the open gesture slides the list in, row by row; bars fill */
+.jy-acc-h i{display:inline-block;font-style:normal}
+.jy-acc.jy-opening .jy-acc-h i{animation:jyChev .4s cubic-bezier(.3,1.4,.5,1)}
+.jy-acc.jy-opening .jy-acc-b{animation:jyAccIn .5s cubic-bezier(.22,.8,.4,1)}
+.jy-acc.jy-opening .jy-am-h{animation:jyArIn .45s cubic-bezier(.22,.8,.4,1) backwards}
+.jy-acc.jy-opening .jy-ar{animation:jyArIn .45s cubic-bezier(.22,.8,.4,1) backwards}
+.jy-acc.jy-opening .jy-ar:nth-of-type(2){animation-delay:.04s}.jy-acc.jy-opening .jy-ar:nth-of-type(3){animation-delay:.08s}.jy-acc.jy-opening .jy-ar:nth-of-type(4){animation-delay:.12s}.jy-acc.jy-opening .jy-ar:nth-of-type(5){animation-delay:.16s}.jy-acc.jy-opening .jy-ar:nth-of-type(6){animation-delay:.2s}.jy-acc.jy-opening .jy-ar:nth-of-type(n+7){animation-delay:.24s}
+.jy-acc.jy-opening .jy-ar .jy-bar i{transform-origin:left;animation:jyGrowX .9s .12s cubic-bezier(.22,.8,.4,1) backwards}
+.jy-ar{transition:background .2s,transform .15s}.jy-ar:active{transform:scale(.985)}
+.jy-ar.st-current .jy-ar-l u{position:relative;margin-left:14px}
+.jy-ar.st-current .jy-ar-l u::after{content:'';position:absolute;left:-9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--good);animation:jyDotRing 1.8s ease-out infinite}
+.jy-hidden .jy-ar.st-current .jy-ar-l u::after{animation-play-state:paused}
+
 /* press feedback */
 .jy-pills button:active,.jy-seg button:active,.jy-edge:active{transform:scale(.94)}
 
@@ -17494,6 +17622,7 @@ function jyHeroHtml(b){
   const sub = ph.phase==='live' ? `Day ${ph.day} of ${ph.total}${restToday ? ' · 🌙 rest day today' : (ref.sp.rest && ref.sp.rest > todayStr() ? ' · 🌙 rest '+jyFmtDay(ref.sp.rest) : '')}` : hd.sub;
   return `<div class="card jy-hero">
     <svg class="jy-ring" viewBox="0 0 80 80" aria-hidden="true">
+      <circle cx="40" cy="40" r="38.6" class="jy-orbit"/>
       <circle cx="40" cy="40" r="${R}" class="trk"/>
       <circle cx="40" cy="40" r="${R}" class="fg chart-animate ring-fg${_jyNoAnim?'':' play'}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-hd.pct/100)).toFixed(1)}" style="--ring-circ:${C.toFixed(1)};--ring-offset:${(C*(1-hd.pct/100)).toFixed(1)}" transform="rotate(-90 40 40)"/>
       ${hd.pct>0 && hd.pct<100 ? (()=>{ const a = hd.pct*3.6*Math.PI/180; return `<g class="tipg chart-animate jy-tipg${_jyNoAnim?'':' play'}" style="--a:${(hd.pct*3.6).toFixed(1)}deg"><circle class="ping" cx="${(40+R*Math.sin(a)).toFixed(2)}" cy="${(40-R*Math.cos(a)).toFixed(2)}" r="3.4"/><circle class="tip" cx="${(40+R*Math.sin(a)).toFixed(2)}" cy="${(40-R*Math.cos(a)).toFixed(2)}" r="3.4"/></g>`; })() : ''}
@@ -17617,9 +17746,7 @@ function jySections(b){
     banner:()=> jyReviewBannerHtml(),
     graph: ()=> jyGraphCardHtml(b, 'page'),
     plan:  ()=> jyPlanCardHtml(b),
-    catch: ()=> jyCatchupHtml(),
     pb:    ()=> jyPartnerHtml(b),
-    shelf: ()=> jyShelfHtml(),
     all:   ()=> jyAccHtml('all', `All ${jyN()} sprints`, jyAllSprintsHtml(b)),
   };
 }
@@ -17634,11 +17761,9 @@ function viewJourney(){
     <div class="section-title"><span>Sprint graph</span></div>
     ${w('graph')}
     <div class="section-title"><span>Your plan</span></div>
-    ${w('plan')}${w('catch')}
+    ${w('plan')}
     ${jyPartnerVisible() ? `<div class="section-title"><span>Together</span></div>` : ''}
     ${w('pb')}
-    <div class="section-title"><span>Milestones</span></div>
-    ${w('shelf')}
     ${w('all')}
   </div>`;
 }
@@ -17769,7 +17894,10 @@ function jyAccHtml(key, sub, inner){
   const open = !!(S.local.jyAcc && S.local.jyAcc[key]);
   return `<div class="card jy-acc ${open?'open':''}"><button type="button" class="jy-acc-h" aria-expanded="${open}" onclick="jyToggleAcc('${key}')"><span>${sub}</span><i>${open?'⌄':'›'}</i></button>${open?`<div class="jy-acc-b">${inner}</div>`:''}</div>`;
 }
-function jyToggleAcc(k){ S.local.jyAcc = Object.assign({}, S.local.jyAcc||{}); S.local.jyAcc[k] = !S.local.jyAcc[k]; saveLocal(); jyRefresh(false); }
+function jyToggleAcc(k){
+  S.local.jyAcc = Object.assign({}, S.local.jyAcc||{}); S.local.jyAcc[k] = !S.local.jyAcc[k]; saveLocal(); jyRefresh(false);
+  if(S.local.jyAcc[k] && !prefersReducedMotion()){ const c = document.querySelector('#jy-s-all .jy-acc'); if(c){ c.classList.add('jy-opening'); setTimeout(()=>c.classList.remove('jy-opening'), 1400); } }   // only the open gesture animates, never a later refresh
+}
 
 
 // ═══ v172b — YOUR PLAN: goals, deadlines, even split, review, catch-up, rest day ══════════════════════════════════════
@@ -18169,7 +18297,7 @@ function jyPlayFx(){
 }
 // Cards drawn by an in-place refresh appear at once (no replay of the entrance).
 function jySettle(){
-  document.querySelectorAll('#jy-page .card:not(.jy-vis), #jy-page .jy-banner:not(.jy-vis)').forEach(el=>el.classList.add('jy-vis'));
+  document.querySelectorAll('#jy-page .card:not(.jy-vis), #jy-page .jy-banner:not(.jy-vis), #jy-page .section-title:not(.jy-vis)').forEach(el=>el.classList.add('jy-vis'));
 }
 function jyMotionIn(){
   const page = document.getElementById('jy-page'); if(!page || prefersReducedMotion()) return;
@@ -18181,7 +18309,7 @@ function jyMotionIn(){
       es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('jy-vis', 'jy-anim'); });
     }, {threshold: 0.06});
     page.classList.add('jy-rvl');
-    page.querySelectorAll('.card, .jy-banner').forEach(el=>{
+    page.querySelectorAll('.card, .jy-banner, .section-title').forEach(el=>{
       el.classList.remove('jy-vis', 'jy-anim');
       const r = el.getBoundingClientRect();
       el.style.setProperty('--d', (r.top < vh ? Math.min(k++, 6)*0.07 : 0).toFixed(2) + 's');
@@ -18191,7 +18319,7 @@ function jyMotionIn(){
     clearTimeout(_jyRvT); _jyRvT = setTimeout(()=>{
       if(document.getElementById('jy-page') !== page) return;
       const vh2 = window.innerHeight || 700;
-      page.querySelectorAll('.card:not(.jy-vis), .jy-banner:not(.jy-vis)').forEach(el=>{ if(el.getBoundingClientRect().top < vh2) el.classList.add('jy-vis'); });
+      page.querySelectorAll('.card:not(.jy-vis), .jy-banner:not(.jy-vis), .section-title:not(.jy-vis)').forEach(el=>{ if(el.getBoundingClientRect().top < vh2) el.classList.add('jy-vis'); });
     }, 1800);
   }
   jyCelebrate();
@@ -25993,7 +26121,7 @@ function c2EditOpen(id){
   else if(id==='ex') c2Sheet({k:'ex', v: c2ExTarget(me, c2Add(todayStr(), 1))});
 }
 function c2LogOpen(kind){ c2Sheet({k:'log', kind, t: kind==='med' ? 'meditation' : 'running', m: kind==='med' ? 10 : 15}); }
-function c2View(v){ S._c2View = v==='duo' ? 'duo' : 'me'; renderDailyChallengesPopup(); }
+function c2View(v){ v = v==='duo' ? 'duo' : 'me'; if((S._c2View||'me')===v) return; S._c2View = v; S._c2Swap = v==='duo' ? 'swl' : 'swr'; renderDailyChallengesPopup(); }
 
 // ── No Fap: milestones + words that push (private to Mangu) ────────────────
 function c2NfMileLine(n){
@@ -26117,6 +26245,7 @@ function c2RingHtml(def, tdy, hit){
 }
 // v205: Today is a compact numbered list — number · icon · name + one status line · streak · tick on the right.
 // Tick circle: Detox Junk / No Fap are ticked by hand (tap), the other four fill in by themselves (shown muted until done).
+const C2_CHK = '<svg class="c2-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function c2RowHtml(me, id, n){
   const def = c2Def(id), tdy = c2Today(me, id), st = c2State(me, id, todayStr()), hit = st==='hit', miss = st==='miss';
   const streak = c2Streak(me, id), lp = (id==='wake' || id==='ex'), manual = (id==='dtx' || id==='nf');
@@ -26130,12 +26259,15 @@ function c2RowHtml(me, id, n){
   if(id==='hrs' && !hit) extra = `<button class="c2-mini" onclick="event.stopPropagation();exitDailyChallengesPopup();switchView('timer')" aria-label="Start studying">⏱</button>`;
   const lock = id==='nf' && (c2Read(me).sl||{})[todayStr()];
   const tick = manual
-    ? `<button class="c2-tick ${hit?'on':''}" ${lock?'disabled':''} onclick="c2Tick('${id}')" aria-label="${hit?'Undo ':'Tick '}${c2Name(me,id)}" aria-pressed="${hit}">${hit ? '✓' : ''}</button>`
-    : `<span class="c2-tick auto ${hit?'on':''} ${miss?'miss':''}" role="img" aria-label="${hit?'Done':miss?'Missed':'Not done yet'}">${hit ? '✓' : miss ? '✕' : ''}</span>`;
-  return `<div class="c2-item ${hit?'done':''} ${miss?'miss':''}" ${lp?`data-lp-c2="${id}"`:''}>
-    <span class="c2-no">${n}</span><span class="c2-ic">${def.icon}</span>
+    ? `<button class="c2-tick ${hit?'on':''}" ${lock?'disabled':''} onclick="c2Tick('${id}')" aria-label="${hit?'Undo ':'Tick '}${c2Name(me,id)}" aria-pressed="${hit}">${hit ? C2_CHK : ''}</button>`
+    : `<span class="c2-tick auto ${hit?'on':''} ${miss?'miss':''}" role="img" aria-label="${hit?'Done':miss?'Missed':'Not done yet'}">${hit ? C2_CHK : miss ? '✕' : ''}</span>`;
+  const R = 17, CI = 2*Math.PI*R, fr = hit ? 1 : Math.max(0, Math.min(1, tdy.frac||0));
+  const ring = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="trk" cx="20" cy="20" r="${R}"/>${fr>0.005 ? `<circle class="fg" cx="20" cy="20" r="${R}" style="stroke-dasharray:${(fr*CI).toFixed(1)} ${CI.toFixed(1)}"/>` : ''}</svg>`;
+  const tier = streak>=30 ? 't4' : streak>=7 ? 't3' : streak>=3 ? 't2' : streak>0 ? 't1' : 'z';
+  return `<div class="c2-item ${hit?'done':''} ${miss?'miss':''}" data-id="${id}" style="--i:${n-1}" ${lp?`data-lp-c2="${id}"`:''}>
+    <span class="c2-no">${n}</span><span class="c2-ic">${ring}<i>${def.icon}</i></span>
     <div class="c2-tx"><b>${def.name}</b><small>${escChat(status)}</small></div>
-    <span class="c2-st ${streak>0?'':'z'}">${streak>0 ? '🔥 '+streak : '—'}</span>${extra}${tick}</div>`;
+    <span class="c2-st ${tier}">${streak>0 ? '<span class="fl">🔥</span>'+streak : '—'}</span>${extra}${tick}</div>`;
 }
 // The private streak box (Mangu only) sits under the list: the number, the next milestone, one line to push, and the urge / slip buttons.
 function c2NfBox(me){
@@ -26145,32 +26277,37 @@ function c2NfBox(me){
     ${(!hit && !sl) ? `<div class="c2-nf-btns"><button onclick="c2Sheet({k:'urge',step:0})">⚡ I have an urge</button><button class="s" onclick="c2Sheet({k:'slip'})">I slipped</button></div>` : ''}</div>`;
 }
 function c2HeroHtml(me){
-  const ids = c2Ids(me), today = todayStr();
-  const done = ids.filter(id=>c2State(me, id, today)==='hit').length, lost = ids.filter(id=>c2State(me, id, today)==='miss').length;
+  const ids = c2Ids(me), today = todayStr(), N = ids.length;
+  const sts = ids.map(id=>c2State(me, id, today));
+  const done = sts.filter(x=>x==='hit').length, lost = sts.filter(x=>x==='miss').length;
   const push = c2PushLine(me), ps = c2PerfectStreak(me);
-  const C = 2*Math.PI*30, dash = (done/ids.length)*C;
-  const tone = push.tone==='good' ? 'var(--good,#22D3A0)' : push.tone==='bad' ? 'var(--danger,#d33)' : push.tone==='warn' ? 'var(--amber,#F5A524)' : 'var(--active-accent,var(--umang))';
-  return `<div class="c2-hero" style="--tone:${tone}">
-    <div class="c2-hring"><svg viewBox="0 0 72 72"><circle class="trk" cx="36" cy="36" r="30" fill="none" stroke-width="7"/><circle class="fg" cx="36" cy="36" r="30" fill="none" stroke-width="7" stroke-dasharray="${dash.toFixed(1)} ${C.toFixed(1)}"/></svg><b>${done}<small>/${ids.length}</small></b></div>
-    <div class="c2-htxt"><div class="c2-hh">${done===ids.length ? 'Perfect day 🏆' : `${ids.length-done-lost>0 ? ids.length-done-lost+' to go today' : 'Day decided'}`}</div><div class="c2-hs">🔥 ${ps} perfect day${ps===1?'':'s'} in a row${lost?` · ${lost} missed today`:''}</div></div>
+  const C = 2*Math.PI*32, len = Math.max(4, C/N - 9);
+  const segs = sts.map((x, i)=>`<circle class="sg ${x==='hit'?'hit':x==='miss'?'miss':'open'}" cx="40" cy="40" r="32" style="stroke-dasharray:${len.toFixed(1)} ${C.toFixed(1)};stroke-dashoffset:${(-(i*C/N)).toFixed(1)};--i:${i}"/>`).join('');
+  const perfect = done===N;
+  const tone = perfect ? '#F5B93A' : push.tone==='good' ? 'var(--good,#22D3A0)' : push.tone==='bad' ? 'var(--danger,#d33)' : push.tone==='warn' ? 'var(--amber,#F5A524)' : 'var(--active-accent,var(--umang))';
+  return `<div class="c2-hero ${perfect?'perfect':''}" style="--tone:${tone}">
+    <div class="c2-hring" id="c2-hr"><svg viewBox="0 0 80 80" aria-hidden="true">${segs}</svg><b><span class="c2-hn" data-to="${done}">${done}</span><small>/${N}</small></b></div>
+    <div class="c2-htxt"><div class="c2-hh">${perfect ? 'Perfect day 🏆' : `${N-done-lost>0 ? N-done-lost+' to go today' : 'Day decided'}`}</div><div class="c2-chip2">🔥 <b>${ps}</b> <em>perfect day${ps===1?'':'s'} in a row</em></div>${lost?`<div class="c2-hs">${lost} missed today</div>`:''}</div>
     <div class="c2-push">${escChat(push.text)}</div></div>`;
+}
+function c2ExtraHtml(me){
+  const ids = c2Ids(me);
+  return `${ids.includes('nf') ? c2NfBox(me) : ''}<div class="chl-hint">💡 Hold Wake Up or Exercise to change its time — it counts from tomorrow · ＋ logs minutes</div>`;
 }
 function c2TodayHtml(me){
   const ids = c2Ids(me);
   return `${c2HeroHtml(me)}
   <div class="chl-h">Today <em>${new Date(todayStr()+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'})}</em></div>
-  <div class="c2-list">${ids.map((id, i)=>c2RowHtml(me, id, i+1)).join('')}</div>
-  ${ids.includes('nf') ? c2NfBox(me) : ''}
-  <div class="chl-hint">💡 Hold Wake Up or Exercise to change its time — it counts from tomorrow · ＋ logs minutes</div>`;
+  <div class="c2-list">${ids.map((id, i)=>c2RowHtml(me, id, i+1)).join('')}</div>${c2ExtraHtml(me)}`;
 }
 
 // ── rendering: Progress ────────────────────────────────────────────────────
 function c2Heat(p, days){
   const ids = c2Ids(p), today = todayStr();
   const head = `<div class="c2-hm-l"></div>` + Array.from({length:days}, (_, i)=>{ const d = c2Add(today, -(days-1-i)); return `<div class="c2-hm-d">${(i%7===0 || i===days-1) ? parseInt(d.slice(8),10) : ''}</div>`; }).join('');
-  const rows = ids.map(id=>{
+  const rows = ids.map((id, r)=>{
     const def = c2Def(id);
-    return `<div class="c2-hm-l" title="${def.name}">${def.icon}</div>` + Array.from({length:days}, (_, i)=>{ const s = c2State(p, id, c2Add(today, -(days-1-i))); return `<i class="c2-hc ${s}"></i>`; }).join('');
+    return `<div class="c2-hm-l" title="${def.name}">${def.icon}</div>` + Array.from({length:days}, (_, i)=>{ const s = c2State(p, id, c2Add(today, -(days-1-i))); return `<i class="c2-hc ${s}" style="--d:${i+r*2}"></i>`; }).join('');
   }).join('');
   return `<div class="c2-hm" style="grid-template-columns:22px repeat(${days},minmax(0,1fr))">${head}${rows}</div>`;
 }
@@ -26226,7 +26363,7 @@ function c2TogetherHtml(me){
       <div class="c2-duo-b"><span style="color:var(--chetna)">${nb}</span><div class="chl-bar"><i style="width:${pb}%;background:var(--chetna)"></i></div><em>${rb.hit}/${rb.total}</em><u>🔥${c2Streak(b, id)}</u></div></div>`;
   }).join('');
   return `<div class="c2-tog"><div class="c2-tring"><svg viewBox="0 0 72 72"><circle class="trk" cx="36" cy="36" r="30" fill="none" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke-width="7" stroke-linecap="round" stroke="var(--umang)" stroke-dasharray="${(wa/100*188.5/2).toFixed(1)} 188.5" style="transform:rotate(-90deg);transform-origin:center"/><circle cx="36" cy="36" r="30" fill="none" stroke-width="7" stroke-linecap="round" stroke="var(--chetna)" stroke-dasharray="${(wb/100*188.5/2).toFixed(1)} 188.5" stroke-dashoffset="${(-188.5/2).toFixed(1)}" style="transform:rotate(-90deg);transform-origin:center"/></svg><b>${comb}%</b></div>
-    <div class="c2-htxt"><div class="c2-hh">Together · this week</div><div class="c2-hs"><span style="color:var(--umang)">${na} ${wa}%</span> · <span style="color:var(--chetna)">${nb} ${wb}%</span></div><div class="c2-hs">${lead}</div></div></div>
+    <div class="c2-htxt"><div class="c2-hh">Together · this week</div><div class="c2-hs"><span style="color:var(--umang)">${na} ${wa}%</span> · <span style="color:var(--chetna)">${nb} ${wb}%</span></div><div class="c2-hs">${wa===wb?'':'👑 '}${lead}</div><div class="c2-share" aria-hidden="true"><i style="width:${(wa+wb) ? Math.round(wa/(wa+wb)*100) : 50}%"></i></div></div></div>
   <div class="chl-h">Daily score <em>last 14 days · ${ids.length} shared challenges</em></div><div class="chl-soft" style="padding:10px 8px">${c2Duo(a, b, 14, ids)}<div class="c2-leg"><span><i class="c2-hc dot" style="background:var(--umang)"></i>${na}</span><span><i class="c2-hc dot" style="background:var(--chetna)"></i>${nb}</span></div></div>
   <div class="chl-h">Challenge by challenge <em>last 7 days · 🔥 streak</em></div>${rows}`;
 }
@@ -26283,19 +26420,60 @@ function c2SheetHtml(){
 }
 
 // ── screen ─────────────────────────────────────────────────────────────────
+// v207: the shell is built once; each region (hero, every list row, extras, progress, sheet) is only touched when its markup actually changed —
+// so a live tick never restarts animations, loses scroll or rebuilds the whole overlay.
+let _c2Html = {}, _c2Done = null, _c2Shown = 0, _c2EnterT = 0;
+function c2Put(el, key, html){ if(!el || _c2Html[key]===html) return false; _c2Html[key] = html; el.innerHTML = html; return true; }
+function c2PutRow(list, id, html){
+  const key = 'r:'+id, prev = _c2Html[key]; if(prev===html) return; _c2Html[key] = html;
+  const t = document.createElement('template'); t.innerHTML = html.trim(); const n = t.content.firstElementChild;
+  if(prev!=null && !/class="c2-item done/.test(prev) && /class="c2-item done/.test(html)) n.classList.add('just');
+  const old = list.querySelector(`[data-id="${id}"]`); if(old) old.replaceWith(n); else list.appendChild(n);
+}
+function c2Count(el, to, from){
+  if(!el) return; el.textContent = to;
+  if(from===to || from==null) return;
+  try{ if(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return; }catch(e){}
+  const t0 = performance.now(), D = 600; el.textContent = from;
+  (function f(t){ const k = Math.min(1, (t-t0)/D), e = 1-Math.pow(1-k, 3); el.textContent = k<1 ? Math.round(from+(to-from)*e) : to; if(k<1) requestAnimationFrame(f); })(t0);
+}
+function c2Shell(){
+  return `<div class="chl-top"><div><h1>Challenges</h1><p>Strict. Automatic. Every single day.</p></div><button class="chl-x" onclick="exitDailyChallengesPopup()" aria-label="Close">✕</button></div>
+  <div class="chl-scroll" id="c2-scroll"><div id="c2-hero"></div><div class="chl-h" id="c2-dayh"></div><div class="c2-list" id="c2-list"></div><div id="c2-extra"></div>
+  <div class="c2-swrap"><div class="c2-tabs" id="c2-tabs" role="tablist"><i class="c2-pill"></i><button role="tab" data-k="me" onclick="c2View('me')">My progress</button><button role="tab" data-k="duo" onclick="c2View('duo')">Compare</button></div></div>
+  <div class="c2-prog" id="c2-prog"></div></div><div id="c2-sheet"></div>`;
+}
 function renderDailyChallengesPopup(){
   const root = document.getElementById('daily-challenges-root'); if(!root) return;
-  const me = S.local.myProfile; if(!me){ root.innerHTML = ''; return; }
+  const me = S.local.myProfile; if(!me){ root.innerHTML = ''; _c2Html = {}; return; }
   chlSync(me);
-  const prev = (root.querySelector('.chl-scroll')||{}).scrollTop || 0, prevSh = (root.querySelector('.chl-sheet')||{}).scrollTop || 0;
-  root.classList.toggle('chl-noanim', !S._chAnim); S._chAnim = false;
-  const view = S._c2View==='duo' ? 'duo' : 'me', views = [['me','My progress'],['duo','Compare']];
-  const body = c2TodayHtml(me) + `<div class="c2-tabs" role="tablist">${views.map(([k, l])=>`<button role="tab" aria-selected="${view===k}" class="${view===k?'on':''}" onclick="c2View('${k}')">${l}</button>`).join('')}</div>` + (view==='duo' ? c2TogetherHtml(me) : c2ProgressHtml(me));
-  root.innerHTML = `
-  <div class="chl-top"><div><h1>Challenges</h1><p>Strict. Automatic. Every single day.</p></div><button class="chl-x" onclick="exitDailyChallengesPopup()" aria-label="Close">✕</button></div>
-  <div class="chl-scroll">${body}</div>${c2SheetHtml()}`;
-  const sc = root.querySelector('.chl-scroll'); if(sc && prev && !S._c2Scroll0) sc.scrollTop = prev; S._c2Scroll0 = false;
-  const shEl = root.querySelector('.chl-sheet'); if(shEl && prevSh) shEl.scrollTop = prevSh;
+  let first = false;
+  if(!root.querySelector('#c2-scroll')){
+    first = true; _c2Html = {}; _c2Done = null; root.innerHTML = c2Shell();
+    root.classList.add('c2-enter'); clearTimeout(_c2EnterT); _c2EnterT = setTimeout(()=>root.classList.remove('c2-enter'), 1500);
+  }
+  S._chAnim = false;
+  const ids = c2Ids(me), today = todayStr();
+  const done = ids.filter(id=>c2State(me, id, today)==='hit').length;
+  const bump = !first && _c2Done!=null && done>_c2Done; _c2Done = done;
+  const hero = root.querySelector('#c2-hero');
+  if(c2Put(hero, 'hero', c2HeroHtml(me))){
+    const n = hero.querySelector('.c2-hn'), from = first ? 0 : _c2Shown;
+    c2Count(n, done, first ? 0 : (bump ? from : null)); _c2Shown = done;
+    if(bump){ const r = hero.querySelector('.c2-hring'); if(r) r.classList.add('bump'); }
+  }
+  c2Put(root.querySelector('#c2-dayh'), 'dayh', `Today <em>${new Date(today+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'})}</em>`);
+  const list = root.querySelector('#c2-list');
+  ids.forEach((id, i)=>c2PutRow(list, id, c2RowHtml(me, id, i+1)));
+  c2Put(root.querySelector('#c2-extra'), 'extra', c2ExtraHtml(me));
+  const view = S._c2View==='duo' ? 'duo' : 'me', tabs = root.querySelector('#c2-tabs');
+  tabs.dataset.v = view;
+  tabs.querySelectorAll('button').forEach(b=>{ const on = b.dataset.k===view; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  const pEl = root.querySelector('#c2-prog'), swap = S._c2Swap; S._c2Swap = null;
+  if(swap){ pEl.classList.remove('swl', 'swr'); void pEl.offsetWidth; pEl.classList.add(swap, 'c2-enter'); clearTimeout(pEl._t); pEl._t = setTimeout(()=>pEl.classList.remove(swap, 'c2-enter'), 1200); }
+  c2Put(pEl, 'prog', view==='duo' ? c2TogetherHtml(me) : c2ProgressHtml(me));
+  const shEl = root.querySelector('#c2-sheet'), prevSh = (shEl.querySelector('.chl-sheet')||{}).scrollTop || 0;
+  if(c2Put(shEl, 'sheet', c2SheetHtml())){ const e = shEl.querySelector('.chl-sheet'); if(e && prevSh) e.scrollTop = prevSh; }
   _c2Sig = c2Sig(me);
 }
 
