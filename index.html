@@ -1484,6 +1484,121 @@ body.daily-challenges-mode #daily-challenges-root{display:flex}
 .c2-enter .c2-share i{animation:c2Grow .9s .15s cubic-bezier(.22,.8,.4,1) both}
 @media (prefers-reduced-motion:reduce){.c2-enter *,.c2-item.just,.c2-item.just *,.c2-st .fl,.c2-hc.open,.c2-prog,.c2-hring{animation:none!important}.c2-pill,.c2-share i,.c2-hring .sg{transition:none}.c2-hero.perfect::after{display:none}}
 
+/* ═══ v209 — Challenges: Daily Bath, yesterday's confirmation, partner view, analytics rebuilt ═══ */
+@keyframes c2aDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes c2aFade{from{opacity:0}to{opacity:1}}
+@keyframes c2aRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes c2aRadar{from{opacity:0;transform:scale(.15)}to{opacity:1;transform:scale(1)}}
+@keyframes c2aGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes c2aPop{from{opacity:0;transform:scale(0)}60%{transform:scale(1.2)}to{opacity:1;transform:none}}
+@keyframes c2aWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+/* confirm yesterday */
+.c2-ask{margin:2px 0 12px;padding:12px;border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,var(--amber,#F5A524) 16%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,var(--amber,#F5A524) 45%,var(--border));animation:c2aRise .5s cubic-bezier(.22,.8,.4,1) both}
+.c2-ask-h{display:flex;gap:10px;align-items:center;margin-bottom:8px}.c2-ask-h>span{font-size:22px;animation:c2aWiggle 2.6s ease-in-out infinite}
+.c2-ask-h b{display:block;font-size:14.5px;letter-spacing:-.01em}.c2-ask-h small{display:block;font-size:11px;color:var(--text-muted);font-weight:600;margin-top:1px}
+.c2-ask-r{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--amber,#F5A524) 22%,var(--border))}
+.c2-ask-i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:var(--surface2)}
+.c2-ask-t b{display:block;font-size:13.5px}.c2-ask-t small{display:block;font-size:11px;color:var(--text-muted);font-weight:600;margin-top:1px}
+.c2-ask-r button{min-height:0;grid-row:2;border:0;border-radius:12px;padding:9px 10px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;transition:transform .15s}
+.c2-ask-r button:active{transform:scale(.95)}
+.c2-ask-r .y{grid-column:1/2;background:linear-gradient(135deg,var(--good,#22D3A0),color-mix(in srgb,var(--good,#22D3A0) 70%,#000));color:#fff;margin-right:-4px;white-space:nowrap}
+.c2-ask-r .n{grid-column:2/3;justify-self:start;background:var(--surface2);color:var(--text-muted);border:1px solid var(--border)}
+.c2-hask{margin-top:9px;padding:8px 10px;border-radius:12px;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--amber,#F5A524) 18%,transparent);color:var(--text);animation:jyBlink 2.2s ease-in-out infinite}
+/* whose day */
+.c2-who{display:flex;gap:4px;padding:4px;margin:0 0 10px;border-radius:16px;background:var(--surface);border:1px solid var(--border)}
+.c2-who button{min-height:0;flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:9px 6px;background:none;color:var(--text-muted);font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:background .25s,color .25s,transform .15s}
+.c2-who button i{width:9px;height:9px;border-radius:50%}
+.c2-who button.on{background:var(--surface2);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.c2-who button:active{transform:scale(.96)}
+.c2-item.ro{cursor:default}
+/* day sheet */
+.c2-drs{margin:6px 0 14px}.c2-dr{display:grid;grid-template-columns:34px 1fr auto 26px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--border);font-size:13px}.c2-dr:first-child{border-top:0}
+.c2-dr .i{font-size:19px}.c2-dr b{font-weight:800}.c2-dr em{font-style:normal;color:var(--text-muted);font-size:12px;font-weight:600}
+.c2-dr u{text-decoration:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;background:var(--surface2);color:var(--text-faint)}
+.c2-dr.hit u{background:var(--good,#22D3A0);color:#fff}.c2-dr.miss u{background:color-mix(in srgb,var(--danger,#d33) 75%,var(--surface2));color:#fff}
+/* analytics shell */
+.c2a-wrap{padding-bottom:18px}
+.c2a-card{padding:12px 12px 10px}
+.c2a-hero{display:flex;gap:14px;align-items:center;padding:16px;border-radius:24px;margin:6px 0 10px;background:linear-gradient(150deg,color-mix(in srgb,var(--active-accent,var(--umang)) 16%,var(--surface)),var(--surface));border:1px solid var(--border);position:relative;overflow:hidden}
+.c2a-hero::before{content:'';position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--active-accent,var(--umang)) 22%,transparent),transparent 70%);pointer-events:none}
+.c2a-hero>*{position:relative}
+.c2a-hm{flex:1;min-width:0}.c2a-hl{font-size:18px;font-weight:900;letter-spacing:-.02em}
+.c2a-ht{font-size:11.5px;color:var(--text-muted);font-weight:600;margin:3px 0 10px;line-height:1.4}.c2a-ht em{font-style:normal;color:var(--text-faint)}
+.c2a-stats{display:flex;gap:6px}.c2a-stats>div{flex:1;background:color-mix(in srgb,var(--surface2) 80%,transparent);border-radius:11px;padding:7px 4px;text-align:center;min-width:0}
+.c2a-stats b{display:block;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}.c2a-stats b small{font-size:10px;color:var(--text-faint)}.c2a-stats span{display:block;font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);margin-top:2px}
+.c2a-sr{position:relative;flex-shrink:0;display:grid;place-items:center}.c2a-sr svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.c2a-sr circle{fill:none;stroke-width:6.5;stroke-linecap:round}.c2a-sr .trk{stroke:var(--surface2)}.c2a-sr .fg{transition:stroke-dasharray .8s cubic-bezier(.22,.8,.4,1)}
+.c2a-sr b{position:relative;font-size:24px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.c2a-sr small{position:absolute;bottom:20%;font-size:7.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint)}
+.c2a-sr:has(small) b{margin-top:-8px}
+.c2a-tr{display:inline-block;font-size:11px;font-weight:900;padding:1px 6px;border-radius:8px;background:var(--surface2);color:var(--text-muted)}.c2a-tr.up{background:color-mix(in srgb,var(--good,#22D3A0) 20%,transparent);color:var(--good,#22D3A0)}.c2a-tr.dn{background:color-mix(in srgb,var(--danger,#d33) 18%,transparent);color:var(--danger,#e55)}
+.c2a-ins{display:grid;gap:6px;margin:0 0 4px}.c2a-in{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--border)}
+.c2a-in>span{font-size:17px;line-height:1.3}.c2a-in p{margin:0;font-size:12.5px;line-height:1.45;color:var(--text-muted);font-weight:600}.c2a-in p b{color:var(--text);font-weight:800}
+/* calendar */
+.c2a-mh{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}.c2a-mh b{font-size:14px;font-weight:900;letter-spacing:-.01em}
+.c2a-nav{flex:0 0 32px;width:32px;min-height:0;padding:0;height:32px;border-radius:11px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-size:18px;line-height:1;cursor:pointer;transition:transform .15s}.c2a-nav:active:not(:disabled){transform:scale(.9)}.c2a-nav:disabled{opacity:.3;cursor:default}
+.c2a-wd,.c2a-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.c2a-wd i{font-style:normal;text-align:center;font-size:9.5px;font-weight:800;color:var(--text-faint);letter-spacing:.06em;padding-bottom:3px}
+.c2a-d{min-height:0;aspect-ratio:1;border:0;border-radius:11px;font:inherit;font-size:12px;font-weight:800;color:var(--text);background:var(--surface2);cursor:pointer;padding:0;transition:transform .15s}.c2a-d.e{background:none;pointer-events:none}
+.c2a-d:active:not(:disabled){transform:scale(.9)}
+.c2a-d.fut,.c2a-d.pre{opacity:.35;cursor:default;background:transparent;border:1px dashed var(--border)}
+.c2a-d.zero{background:color-mix(in srgb,var(--danger,#d33) 18%,var(--surface2));color:color-mix(in srgb,var(--danger,#e55) 85%,var(--text))}
+.c2a-d.l1{background:color-mix(in srgb,var(--active-accent,var(--umang)) 20%,var(--surface2))}
+.c2a-d.l2{background:color-mix(in srgb,var(--active-accent,var(--umang)) 40%,var(--surface2))}
+.c2a-d.l3{background:color-mix(in srgb,var(--active-accent,var(--umang)) 62%,var(--surface2));color:#fff}
+.c2a-d.perfect{background:linear-gradient(135deg,var(--good,#22D3A0),color-mix(in srgb,var(--good,#22D3A0) 68%,#000));color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--good,#22D3A0) 35%,transparent)}
+.c2a-d.now{background:var(--surface2);box-shadow:inset 0 0 0 1.5px var(--active-accent,var(--umang))}
+.c2a-d.today{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--active-accent,var(--umang))}
+.c2a-lg{display:inline-block;width:11px;height:11px;border-radius:4px;vertical-align:-1px;margin-right:5px}.c2a-lg.perfect{background:var(--good,#22D3A0)}.c2a-lg.l2{background:color-mix(in srgb,var(--active-accent,var(--umang)) 40%,var(--surface2))}.c2a-lg.zero{background:color-mix(in srgb,var(--danger,#d33) 30%,var(--surface2))}
+/* per-challenge cards */
+.c2a-sc{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:8px;border-radius:18px;background:var(--surface);border:1px solid var(--border)}
+.c2a-sc-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;flex-shrink:0;background:color-mix(in srgb,var(--active-accent,var(--umang)) 14%,var(--surface2))}
+.c2a-sc-m{flex:1;min-width:0}.c2a-sc-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.c2a-sc-t b{font-size:14px;font-weight:900}.c2a-sc-t span{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}.c2a-sc-t small{font-size:10.5px;color:var(--text-faint);font-weight:700}
+.c2a-bar{height:6px;border-radius:4px;background:var(--surface2);overflow:hidden;margin:6px 0 7px}.c2a-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--active-accent-2,var(--umang-2)),var(--active-accent,var(--umang)));transition:width .6s cubic-bezier(.22,.8,.4,1)}
+.c2a-sc-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.c2a-sc-f .f{font-size:11px;font-weight:800;color:var(--text-muted)}
+.c2a-dots{display:inline-flex;gap:2.5px;margin-right:auto}.c2a-dots i{width:6.5px;height:11px;border-radius:3px;background:var(--surface2)}.c2a-dots i.hit{background:var(--good,#22D3A0)}.c2a-dots i.miss{background:color-mix(in srgb,var(--danger,#d33) 65%,var(--surface2))}.c2a-dots i.open{box-shadow:inset 0 0 0 1.5px var(--active-accent,var(--umang));background:transparent}.c2a-dots i.pre{opacity:.35}
+/* charts */
+.c2a-dw{fill:var(--active-accent,var(--umang));transform-box:fill-box;transform-origin:bottom}.c2a-dw.hi{fill:var(--good,#22D3A0)}.c2a-dw.lo{fill:color-mix(in srgb,var(--danger,#d33) 70%,var(--surface2))}
+.c2a-line{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}.c2a-area{opacity:1}
+.c2a-end{stroke:var(--surface);stroke-width:1.6}
+.c2a-goal{stroke:var(--text-faint);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.c2a-wd.ok{fill:var(--good,#22D3A0)}.c2a-wd.late{fill:var(--amber,#F5A524)}.c2a-wd{transform-box:fill-box;transform-origin:center}
+.c2a-x{stroke:color-mix(in srgb,var(--danger,#d33) 80%,var(--text));stroke-width:1.8;stroke-linecap:round;fill:none}
+.c2a-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 10px;padding:0 2px}.c2a-chips::-webkit-scrollbar{display:none}.c2a-chip{min-height:0;white-space:nowrap;border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);border-radius:999px;padding:7px 10px;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.c2a-chip.on{background:linear-gradient(135deg,var(--active-accent,var(--umang)),var(--active-accent-2,var(--umang-2)));color:#fff;border-color:transparent}.c2a-chip:active{transform:scale(.94)}
+.c2a-sub{margin-top:8px;font-size:12px;color:var(--text-muted);font-weight:600;text-align:center}.c2a-sub b{color:var(--text)}
+.c2a-split{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:12px 0 7px;gap:2px}.c2a-split i{display:block;height:100%;background:color-mix(in srgb,var(--active-accent,var(--umang)) calc(100% - var(--j,0)*22%),var(--surface2))}
+.c2a-splitl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;font-weight:700;color:var(--text-muted)}.c2a-splitl u{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:color-mix(in srgb,var(--active-accent,var(--umang)) calc(100% - var(--j,0)*22%),var(--surface2))}
+/* compare */
+.c2a-duel{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;padding:16px 10px 14px;border-radius:24px;margin:6px 0 10px;background:linear-gradient(90deg,color-mix(in srgb,var(--umang) 13%,var(--surface)),var(--surface) 50%,color-mix(in srgb,var(--chetna) 13%,var(--surface)));border:1px solid var(--border)}
+.c2a-side{display:flex;flex-direction:column;align-items:center;gap:2px}.c2a-side b{font-size:15px;font-weight:900;margin-top:5px}.c2a-side.a b{color:var(--umang)}.c2a-side.b b{color:var(--chetna)}.c2a-side span{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint)}
+.c2a-mid{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}.c2a-vs{font-size:25px;font-weight:900;letter-spacing:-.02em}.c2a-lead{font-size:12px;font-weight:900;padding:3px 9px;border-radius:10px;background:var(--surface2);white-space:nowrap}.c2a-mid small{font-size:8.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint)}
+.c2a-fos{padding:4px 12px}.c2a-fo{padding:10px 0;border-top:1px solid var(--border)}.c2a-fo:first-child{border-top:0}.c2a-fo-h{text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px}
+.c2a-fo-b{display:grid;grid-template-columns:50px 1fr 1fr 50px;gap:6px;align-items:center}.c2a-fo-b b{font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}.c2a-fo-b b.a{text-align:left;color:var(--umang)}.c2a-fo-b b.b{text-align:right;color:var(--chetna)}
+.c2a-fb{height:9px;background:var(--surface2);overflow:hidden;display:flex}.c2a-fb.l{border-radius:6px 2px 2px 6px;justify-content:flex-end}.c2a-fb.r{border-radius:2px 6px 6px 2px}.c2a-fb i{display:block;height:100%;transition:width .7s cubic-bezier(.22,.8,.4,1)}.c2a-fb.l i{background:var(--umang);border-radius:6px 2px 2px 6px}.c2a-fb.r i{background:var(--chetna);border-radius:2px 6px 6px 2px}
+.c2a-fo-s{display:flex;justify-content:space-between;margin-top:5px;font-size:11px;font-weight:800;color:var(--text-muted)}.c2a-fo-s small{font-weight:600;color:var(--text-faint)}
+.c2a-rg{fill:none;stroke:var(--border);stroke-width:1}.c2a-rs{stroke:var(--border);stroke-width:1}.c2a-ric{font-size:15px}
+.c2a-rd{transform-origin:160px 132px}.c2a-rp{stroke-width:2;stroke-linejoin:round}.c2a-rp.a{fill:color-mix(in srgb,var(--umang) 26%,transparent);stroke:var(--umang)}.c2a-rp.b{fill:color-mix(in srgb,var(--chetna) 26%,transparent);stroke:var(--chetna)}.c2a-rc.a{fill:var(--umang)}.c2a-rc.b{fill:var(--chetna)}
+.c2a-pair{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:2px}.c2a-pc{display:flex;flex-direction:column;gap:2px;padding-bottom:3px;border-bottom:2px solid transparent}.c2a-pc.both{border-bottom-color:var(--good,#22D3A0)}
+.c2a-pc i{display:block;aspect-ratio:1/1.35;border-radius:3px;background:var(--surface2)}
+.c2a-pc i.perfect{background:var(--good,#22D3A0)}.c2a-pc i.zero{background:color-mix(in srgb,var(--danger,#d33) 55%,var(--surface2))}.c2a-pc i.l1{background:color-mix(in srgb,var(--text-faint) 40%,var(--surface2))}.c2a-pc i.l2{background:color-mix(in srgb,var(--text-faint) 65%,var(--surface2))}.c2a-pc i.l3{background:color-mix(in srgb,var(--good,#22D3A0) 55%,var(--surface2))}.c2a-pc i.pre{opacity:.3}.c2a-pc i.now{box-shadow:inset 0 0 0 1.2px var(--text-faint);background:transparent}
+.c2a-pc:nth-child(n){}
+/* motion — entrance only (the .c2-enter class lives ~1.3 s), then everything is static; reduced-motion rule below turns it all off */
+.c2-enter .c2a-hero,.c2-enter .c2a-duel{animation:c2aRise .6s cubic-bezier(.22,.8,.4,1) both}
+.c2-enter .c2a-sr .fg{animation:c2Ring .9s .15s cubic-bezier(.22,.8,.4,1) both}
+.c2-enter .c2a-stats>div{animation:c2aPop .5s cubic-bezier(.3,1.4,.5,1) both}.c2-enter .c2a-stats>div:nth-child(1){animation-delay:.3s}.c2-enter .c2a-stats>div:nth-child(2){animation-delay:.4s}.c2-enter .c2a-stats>div:nth-child(3){animation-delay:.5s}
+.c2-enter .c2a-in{animation:c2aRise .5s cubic-bezier(.22,.8,.4,1) both;animation-delay:calc(var(--i,0)*70ms + 250ms)}
+.c2-enter .c2a-sc{animation:c2aRise .5s cubic-bezier(.22,.8,.4,1) both;animation-delay:calc(var(--i,0)*60ms + 200ms)}
+.c2-enter .c2a-sc .c2a-bar i{transform-origin:left;animation:c2Grow .8s .3s cubic-bezier(.22,.8,.4,1) both}
+.c2-enter .c2a-d{animation:c2Cell .35s cubic-bezier(.22,.8,.4,1) both;animation-delay:calc(var(--k,0)*10ms + 80ms)}
+.c2-enter .c2a-dw{animation:c2aGrow .7s cubic-bezier(.22,.8,.4,1) both;animation-delay:calc(var(--i,0)*55ms + 150ms)}
+.c2-enter .c2a-line{animation:c2aDraw 1.3s .15s cubic-bezier(.4,.1,.2,1) both}.c2-enter .c2a-area{animation:c2aFade 1s .9s both}.c2-enter .c2a-end{animation:c2aPop .5s 1.3s both;transform-box:fill-box;transform-origin:center}
+.c2-enter .c2a-wd{animation:c2aPop .4s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i,0)*30ms + 150ms)}
+.c2-enter .c2a-rd{animation:c2aRadar .9s .15s cubic-bezier(.22,.9,.3,1.1) both}.c2-enter .c2a-rd+.c2a-rd{animation-delay:.3s}
+.c2-enter .c2a-fb i{transform-origin:left;animation:c2Grow .8s .2s cubic-bezier(.22,.8,.4,1) both}.c2-enter .c2a-fb.l i{transform-origin:right}
+.c2-enter .c2a-pc{animation:c2Cell .35s both;animation-delay:calc(var(--i,0)*14ms + 120ms)}
+.c2-enter .c2a-split i{transform-origin:left;animation:c2Grow .8s .3s both}
+.c2-ask,.c2-ask-h>span,.c2-hask,.c2a-sr .fg,.c2a-bar i,.c2a-fb i{transition:none}}
+@media (prefers-reduced-motion:reduce){.c2-ask,.c2-ask-h>span,.c2-hask,.c2-prog *{animation:none!important}.c2a-sr .fg,.c2a-bar i,.c2a-fb i{transition:none}}
+
 
 
 body.fullscreen-timer-mode header,
@@ -3301,6 +3416,55 @@ button.rv-c:active{transform:scale(.93)}
   .rv-c.done b{animation:jyPop .4s both}
 }
 @keyframes rvPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 40%,transparent)}50%{box-shadow:0 0 0 5px transparent}}
+/* ═══ v210 — App-wide motion ═══════════════════════════════════════════════════════════════════════════════════════════════ */
+@keyframes mxRise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes mxCell{0%{opacity:0;transform:scale(.55) translateY(6px)}60%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:none}}
+@keyframes mxTick{0%{transform:scale(0) rotate(-40deg)}60%{transform:scale(1.25) rotate(6deg)}100%{transform:none}}
+@keyframes mxBurst{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes mxGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes mxSlideR{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes mxIcon{0%{transform:scale(.4) rotate(-14deg);opacity:0}65%{transform:scale(1.12) rotate(3deg);opacity:1}100%{transform:none}}
+@keyframes mxPanel{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes mxHop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-6px) scale(1.18)}65%{transform:translateY(1px) scale(.96)}100%{transform:translateY(-1px) scale(1)}}
+@keyframes mxFlicker{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+@media (prefers-reduced-motion: no-preference){
+  /* blocks: hidden only while the page is armed, and only until they scroll in */
+  .mx-rvl .mx-blk:not(.mx-vis){opacity:0;transform:translateY(16px)}
+  .mx-blk.mx-vis{animation:mxRise .55s cubic-bezier(.22,.8,.3,1) var(--d,0s) both}
+  /* planner: today ring breathes, busy days glow softly, selected pops */
+  .pl-cal .cal-grid .cal-cell:not(.blank){backface-visibility:hidden}
+  .pl-cal .cal-grid.mx-play .cal-cell:not(.blank){animation:mxCell .5s cubic-bezier(.3,1.3,.5,1) calc(var(--i,0)*18ms + 80ms) both}
+  .pl-cal .cal-cell.today{animation:mxBreath 3.2s ease-in-out infinite}
+  .pl-cal .cal-grid.mx-play .cal-cell.today{animation:mxCell .5s cubic-bezier(.3,1.3,.5,1) calc(var(--i,0)*18ms + 80ms) both}
+  .pl-cal .cal-dot{transition:transform .2s}
+  .pl-cal .cal-grid.mx-play .cal-dot{animation:jyPop .4s cubic-bezier(.3,1.5,.5,1) calc(var(--i,0)*18ms + 420ms) both}
+  .pl-prog i{transform-origin:left}
+  .mx-vis .pl-prog i{animation:mxGrowX .8s cubic-bezier(.2,.8,.2,1) .15s both}
+  /* workspace: rows glide in once (on arrival), tick buttons pop, row progress underline grows */
+  .cs-row{animation:none}
+  #app-root.mx-ent .cs-row{animation:jyRise .38s cubic-bezier(.22,.8,.3,1) calc(var(--i,0)*28ms + 120ms) both}
+  #app-root.mx-ent .cs-row::after{transform-origin:left;animation:mxGrowX .7s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*28ms + 260ms) both}
+  #app-root.mx-ent .cs-st.on i{animation:mxTick .45s cubic-bezier(.3,1.4,.5,1) calc(var(--i,0)*28ms + 300ms) both}
+  .cs-st.mx-pop i{animation:mxTick .45s cubic-bezier(.3,1.4,.5,1) both;position:relative}
+  .cs-st.mx-pop i::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--c);animation:mxBurst .6s ease-out both;pointer-events:none}
+  .cs-ring.full{animation:mxFlicker 2.6s ease-in-out 1s 2}
+  .rv-sc i u{transform-origin:left}
+  .mx-vis .rv-sc i u{animation:mxGrowX .8s cubic-bezier(.2,.8,.2,1) .2s both}
+  /* timer */
+  .mx-vis .tc-bar .tc-seg{transform-origin:left;animation:mxGrowX .8s cubic-bezier(.2,.8,.2,1) .15s both}
+  .mx-anim .qb-tag{animation:jyPop .45s cubic-bezier(.3,1.5,.5,1) both}
+  /* settings: rows glide in, icon tiles pop, panel drops open */
+  #app-root.mx-ent .settings-cat-row{animation:mxSlideR .42s cubic-bezier(.22,.8,.3,1) calc(var(--i,0)*45ms + 100ms) both}
+  #app-root.mx-ent .settings-cat-icon{animation:mxIcon .5s cubic-bezier(.3,1.4,.5,1) calc(var(--i,0)*45ms + 180ms) both}
+  .settings-cat-panel{animation:mxPanel .32s cubic-bezier(.22,.8,.3,1) both}
+  .settings-cat-row:active .settings-cat-icon{transform:scale(.9)}
+  .settings-cat-icon,.settings-cat-chevron{transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+  .settings-cat-row:active .settings-cat-chevron{transform:translateX(4px)}
+  /* nav: the icon you just tapped hops */
+  .bottomnav button.nav-hop .nav-icon-wrap{animation:mxHop .55s cubic-bezier(.3,1.3,.5,1)}
+}
+@keyframes mxBreath{0%,100%{box-shadow:inset 0 0 0 1.5px var(--active-accent,var(--umang))}50%{box-shadow:inset 0 0 0 1.5px var(--active-accent,var(--umang)),0 0 12px 1px color-mix(in srgb,var(--active-accent,var(--umang)) 45%,transparent)}}
+@media (prefers-reduced-motion: reduce){ .mx-blk,.mx-blk *{animation:none!important} .mx-rvl .mx-blk:not(.mx-vis){opacity:1!important;transform:none!important} }
 </style>
 <!-- Money (Umang-only) — html2canvas and jsPDF previously loaded here as blocking
      <script src> tags (~2 MB combined, fetched synchronously on every page load for
@@ -6670,6 +6834,7 @@ function switchView(v){
     S.selectedCalDay = todayStr();
   }
   S._justNavigated=true; renderNav(); renderApp();
+  try{ const nb=document.querySelector('#bottomnav button.active'); if(nb){ nb.classList.add('nav-hop'); setTimeout(()=>nb.classList.remove('nav-hop'), 700); } }catch(e){}
   if(enteringChat){ try{ window.scrollTo(0,0); }catch(e){} enterChat(); }
 }
 // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -6858,6 +7023,7 @@ function _renderAppImpl(){
   const _dayFlipped = !!_renderedStudyDay && _renderedStudyDay !== todayStr();
   _renderedStudyDay = todayStr();
   applyTheme();
+  if(!S._justNavigated) root.classList.remove('mx-ent'); // v210: entrance motion plays on arrival only, never on a later redraw
   if(S.view==='home') root.innerHTML = viewHome();
   else if(S.view==='timer') root.innerHTML = viewTimerPage();
   else if(S.view==='workspace') root.innerHTML = viewWorkspace();
@@ -6874,6 +7040,8 @@ function _renderAppImpl(){
     triggerChartAnimations(root);
     if(S.view==='journey' && typeof jyMotionIn==='function'){ try{ jyMotionIn(); }catch(e){} }
     if(S.view==='home' && typeof hmMotionIn==='function'){ try{ hmMotionIn(); }catch(e){} }
+    root.classList.remove('mx-ent'); if(!prefersReducedMotion()){ void root.offsetWidth; root.classList.add('mx-ent'); }
+    if(typeof mxMotionIn==='function') mxMotionIn();
     S._justNavigated = false;
   } else {
     // Not a full navigation (e.g. a background poll or a popup closing called renderApp()
@@ -6888,6 +7056,7 @@ function _renderAppImpl(){
     // outside a real navigation, and nothing would ever fix them back up again short of a
     // fresh navigation. Snap instantly here so they're always correct, every render.
     animateCountUps(root, true);
+    if(typeof mxPostRender==='function') mxPostRender();
   }
   // Attach long-press listeners to lecture rows whenever the workspace lectures tab is visible
   if(S.view==='workspace' && S.workspaceTab==='lectures'){
@@ -15672,6 +15841,8 @@ function computeNotifications(profileId){
   if(prefs.challenges!==false && S.local && profileId===S.local.myProfile){
     const cn = chlEveningNotification(profileId);
     if(cn) out.push(cn);
+    const cf = chlConfirmNotification(profileId);
+    if(cf) out.push(cf);
   }
   if(prefs.weekly!==false){
     const wn = weeklyReviewNotification(profileId);
@@ -18252,6 +18423,75 @@ function hmMotionIn(){
     home.querySelectorAll('.hm-blk:not(.hm-vis)').forEach(el=>{ if(el.getBoundingClientRect().top < v2) el.classList.add('hm-vis'); });
   }, 1800);
 }
+// ═══ v210 — App-wide motion (Timer · Workspace · Planner · Settings · nav) ═════════════════════════════════════════════════
+// Home and Journey have their own motion (v189/v190); this gives the other screens the same language. Sections rise in the first time they
+// scroll into view, numbers count up, rings sweep, planner days cascade in (and again on every month change), chapter ticks pop when you
+// toggle them, settings rows glide in, the nav icon hops. All cosmetic: with reduced motion none of it runs, and a block that was never
+// "revealed" still shows (the hiding rule only exists while .mx-rvl is on the page; a safety timer reveals whatever is on screen).
+let _mxIO = null, _mxRvT = 0, _mxOn = null, _mxOnView = '';
+const MX_BLK = {timer:'.tm-blk', planner:'.pl-blk', workspace:'.ws-head,.planner-tabs,.cs-sum,.cs-list,.rv-sc,.rv-up,.card', settings:'.settings-cat-panel'};
+const MX_ROOT = {timer:'.tm-page', planner:'.pl-page', workspace:'#app-root > div', settings:'.settings-cat-list'};
+const MX_CU = '.cal-stats b,.tc-big,.hero-num,.cs-sum-t b,.rv-sc b,.tc-stat b';
+function mxRing(el){ // conic rings are driven by --p, so the sweep is tweened in JS
+  const to = parseFloat(el.style.getPropertyValue('--p')); if(!(to > 0)) return;
+  const t0 = performance.now(), dur = 900;
+  (function tick(now){
+    if(!el.isConnected) return;
+    const p = Math.min(1, ((now || t0) - t0)/dur), e = 1 - Math.pow(1 - p, 3);
+    el.style.setProperty('--p', p < 1 ? (to*e).toFixed(1) : String(to));
+    if(p < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+function mxCal(){ // planner days cascade in (arrival and every month change)
+  const g = document.querySelector('.pl-cal .cal-grid'); if(!g || prefersReducedMotion()) return;
+  let i = 0; g.querySelectorAll('.cal-cell:not(.blank)').forEach(c=>{ c.style.setProperty('--i', String(i++)); });
+  g.classList.remove('mx-play'); void g.offsetWidth; g.classList.add('mx-play');
+  const st = document.querySelector('.pl-cal .cal-stats'); if(st){ st.querySelectorAll('b').forEach(b=>b.classList.add('cu')); jyCountUps(st); }
+  clearTimeout(g._mxT); g._mxT = setTimeout(()=>g.classList.remove('mx-play'), 1800);
+}
+function mxTicks(){ // a chapter tick you just turned on pops (the list redraws on every toggle, so compare with the last draw)
+  const now = {}; document.querySelectorAll('button.cs-st').forEach(b=>{ const k = b.getAttribute('onclick') || ''; if(k) now[k] = b.classList.contains('on'); });
+  if(_mxOn && _mxOnView === S.view + ':' + (S.workspacePaper||'') + ':' + (S.workspaceTab||'') && !prefersReducedMotion()){
+    document.querySelectorAll('button.cs-st.on').forEach(b=>{ const k = b.getAttribute('onclick') || ''; if(k && _mxOn[k] === false){ b.classList.add('mx-pop'); setTimeout(()=>b.classList.remove('mx-pop'), 800); } });
+  }
+  _mxOn = now; _mxOnView = S.view + ':' + (S.workspacePaper||'') + ':' + (S.workspaceTab||'');
+}
+function mxPostRender(){ // every render that is NOT a navigation
+  try{
+    if(S.view === 'workspace') mxTicks();
+    if(S._mxCal){ S._mxCal = false; if(S.view === 'planner') mxCal(); }
+  }catch(e){}
+}
+function mxMotionIn(){ // a navigation
+  try{
+    const v = S.view; _mxOn = null; if(v === 'workspace') mxTicks();
+    if(prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+    const rs = MX_ROOT[v]; const root = rs && document.querySelector(rs); if(!root) return;
+    if(_mxIO){ _mxIO.disconnect(); _mxIO = null; }
+    root.classList.add('mx-pg');
+    const sel = MX_BLK[v]; if(!sel) return;
+    const vh = window.innerHeight || 700; let k = 0;
+    const show = el => { el.classList.add('mx-vis', 'mx-anim'); jyCountUps(el); el.querySelectorAll('.cs-ring').forEach(mxRing); setTimeout(()=>el.classList.remove('mx-anim'), 2400); };
+    const io = _mxIO = new IntersectionObserver(es=>{ es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target); show(e.target); }); }, {threshold: 0.06});
+    root.classList.add('mx-rvl');
+    const els = [...root.querySelectorAll(sel)].filter(el=>!el.parentElement.closest(sel));
+    els.forEach(el=>{
+      el.classList.add('mx-blk'); el.classList.remove('mx-vis', 'mx-anim');
+      el.querySelectorAll(MX_CU).forEach(n=>{ if(n.firstChild && n.firstChild.nodeType === 3) n.classList.add('cu'); });
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--d', (r.top < vh ? Math.min(k++, 6)*0.08 : 0).toFixed(2) + 's');
+      io.observe(el);
+    });
+    if(v === 'planner') mxCal();
+    root.querySelectorAll('.settings-cat-row').forEach((r, i)=>{ r.style.setProperty('--i', String(Math.min(i, 12))); });
+    root.querySelectorAll('.cs-row').forEach((r, i)=>{ r.style.setProperty('--i', String(Math.min(i, 14))); });
+    clearTimeout(_mxRvT); _mxRvT = setTimeout(()=>{ // safety net
+      const v2 = window.innerHeight || 700;
+      document.querySelectorAll('.mx-blk:not(.mx-vis)').forEach(el=>{ if(el.getBoundingClientRect().top < v2) el.classList.add('mx-vis'); });
+    }, 1800);
+  }catch(e){}
+}
+
 // ═══ v189 — Journey motion ══════════════════════════════════════════════════════════════════════════════════════════
 // Cards rise in (staggered) the first time they scroll into view; numbers count up; the ring's tip rides the arc; the streak flame
 // flickers; a met goal shimmers (and celebrates once per sprint). Everything is cosmetic: with reduced motion none of this runs, and
@@ -21861,7 +22101,7 @@ function calNav(dir){
   let year = S.calYear ?? now.getFullYear(), month = S.calMonth ?? now.getMonth();
   month += dir;
   if(month<0){ month=11; year--; } if(month>11){ month=0; year++; }
-  S.calYear = year; S.calMonth = month;
+  S.calYear = year; S.calMonth = month; S._mxCal = true;
   renderApp();
 }
 
@@ -25855,15 +26095,20 @@ const C2 = [
   {id:'med',  icon:'🧘', name:'Meditation',   c1:C2_A1, c2:C2_A2, shared:true},
   {id:'hrs',  icon:'🔥', name:'Daily Hours',  c1:C2_A1, c2:C2_A2, shared:true},
   {id:'dtx',  icon:'🧹', name:'Detox Junk',   c1:C2_A1, c2:C2_A2, shared:true},
+  {id:'bth',  icon:'🛁', name:'Daily Bath',   c1:C2_A1, c2:C2_A2, shared:true},
   {id:'nf',   icon:'🛡️', name:'No Fap',       c1:C2_A1, c2:C2_A2, shared:false, only:'umang'},
 ];
 const C2_EX_TYPES = [{id:'running', icon:'🏃', name:'Running'}, {id:'hopping', icon:'🦘', name:'Hopping'}, {id:'gripping', icon:'✊', name:'Gripping'}, {id:'pushups', icon:'💪', name:'Push-ups'}];
 const C2_WAKE_DEF = 420, C2_WAKE_MIN = 300, C2_WAKE_MAX = 720, C2_GRACE = 10, C2_EX_DEF = 60, C2_MED = 30;
+const C2_MANUAL = {dtx:'dt', bth:'bt', nf:'nf'};          // challenges the person ticks by hand -> where the tick is stored
+const C2_INTRO = {bth:'2026-12-11'};                      // a challenge added later never judges the days before it existed
+const C2_ASK = ['dtx', 'bth', 'nf', 'ex', 'med'], C2_ASK_DAYS = 2;   // asked about the next day when still unticked
 const C2_MILES = [1, 3, 7, 14, 21, 30, 45, 60, 90, 120, 180, 365];
 
 // ── data ───────────────────────────────────────────────────────────────────
 function c2Def(id){ return C2.find(c=>c.id===id); }
-function c2Ids(p){ return C2.filter(c=>c.shared || c.only===p).map(c=>c.id); }
+function c2Ids(p, viewer){ return C2.filter(c=>c.shared || (c.only===p && (!viewer || viewer===p))).map(c=>c.id); }   // viewer: someone else's list never shows a private challenge
+function c2Begin(p, id){ const d = c2Read(p), a = d.since || todayStr(), b = C2_INTRO[id] || ''; return b > a ? b : a; }
 function c2SharedIds(){ return C2.filter(c=>c.shared).map(c=>c.id); }
 function c2Add(ds, n){ const d = new Date(ds+'T00:00:00'); d.setDate(d.getDate()+n); return localDateStr(d); }
 function c2Read(p){ return (S.shared.chl2 && S.shared.chl2[p]) || {}; }
@@ -25871,7 +26116,7 @@ function c2Read(p){ return (S.shared.chl2 && S.shared.chl2[p]) || {}; }
 function c2Own(p){
   if(!S.shared.chl2) S.shared.chl2 = {};
   let d = S.shared.chl2[p]; if(!d || typeof d!=='object') d = S.shared.chl2[p] = {};
-  ['wl','ex','med','dt','nf','sl','ug','hz','cl'].forEach(k=>{ if(!d[k] || typeof d[k]!=='object' || Array.isArray(d[k])) d[k] = {}; });
+  ['wl','ex','med','dt','bt','nf','sl','ug','hz','cl','rv'].forEach(k=>{ if(!d[k] || typeof d[k]!=='object' || Array.isArray(d[k])) d[k] = {}; });
   ['wk','et'].forEach(k=>{ if(!Array.isArray(d[k])) d[k] = []; });
   if(!d.since){
     const t = todayStr(); d.since = t;
@@ -25930,6 +26175,7 @@ function c2Hit(p, id, date){
       return h >= c2TargetFor(p, date) - 0.005;
     }
     case 'dtx':  return !!(d.dt && d.dt[date]);
+    case 'bth':  return !!(d.bt && d.bt[date]);
     case 'nf':   return !!(d.nf && d.nf[date]) && !(d.sl && d.sl[date]);
   }
   return false;
@@ -25938,7 +26184,7 @@ function c2Hit(p, id, date){
 function c2State(p, id, date){
   const today = todayStr(), d = c2Read(p);
   if(date > today) return 'future';
-  if(date < (d.since || today)) return 'pre';
+  if(date < c2Begin(p, id)) return 'pre';
   if(id==='wake' && date < (d.wf || today)) return 'pre';
   if(id==='nf' && d.sl && d.sl[date]) return 'miss';
   if(c2Hit(p, id, date)) return 'hit';
@@ -26015,6 +26261,7 @@ function c2GoalText(p, id){
   if(id==='med')  return `${C2_MED} minutes of meditation`;
   if(id==='hrs')  return `Reach today's target (${gcHM(effectiveTodayTarget(p))})`;
   if(id==='dtx')  return 'No junk today — tick it yourself';
+  if(id==='bth')  return 'Take your bath — tick it yourself';
   return 'Stay clean today — tick it yourself';
 }
 
@@ -26070,8 +26317,8 @@ function c2WakeCheck(){
   chlSync(me); chlRefresh(); return true;
 }
 function c2Tick(id){
-  const me = S.local.myProfile; if(!me || (id!=='dtx' && id!=='nf')) return;
-  const d = c2Own(me), t = todayStr(), key = id==='dtx' ? 'dt' : 'nf';
+  const me = S.local.myProfile, key = C2_MANUAL[id]; if(!me || !key) return;
+  const d = c2Own(me), t = todayStr();
   if(id==='nf' && d.sl[t]){ showToast('Today is already logged as a slip — a fresh start tomorrow.'); return; }
   if(d[key][t]){ delete d[key][t]; saveShared(); chlRefresh(); return; }         // tapping again takes it back — only while the day is still open
   d[key][t] = 1; try{ if(navigator.vibrate) navigator.vibrate(20); }catch(e){}
@@ -26083,6 +26330,51 @@ function c2Slip(){
   S._c2Sheet = {k:'slipdone', was: c2NfPrevStreak(me)}; saveShared(); chlRefresh();
 }
 function c2NfPrevStreak(p){ let n = 0, d = c2Add(todayStr(), -1); for(let i=0;i<2000;i++){ if(c2State(p,'nf',d)==='hit'){ n++; d = c2Add(d,-1); } else break; } return n; }
+// Anything that needs a tick and was never ticked: the next day Mangu / Chinnu is asked whether it was done after all, or should lapse.
+// Yes = recorded (a late tick; Exercise / Meditation get the day's goal as one 'confirmed' entry), no = stays missed. Asked once per item, for two days only.
+function c2Pending(p){
+  const d = c2Read(p), today = todayStr(), out = [];
+  for(let k=1;k<=C2_ASK_DAYS;k++){
+    const day = c2Add(today, -k);
+    c2Ids(p).forEach(id=>{
+      if(!C2_ASK.includes(id) || c2State(p, id, day)!=='miss') return;
+      if(d.rv && d.rv[day] && d.rv[day][id]) return;
+      if(id==='nf' && d.sl && d.sl[day]) return;                  // a slip logged honestly needs no question
+      out.push({day, id});
+    });
+  }
+  return out;
+}
+function c2Confirm(day, id, yes){
+  const me = S.local.myProfile; if(!me || !C2_ASK.includes(id) || !(day < todayStr())) return;
+  const d = c2Own(me); if(!d.rv[day]) d.rv[day] = {};
+  if(d.rv[day][id]) return;
+  if(yes){
+    if(C2_MANUAL[id]) d[C2_MANUAL[id]][day] = 1;
+    else {
+      const need = Math.max(0, (id==='ex' ? c2ExTarget(me, day) : C2_MED) - c2Mins(me, id, day));
+      if(need>0){ if(!Array.isArray(d[id][day])) d[id][day] = []; d[id][day].push({t: id==='med' ? 'meditation' : 'other', m: need, src:'confirmed', at: nowISO()}); }
+    }
+  }
+  d.rv[day][id] = yes ? 'y' : 'n';
+  Object.keys(d.rv).forEach(k=>{ if(k < c2Add(todayStr(), -14)) delete d.rv[k]; });
+  try{ if(navigator.vibrate) navigator.vibrate(yes ? 20 : 8); }catch(e){}
+  saveShared(); chlSync(me);
+  showToast(yes ? `${c2Def(id).icon} ${c2Name(me, id)} — counted for ${c2DayLabel(day)}.` : `${c2Name(me, id)} — ${c2DayLabel(day)} stays missed.`);
+  chlRefresh();
+}
+function c2DayLabel(day){ return day===c2Add(todayStr(), -1) ? 'yesterday' : new Date(day+'T00:00:00').toLocaleDateString('en-IN', {weekday:'long'}); }
+function c2AskHtml(me){
+  const list = c2Pending(me); if(!list.length) return '';
+  return `<div class="c2-ask" role="group" aria-label="Confirm missed days"><div class="c2-ask-h"><span>🕘</span><div><b>Did you do these?</b><small>Not ticked in time — count it or let it lapse. Be honest.</small></div></div>
+    ${list.map(x=>{ const def = c2Def(x.id), q = x.id==='ex' ? `${c2ExTarget(me, x.day)} min of exercise` : x.id==='med' ? `${C2_MED} min of meditation` : x.id==='nf' ? 'a clean day' : def.name.toLowerCase();
+      return `<div class="c2-ask-r"><span class="c2-ask-i">${def.icon}</span><div class="c2-ask-t"><b>${c2Name(me, x.id)}</b><small>${c2DayLabel(x.day)} · did you complete ${q}?</small></div><button type="button" class="y" onclick="c2Confirm('${x.day}','${x.id}',true)">Yes, count it</button><button type="button" class="n" onclick="c2Confirm('${x.day}','${x.id}',false)">Let it lapse</button></div>`; }).join('')}</div>`;
+}
+function chlConfirmNotification(p){
+  const list = c2Pending(p); if(!list.length) return null;
+  const names = [...new Set(list.map(x=>c2Name(p, x.id)))];
+  return {id:'chl-confirm-'+todayStr(), tag:'olympus-chl-confirm-'+todayStr(), type:'warn', ic:'flag', title:'🕘 Confirm yesterday\'s challenges', text:`${names.join(', ')} ${names.length===1?'was':'were'} not ticked — count ${names.length===1?'it':'them'} or let ${names.length===1?'it':'them'} lapse.`, act:'openDailyChallengesPopup()', go:'challenges'};
+}
 function c2Urge(){ const me = S.local.myProfile; if(!me) return; const d = c2Own(me), t = todayStr(); d.ug[t] = (d.ug[t]||0) + 1; saveShared(); }
 function c2SaveRule(){
   const me = S.local.myProfile, sh = S._c2Sheet; if(!me || !sh) return;
@@ -26121,6 +26413,7 @@ function c2EditOpen(id){
   else if(id==='ex') c2Sheet({k:'ex', v: c2ExTarget(me, c2Add(todayStr(), 1))});
 }
 function c2LogOpen(kind){ c2Sheet({k:'log', kind, t: kind==='med' ? 'meditation' : 'running', m: kind==='med' ? 10 : 15}); }
+function c2WhoSet(w){ w = w==='partner' ? 'partner' : 'me'; if((S._c2Who||'me')===w) return; S._c2Who = w; S._c2Swap = w==='partner' ? 'swl' : 'swr'; S._c2Reset = true; renderDailyChallengesPopup(); }
 function c2View(v){ v = v==='duo' ? 'duo' : 'me'; if((S._c2View||'me')===v) return; S._c2View = v; S._c2Swap = v==='duo' ? 'swl' : 'swr'; renderDailyChallengesPopup(); }
 
 // ── No Fap: milestones + words that push (private to Mangu) ────────────────
@@ -26168,7 +26461,8 @@ function c2PushLine(p){
   const names = open.map(id=>c2Name(p, id)).join(', ');
   let text = `${open.length} still open: ${names}. The day closes at 5 AM — no extensions.`;
   if(risk.n >= 2) text += ` 🔥 ${risk.n}-day ${c2Name(p, risk.id)} streak ends tonight if you skip it.`;
-  if(hour>=21 && open.includes('dtx')) text = `It's ${c2Clock(hour*60)} — tick Detox Junk now, then clear the rest: ${names}. No extensions.`;
+  const tk = open.filter(id=>id==='dtx' || id==='bth');
+  if(hour>=21 && tk.length) text = `It's ${c2Clock(hour*60)} — tick ${tk.map(id=>c2Def(id).name).join(' & ')} now, then clear the rest: ${names}. No extensions.`;
   return {tone: hour>=18 ? 'warn' : 'info', text};
 }
 // evening banner (+ device notification via escalateNotifsToPush) — same wording the server's 9 PM push uses. 5 PM through the 5 AM end of the study day.
@@ -26176,9 +26470,9 @@ function chlEveningNotification(p){
   const hour = new Date().getHours();
   if(!(hour>=17 || hour<5)) return null;
   const open = c2Open(p); if(!open.length) return null;
-  const detox = hour>=21 && open.includes('dtx');
-  const title = detox ? '🧹 Tick Detox Junk before you sleep' : (open.length===1 ? `${c2Def(open[0]).icon} ${c2Name(p, open[0])} isn't done yet` : `🏁 ${open.length} challenges still open today`);
-  const rest = open.filter(id=>!(detox && id==='dtx')).map(id=>c2Name(p, id));
+  const tk = open.filter(id=>id==='dtx' || id==='bth'), detox = hour>=21 && tk.length>0;
+  const title = detox ? `🧹 Tick ${tk.map(id=>c2Def(id).name).join(' & ')} before you sleep` : (open.length===1 ? `${c2Def(open[0]).icon} ${c2Name(p, open[0])} isn't done yet` : `🏁 ${open.length} challenges still open today`);
+  const rest = open.filter(id=>!(detox && tk.includes(id))).map(id=>c2Name(p, id));
   const text = (detox ? 'Open Challenges and tick it. ' : '') + (rest.length ? `Still to do: ${rest.join(', ')}. The day closes at 5 AM — no extensions.` : '');
   return {id:'chl-evening-'+todayStr(), tag:'olympus-chl-'+todayStr(), type:'warn', ic:'flag', title, text: text.trim() || 'No extensions.', act:'openDailyChallengesPopup()', go:'challenges'};
 }
@@ -26246,17 +26540,18 @@ function c2RingHtml(def, tdy, hit){
 // v205: Today is a compact numbered list — number · icon · name + one status line · streak · tick on the right.
 // Tick circle: Detox Junk / No Fap are ticked by hand (tap), the other four fill in by themselves (shown muted until done).
 const C2_CHK = '<svg class="c2-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-function c2RowHtml(me, id, n){
+function c2RowHtml(me, id, n, ro){
   const def = c2Def(id), tdy = c2Today(me, id), st = c2State(me, id, todayStr()), hit = st==='hit', miss = st==='miss';
-  const streak = c2Streak(me, id), lp = (id==='wake' || id==='ex'), manual = (id==='dtx' || id==='nf');
+  const streak = c2Streak(me, id), lp = !ro && (id==='wake' || id==='ex'), manual = !ro && !!C2_MANUAL[id];
   let status = '', extra = '';
   if(id==='wake') status = hit ? `${tdy.label} · ${tdy.left}` : miss ? `Lapsed · window closed ${c2Clock(c2WakeInfo(me).closeMin)}` : `Open the app before ${c2Clock(c2WakeAt(me, todayStr()))}`;
   else if(id==='ex' || id==='med') status = `${tdy.label}${hit ? ' ✓' : ''}`;
   else if(id==='hrs') status = `${tdy.label}${hit ? ' ✓' : ''}`;
-  else if(id==='dtx') status = hit ? 'Done today' : 'Tick when you stayed clean';
+  else if(id==='dtx') status = hit ? 'Done today' : (ro ? 'Not ticked yet' : 'Tick when you stayed clean');
+  else if(id==='bth') status = hit ? 'Done today' : (ro ? 'Not ticked yet' : 'Tick once you have bathed');
   else { const sl = (c2Read(me).sl||{})[todayStr()]; status = hit ? `Clean today · day ${streak}` : sl ? 'Slipped — restarts tomorrow' : `${streak} day${streak===1?'':'s'} clean · tick tonight`; }
-  if(id==='ex' || id==='med') extra = `<button class="c2-mini" onclick="event.stopPropagation();c2LogOpen('${id}')" aria-label="Log ${id==='ex'?'exercise':'meditation'}">＋</button>`;
-  if(id==='hrs' && !hit) extra = `<button class="c2-mini" onclick="event.stopPropagation();exitDailyChallengesPopup();switchView('timer')" aria-label="Start studying">⏱</button>`;
+  if(!ro && (id==='ex' || id==='med')) extra = `<button class="c2-mini" onclick="event.stopPropagation();c2LogOpen('${id}')" aria-label="Log ${id==='ex'?'exercise':'meditation'}">＋</button>`;
+  if(!ro && id==='hrs' && !hit) extra = `<button class="c2-mini" onclick="event.stopPropagation();exitDailyChallengesPopup();switchView('timer')" aria-label="Start studying">⏱</button>`;
   const lock = id==='nf' && (c2Read(me).sl||{})[todayStr()];
   const tick = manual
     ? `<button class="c2-tick ${hit?'on':''}" ${lock?'disabled':''} onclick="c2Tick('${id}')" aria-label="${hit?'Undo ':'Tick '}${c2Name(me,id)}" aria-pressed="${hit}">${hit ? C2_CHK : ''}</button>`
@@ -26264,7 +26559,7 @@ function c2RowHtml(me, id, n){
   const R = 17, CI = 2*Math.PI*R, fr = hit ? 1 : Math.max(0, Math.min(1, tdy.frac||0));
   const ring = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="trk" cx="20" cy="20" r="${R}"/>${fr>0.005 ? `<circle class="fg" cx="20" cy="20" r="${R}" style="stroke-dasharray:${(fr*CI).toFixed(1)} ${CI.toFixed(1)}"/>` : ''}</svg>`;
   const tier = streak>=30 ? 't4' : streak>=7 ? 't3' : streak>=3 ? 't2' : streak>0 ? 't1' : 'z';
-  return `<div class="c2-item ${hit?'done':''} ${miss?'miss':''}" data-id="${id}" style="--i:${n-1}" ${lp?`data-lp-c2="${id}"`:''}>
+  return `<div class="c2-item ${hit?'done':''} ${miss?'miss':''}${ro?' ro':''}" data-id="${id}" style="--i:${n-1}" ${lp?`data-lp-c2="${id}"`:''}>
     <span class="c2-no">${n}</span><span class="c2-ic">${ring}<i>${def.icon}</i></span>
     <div class="c2-tx"><b>${def.name}</b><small>${escChat(status)}</small></div>
     <span class="c2-st ${tier}">${streak>0 ? '<span class="fl">🔥</span>'+streak : '—'}</span>${extra}${tick}</div>`;
@@ -26276,21 +26571,24 @@ function c2NfBox(me){
     <div class="chl-cue">${escChat(c2NfLine(n, new Date().getHours()))}</div>
     ${(!hit && !sl) ? `<div class="c2-nf-btns"><button onclick="c2Sheet({k:'urge',step:0})">⚡ I have an urge</button><button class="s" onclick="c2Sheet({k:'slip'})">I slipped</button></div>` : ''}</div>`;
 }
-function c2HeroHtml(me){
-  const ids = c2Ids(me), today = todayStr(), N = ids.length;
+function c2HeroHtml(me, viewer){
+  viewer = viewer || me; const ro = me!==viewer;
+  const ids = c2Ids(me, viewer), today = todayStr(), N = ids.length;
   const sts = ids.map(id=>c2State(me, id, today));
   const done = sts.filter(x=>x==='hit').length, lost = sts.filter(x=>x==='miss').length;
-  const push = c2PushLine(me), ps = c2PerfectStreak(me);
+  const nick = profileById(me).nick, open = sts.filter(x=>x==='open').length;
+  const push = ro ? {tone: done===N ? 'good' : 'info', text: done===N ? `${nick} finished everything today.` : `${nick}: ${done} of ${N} done${open ? `, ${open} still open` : ''}${lost ? `, ${lost} missed` : ''}.`} : c2PushLine(me), ps = c2PerfectStreak(me, ids);
   const C = 2*Math.PI*32, len = Math.max(4, C/N - 9);
   const segs = sts.map((x, i)=>`<circle class="sg ${x==='hit'?'hit':x==='miss'?'miss':'open'}" cx="40" cy="40" r="32" style="stroke-dasharray:${len.toFixed(1)} ${C.toFixed(1)};stroke-dashoffset:${(-(i*C/N)).toFixed(1)};--i:${i}"/>`).join('');
   const perfect = done===N;
   const tone = perfect ? '#F5B93A' : push.tone==='good' ? 'var(--good,#22D3A0)' : push.tone==='bad' ? 'var(--danger,#d33)' : push.tone==='warn' ? 'var(--amber,#F5A524)' : 'var(--active-accent,var(--umang))';
   return `<div class="c2-hero ${perfect?'perfect':''}" style="--tone:${tone}">
     <div class="c2-hring" id="c2-hr"><svg viewBox="0 0 80 80" aria-hidden="true">${segs}</svg><b><span class="c2-hn" data-to="${done}">${done}</span><small>/${N}</small></b></div>
-    <div class="c2-htxt"><div class="c2-hh">${perfect ? 'Perfect day 🏆' : `${N-done-lost>0 ? N-done-lost+' to go today' : 'Day decided'}`}</div><div class="c2-chip2">🔥 <b>${ps}</b> <em>perfect day${ps===1?'':'s'} in a row</em></div>${lost?`<div class="c2-hs">${lost} missed today</div>`:''}</div>
+    <div class="c2-htxt"><div class="c2-hh">${perfect ? (ro ? 'Perfect day 🏆' : 'Perfect day 🏆') : `${N-done-lost>0 ? N-done-lost+' to go today' : 'Day decided'}`}</div><div class="c2-chip2">🔥 <b>${ps}</b> <em>perfect day${ps===1?'':'s'} in a row</em></div>${lost?`<div class="c2-hs">${lost} missed today</div>`:''}</div>
     <div class="c2-push">${escChat(push.text)}</div></div>`;
 }
-function c2ExtraHtml(me){
+function c2ExtraHtml(me, viewer){
+  viewer = viewer || me; if(me!==viewer) return `<div class="chl-hint">👀 Read-only — this is ${profileById(me).nick}'s day.</div>`;
   const ids = c2Ids(me);
   return `${ids.includes('nf') ? c2NfBox(me) : ''}<div class="chl-hint">💡 Hold Wake Up or Exercise to change its time — it counts from tomorrow · ＋ logs minutes</div>`;
 }
@@ -26301,71 +26599,280 @@ function c2TodayHtml(me){
   <div class="c2-list">${ids.map((id, i)=>c2RowHtml(me, id, i+1)).join('')}</div>${c2ExtraHtml(me)}`;
 }
 
-// ── rendering: Progress ────────────────────────────────────────────────────
-function c2Heat(p, days){
-  const ids = c2Ids(p), today = todayStr();
-  const head = `<div class="c2-hm-l"></div>` + Array.from({length:days}, (_, i)=>{ const d = c2Add(today, -(days-1-i)); return `<div class="c2-hm-d">${(i%7===0 || i===days-1) ? parseInt(d.slice(8),10) : ''}</div>`; }).join('');
-  const rows = ids.map((id, r)=>{
-    const def = c2Def(id);
-    return `<div class="c2-hm-l" title="${def.name}">${def.icon}</div>` + Array.from({length:days}, (_, i)=>{ const s = c2State(p, id, c2Add(today, -(days-1-i))); return `<i class="c2-hc ${s}" style="--d:${i+r*2}"></i>`; }).join('');
-  }).join('');
-  return `<div class="c2-hm" style="grid-template-columns:22px repeat(${days},minmax(0,1fr))">${head}${rows}</div>`;
-}
-function c2WeekBars(p, ids, weeks, color){
-  const today = todayStr(), vals = [];
-  for(let w=weeks-1; w>=0; w--){
-    let h = 0, t = 0;
-    for(let i=0;i<7;i++){ const x = c2DayScore(p, c2Add(today, -(w*7+i)), ids); if(x.t){ h += x.h; t += x.t; } }
-    vals.push(t ? Math.round(h/t*100) : null);
-  }
-  const W = 320, H = 130, x0 = 28, cw = (W-x0-6)/weeks, bw = Math.min(26, cw*0.62), yb = 104, yt = 14;
-  let o = `<defs><linearGradient id="c2wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${color};stop-opacity:1"/><stop offset="1" style="stop-color:${color};stop-opacity:.45"/></linearGradient></defs>`;
-  [0, 50, 100].forEach(v=>{ const y = yb-(v/100)*(yb-yt); o += `<line x1="${x0}" x2="${W-4}" y1="${y}" y2="${y}" class="jy-grid${v===0?' base':''}"/><text x="${x0-5}" y="${y+2.6}" class="jy-ytxt" text-anchor="end">${v}%</text>`; });
-  vals.forEach((v, i)=>{
-    const cx = x0 + cw*i + cw/2, last = i===weeks-1, lbl = last ? 'Now' : `${weeks-1-i}w`;
-    if(v!=null){ const y = yb-(v/100)*(yb-yt); o += `<rect x="${(cx-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2,yb-y).toFixed(1)}" rx="5" fill="url(#c2wg)" class="c2-bar" style="animation-delay:${(i*0.05).toFixed(2)}s;opacity:${last?1:.82}"/><text x="${cx.toFixed(1)}" y="${(y-4).toFixed(1)}" class="jy-vlab" text-anchor="middle" style="fill:${color}">${v}%</text>`; }
-    o += `<text x="${cx.toFixed(1)}" y="${yb+14}" class="jy-xtxt${last?' cur':''}" text-anchor="middle">${lbl}</text>`;
+// ── rendering: analytics (v209) ────────────────────────────────────────────
+// One model per person (120 days, evaluated once), then small renderers. Consistency = an exponentially-smoothed completion score (half-life 13 days,
+// the same idea habit apps like Loop use): recent days weigh most, one bad day dents it, a good run rebuilds it.
+const C2_DOWN = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+function c2Dow(ds){ return (new Date(ds+'T00:00:00').getDay()+6)%7; }
+function c2Pc(x){ return x==null ? '–' : Math.round(x*100)+'%'; }
+function c2Model(p, ids){
+  const today = todayStr(), n = 120, dates = [], st = {};
+  for(let i=n-1;i>=0;i--) dates.push(c2Add(today, -i));
+  ids.forEach(id=>{ st[id] = dates.map(d=>c2State(p, id, d)); });
+  const days = dates.map((d, i)=>{
+    let h = 0, t = 0, o = 0;
+    ids.forEach(id=>{ const s = st[id][i]; if(s==='hit'){ h++; t++; } else if(s==='miss') t++; else if(s==='open'){ o++; t++; } });
+    return {d, h, t, o, f: t ? h/t : null, closed: t>0 && o===0, perfect: t>0 && o===0 && h===t, dow: c2Dow(d)};
   });
-  return `<svg class="c2-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly completion, last ${weeks} weeks">${o}</svg>`;
+  const M = Math.pow(0.5, 1/13), ema = a=>{ let s = null; a.forEach(v=>{ s = s==null ? v : s*M + v*(1-M); }); return s; };
+  const rate = a=>{ let h = 0, t = 0; a.forEach(x=>{ h += x.h; t += x.t; }); return t ? h/t : null; };
+  const closed = days.filter(x=>x.closed), last = k=>days.slice(-k).filter(x=>x.closed), prev = k=>days.slice(-2*k, -k).filter(x=>x.closed);
+  const r7 = rate(last(7)), p7 = rate(prev(7));
+  const per = {};
+  ids.forEach(id=>{
+    const arr = st[id], dec = a=>a.filter(s=>s==='hit'||s==='miss'), rt = a=>{ const d = dec(a); return d.length ? d.filter(s=>s==='hit').length/d.length : null; };
+    const l30 = dec(arr.slice(-30)), l14 = rt(arr.slice(-14)), q14 = rt(arr.slice(-28, -14));
+    per[id] = {rate: l30.length ? l30.filter(s=>s==='hit').length/l30.length : null, hit: l30.filter(s=>s==='hit').length, tot: l30.length, delta: (l14!=null && q14!=null) ? l14-q14 : null,
+      strength: ema(dec(arr).map(s=>s==='hit'?1:0)), streak: c2Streak(p, id), best: c2Best(p, id), last14: arr.slice(-14), open: arr[arr.length-1]==='open'};
+  });
+  const dowSum = Array.from({length:7}, ()=>({h:0, t:0}));
+  days.slice(-56).filter(x=>x.closed).forEach(x=>{ dowSum[x.dow].h += x.h; dowSum[x.dow].t += x.t; });
+  const weeks = [];
+  for(let w=11; w>=0; w--){ const a = days.slice(n-7*(w+1), n-7*w).filter(x=>x.closed); weeks.push(rate(a)); }
+  let best = 0, run = 0; days.forEach(x=>{ if(x.perfect){ run++; if(run>best) best = run; } else if(x.closed) run = 0; });
+  const l30 = last(30);
+  return {p, ids, days, st, per, weeks, decided: closed.length, strength: ema(closed.map(x=>x.f)), rate30: rate(l30), n30: l30.length,
+    perfect30: l30.filter(x=>x.perfect).length, perfectRun: c2PerfectStreak(p, ids), perfectBest: best, trend: (r7!=null && p7!=null) ? r7-p7 : null, r7,
+    dow: dowSum.map(x=>x.t ? x.h/x.t : null), dowN: dowSum.map(x=>x.t)};
 }
-function c2ProgressHtml(me){
-  const ids = c2Ids(me), tot = ids.reduce((a, id)=>{ const r = c2Counted(me, id, 30); return {hit:a.hit+r.hit, total:a.total+r.total}; }, {hit:0, total:0});
-  const rate = tot.total ? Math.round(tot.hit/tot.total*100) : 0;
-  return `<div class="chl-h">Last 28 days <em>every challenge</em></div><div class="chl-soft" style="padding:12px 10px">${c2Heat(me, 28)}<div class="c2-leg"><span><i class="c2-hc hit"></i>done</span><span><i class="c2-hc miss"></i>missed</span><span><i class="c2-hc open"></i>today</span></div></div>
-  <div class="chl-h">Weekly completion <em>30-day rate ${rate}%</em></div><div class="chl-soft" style="padding:10px 8px">${c2WeekBars(me, ids, 8, C2_A1)}</div>`;
+function c2Arrow(d){ return d==null ? '' : d>=0.05 ? `<span class="c2a-tr up">▲ ${Math.round(d*100)}</span>` : d<=-0.05 ? `<span class="c2a-tr dn">▼ ${Math.abs(Math.round(d*100))}</span>` : `<span class="c2a-tr">● steady</span>`; }
+function c2ScoreRing(v, color, size, lbl){
+  const R = 26, C = 2*Math.PI*R, f = v==null ? 0 : Math.max(0, Math.min(1, v));
+  return `<div class="c2a-sr" style="width:${size}px;height:${size}px"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="trk" cx="32" cy="32" r="${R}"/><circle class="fg" cx="32" cy="32" r="${R}" style="stroke:${color};stroke-dasharray:${(f*C).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${v==null ? '–' : Math.round(f*100)}</b>${lbl ? `<small>${lbl}</small>` : ''}</div>`;
+}
+function c2Insights(list){
+  if(!list.length) return '';
+  return `<div class="c2a-ins">${list.slice(0, 4).map((x, i)=>`<div class="c2a-in" style="--i:${i}"><span>${x[0]}</span><p>${x[1]}</p></div>`).join('')}</div>`;
+}
+function c2InsightsMe(M){
+  const out = [], nm = id=>c2Def(id).name;
+  if(M.decided < 3) return [['🌱', 'Early days — patterns and insights appear after three finished days.']];
+  const open = M.ids.filter(id=>M.per[id].open && M.per[id].streak>=3).sort((a, b)=>M.per[b].streak-M.per[a].streak)[0];
+  if(open) out.push(['⚠️', `<b>${M.per[open].streak}-day ${nm(open)} streak</b> is still open today — protect it.`]);
+  if(M.trend!=null) out.push(Math.abs(M.trend)<0.05 ? ['➡️', 'A steady week — same level as the week before.'] : M.trend>0 ? ['📈', `Up <b>${Math.round(M.trend*100)} points</b> on the week before. Keep the pressure on.`] : ['📉', `Down <b>${Math.abs(Math.round(M.trend*100))} points</b> on the week before — find what changed.`]);
+  const ranked = M.ids.filter(id=>M.per[id].tot>=3).sort((a, b)=>M.per[b].rate-M.per[a].rate);
+  if(ranked.length>1){
+    const hi = ranked[0], lo = ranked[ranked.length-1];
+    out.push(['🥇', `Strongest: <b>${nm(hi)}</b> (${c2Pc(M.per[hi].rate)} over 30 days).`]);
+    if(M.per[lo].rate < 1) out.push(['🎯', `Needs work: <b>${nm(lo)}</b> at ${c2Pc(M.per[lo].rate)}.`]);
+  }
+  const dd = M.dow.map((v, i)=>({v, i, n:M.dowN[i]})).filter(x=>x.v!=null && x.n>=2), lo = dd.slice().sort((a, b)=>a.v-b.v)[0], hi = dd.slice().sort((a, b)=>b.v-a.v)[0];
+  if(lo && hi && hi.v-lo.v >= 0.15) out.push(['🗓️', `<b>${C2_DOWN[lo.i]}days</b> are your weak spot (${c2Pc(lo.v)}); ${C2_DOWN[hi.i]}days are your best (${c2Pc(hi.v)}).`]);
+  const near = M.ids.map(id=>({id, gap: M.per[id].best-M.per[id].streak})).filter(x=>M.per[x.id].best>=5 && x.gap>=1 && x.gap<=3 && !M.per[x.id].open).sort((a, b)=>a.gap-b.gap)[0];
+  if(near) out.push(['🏁', `<b>${near.gap} day${near.gap===1?'':'s'}</b> from your ${nm(near.id)} record of ${M.per[near.id].best}.`]);
+  return out;
 }
 
-// ── rendering: Together (both of you, the five shared challenges) ──────────
-function c2Duo(p0, p1, days, ids){
-  const W = 320, H = 138, x0 = 26, cw = (W-x0-4)/days, bw = Math.max(5, Math.min(11, cw*0.4)), yb = 118, yt = 12, today = todayStr();
-  let o = '';
-  [0, 50, 100].forEach(v=>{ const y = yb-(v/100)*(yb-yt); o += `<line x1="${x0}" x2="${W-2}" y1="${y}" y2="${y}" class="jy-grid${v===0?' base':''}"/><text x="${x0-5}" y="${y+2.6}" class="jy-ytxt" text-anchor="end">${v}</text>`; });
-  for(let i=0;i<days;i++){
-    const d = c2Add(today, -(days-1-i)), cx = x0 + cw*i + cw/2;
-    [p0, p1].forEach((p, j)=>{
-      const s = c2DayScore(p, d, ids); if(!s.t) return;
-      const v = s.h/s.t*100, y = yb-(v/100)*(yb-yt), bx = cx + (j===0 ? -bw-0.8 : 0.8), col = j===0 ? 'var(--umang)' : 'var(--chetna)';
-      o += `<rect x="${bx.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1.5,yb-y).toFixed(1)}" rx="2.5" fill="${col}" class="c2-bar" style="animation-delay:${(i*0.025).toFixed(3)}s;opacity:${d===today?1:.85}"/>`;
-    });
-    if(i%2===(days-1)%2) o += `<text x="${cx.toFixed(1)}" y="${yb+13}" class="jy-datetxt" text-anchor="middle">${parseInt(d.slice(8),10)}</text>`;
+// month calendar — intensity = share of the day's challenges completed; perfect days are green; tap a day for its breakdown
+function c2Month(p, ids, viewer){
+  const today = todayStr(), off = Math.min(0, S._c2Mo|0), base = new Date(today.slice(0, 7)+'-01T00:00:00'); base.setMonth(base.getMonth()+off);
+  const y = base.getFullYear(), m = base.getMonth(), first = localDateStr(base), dim = new Date(y, m+1, 0).getDate();
+  const sd = new Date(c2Since(p)+'T00:00:00'), td = new Date(today+'T00:00:00'), minOff = -((td.getFullYear()-sd.getFullYear())*12 + td.getMonth()-sd.getMonth());
+  const lead = c2Dow(first); let cells = '';
+  for(let i=0;i<lead;i++) cells += '<i class="c2a-d e"></i>';
+  for(let k=1;k<=dim;k++){
+    const d = first.slice(0, 8)+String(k).padStart(2, '0'), s = c2DayScore(p, d, ids), fut = d>today, pre = !s.t;
+    const f = s.t ? s.h/s.t : 0, cls = fut ? 'fut' : pre ? 'pre' : (d===today && s.h<s.t) ? 'now' : s.h===s.t ? 'perfect' : s.h===0 ? 'zero' : f<0.5 ? 'l1' : f<0.8 ? 'l2' : 'l3';
+    cells += `<button type="button" class="c2a-d ${cls} ${d===today?'today':''}" ${(fut||pre)?'disabled':`onclick="c2Sheet({k:'day',date:'${d}',p:'${p}'})"`} style="--k:${k}" aria-label="${d}, ${s.h} of ${s.t} done">${k}</button>`;
   }
-  return `<svg class="c2-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily completion, both of you, last ${days} days">${o}</svg>`;
+  const label = base.toLocaleDateString('en-IN', {month:'long', year:'numeric'});
+  return `<div class="c2a-mh"><button type="button" class="c2a-nav" ${off<=minOff?'disabled':''} onclick="c2Mo(-1)" aria-label="Previous month">‹</button><b>${label}</b><button type="button" class="c2a-nav" ${off>=0?'disabled':''} onclick="c2Mo(1)" aria-label="Next month">›</button></div>
+    <div class="c2a-wd">${C2_DOWN.map(x=>`<i>${x[0]}</i>`).join('')}</div><div class="c2a-cal">${cells}</div>
+    <div class="c2-leg"><span><i class="c2a-lg perfect"></i>all done</span><span><i class="c2a-lg l2"></i>partly</span><span><i class="c2a-lg zero"></i>none</span></div>`;
+}
+function c2Mo(d){ S._c2Mo = Math.min(0, (S._c2Mo|0)+d); S._c2Swap = d<0 ? 'swr' : 'swl'; renderDailyChallengesPopup(); }
+function c2Dp(id){ S._c2Deep = id; S._c2Swap = 'swl'; renderDailyChallengesPopup(); }
+
+function c2Dots14(arr){ return `<span class="c2a-dots">${arr.map(s=>`<i class="${s==='hit'?'hit':s==='miss'?'miss':s==='open'?'open':'pre'}"></i>`).join('')}</span>`; }
+function c2Cards(M){
+  return M.ids.map((id, i)=>{
+    const def = c2Def(id), q = M.per[id], pct = q.rate==null ? null : Math.round(q.rate*100);
+    return `<div class="c2a-sc" style="--i:${i}"><div class="c2a-sc-ic">${def.icon}</div>
+      <div class="c2a-sc-m"><div class="c2a-sc-t"><b>${def.name}</b><span>${pct==null ? '–' : pct+'%'}<small>${q.tot ? ` ${q.hit}/${q.tot}` : ''}</small></span></div>
+        <div class="c2a-bar"><i style="width:${pct||0}%"></i></div>
+        <div class="c2a-sc-f">${c2Dots14(q.last14)}<span class="f">🔥 ${q.streak}</span><span class="f">🏆 ${q.best}</span>${c2Arrow(q.delta)}</div></div></div>`;
+  }).join('');
+}
+function c2DowBars(M, color){
+  const W = 320, H = 118, x0 = 8, cw = (W-x0-8)/7, bw = 26, yb = 86, yt = 18, vals = M.dow, ok = vals.filter(v=>v!=null);
+  const mx = Math.max.apply(null, ok.concat([0])), mn = Math.min.apply(null, ok.concat([1]));
+  let o = `<line x1="${x0}" x2="${W-8}" y1="${yb}" y2="${yb}" class="jy-grid base"/>`;
+  vals.forEach((v, i)=>{
+    const cx = x0 + cw*i + cw/2, h = v==null ? 0 : Math.max(3, v*(yb-yt)), y = yb-h, hi = v!=null && v===mx && ok.length>1, lo = v!=null && v===mn && ok.length>1 && mx-mn>=0.15;
+    o += `<rect x="${(cx-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="7" class="c2a-dw ${hi?'hi':lo?'lo':''}" style="--i:${i};${hi||lo?'':`fill:${color}`}"/>`;
+    if(v!=null) o += `<text x="${cx.toFixed(1)}" y="${(y-5).toFixed(1)}" class="jy-vlab" text-anchor="middle" style="fill:var(--text-muted)">${Math.round(v*100)}</text>`;
+    o += `<text x="${cx.toFixed(1)}" y="${yb+15}" class="jy-xtxt" text-anchor="middle">${C2_DOWN[i][0]}</text>`;
+  });
+  return `<svg class="c2-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Completion by weekday">${o}</svg>`;
+}
+function c2WeekLine(series, W, H){   // series: [{vals:[0..1|null], color}]
+  const x0 = 28, x1 = W-10, yt = 14, yb = H-24, n = series[0].vals.length;
+  let o = `<defs>${series.map((s, k)=>`<linearGradient id="c2wl${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${s.color};stop-opacity:.34"/><stop offset="1" style="stop-color:${s.color};stop-opacity:0"/></linearGradient>`).join('')}</defs>`;
+  [0, 0.5, 1].forEach(v=>{ const y = yb-v*(yb-yt); o += `<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" class="jy-grid${v===0?' base':''}"/><text x="${x0-5}" y="${y+2.6}" class="jy-ytxt" text-anchor="end">${v*100}</text>`; });
+  series.forEach((s, k)=>{
+    const pts = []; s.vals.forEach((v, i)=>{ if(v!=null) pts.push([x0+(x1-x0)*(n===1?0.5:i/(n-1)), yb-v*(yb-yt), i]); });
+    if(pts.length>1){
+      const d = jyMonoPath(pts.map(q=>[q[0], q[1]]));
+      o += `<path d="${d} L${pts[pts.length-1][0].toFixed(1)},${yb} L${pts[0][0].toFixed(1)},${yb}Z" fill="url(#c2wl${k})" class="c2a-area"/><path d="${d}" pathLength="1" class="c2a-line" style="stroke:${s.color}"/>`;
+    }
+    const e = pts[pts.length-1]; if(e) o += `<circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="3.6" class="c2a-end" style="fill:${s.color}"/>`;
+  });
+  return {o, x0, x1, yb, n};
+}
+function c2WeeksChart(M, color){
+  const W = 320, H = 124, c = c2WeekLine([{vals:M.weeks, color}], W, H); let o = c.o;
+  M.weeks.forEach((v, i)=>{ if(i%2===(M.weeks.length-1)%2){ const x = c.x0+(c.x1-c.x0)*i/(c.n-1); o += `<text x="${x.toFixed(1)}" y="${c.yb+15}" class="jy-xtxt${i===c.n-1?' cur':''}" text-anchor="middle">${i===c.n-1 ? 'Now' : (c.n-1-i)+'w'}</text>`; } });
+  return `<svg class="c2-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly completion, last 12 weeks">${o}</svg>`;
+}
+
+// deep dive: one chart that fits each measurable challenge
+function c2BarsSimple(vals, labels, o){
+  const W = 320, H = 128, x0 = 26, yt = 16, yb = 100, n = vals.length, cw = (W-x0-6)/n, bw = Math.min(o.bw||18, cw*0.64), mx = Math.max(o.max||0, ...vals.map(v=>v||0), 1);
+  let s = `<line x1="${x0}" x2="${W-4}" y1="${yb}" y2="${yb}" class="jy-grid base"/>`;
+  if(o.goal!=null){ const gy = yb-(o.goal/mx)*(yb-yt); s += `<line x1="${x0}" x2="${W-4}" y1="${gy.toFixed(1)}" y2="${gy.toFixed(1)}" class="c2a-goal"/><text x="${x0-4}" y="${(gy+2.6).toFixed(1)}" class="jy-ytxt" text-anchor="end">${o.goalLbl||o.goal}</text>`; }
+  vals.forEach((v, i)=>{
+    const cx = x0+cw*i+cw/2, h = v ? Math.max(3, v/mx*(yb-yt)) : 0, y = yb-h, hit = o.goal!=null && v>=o.goal-1e-6;
+    if(v) s += `<rect x="${(cx-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(6, bw/2)}" class="c2a-dw ${hit?'hi':''}" style="--i:${i};${hit?'':`fill:${o.color}`}"/>`;
+    if(labels[i]) s += `<text x="${cx.toFixed(1)}" y="${yb+14}" class="jy-xtxt" text-anchor="middle">${labels[i]}</text>`;
+  });
+  return `<svg class="c2-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'Chart'}">${s}</svg>`;
+}
+function c2WakeChart(p, color){
+  const today = todayStr(), N = 21, rows = [], wl = c2Read(p).wl || {};
+  for(let i=N-1;i>=0;i--){ const d = c2Add(today, -i), s = c2State(p, 'wake', d); rows.push({d, s, at: wl[d], T: c2WakeAt(p, d)}); }
+  const ats = rows.filter(r=>r.at!=null).map(r=>r.at), Ts = rows.map(r=>r.T);
+  const lo = Math.min(...ats, ...Ts) - 20, hi = Math.max(...ats, ...Ts) + 25;
+  const W = 320, H = 150, x0 = 38, x1 = W-8, yt = 14, yb = 118, cw = (x1-x0)/N, Y = m=>yb-((m-lo)/(hi-lo))*(yb-yt);
+  let o = '';
+  [lo, (lo+hi)/2, hi].forEach(v=>{ const y = Y(v); o += `<line x1="${x0}" x2="${x1}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="jy-grid"/><text x="${x0-5}" y="${(y+2.6).toFixed(1)}" class="jy-ytxt" text-anchor="end">${c2Clock(Math.round(v/5)*5).replace(':00', '').replace(' ', '')}</text>`; });
+  const tp = rows.map((r, i)=>[x0+cw*i+cw/2, Y(r.T)]); o += `<path d="${tp.map((q, i)=>(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" class="c2a-goal" fill="none"/>`;
+  rows.forEach((r, i)=>{
+    const cx = x0+cw*i+cw/2;
+    if(r.at!=null){ const cl = r.at<=r.T ? 'ok' : 'late'; o += `<circle cx="${cx.toFixed(1)}" cy="${Y(r.at).toFixed(1)}" r="4.2" class="c2a-wd ${cl}" style="--i:${i}"/>`; }
+    else if(r.s==='miss') o += `<path d="M${(cx-3).toFixed(1)},${yb-3}l6,6m0,-6l-6,6" class="c2a-x"/>`;
+    if(i%3===(N-1)%3) o += `<text x="${cx.toFixed(1)}" y="${yb+18}" class="jy-datetxt" text-anchor="middle">${parseInt(r.d.slice(8), 10)}</text>`;
+  });
+  const avg = ats.length ? Math.round(ats.reduce((a, b)=>a+b, 0)/ats.length) : null, on = rows.filter(r=>r.at!=null && r.at<=r.T).length;
+  return {svg: `<svg class="c2-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wake-up time, last 21 days">${o}</svg>`, line: avg==null ? 'No wake-ups logged yet.' : `Average <b>${c2Clock(avg)}</b> · on time <b>${on}/${rows.filter(r=>r.s!=='pre').length}</b> days`};
+}
+function c2WeeklyMins(p, kind, weeks){
+  const today = todayStr(), out = [], lbl = [];
+  for(let w=weeks-1; w>=0; w--){ let s = 0; for(let i=0;i<7;i++) s += c2Mins(p, kind, c2Add(today, -(w*7+i))); out.push(s); lbl.push(w===0 ? 'Now' : w+'w'); }
+  return {out, lbl};
+}
+function c2DeepHtml(p, ids, color){
+  const opts = ['wake', 'ex', 'med', 'hrs'].filter(id=>ids.includes(id));
+  let cur = S._c2Deep; if(!opts.includes(cur)) cur = opts[0]; if(!cur) return '';
+  const chips = opts.map(id=>`<button type="button" class="c2a-chip ${id===cur?'on':''}" onclick="c2Dp('${id}')">${c2Def(id).icon} ${c2Def(id).name}</button>`).join('');
+  let body = '', sub = '';
+  if(cur==='wake'){ const w = c2WakeChart(p, color); body = w.svg; sub = w.line; }
+  else if(cur==='ex' || cur==='med'){
+    const wk = c2WeeklyMins(p, cur, 8), tot = wk.out.reduce((a, b)=>a+b, 0), goal = cur==='ex' ? c2ExTarget(p, todayStr())*7 : C2_MED*7;
+    body = c2BarsSimple(wk.out, wk.lbl, {goal, goalLbl: Math.round(goal/60*10)/10+'h', color, aria:'Weekly minutes, last 8 weeks', bw:22});
+    sub = `<b>${tot} min</b> in 8 weeks · weekly goal ${goal} min`;
+    if(cur==='ex'){
+      const ty = {}; for(let i=0;i<30;i++){ const o = c2TypeMins(p, c2Add(todayStr(), -i)); Object.keys(o).forEach(k=>{ ty[k] = (ty[k]||0)+o[k]; }); }
+      const keys = Object.keys(ty).sort((a, b)=>ty[b]-ty[a]), sum = keys.reduce((a, k)=>a+ty[k], 0);
+      if(sum) body += `<div class="c2a-split">${keys.map((k, i)=>`<i style="width:${ty[k]/sum*100}%;--j:${i}" title="${k}"></i>`).join('')}</div><div class="c2a-splitl">${keys.map((k, i)=>{ const t = C2_EX_TYPES.find(x=>x.id===k); return `<span><u style="--j:${i}"></u>${t ? t.icon+' '+t.name : '✔ Confirmed'} ${Math.round(ty[k]/sum*100)}%</span>`; }).join('')}</div>`;
+    }
+  } else {
+    const today = todayStr(), hm = c2HoursMap(p), N = 21, vals = [], lbl = [];
+    for(let i=N-1;i>=0;i--){ const d = c2Add(today, -i); vals.push(d===today ? todayHoursLive(p) : (hm[d]||0)); lbl.push(i%3===0 ? parseInt(d.slice(8), 10) : ''); }
+    const tg = c2TargetFor(p, c2Add(today, -1)), avg = vals.reduce((a, b)=>a+b, 0)/N;
+    body = c2BarsSimple(vals.map(v=>Math.round(v*10)/10), lbl, {goal: tg, goalLbl: tg+'h', color, aria:'Daily study hours, last 21 days', bw:10});
+    sub = `Average <b>${gcHM(avg)}</b> a day · target ${gcHM(tg)}`;
+  }
+  return `<div class="chl-h">Deep dive <em>${c2Def(cur).name}</em></div><div class="chl-soft c2a-card"><div class="c2a-chips">${chips}</div>${body}<div class="c2a-sub">${sub}</div></div>`;
+}
+
+function c2ProgressHtml(p, viewer){
+  viewer = viewer || p;
+  const ids = c2Ids(p, viewer), M = c2Model(p, ids), color = C2_A1, nm = profileById(p).nick, own = p===viewer;
+  const sc = M.strength, lead = M.decided<3 ? 'Building your baseline…' : sc>=0.85 ? 'Locked in' : sc>=0.65 ? 'Solid & rising' : sc>=0.4 ? 'Inconsistent' : 'Needs a reset';
+  const hero = `<div class="c2a-hero"><div class="c2a-hr">${c2ScoreRing(sc, 'var(--active-accent,var(--umang))', 92, '')}</div>
+    <div class="c2a-hm"><div class="c2a-hl">${lead}</div><div class="c2a-ht">${own ? 'Your' : nm+"'s"} consistency over the last weeks — recent days count most. ${c2Arrow(M.trend)} <em>vs last week</em></div>
+    <div class="c2a-stats"><div><b>${c2Pc(M.rate30)}</b><span>30-day rate</span></div><div><b>${M.perfect30}<small>/${M.n30}</small></b><span>perfect days</span></div><div><b>${M.perfectBest}</b><span>best run</span></div></div></div></div>`;
+  const ins = c2Insights(c2InsightsMe(M));
+  return `<div class="c2a-wrap">${hero}${ins}
+  <div class="chl-h">Calendar <em>tap a day</em></div><div class="chl-soft c2a-card">${c2Month(p, ids, viewer)}</div>
+  <div class="chl-h">Each challenge <em>30 days · last 14 days · 🔥 streak · 🏆 best</em></div>${c2Cards(M)}
+  <div class="chl-h">Weekly rhythm <em>last 8 weeks · % by weekday</em></div><div class="chl-soft c2a-card">${c2DowBars(M, color)}</div>
+  <div class="chl-h">12-week trend <em>weekly completion</em></div><div class="chl-soft c2a-card">${c2WeeksChart(M, color)}</div>
+  ${c2DeepHtml(p, ids, color)}</div>`;
+}
+
+// ── rendering: Compare — head-to-head on the shared challenges (the private one is never part of it) ──────────────────
+function c2Smooth(vals, k){ return vals.map((_, i)=>{ const a = vals.slice(Math.max(0, i-k+1), i+1).filter(v=>v!=null); return a.length ? a.reduce((x, y)=>x+y, 0)/a.length : null; }); }
+function c2Radar(ids, A, B){
+  const W = 320, H = 268, cx = 160, cy = 132, R = 88, n = ids.length, pt = (i, v)=>{ const a = -Math.PI/2 + i*2*Math.PI/n; return [cx+Math.cos(a)*R*v, cy+Math.sin(a)*R*v]; };
+  let o = [0.25, 0.5, 0.75, 1].map(v=>`<polygon points="${ids.map((_, i)=>pt(i, v).map(x=>x.toFixed(1)).join(',')).join(' ')}" class="c2a-rg"/>`).join('');
+  o += ids.map((_, i)=>{ const q = pt(i, 1); return `<line x1="${cx}" y1="${cy}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" class="c2a-rs"/>`; }).join('');
+  const poly = (M, cls)=>{ const pts = ids.map((id, i)=>pt(i, M.per[id].rate||0)); return `<g class="c2a-rd"><polygon points="${pts.map(q=>q.map(x=>x.toFixed(1)).join(',')).join(' ')}" class="c2a-rp ${cls}"/>${pts.map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.8" class="c2a-rc ${cls}"/>`).join('')}</g>`; };
+  o += poly(A, 'a') + poly(B, 'b');
+  o += ids.map((id, i)=>{ const q = pt(i, 1.2); return `<text x="${q[0].toFixed(1)}" y="${(q[1]+5).toFixed(1)}" text-anchor="middle" class="c2a-ric">${c2Def(id).icon}</text>`; }).join('');
+  return `<svg class="c2-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Completion rate by challenge, both of you">${o}</svg>`;
+}
+function c2Butterfly(label, va, vb, fa, fb, extraA, extraB){
+  const d = Math.abs(va-vb) >= 0.005, aw = d && va>vb, bw = d && vb>va;
+  return `<div class="c2a-fo"><div class="c2a-fo-h">${label}</div><div class="c2a-fo-b"><b class="a">${aw?'👑 ':''}${fa}</b><div class="c2a-fb l"><i style="width:${Math.min(100, va*100)}%"></i></div><div class="c2a-fb r"><i style="width:${Math.min(100, vb*100)}%"></i></div><b class="b">${fb}${bw?' 👑':''}</b></div>${(extraA||extraB) ? `<div class="c2a-fo-s"><span>${extraA||''}</span><span>${extraB||''}</span></div>` : ''}</div>`;
 }
 function c2TogetherHtml(me){
-  const a = 'umang', b = 'chetna', ids = c2SharedIds(), na = profileById(a).nick, nb = profileById(b).nick, today = todayStr();
-  const week = p=>{ let h = 0, t = 0; for(let i=0;i<7;i++){ const x = c2DayScore(p, c2Add(today, -i), ids); h += x.h; t += x.t; } return t ? Math.round(h/t*100) : 0; };
-  const wa = week(a), wb = week(b), comb = Math.round((wa+wb)/2);
-  const lead = wa===wb ? 'Dead level this week.' : (wa>wb ? `${na} leads by ${wa-wb}% this week.` : `${nb} leads by ${wb-wa}% this week.`);
-  const rows = ids.map(id=>{
-    const def = c2Def(id), ra = c2Counted(a, id, 7), rb = c2Counted(b, id, 7), pa = ra.total ? ra.hit/ra.total*100 : 0, pb = rb.total ? rb.hit/rb.total*100 : 0;
-    return `<div class="c2-duo-row"><div class="c2-duo-h"><span class="chl-hic" style="width:30px;height:30px;flex-basis:30px;font-size:16px">${def.icon}</span><b>${def.name}</b><small>7 days</small></div>
-      <div class="c2-duo-b"><span style="color:var(--umang)">${na}</span><div class="chl-bar"><i style="width:${pa}%;background:var(--umang)"></i></div><em>${ra.hit}/${ra.total}</em><u>🔥${c2Streak(a, id)}</u></div>
-      <div class="c2-duo-b"><span style="color:var(--chetna)">${nb}</span><div class="chl-bar"><i style="width:${pb}%;background:var(--chetna)"></i></div><em>${rb.hit}/${rb.total}</em><u>🔥${c2Streak(b, id)}</u></div></div>`;
+  const a = 'umang', b = 'chetna', ids = c2SharedIds(), A = c2Model(a, ids), B = c2Model(b, ids), na = profileById(a).nick, nb = profileById(b).nick;
+  const ra = A.rate30, rb = B.rate30, sa = A.strength, sb = B.strength;
+  const gap = (ra!=null && rb!=null) ? Math.round((ra-rb)*100) : 0, leadN = gap===0 ? null : (gap>0 ? na : nb);
+  const wins = [0, 0]; ids.forEach(id=>{ const x = A.per[id].rate, y = B.per[id].rate; if(x==null || y==null) return; if(x-y>0.005) wins[0]++; else if(y-x>0.005) wins[1]++; });
+  const decided = Math.min(A.decided, B.decided);
+  const duel = `<div class="c2a-duel">
+    <div class="c2a-side a">${c2ScoreRing(sa, 'var(--umang)', 80, '')}<b>${na}</b><span>consistency</span></div>
+    <div class="c2a-mid"><div class="c2a-vs">${decided<3 ? 'VS' : leadN ? '👑' : '🤝'}</div><div class="c2a-lead">${decided<3 ? 'Too early to call' : leadN ? `${leadN} +${Math.abs(gap)}` : 'Dead level'}</div><small>30-day rate</small></div>
+    <div class="c2a-side b">${c2ScoreRing(sb, 'var(--chetna)', 80, '')}<b>${nb}</b><span>consistency</span></div></div>`;
+  // today + joint
+  const pairDays = A.days.map((x, i)=>[x, B.days[i]]);
+  let both14 = 0; pairDays.slice(-14).forEach(q=>{ if(q[0].perfect && q[1].perfect) both14++; });
+  let joint = 0; for(let i=pairDays.length-1;i>=0;i--){ const q = pairDays[i]; if(i===pairDays.length-1 && (!q[0].closed || !q[1].closed)) continue; if(q[0].perfect && q[1].perfect) joint++; else break; }
+  const stats = c2Butterfly('30-day rate', ra||0, rb||0, c2Pc(ra), c2Pc(rb))
+    + c2Butterfly('Perfect days (30)', A.n30 ? A.perfect30/A.n30 : 0, B.n30 ? B.perfect30/B.n30 : 0, A.perfect30+'', B.perfect30+'')
+    + c2Butterfly('Perfect run now', Math.min(1, A.perfectRun/14), Math.min(1, B.perfectRun/14), A.perfectRun+'🔥', B.perfectRun+'🔥')
+    + c2Butterfly('Challenges led', wins[0]/Math.max(1, ids.length), wins[1]/Math.max(1, ids.length), wins[0]+'', wins[1]+'');
+  const ins = [];
+  if(decided>=3){
+    ins.push(leadN ? ['👑', `<b>${leadN}</b> leads the month by <b>${Math.abs(gap)} points</b>.`] : ['🤝', 'Dead level over the last 30 days.']);
+    const gp = ids.map(id=>({id, g: (A.per[id].rate==null||B.per[id].rate==null) ? 0 : A.per[id].rate-B.per[id].rate})).sort((x, y)=>Math.abs(y.g)-Math.abs(x.g))[0];
+    if(gp && Math.abs(gp.g)>=0.15) ins.push(['↔️', `Biggest gap: <b>${c2Def(gp.id).name}</b> — ${gp.g>0?na:nb} is ${Math.round(Math.abs(gp.g)*100)} points ahead.`]);
+    const strong = ids.filter(id=>(A.per[id].rate||0)>=0.8 && (B.per[id].rate||0)>=0.8).map(id=>c2Def(id).name);
+    if(strong.length) ins.push(['🤝', `You are both above 80% on <b>${strong.join(', ')}</b>.`]);
+    if(A.trend!=null && B.trend!=null && Math.abs(A.trend-B.trend)>=0.1) ins.push(['📈', `<b>${A.trend>B.trend?na:nb}</b> has the momentum this week (${A.trend>B.trend ? '+'+Math.round(A.trend*100) : '+'+Math.round(B.trend*100)} vs last week).`]);
+    if(both14) ins.push(['✨', `Both perfect on <b>${both14} of the last 14 days</b>${joint>1 ? ` — a ${joint}-day joint run now` : ''}.`]);
+  } else ins.push(['🌱', 'Comparisons sharpen after three finished days for both of you.']);
+  // momentum lines: rolling 7-day completion
+  const fa = c2Smooth(A.days.map(x=>x.closed ? x.f : null), 7).slice(-30), fb = c2Smooth(B.days.map(x=>x.closed ? x.f : null), 7).slice(-30);
+  const W = 320, H = 134, ln = c2WeekLine([{vals:fa, color:'var(--umang)'}, {vals:fb, color:'var(--chetna)'}], W, H); let lo = ln.o;
+  for(let i=0;i<30;i+=6){ const x = ln.x0+(ln.x1-ln.x0)*i/29; lo += `<text x="${x.toFixed(1)}" y="${ln.yb+15}" class="jy-xtxt" text-anchor="middle">${parseInt(c2Add(todayStr(), -(29-i)).slice(8), 10)}</text>`; }
+  // pair strip
+  const strip = pairDays.slice(-28).map((q, i)=>{
+    const cell = x=>`<i class="${x.t===0 ? 'pre' : x.perfect ? 'perfect' : x.h===0 && x.closed ? 'zero' : x.o ? 'now' : x.f<0.5 ? 'l1' : x.f<0.8 ? 'l2' : 'l3'}"></i>`;
+    return `<div class="c2a-pc ${q[0].perfect && q[1].perfect ? 'both' : ''}" style="--i:${i}">${cell(q[0])}${cell(q[1])}</div>`;
   }).join('');
-  return `<div class="c2-tog"><div class="c2-tring"><svg viewBox="0 0 72 72"><circle class="trk" cx="36" cy="36" r="30" fill="none" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke-width="7" stroke-linecap="round" stroke="var(--umang)" stroke-dasharray="${(wa/100*188.5/2).toFixed(1)} 188.5" style="transform:rotate(-90deg);transform-origin:center"/><circle cx="36" cy="36" r="30" fill="none" stroke-width="7" stroke-linecap="round" stroke="var(--chetna)" stroke-dasharray="${(wb/100*188.5/2).toFixed(1)} 188.5" stroke-dashoffset="${(-188.5/2).toFixed(1)}" style="transform:rotate(-90deg);transform-origin:center"/></svg><b>${comb}%</b></div>
-    <div class="c2-htxt"><div class="c2-hh">Together · this week</div><div class="c2-hs"><span style="color:var(--umang)">${na} ${wa}%</span> · <span style="color:var(--chetna)">${nb} ${wb}%</span></div><div class="c2-hs">${wa===wb?'':'👑 '}${lead}</div><div class="c2-share" aria-hidden="true"><i style="width:${(wa+wb) ? Math.round(wa/(wa+wb)*100) : 50}%"></i></div></div></div>
-  <div class="chl-h">Daily score <em>last 14 days · ${ids.length} shared challenges</em></div><div class="chl-soft" style="padding:10px 8px">${c2Duo(a, b, 14, ids)}<div class="c2-leg"><span><i class="c2-hc dot" style="background:var(--umang)"></i>${na}</span><span><i class="c2-hc dot" style="background:var(--chetna)"></i>${nb}</span></div></div>
-  <div class="chl-h">Challenge by challenge <em>last 7 days · 🔥 streak</em></div>${rows}`;
+  // weekday duel
+  const dw = 'x'; let dwo = ''; const Wd = 320, Hd = 118, x0 = 8, cw = (Wd-x0-8)/7, yb = 86, yt = 18, bw = 11;
+  dwo += `<line x1="${x0}" x2="${Wd-8}" y1="${yb}" y2="${yb}" class="jy-grid base"/>`;
+  C2_DOWN.forEach((d, i)=>{
+    const cx = x0+cw*i+cw/2;
+    [[A.dow[i], 'var(--umang)', -bw-0.8], [B.dow[i], 'var(--chetna)', 0.8]].forEach(([v, col, dx], j)=>{ if(v==null) return; const h = Math.max(3, v*(yb-yt)); dwo += `<rect x="${(cx+dx).toFixed(1)}" y="${(yb-h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="4" class="c2a-dw" style="--i:${i};fill:${col}"/>`; });
+    dwo += `<text x="${cx.toFixed(1)}" y="${yb+15}" class="jy-xtxt" text-anchor="middle">${d[0]}</text>`;
+  });
+  const rows = ids.map(id=>{
+    const def = c2Def(id), x = A.per[id], y = B.per[id];
+    return c2Butterfly(`${def.icon} ${def.name}`, x.rate||0, y.rate||0, c2Pc(x.rate), c2Pc(y.rate), `🔥 ${x.streak} <small>best ${x.best}</small>`, `🔥 ${y.streak} <small>best ${y.best}</small>`);
+  }).join('');
+  const legend = `<div class="c2-leg"><span><i class="c2-hc dot" style="background:var(--umang)"></i>${na}</span><span><i class="c2-hc dot" style="background:var(--chetna)"></i>${nb}</span></div>`;
+  return `<div class="c2a-wrap">${duel}${c2Insights(ins)}
+  <div class="chl-h">Head to head <em>last 30 days</em></div><div class="chl-soft c2a-card c2a-fos">${stats}</div>
+  <div class="chl-h">Strength map <em>30-day rate per challenge</em></div><div class="chl-soft c2a-card">${c2Radar(ids, A, B)}${legend}</div>
+  <div class="chl-h">Momentum <em>rolling 7-day completion</em></div><div class="chl-soft c2a-card"><svg class="c2-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Rolling seven-day completion, both of you">${lo}</svg>${legend}</div>
+  <div class="chl-h">Challenge by challenge <em>30 days · 🔥 streak</em></div><div class="chl-soft c2a-card c2a-fos">${rows}</div>
+  <div class="chl-h">Side by side <em>last 28 days · top ${na}, bottom ${nb}</em></div><div class="chl-soft c2a-card"><div class="c2a-pair">${strip}</div><div class="c2a-sub">Both perfect: <b>${both14}</b> of the last 14 days · joint run <b>${joint}</b></div></div>
+  <div class="chl-h">Weekly rhythm <em>% by weekday, 8 weeks</em></div><div class="chl-soft c2a-card"><svg class="c2-svg" viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="Completion by weekday, both of you">${dwo}</svg>${legend}</div></div>`;
 }
 
 // ── sheets ─────────────────────────────────────────────────────────────────
@@ -26399,6 +26906,20 @@ function c2SheetHtml(){
     const typeCtl = ex ? `<div class="chl-lbl">What did you do?</div><div class="chl-chips">${C2_EX_TYPES.map(x=>`<button class="chl-chip ${sh.t===x.id?'on':''}" onclick="S._c2Sheet.t='${x.id}';renderDailyChallengesPopup()">${x.icon} ${x.name}</button>`).join('')}</div>` : '';
     const entries = list.length ? `<div class="chl-lbl">Logged today</div>` + list.map((e, i)=>`<div class="c2-le"><span>${ex ? ((C2_EX_TYPES.find(x=>x.id===e.t)||{}).icon||'💪') : '🧘'} ${ex ? ((C2_EX_TYPES.find(x=>x.id===e.t)||{}).name||'Exercise') : 'Meditation'} · <b>${e.m} min</b>${e.src && e.src!=='manual' ? ` · ${escChat(e.src)}` : ''}</span><button class="chl-link" onclick="c2LogDel('${sh.kind}',${i})">Remove</button></div>`).join('') : '';
     return wrap(def.c1, def.c2, def.icon, ex ? 'Log exercise' : 'Log meditation', 'Until Chetnasya is linked, add it here', `${typeCtl}<div class="chl-lbl">Minutes</div><div class="chl-step"><button onclick="c2Step('m',-1)" aria-label="Less">−</button><b>${sh.m} min</b><button onclick="c2Step('m',1)" aria-label="More">+</button></div>${entries}<button class="chl-btn chl-go" onclick="c2LogSave()">Add ${sh.m} min</button>`);
+  }
+  if(sh.k==='day'){
+    const p = sh.p || me, ids = c2Ids(p, me), d = sh.date, c = c2Read(p), nick = profileById(p).nick;
+    const det = id=>{
+      const s = c2State(p, id, d), late = c.rv && c.rv[d] && c.rv[d][id]==='y';
+      if(id==='wake') return c.wl && c.wl[d]!=null ? `Up at ${c2Clock(c.wl[d])}` : s==='pre' ? '—' : 'No wake-up logged';
+      if(id==='ex') return `${c2Mins(p, 'ex', d)} / ${c2ExTarget(p, d)} min`;
+      if(id==='med') return `${c2Mins(p, 'med', d)} / ${C2_MED} min`;
+      if(id==='hrs'){ const h = d===todayStr() ? todayHoursLive(p) : (c2HoursMap(p)[d]||0); return `${gcHM(h)} / ${gcHM(c2TargetFor(p, d))}`; }
+      return s==='hit' ? (late ? 'Counted late ✓' : 'Ticked') : (c.rv && c.rv[d] && c.rv[d][id]==='n' ? 'Let lapse' : 'Not ticked');
+    };
+    const rows = ids.map(id=>{ const s = c2State(p, id, d); return `<div class="c2-dr ${s}"><span class="i">${c2Def(id).icon}</span><b>${c2Name(p, id)}</b><em>${det(id)}</em><u>${s==='hit'?'✓':s==='miss'?'✕':s==='open'?'…':'–'}</u></div>`; }).join('');
+    const sc = c2DayScore(p, d, ids);
+    return wrap(C2_A1, C2_A2, '📅', new Date(d+'T00:00:00').toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'long'}), `${p===me ? 'You' : nick} · ${sc.h} of ${sc.t} done`, `<div class="c2-drs">${rows}</div><button class="chl-btn chl-go" onclick="c2CloseSheet()">Close</button>`);
   }
   if(sh.k==='urge'){
     const run = sh.step===1;
@@ -26439,7 +26960,7 @@ function c2Count(el, to, from){
 }
 function c2Shell(){
   return `<div class="chl-top"><div><h1>Challenges</h1><p>Strict. Automatic. Every single day.</p></div><button class="chl-x" onclick="exitDailyChallengesPopup()" aria-label="Close">✕</button></div>
-  <div class="chl-scroll" id="c2-scroll"><div id="c2-hero"></div><div class="chl-h" id="c2-dayh"></div><div class="c2-list" id="c2-list"></div><div id="c2-extra"></div>
+  <div class="chl-scroll" id="c2-scroll"><div id="c2-ask"></div><div class="c2-who" id="c2-who" role="tablist" aria-label="Whose challenges"></div><div id="c2-hero"></div><div class="chl-h" id="c2-dayh"></div><div class="c2-list" id="c2-list"></div><div id="c2-extra"></div>
   <div class="c2-swrap"><div class="c2-tabs" id="c2-tabs" role="tablist"><i class="c2-pill"></i><button role="tab" data-k="me" onclick="c2View('me')">My progress</button><button role="tab" data-k="duo" onclick="c2View('duo')">Compare</button></div></div>
   <div class="c2-prog" id="c2-prog"></div></div><div id="c2-sheet"></div>`;
 }
@@ -26449,29 +26970,36 @@ function renderDailyChallengesPopup(){
   chlSync(me);
   let first = false;
   if(!root.querySelector('#c2-scroll')){
-    first = true; _c2Html = {}; _c2Done = null; root.innerHTML = c2Shell();
+    first = true; _c2Html = {}; _c2Done = null; S._c2Who = 'me'; root.innerHTML = c2Shell();
     root.classList.add('c2-enter'); clearTimeout(_c2EnterT); _c2EnterT = setTimeout(()=>root.classList.remove('c2-enter'), 1500);
   }
   S._chAnim = false;
-  const ids = c2Ids(me), today = todayStr();
-  const done = ids.filter(id=>c2State(me, id, today)==='hit').length;
+  const other = otherProfileId(me), who = S._c2Who==='partner' ? other : me, ro = who!==me;
+  const ids = c2Ids(who, me), today = todayStr(), scroll = root.querySelector('#c2-scroll'), list = root.querySelector('#c2-list');
+  if(S._c2Reset){ S._c2Reset = false; Object.keys(_c2Html).forEach(k=>{ if(k.slice(0, 2)==='r:' || k==='hero' || k==='extra') delete _c2Html[k]; }); list.innerHTML = ''; _c2Done = null; }
+  // the whole screen takes the colours of whoever's day is shown
+  scroll.style.cssText = ro ? `--active-accent:var(--${profileById(who).color});--active-accent-2:var(--${profileById(who).color}-2)` : '';
+  const pn = profileById(who).nick;
+  c2Put(root.querySelector('#c2-who'), 'who', `<button type="button" role="tab" class="${ro?'':'on'}" aria-selected="${!ro}" onclick="c2WhoSet('me')"><i style="background:var(--${profileById(me).color})"></i>${profileById(me).nick}</button><button type="button" role="tab" class="${ro?'on':''}" aria-selected="${ro}" onclick="c2WhoSet('partner')"><i style="background:var(--${profileById(other).color})"></i>${profileById(other).nick}</button>`);
+  c2Put(root.querySelector('#c2-ask'), 'ask', ro ? '' : c2AskHtml(me));
+  const done = ids.filter(id=>c2State(who, id, today)==='hit').length;
   const bump = !first && _c2Done!=null && done>_c2Done; _c2Done = done;
   const hero = root.querySelector('#c2-hero');
-  if(c2Put(hero, 'hero', c2HeroHtml(me))){
+  if(c2Put(hero, 'hero', c2HeroHtml(who, me))){
     const n = hero.querySelector('.c2-hn'), from = first ? 0 : _c2Shown;
     c2Count(n, done, first ? 0 : (bump ? from : null)); _c2Shown = done;
     if(bump){ const r = hero.querySelector('.c2-hring'); if(r) r.classList.add('bump'); }
   }
-  c2Put(root.querySelector('#c2-dayh'), 'dayh', `Today <em>${new Date(today+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'})}</em>`);
-  const list = root.querySelector('#c2-list');
-  ids.forEach((id, i)=>c2PutRow(list, id, c2RowHtml(me, id, i+1)));
-  c2Put(root.querySelector('#c2-extra'), 'extra', c2ExtraHtml(me));
+  c2Put(root.querySelector('#c2-dayh'), 'dayh', `${ro ? pn+"'s day" : 'Today'} <em>${new Date(today+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'})}</em>`);
+  [...list.children].forEach(el=>{ if(!ids.includes(el.dataset.id)){ delete _c2Html['r:'+el.dataset.id]; el.remove(); } });
+  ids.forEach((id, i)=>c2PutRow(list, id, c2RowHtml(who, id, i+1, ro)));
+  c2Put(root.querySelector('#c2-extra'), 'extra', c2ExtraHtml(who, me));
   const view = S._c2View==='duo' ? 'duo' : 'me', tabs = root.querySelector('#c2-tabs');
-  tabs.dataset.v = view;
+  tabs.dataset.v = view; tabs.querySelector('[data-k="me"]').textContent = ro ? pn+"'s progress" : 'My progress';
   tabs.querySelectorAll('button').forEach(b=>{ const on = b.dataset.k===view; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   const pEl = root.querySelector('#c2-prog'), swap = S._c2Swap; S._c2Swap = null;
   if(swap){ pEl.classList.remove('swl', 'swr'); void pEl.offsetWidth; pEl.classList.add(swap, 'c2-enter'); clearTimeout(pEl._t); pEl._t = setTimeout(()=>pEl.classList.remove(swap, 'c2-enter'), 1200); }
-  c2Put(pEl, 'prog', view==='duo' ? c2TogetherHtml(me) : c2ProgressHtml(me));
+  c2Put(pEl, 'prog', (view==='duo' ? c2TogetherHtml(me) : c2ProgressHtml(who, me)) + `<!--${who}-->`);
   const shEl = root.querySelector('#c2-sheet'), prevSh = (shEl.querySelector('.chl-sheet')||{}).scrollTop || 0;
   if(c2Put(shEl, 'sheet', c2SheetHtml())){ const e = shEl.querySelector('.chl-sheet'); if(e && prevSh) e.scrollTop = prevSh; }
   _c2Sig = c2Sig(me);
@@ -26485,7 +27013,7 @@ function homeDailyChallengesCard(p){
   const dots = ids.map(id=>{ const def = c2Def(id), s = c2State(p, id, today);
     return `<div class="c2-hd ${s}" title="${def.name}"><span>${def.icon}</span>${s==='hit'?'<em>✓</em>':''}</div>`; }).join('');
   return `<div class="section-title">Challenges</div>
-  <div class="card chl-home" onclick="openDailyChallengesPopup()"><div class="c2-hhead"><b>${done} of ${ids.length} done today</b><span>🔥 ${c2PerfectStreak(p)} perfect days</span></div><div class="c2-hdots">${dots}</div><div class="c2-hpush ${push.tone}">${escChat(push.text)}</div></div>`;
+  <div class="card chl-home" onclick="openDailyChallengesPopup()"><div class="c2-hhead"><b>${done} of ${ids.length} done today</b><span>🔥 ${c2PerfectStreak(p)} perfect days</span></div><div class="c2-hdots">${dots}</div><div class="c2-hpush ${push.tone}">${escChat(push.text)}</div>${(p===(S.local && S.local.myProfile) && c2Pending(p).length) ? `<div class="c2-hask">🕘 Confirm ${c2DayLabel(c2Pending(p)[0].day)}'s ${c2Pending(p).length} unticked — tap to answer</div>` : ''}</div>`;
 }
 
 // ── open / close (full-screen overlay; the phone's back button closes it) ───
