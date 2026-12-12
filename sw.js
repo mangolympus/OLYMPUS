@@ -327,11 +327,14 @@
 // v205 — Challenges Today screen: compact numbered list with a tick circle on the right (was large cards).
 // v207 — Challenges quality pass: segmented hero ring, progress ring around each icon, streak tiers, drawn tick + burst, sliding sticky switch, staged entrance; only changed rows redraw (no flicker, scroll kept).
 // v208 — Journey: catch-up box and Milestones section removed; motion pass (aurora + orbit hero, popping stat tiles, section-title reveal, sprung card entrance, plan chips, Together avatars, All-sprints open animation, live dot).
+// v213 — Audit pass: target titles are escaped in the alert banners (a "<" or quote could break the page), the Planner's endless today-pulse is now two soft pulses.
 // v212 — Challenges analytics rebuilt as two simple graphs: one 30-day bar graph (My progress) and one 7-day-average comparison graph (Compare); everything else removed.
 // v211 — Saving is faster: the screen updates before the local write, which now happens once per moment (several saves in a row = one write) and is flushed straight away when the app goes to the background.
 // v210 — Motion across the app: Timer, Workspace, Planner and Settings get scroll-in reveals, count-ups, ring sweep, planner day cascade (replays on month change), chapter-tick pop, settings row glide, nav icon hop; reduced-motion safe.
 // v209 — Challenges: Daily Bath, "did you do these?" prompt for unticked days, partner's challenges visible read-only, analytics rebuilt (consistency score, calendar, scorecards, deep dive, compare duel/radar/momentum).
-const CACHE_VERSION = 'olympus-v212';
+// v214 — Inferno upgrade: Hellfire level, live fire (grows with today's progress, hotter while the timer runs, erupts at the daily target), touch/tilt, light shafts, shockwaves, adaptive quality ladder.
+// v215 — Study Timer: live dial (today's-target arc + seconds sweep), hold-to-start / hold-for-full-screen / double-tap pause gestures, ripple buttons, new Today's Study Hours card, glowing full-screen clock.
+const CACHE_VERSION = 'olympus-v215';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the

@@ -1548,6 +1548,15 @@ body.fullscreen-timer-mode #fullscreen-timer-root{display:flex}
 /* Accent variant for Resume button — mirrors btn-accent green tint on dark bg */
 #fullscreen-timer-root .fs-control-bar button.fs-btn-accent{background:rgba(79,203,146,.18);border-color:rgba(79,203,146,.45);color:#7FDCB0}
 #fullscreen-timer-root .fs-control-bar button:active{background:rgba(255,255,255,.18)}
+/* v215: full-screen clock -- a soft breathing glow behind the digits (green while studying, amber on a break), digits that glow a little, and buttons that press */
+#fullscreen-timer-root .fs-timer-body{position:relative;overflow:hidden}
+#fullscreen-timer-root .fs-timer-body::before{content:'';position:absolute;left:50%;top:50%;width:min(130vw,820px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(79,203,146,.22),transparent 72%);pointer-events:none;animation:fsBreath 6s ease-in-out infinite}
+#fullscreen-timer-root .fs-timer-body:has(#fs-break-sub)::before{background:radial-gradient(closest-side,rgba(255,170,40,.2),transparent 72%)}
+@keyframes fsBreath{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+#fullscreen-timer-root #fs-time-display{position:relative;text-shadow:0 0 28px rgba(255,255,255,.22),0 0 70px rgba(79,203,146,.25)}
+#fullscreen-timer-root #fs-subject-display,#fullscreen-timer-root #fs-break-sub{position:relative}
+#fullscreen-timer-root .fs-control-bar button{border-radius:18px;padding:12px 20px;min-height:48px;transition:transform .16s cubic-bezier(.3,1.3,.5,1),background .2s;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(8px)}
+#fullscreen-timer-root .fs-control-bar button:active{transform:scale(.94)}
 
 .chat-page{
   position:relative;  /* NOT fixed/z-indexed: a stacking context here would trap the message sheets under the bottom nav */
@@ -2456,6 +2465,98 @@ html[data-mode="light"] .tm-page .card{background:linear-gradient(180deg,var(--s
 .tc-detail>b{color:var(--text);font-weight:800}.tc-detail span b{font-weight:800}.tc-detail em{font-style:normal;color:var(--text-muted);font-weight:700;font-size:11px}
 .tc-legend{display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:11px;color:var(--text-muted)}
 .tc-legend span{display:flex;align-items:center;gap:6px}.tc-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}.tc-legend i.dash{width:14px;height:0;border-top:1.5px dashed var(--text-muted);border-radius:0}
+/* ═══ v215 — STUDY TIMER: live dial, press-feedback buttons, today's-hours card ═══════════════════════════════════ */
+.tm-card{position:relative;overflow:hidden;padding:18px 14px 14px!important;transition:border-color .4s,box-shadow .4s}
+.tm-card[data-st="running"]{border-color:color-mix(in srgb,var(--good) 55%,var(--border))!important;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 6%,transparent),0 0 0 1px color-mix(in srgb,var(--good) 18%,transparent),0 18px 40px -22px color-mix(in srgb,var(--good) 55%,transparent)}
+.tm-card[data-st="break"]{border-color:color-mix(in srgb,var(--amber) 55%,var(--border))!important;box-shadow:0 18px 40px -22px color-mix(in srgb,var(--amber) 50%,transparent)}
+.tm-hero{--tc:var(--active-accent,var(--umang));--tc2:var(--active-accent-2,var(--umang-2));position:relative;width:min(272px,76vw);aspect-ratio:1;margin:0 auto 14px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer;transition:transform .35s cubic-bezier(.2,.9,.3,1.25)}
+.tm-hero[data-st="running"]{--tc:var(--good);--tc2:color-mix(in srgb,var(--good) 55%,#9ff0c8)}
+.tm-hero[data-st="break"]{--tc:var(--amber);--tc2:color-mix(in srgb,var(--amber) 60%,#ffe9a8)}
+.tm-hero.held{transform:scale(.965);transition-duration:.18s}
+.tm-hero.hit{--tc:var(--good);--tc2:color-mix(in srgb,var(--good) 55%,#9ff0c8)}
+.tm-glow{will-change:opacity;position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--tc) 34%,transparent),transparent 72%);opacity:.42;pointer-events:none;transition:opacity .5s}
+.tm-hero[data-st="running"] .tm-glow{opacity:.8;animation:tmGlow 4.2s ease-in-out infinite}
+.tm-hero[data-st="break"] .tm-glow{opacity:.55;animation:tmGlow 6s ease-in-out infinite}
+@keyframes tmGlow{0%,100%{opacity:.45}50%{opacity:.9}}
+.tm-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tm-trk{fill:none;stroke:color-mix(in srgb,var(--text) 9%,transparent);stroke-width:10}
+.tm-arc{fill:none;stroke:url(#tmGrad);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.tm-sess{fill:none;stroke:color-mix(in srgb,var(--tc) 75%,#fff);stroke-width:3;stroke-linecap:round;opacity:.9;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.tm-sess-trk{fill:none;stroke:color-mix(in srgb,var(--text) 7%,transparent);stroke-width:3}
+.tm-tick{fill:none;stroke:color-mix(in srgb,var(--text) 22%,transparent);stroke-width:4}
+.tm-tick.maj{stroke:color-mix(in srgb,var(--text) 45%,transparent);stroke-width:7}
+.tm-sweep{transform-origin:120px 120px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}  /* a tick every second, idle in between */
+.tm-hold{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:0;transition:stroke-dashoffset .12s linear,opacity .15s;filter:drop-shadow(0 0 5px #fff)}
+.tm-hero.held .tm-hold{opacity:.95}
+.tm-hero.holding .tm-hold{transition:stroke-dashoffset .55s linear,opacity .15s;stroke-dashoffset:0!important}
+.tm-center{position:absolute;inset:15%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;pointer-events:none}
+.tm-center .tm-clock{font-size:clamp(30px,10.5vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums;pointer-events:auto}
+.tm-center .tm-clock.sm{font-size:clamp(26px,8.6vw,34px)}
+.tm-pill{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;border-radius:99px;color:var(--tc);background:color-mix(in srgb,var(--tc) 14%,transparent);border:1px solid color-mix(in srgb,var(--tc) 30%,transparent)}
+.tm-pill i{width:6px;height:6px;border-radius:50%;background:var(--tc)}
+.tm-hero[data-st="running"] .tm-pill i{animation:tmDot 1.6s ease-in-out infinite}
+@keyframes tmDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.tm-focus{font-size:10.5px;font-weight:700;color:var(--text-muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+.tm-sub{font-size:11px;color:var(--text-faint);font-weight:600}.tm-sub b{color:var(--text);font-weight:800}
+.tm-hint{text-align:center;font-size:10.5px;color:var(--text-faint);margin:2px 0 12px;letter-spacing:.01em}
+.tm-pop .tm-svg{animation:tmPop .55s cubic-bezier(.2,.9,.3,1.2)}
+.tm-pop .tm-glow{animation:tmFlash .8s ease-out}
+@keyframes tmPop{0%{transform:scale(.93)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+@keyframes tmFlash{0%{opacity:1;transform:scale(1.12)}100%{opacity:.5;transform:scale(1)}}
+#app-root.mx-ent .tm-arc{animation:tmArcIn 1.1s cubic-bezier(.2,.8,.2,1) .15s both}
+#app-root.mx-ent .tm-hero{animation:tmHeroIn .6s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes tmArcIn{from{stroke-dashoffset:var(--c)}}
+@keyframes tmHeroIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+/* buttons */
+.tm-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+.tm-act,.tm-start{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--border);border-radius:16px;min-height:52px;padding:0 14px;font:inherit;font-size:14px;font-weight:800;letter-spacing:-.005em;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(180deg,color-mix(in srgb,var(--text) 6%,var(--surface2)),var(--surface2));box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent),0 6px 16px -10px rgba(0,0,0,.6);transition:transform .16s cubic-bezier(.3,1.3,.5,1),box-shadow .2s,filter .2s}
+.tm-act svg,.tm-start svg{width:18px;height:18px;flex:none}
+.tm-act:active,.tm-start:active{transform:scale(.955);box-shadow:inset 0 1px 0 transparent,0 2px 6px -4px rgba(0,0,0,.6)}
+.tm-act.pri,.tm-start{border-color:transparent;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--tc2,var(--active-accent-2,var(--umang-2))) 55%,var(--tc,var(--active-accent,var(--umang)))),var(--tc,var(--active-accent,var(--umang))) 55%,color-mix(in srgb,var(--tc,var(--active-accent,var(--umang))) 74%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 22px -10px color-mix(in srgb,var(--tc,var(--active-accent,var(--umang))) 80%,transparent)}
+.tm-act.pri::before,.tm-start::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%);pointer-events:none}
+.tm-start{width:100%;min-height:58px;font-size:15.5px;border-radius:18px;margin-top:12px}
+.tm-start::after{content:'';position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-140%) skewX(-18deg);animation:tmSheen 6s ease-in-out 1.2s infinite;pointer-events:none;will-change:transform}
+@keyframes tmSheen{0%,72%{transform:translateX(-140%) skewX(-18deg)}100%{transform:translateX(480%) skewX(-18deg)}}
+.tm-rp{position:absolute;border-radius:50%;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;background:rgba(255,255,255,.55);animation:tmRipple .55s ease-out forwards}
+@keyframes tmRipple{to{transform:scale(22);opacity:0}}
+.tm-ghost{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:9px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--text) 18%,var(--border));background:transparent;color:var(--text-muted);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.tm-ghost svg{width:17px;height:17px;flex:none}
+.tm-ghost:active{transform:scale(.97);background:var(--surface2)}
+.tm-link{display:block;margin:8px auto 0;border:0;background:none;color:var(--text-faint);font:inherit;font-size:11.5px;text-decoration:underline;padding:10px 16px;min-height:40px;cursor:pointer}
+.tm-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:2px 0 12px}
+.tm-chip{border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);font:inherit;font-size:12px;font-weight:700;padding:8px 13px;border-radius:99px;cursor:pointer;transition:transform .15s cubic-bezier(.3,1.4,.5,1),background .2s,border-color .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.tm-chip:active{transform:scale(.92)}
+.tm-chip.on{background:color-mix(in srgb,var(--amber) 16%,var(--surface2));border-color:var(--amber);color:var(--text)}
+.tm-picker select{width:100%;appearance:none;-webkit-appearance:none;border:1px solid var(--border)!important;border-radius:14px!important;min-height:46px;padding:0 38px 0 14px!important;background:var(--surface2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a93a6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 13px center/16px no-repeat!important;color:var(--text);font:inherit!important;font-size:13px!important;font-weight:650;transition:border-color .2s,box-shadow .2s}
+.tm-picker select:focus{outline:none;border-color:var(--active-accent,var(--umang))!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--active-accent,var(--umang)) 22%,transparent)}
+.tm-picker #timer-category-select-wrap,.tm-picker #timer-item-select-wrap{animation:tmDrop .28s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tmDrop{from{opacity:0;transform:translateY(-6px)}}
+.tm-full{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);display:grid;place-items:center;cursor:pointer;z-index:2;transition:transform .15s}
+.tm-full:active{transform:scale(.9)}
+.tm-full svg{width:16px;height:16px}
+/* today's study hours card */
+.tk-hero{text-align:center;margin-bottom:16px}
+.tk-num{font-size:42px;font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.tk-of{font-size:11.5px;color:var(--text-faint);margin-top:2px}
+.tk-state{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-size:11px;font-weight:800;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--active-accent,var(--umang)) 12%,transparent);color:var(--active-accent,var(--umang));border:1px solid color-mix(in srgb,var(--active-accent,var(--umang)) 28%,transparent)}
+.tk-state.hit{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good);border-color:color-mix(in srgb,var(--good) 35%,transparent)}
+.tk-bar{position:relative;height:12px;border-radius:99px;background:var(--surface2);margin-top:14px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.25)}
+.tk-fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;width:calc(var(--w,0)*1%);background:linear-gradient(90deg,var(--active-accent,var(--umang)),var(--active-accent-2,var(--umang-2)));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.tk-bar.hit .tk-fill{background:linear-gradient(90deg,var(--good),color-mix(in srgb,var(--good) 55%,#9ff0c8))}
+.tk-bar.live .tk-fill::after{content:'';position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);animation:tkShim 2.6s linear infinite;will-change:transform}
+@keyframes tkShim{from{transform:translateX(-120%)}to{transform:translateX(300%)}}
+.tk-bar b{position:absolute;top:2px;bottom:2px;width:2px;border-radius:2px;background:color-mix(in srgb,var(--text) 22%,transparent)}
+.tk-marks{display:flex;justify-content:space-between;font-size:9.5px;color:var(--text-faint);margin-top:5px;font-weight:700;padding:0 1px}
+.tk-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.tk-tile{text-align:center;background:linear-gradient(180deg,color-mix(in srgb,var(--text) 4%,var(--surface2)),var(--surface2));border:1px solid color-mix(in srgb,var(--text) 6%,var(--border));border-radius:14px;padding:11px 4px 10px;min-width:0;transition:transform .15s}
+.tk-tile:active{transform:scale(.96)}
+.tk-tile svg{width:17px;height:17px;color:var(--active-accent,var(--umang));margin-bottom:4px}
+.tk-tile div{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.tk-tile span{display:block;font-size:9px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em;margin-top:2px;font-weight:700}
+.tk-bars>div{margin-bottom:9px}
+.tk-bars .tkb{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.tk-bars .tkb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--active-accent,var(--umang)),var(--active-accent-2,var(--umang-2)));transform-origin:left;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+#app-root.mx-ent .tk-bars .tkb i{animation:mxGrowX .8s cubic-bezier(.2,.8,.2,1) .25s both}
 /* ═══ v181 — PLANNER PREMIUM POLISH ══════════════════════════════════════════════════════════════════════════════ */
 .pl-page{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;padding-bottom:48px}
 .pl-blk{margin-top:26px}.pl-blk:first-child{margin-top:0}
@@ -3372,7 +3473,7 @@ button.rv-c:active{transform:scale(.93)}
   /* planner: today ring breathes, busy days glow softly, selected pops */
   .pl-cal .cal-grid .cal-cell:not(.blank){backface-visibility:hidden}
   .pl-cal .cal-grid.mx-play .cal-cell:not(.blank){animation:mxCell .5s cubic-bezier(.3,1.3,.5,1) calc(var(--i,0)*18ms + 80ms) both}
-  .pl-cal .cal-cell.today{animation:mxBreath 3.2s ease-in-out infinite}
+  .pl-cal .cal-cell.today{animation:mxBreath 3.2s ease-in-out 2}  /* v213: two soft pulses, not an endless box-shadow repaint */
   .pl-cal .cal-grid.mx-play .cal-cell.today{animation:mxCell .5s cubic-bezier(.3,1.3,.5,1) calc(var(--i,0)*18ms + 80ms) both}
   .pl-cal .cal-dot{transition:transform .2s}
   .pl-cal .cal-grid.mx-play .cal-dot{animation:jyPop .4s cubic-bezier(.3,1.5,.5,1) calc(var(--i,0)*18ms + 420ms) both}
@@ -4088,7 +4189,7 @@ function teardownBgCanvas(){
 }
 function resizeBgCanvas(){
   if(!_bgCanvas || !_bgCtx) return;
-  _bgDpr = Math.min(_bgThemeKey==='inferno' ? 1.5 : 2, window.devicePixelRatio||1); // v196: Inferno at up to 1.5x pixels: crisper sparks, streaks and smoke edges (the adaptive quality still steps particles down on slow phones)
+  _bgDpr = Math.min(_bgThemeKey==='inferno' ? 1.5 : 2, window.devicePixelRatio||1)*(_bgThemeKey==='inferno' ? _infRes : 1); // v196: Inferno at up to 1.5x pixels: crisper sparks, streaks and smoke edges (the adaptive quality still steps particles down on slow phones)
   _bgCanvas.width = Math.round(window.innerWidth*_bgDpr);
   _bgCanvas.height = Math.round(window.innerHeight*_bgDpr);
   _bgCtx.setTransform(_bgDpr,0,0,_bgDpr,0,0);
@@ -4307,12 +4408,13 @@ const INF_LEVELS = {
   gentle: {flameH:0.20, flames:78,  sparks:120, burstEvery:[4.5,9],   burstSparks:8,  glow:0.55, bright:0.80, smoke:8,  ash:9},
   intense:{flameH:0.34, flames:140, sparks:260, burstEvery:[2.4,5.5], burstSparks:16, glow:0.82, bright:0.96, smoke:15, ash:16},
   inferno:{flameH:0.52, flames:210, sparks:420, burstEvery:[1.1,2.8], burstSparks:30, glow:1.00, bright:1.14, smoke:24, ash:26},
+  hellfire:{flameH:0.68, flames:270, sparks:540, burstEvery:[0.8,2.0], burstSparks:40, glow:1.12, bright:1.24, smoke:30, ash:34}, // v214
 };
 const INF_STAGES = { // flame colour over its life: white-hot → yellow → amber → orange → crimson → dark red
   night:[[255,248,222],[255,216,98],[255,150,40],[255,96,24],[214,38,16],[130,16,10]],
   day:  [[255,226,120],[255,190,60],[255,130,30],[240,80,20],[200,36,16],[130,16,10]],
 };
-function infOpts(){ const o = (S.local && S.local.inferno) || {}; return {level: INF_LEVELS[o.level] ? o.level : 'intense', detail: o.detail !== false, cards: o.cards !== false}; }
+function infOpts(){ const o = (S.local && S.local.inferno) || {}; return {level: INF_LEVELS[o.level] ? o.level : 'intense', detail: o.detail !== false, cards: o.cards !== false, live: o.live !== false, touch: o.touch !== false}; }
 // v196: extra switches — smoke / ash / glowing coals (detail) and the firelight on the cards (cards). Both on by default; turning detail off saves battery.
 function setInfernoOption(key, val){
   if(!S.local) return;
@@ -4406,8 +4508,79 @@ function infInit(mode){
     smoke: Array.from({length: detail ? Math.round(cfg.smoke*1.4) : 0}, ()=>({a:0})), ash: Array.from({length: detail ? Math.round(cfg.ash*1.4) : 0}, ()=>({a:0})), sm:0, as:0, emitSm:0, emitAs:0,
     coals: detail ? Array.from({length: Math.max(14, Math.round(cw/15))}, ()=>({x:Math.random()*cw, ph:Math.random()*6.283, sp:0.8 + Math.random()*2.6, sz:9 + Math.random()*16, dy:2 + Math.random()*9})) : [],
     edgeFor:'', edgeL:null, edgeR:null, bedFor:'', bed:null,
+    // v214: live fire (grows with today's progress, hotter while the timer runs), touch, shockwaves, light shafts, quality ladder
+    live: oo.live, touch: oo.touch, hm:1, hmT:1, fh:cfg.flameH, prog:null, run:0, runT:0, liveT:0, flash:0, rings:[], lean:0, tilt:0, tapT:0,
+    ray: detail ? infRaySprite() : null, Lv:0, noUp:0, half:false, resMul:1, since:0,
   };
+  infLiveRead(true); _inf.hm = _inf.hmT; _inf.fh = cfg.flameH*_inf.hm; _inf.run = _inf.runT;
+  _infRes = 1; infBindInput();
   for(let i=0;i<130;i++) infStep(0.045); // warm-up: the fire is already burning (and smoke already rising) on the first frame
+}
+// ---- v214 additions -------------------------------------------------------------------------------------------------------------------------
+// light shaft: a tall soft beam (bright at the foot, fading to nothing) -- drawn 5x per frame, rotated by the wind, with 'lighter' blending
+function infRaySprite(){
+  const w = 48, h = 192, cv = document.createElement('canvas'); cv.width = w; cv.height = h; const x = cv.getContext('2d');
+  const v = x.createLinearGradient(0, h, 0, 0); v.addColorStop(0, 'rgba(255,170,70,1)'); v.addColorStop(.35, 'rgba(255,120,40,.55)'); v.addColorStop(1, 'rgba(255,90,20,0)');
+  x.fillStyle = v; x.fillRect(0, 0, w, h);
+  x.globalCompositeOperation = 'destination-in';
+  const hz = x.createLinearGradient(0, 0, w, 0); hz.addColorStop(0, 'rgba(0,0,0,0)'); hz.addColorStop(.5, 'rgba(0,0,0,1)'); hz.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = hz; x.fillRect(0, 0, w, h);
+  return cv;
+}
+// Live fire: height follows today's study progress, burns hotter while the study timer runs, and erupts the moment the daily target is reached.
+function infLiveRead(first){
+  const I = _inf; if(!I) return;
+  if(!I.live){ I.hmT = 1; I.runT = 0; return; }
+  try{
+    const me = S.local && S.local.myProfile; if(!me || !S.shared) return;
+    const tgt = effectiveTodayTarget(me) || 4, hrs = todayHoursLive(me) || 0, pr = Math.max(0, hrs/tgt);
+    const ts = S.shared.timerState && S.shared.timerState[me];
+    I.runT = (ts && ts.status === 'running') ? 1 : 0;
+    I.hmT = 0.78 + 0.42*Math.min(1, pr) + 0.06*Math.min(1, Math.max(0, pr - 1));
+    if(!first && I.prog != null && I.prog < 1 && pr >= 1) infEruption();
+    I.prog = pr;
+  }catch(_){}
+}
+// the big moment: a wall of staggered surges across the whole screen, a flash of light, two shockwaves and a rain of sparks
+function infEruption(){
+  const I = _inf; if(!I || prefersReducedMotion()) return;
+  const cw = window.innerWidth; I.flash = 1;
+  for(let i=0;i<7;i++){ I.bursts.push({x:(i + 0.5 + (Math.random()-0.5)*0.5)/7*cw, w:cw*(0.1 + Math.random()*0.06), amp:1.5 + Math.random()*0.5, age:-i*0.11, dur:1.1 + Math.random()*0.5, sp:0, pend:Math.round(34*(I.lvl==='gentle'?0.6:1))}); }
+  I.rings.push({x:cw*0.5, age:0, dur:1.5}, {x:cw*0.5, age:-0.25, dur:1.7});
+  I.nextBurst = Math.max(I.nextBurst, 2.5);
+}
+// tap = a surge of flame and sparks at the finger; drag = the fire leans with the finger; tilt = it leans with the phone. Bound once; every handler
+// checks the live engine, so switching themes just makes them no-ops (nothing to unbind, nothing stacks up).
+let _infInputBound = false, _infPtr = null;
+function infPuff(x){
+  const I = _inf; if(!I || !I.touch || prefersReducedMotion()) return;
+  const now = performance.now(); if(now - I.tapT < 120) return; I.tapT = now;
+  const cw = window.innerWidth, ch = window.innerHeight, area = infArea();
+  I.bursts.push({x, w:cw*0.1, amp:0.95, age:0, dur:0.7, sp:1});
+  if(I.bursts.length > 14) I.bursts.shift();
+  const n = Math.round(22*I.q*Math.min(1.4, area));
+  for(let i=0;i<n;i++) infSpawnSpark(cw, ch, x, cw*0.12, 1.5);
+}
+function infBindInput(){
+  if(_infInputBound) return; _infInputBound = true;
+  const feed = (x, t)=>{
+    const I = _inf; if(!I || !I.touch){ _infPtr = null; return; }
+    const prev = _infPtr; _infPtr = {x, t}; if(!prev) return;
+    const dt = Math.max(8, t - prev.t), v = (x - prev.x)/dt*1000;
+    I.lean += (Math.max(-1.2, Math.min(1.2, v/900)) - I.lean)*0.25;
+  };
+  window.addEventListener('touchstart', e=>{ const t = e.touches[0]; _infPtr = t ? {x:t.clientX, t:e.timeStamp} : null; }, {passive:true, capture:true});
+  window.addEventListener('touchmove', e=>{ const t = e.touches[0]; if(t) feed(t.clientX, e.timeStamp); }, {passive:true, capture:true});
+  window.addEventListener('pointerdown', e=>{ if(_inf && e.isPrimary !== false) infPuff(e.clientX); }, {passive:true, capture:true});
+  ['touchend','touchcancel','pointerup','pointercancel'].forEach(ev=>window.addEventListener(ev, ()=>{ _infPtr = null; }, {passive:true, capture:true}));
+  try{
+    if(typeof DeviceOrientationEvent !== 'undefined') window.addEventListener('deviceorientation', e=>{
+      const I = _inf; if(!I || !I.touch || e.gamma == null || e.beta == null) return;
+      const ang = (screen.orientation && screen.orientation.angle) || 0;
+      const g = ang===0 ? e.gamma : ang===180 ? -e.gamma : ang===90 ? e.beta : -e.beta;
+      I.tilt += (Math.max(-0.9, Math.min(0.9, g/45)) - I.tilt)*0.15;
+    }, {passive:true});
+  }catch(_){}
 }
 function infArea(){ return Math.max(0.8, Math.min(1.8, (window.innerWidth*window.innerHeight)/(390*844))); }
 function infScale(){ return Math.max(0.85, Math.min(1.6, window.innerWidth/420)); }
@@ -4415,7 +4588,7 @@ function infHeight(x, t, cw){ // fraction of the full flame height at screen x, 
   const u = x/cw;
   let h = 0.5 + 0.28*Math.sin(u*9 + t*1.7) + 0.16*Math.sin(u*23 - t*2.9 + 1.3) + 0.10*Math.sin(u*47 + t*4.3);
   h = Math.max(0.22, Math.min(1.05, h));
-  for(const b of _inf.bursts){ const d = (x - b.x)/b.w; h += b.amp*Math.sin(Math.PI*Math.min(1, b.age/b.dur))*Math.exp(-d*d); }
+  for(const b of _inf.bursts){ const d = (x - b.x)/b.w; if(b.age > 0) h += b.amp*Math.sin(Math.PI*Math.min(1, b.age/b.dur))*Math.exp(-d*d); }
   return h;
 }
 function infPick(cw){ // a birth x weighted toward tall parts of the fire
@@ -4431,7 +4604,7 @@ function infFree(arr, key){
 function infSpawnFlame(cw, ch){
   const p = infFree(_inf.flames, 'ff'); if(!p) return false;
   const {x, h} = infPick(cw), sz = infScale(), r = Math.random(), L = r < 0.24 ? 0 : (r > 0.76 ? 2 : 1); // 0 = dark back flames, 1 = body of the fire, 2 = short white-hot core
-  const Hpx = ch*_inf.cfg.flameH*h*(L===0 ? 1.22 : (L===2 ? 0.52 : 1));
+  const Hpx = ch*_inf.fh*h*(L===0 ? 1.22 : (L===2 ? 0.52 : 1));
   p.a = 1; p.age = 0; p.L = L; p.life = (0.8 + Math.random()*0.75)*(L===0 ? 1.25 : (L===2 ? 0.72 : 1));
   p.x0 = x; p.off = (Math.random()-0.5)*(L===0 ? 54 : 34)*sz; p.y = ch + 4 - Math.random()*8;
   p.v0 = Hpx/(0.7*p.life)*(0.8 + Math.random()*0.28);
@@ -4439,14 +4612,14 @@ function infSpawnFlame(cw, ch){
   p.al = (0.5 + Math.random()*0.35)*(L===0 ? 0.6 : (L===2 ? 1.2 : 1)); p.hd = Math.random()*0.1 - 0.03 + (L===0 ? 0.2 : (L===2 ? -0.24 : 0)); p.v = Math.floor(Math.random()*5);
   return true;
 }
-function infSpawnSpark(cw, ch, bx, bw, boost){
+function infSpawnSpark(cw, ch, bx, bw, boost, by){
   const p = infFree(_inf.sparks, 'sf'); if(!p) return false;
   const r = Math.random(), kind = r < 0.08 ? 2 : (r < 0.28 ? 1 : 0), sz = Math.pow(infScale(), 0.6), hs = Math.max(0.8, Math.min(1.6, ch/844));
   let x, h;
   if(bx != null){ x = bx + (Math.random()-0.5)*bw; h = 1; } else { const q = infPick(cw); x = q.x; h = q.h; }
-  const Hpx = ch*_inf.cfg.flameH*h;
+  const Hpx = ch*_inf.fh*h;
   p.a = 1; p.kind = kind; p.age = 0; p.ph = Math.random()*6.283; p.tw = 6 + Math.random()*10;
-  p.x = x; p.y = ch - Math.random()*Hpx*0.55;
+  p.x = x; p.y = by != null ? by + (Math.random()-0.5)*18 : ch - Math.random()*Hpx*0.55;
   p.size = (kind===1 ? 2.8 + Math.random()*2.7 : (kind===2 ? 1.6 + Math.random()*1.6 : 1 + Math.random()*1.4))*sz;
   p.life = kind===0 ? 1.8 + Math.random()*2.4 : (kind===1 ? 1.2 + Math.random()*1.4 : 0.9 + Math.random()*1.1);
   p.vy = -(70 + Math.random()*190)*(kind===0 ? 1.25 : (kind===1 ? 0.8 : 1))*hs*(boost||1);
@@ -4457,7 +4630,7 @@ function infSpawnSpark(cw, ch, bx, bw, boost){
 function infSpawnSmoke(cw, ch){
   const p = infFree(_inf.smoke, 'sm'); if(!p) return false;
   const q = infPick(cw), sz = infScale(), hs = Math.max(0.8, Math.min(1.6, ch/844));
-  p.a = 1; p.age = 0; p.life = 4 + Math.random()*3.2; p.x = q.x + (Math.random()-0.5)*30; p.y = ch - ch*_inf.cfg.flameH*q.h*(0.6 + Math.random()*0.35);
+  p.a = 1; p.age = 0; p.life = 4 + Math.random()*3.2; p.x = q.x + (Math.random()-0.5)*30; p.y = ch - ch*_inf.fh*q.h*(0.6 + Math.random()*0.35);
   p.vy = -(16 + Math.random()*22)*hs; p.s0 = (64 + Math.random()*46)*sz; p.gr = 1.6 + Math.random()*1.3; p.rot = Math.random()*6.283; p.spin = (Math.random()-0.5)*0.5;
   p.pk = (_inf.day ? 0.22 : 0.34)*(0.7 + Math.random()*0.5); p.ph = Math.random()*6.283;
   return true;
@@ -4471,22 +4644,27 @@ function infSpawnAsh(cw, ch){
 }
 function infStep(dt){
   const I = _inf, cw = window.innerWidth, ch = window.innerHeight, cfg = I.cfg, area = infArea();
-  I.t += dt; I.wind = Math.sin(I.t*0.37)*0.6 + Math.sin(I.t*0.91 + 2)*0.4;
+  I.t += dt; I.lean *= Math.max(0, 1 - 1.8*dt); I.wind = Math.sin(I.t*0.37)*0.6 + Math.sin(I.t*0.91 + 2)*0.4 + I.lean*1.3 + I.tilt;
+  if((I.liveT -= dt) <= 0){ I.liveT = 3; infLiveRead(false); }
+  I.hm += (I.hmT - I.hm)*Math.min(1, dt*0.7); I.run += (I.runT - I.run)*Math.min(1, dt*0.9); I.fh = cfg.flameH*I.hm*(1 + 0.08*I.run);
+  if(I.flash > 0) I.flash = Math.max(0, I.flash - dt*0.9);
+  for(let i=I.rings.length-1;i>=0;i--){ const r = I.rings[i]; r.age += dt; if(r.age >= r.dur) I.rings.splice(i,1); }
   // bursts: a surge of tall flame + a fountain of sparks
   I.nextBurst -= dt;
   if(I.nextBurst <= 0){
     I.nextBurst = cfg.burstEvery[0] + Math.random()*(cfg.burstEvery[1]-cfg.burstEvery[0]);
-    const big = I.lvl==='inferno' && Math.random() < 0.3;
+    const big = (I.lvl==='inferno' || I.lvl==='hellfire') && Math.random() < (I.lvl==='hellfire' ? 0.42 : 0.3);
+    if(big && I.lvl==='hellfire' && I.rings.length < 3) I.rings.push({x:Math.random()*cw, age:0, dur:1.3});
     const b = {x:Math.random()*cw, w:cw*(0.07 + Math.random()*0.1)*(big?1.5:1), amp:(0.45 + Math.random()*0.5)*(big?1.4:1)*(I.lvl==='gentle'?0.7:1), age:0, dur:0.6 + Math.random()*0.5, sp:0};
     I.bursts.push(b);
     const n = Math.round(cfg.burstSparks*(big?1.8:1)*I.q*Math.min(1.4, area));
     for(let i=0;i<n;i++) infSpawnSpark(cw, ch, b.x, b.w*1.2, 1.55);
   }
-  for(let i=I.bursts.length-1;i>=0;i--){ const b = I.bursts[i]; b.age += dt; if(b.age >= b.dur) I.bursts.splice(i,1); }
+  for(let i=I.bursts.length-1;i>=0;i--){ const b = I.bursts[i]; b.age += dt; if(b.age >= b.dur) I.bursts.splice(i,1); else if(b.age > 0 && !b.sp && b.pend){ b.sp = 1; const n = Math.round(b.pend*I.q); for(let j=0;j<n;j++) infSpawnSpark(cw, ch, b.x, b.w*1.2, 1.7); } }
   // emission
-  I.emitF += cfg.flames*area*I.q/1.0*dt;
+  I.emitF += cfg.flames*area*I.q/1.0*(0.8 + 0.2*I.hm + 0.12*I.run)*dt;
   while(I.emitF >= 1){ I.emitF -= 1; if(!infSpawnFlame(cw, ch)){ I.emitF = 0; break; } }
-  let sr = cfg.sparks*area*I.q/2.3; if(I.bursts.length) sr *= 1.5;
+  let sr = cfg.sparks*area*I.q/2.3*(1 + 0.45*I.run); if(I.bursts.length) sr *= 1.5;
   I.emitS += sr*dt;
   while(I.emitS >= 1){ I.emitS -= 1; if(!infSpawnSpark(cw, ch)){ I.emitS = 0; break; } }
   if(I.detail){ // smoke above the flame tips, ash drifting up out of the fire
@@ -4558,7 +4736,26 @@ function infDraw(){
       const s = q.sz*(0.8 + 0.4*pulse); c.globalAlpha = a > 1 ? 1 : a; c.drawImage(I.sprS[pulse > 0.75 ? 0 : 1], q.x - s/2, ch - q.dy - s*0.3, s, s*0.62);
     }
   }
+  if(I.detail && I.ray){ // v214: light shafts: soft amber beams fanning up from the fire, swaying with the wind; they strengthen with the fire's height
+    const hh = Math.min(1.4, 0.6 + 0.5*I.hm + 0.25*I.run), rw = cw*0.34;
+    for(let i=0;i<5;i++){
+      const rx = (i + 0.5)/5*cw + Math.sin(I.t*0.17 + i*1.9)*cw*0.07, ang = Math.sin(I.t*0.23 + i*1.7)*0.13 + I.wind*0.035, ln = ch*(0.5 + 0.32*Math.min(1.1, infHeight(rx, I.t, cw)/0.9))*hh;
+      const cs = Math.cos(ang)*d, sn = Math.sin(ang)*d; c.setTransform(cs, sn, -sn, cs, rx*d, ch*d);
+      c.globalAlpha = Math.min(1, (0.055 + 0.05*flick)*cfg.glow*(I.day ? 0.5 : 1)*(0.7 + 0.5*Math.sin(I.t*0.6 + i*2.3)*0.5 + 0.25));
+      c.drawImage(I.ray, -rw/2, -ln, rw, ln);
+    }
+    c.setTransform(d,0,0,d,0,0);
+  }
+  if(I.rings.length){ // v214: shockwaves rolling out across the screen from the big surges
+    c.lineCap = 'round';
+    for(const r of I.rings){ if(r.age <= 0) continue; const e = r.age/r.dur, rad = e*cw*0.95, fa = Math.pow(1 - e, 1.6);
+      c.globalAlpha = Math.min(1, 0.34*fa*k); c.strokeStyle = 'rgb(255,120,40)'; c.lineWidth = 10 + 26*e; c.beginPath(); c.ellipse(r.x, ch + 6, rad, rad*0.5, 0, Math.PI, 2*Math.PI); c.stroke();
+      c.globalAlpha = Math.min(1, 0.6*fa*k); c.strokeStyle = 'rgb(255,226,150)'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(r.x, ch + 6, rad, rad*0.5, 0, Math.PI, 2*Math.PI); c.stroke();
+    }
+  }
+  if(I.flash > 0.01){ c.globalAlpha = Math.min(1, I.flash*I.flash*0.3*(I.day ? 0.6 : 1)); c.fillStyle = 'rgb(255,150,60)'; c.fillRect(0, 0, cw, ch); }
   for(const b of I.bursts){ // a surge lights the screen around it
+    if(b.age < 0) continue;
     const e = Math.sin(Math.PI*Math.min(1, b.age/b.dur)), s = b.w*3.2;
     c.globalAlpha = Math.min(1, 0.26*e*k); c.drawImage(I.sprS[1], b.x - s*0.6, ch - s*0.9, s*1.2, s*1.2);
   }
@@ -4615,18 +4812,27 @@ function infDraw(){
   }
   c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
 }
+const INF_LADDER = [ {q:1, res:1, half:false}, {q:0.75, res:1, half:false}, {q:0.5, res:1, half:false}, {q:0.5, res:0.75, half:false}, {q:0.5, res:0.75, half:true} ];
+let _infRes = 1;
 function updateAndDrawInferno(dt){
   if(!_inf) return;
   const I = _inf;
-  I.ema += (dt - I.ema)*0.06; // adaptive quality: fewer particles when a device can't hold ~40 fps, creeping back when it can
-  if(I.ema > 0.027){ I.slowN += dt; I.fastN = 0; if(I.slowN > 1.5){ I.q = Math.max(0.45, I.q - 0.12); I.slowN = 0; } }
-  else if(I.ema < 0.019){ I.fastN += dt; I.slowN = 0; if(I.fastN > 4){ I.q = Math.min(1, I.q + 0.06); I.fastN = 0; } }
+  // v214 quality ladder: when frames run long it steps down one rung at a time (fewer particles -> lower resolution -> 30 fps) and, after a calm
+  // stretch, creeps back up one rung. If climbing back makes it stutter again within 20 s it stays down for a minute (no flip-flopping).
+  I.ema += (dt - I.ema)*0.06; I.since += dt;
+  if(I.ema > 0.027){ I.slowN += dt; I.fastN = 0; if(I.slowN > 1.5 && I.Lv < 4){ I.slowN = 0; if(I.since < 20 && I.up) I.noUp = 60; I.Lv++; I.since = 0; I.up = false; infApplyLevel(); } }
+  else if(I.ema < 0.019){ I.fastN += dt; I.slowN = 0; if(I.fastN > (I.Lv >= 4 ? 12 : 6) && I.Lv > 0){ I.fastN = 0; if(I.noUp > 0) I.noUp = Math.max(0, I.noUp - 6); else { I.Lv--; I.since = 0; I.up = true; infApplyLevel(); } } }
   else { I.slowN = 0; I.fastN = 0; }
+  if(I.noUp > 0) I.noUp = Math.max(0, I.noUp - dt);
   const low = (typeof _snowLowBatt !== 'undefined') && _snowLowBatt;
   if(low) I.q = Math.min(I.q, 0.5);
-  I.acc += dt; if(I.acc < (low ? 0.032 : 0.0155)) return; // ≤60 fps on 90/120 Hz screens (30 fps on a low battery)
+  I.acc += dt; if(I.acc < ((low || I.half) ? 0.032 : 0.0155)) return; // <=60 fps on 90/120 Hz screens (30 fps on a low battery or on the last rung of the ladder)
   const step = Math.min(0.05, I.acc); I.acc = 0;
   infStep(step); infDraw();
+}
+function infApplyLevel(){
+  const I = _inf; if(!I) return; const r = INF_LADDER[I.Lv]; I.q = r.q; I.half = r.half;
+  if(I.resMul !== r.res){ I.resMul = r.res; _infRes = r.res; resizeBgCanvas(); }
 }
 function drawInfernoStaticFrame(){ if(!_inf) return; for(let i=0;i<30;i++) infStep(0.03); infDraw(); }
 function infResize(){ if(_inf){ _inf.glow = null; if(prefersReducedMotion()) drawInfernoStaticFrame(); } }
@@ -11509,9 +11715,9 @@ function computeTargetNotifications(profileId){
     const st = b.sd.status;
     if(st==='ON_TRACK' || st==='COMPLETED') return;
     if(st==='OVERDUE'){
-      out.push({type:'warn', ic:'flag', title:`${t.title} — overdue`, text:`${b.toGoTxt} still to go. Open Targets to give it more time or keep going.`});
+      out.push({type:'warn', ic:'flag', title:`${escChat(t.title)} — overdue`, text:`${b.toGoTxt} still to go. Open Targets to give it more time or keep going.`});
     } else {
-      out.push({type:'warn', ic:'flag', title:`${t.title} — ${b.dl} ${tgPlural(b.dl,'day')} left`, text: b.mock ? `Mock average ${b.sd.currentValue}% (goal ${t.targetValue}%)${b.mock.n1<=100 ? ` — aim for ${b.mock.nextTxt} on your next mock.` : '.'}` : `Behind pace: ${b.toGoTxt} to go. You need ${b.needTxt}.`});
+      out.push({type:'warn', ic:'flag', title:`${escChat(t.title)} — ${b.dl} ${tgPlural(b.dl,'day')} left`, text: b.mock ? `Mock average ${b.sd.currentValue}% (goal ${t.targetValue}%)${b.mock.n1<=100 ? ` — aim for ${b.mock.nextTxt} on your next mock.` : '.'}` : `Behind pace: ${b.toGoTxt} to go. You need ${b.needTxt}.`});
     }
   });
   return out;
@@ -16195,7 +16401,7 @@ const _liveLast = {};
 let _ptrDownAt = 0; // a finger/mouse is mid-press: don't swap nodes under it (the click would be lost)
 document.addEventListener('pointerdown', ()=>{ _ptrDownAt = Date.now(); }, true);
 ['pointerup','pointercancel'].forEach(ev=> document.addEventListener(ev, ()=>{ _ptrDownAt = 0; }, true));
-function liveSkeleton(html){ return html.replace(/(data-live-tick="[^"]*"[^>]*>)[^<]*/g, '$1'); }
+function liveSkeleton(html){ return html.replace(/(data-live-tick="[^"]*"[^>]*>)[^<]*/g, '$1').replace(/ data-lw="[^"]*"/g, '').replace(/ style="--w:[^"]*"/g, ''); }
 function liveRegion(name, arg){
   arg = (arg==null) ? '' : String(arg);
   let html = '';
@@ -16217,6 +16423,11 @@ function patchLiveRegions(){
     while((m = re.exec(html))){
       const t = el.querySelector('[data-live-tick="'+m[1]+'"]');
       if(t && t.textContent !== m[2]) t.textContent = m[2];
+    }
+    const re2 = /data-lk="([^"]*)" data-lw="([^"]*)"/g; let m2; // v215: smooth bars -- only a CSS variable moves, the bar eases to it
+    while((m2 = re2.exec(html))){
+      const t = el.querySelector('[data-lk="'+m2[1]+'"]');
+      if(t && t.style.getPropertyValue('--w') !== m2[2]) t.style.setProperty('--w', m2[2]);
     }
   });
 }
@@ -16260,6 +16471,7 @@ function timerTickBody(){
     // During a break on a regular timer the main displayText is study elapsed, but the
     // FS overlay shows break time as the primary clock (study elapsed goes to #fs-break-sub)
     // — so we need the break-specific formula here too, matching renderFullscreenTimer().
+    tmDialTick(ts);
     const fsEl = document.getElementById('fs-time-display');
     if(fsEl) fsEl.textContent = (ts.status==='break' && !isCountdown) ? fmtHMS(computeBreakSeconds(ts)) : displayText;
     // "STUDY SO FAR" sub-line only exists in the DOM while on break (rendered by renderFullscreenTimer).
@@ -16281,6 +16493,7 @@ function timerTickBody(){
   // v123: every live figure on screen — partner/own cards, today's hours, KPIs, Head-to-Head, Home target/bars/comparison,
   // sessions list, trends — is a "live region" rebuilt from the SAME helpers the full render uses (see liveRegion()).
   // Run it BEFORE the stop check below so a session that just ended is drawn as ended, not left frozen.
+  if(!ts.startTime) tmDialTick(null);
   patchLiveRegions();
   // v156: the target is celebrated the moment the running session carries today's total across it (every 5 s is plenty), not only when the
   // session is saved. The stamp it leaves makes the save-time check a no-op, so it never plays twice.
@@ -16482,6 +16695,116 @@ function timerPartnerCardHtml(vp){
       ${live?`<div class="hero-num" id="other-timer-elapsed-display" data-live-tick="elapsed" style="font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:8px;text-align:center">${liveClockText(info.ls)}</div>`:''}
     </div>`;
 }
+const TM_ICO = {
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 001.5.86l10.4-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.6"/></svg>',
+  hourglass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12M6 22h12M8 2c0 4 3 6 4 8 1-2 4-4 4-8M8 22c0-4 3-6 4-8 1 2 4 4 4 8"/></svg>',
+  expand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>',
+  flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-6.8 0-3-1.8-5-3.4-6.6-.4 1.6-1.3 2.4-2.3 2.8.3-3.2-.9-6.2-4-8.4.1 3.3-1.6 5-2.8 6.8C5.4 11.5 5 13 5 15.2 5 19.3 8 22 12 22z"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg>',
+  layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
+};
+let _tmPopUntil = 0;
+function tmBuzz(ms){ try{ if(navigator.vibrate && !prefersReducedMotion()) navigator.vibrate(ms); }catch(_){} }
+// every Timer action goes through here so the dial can play a little "state changed" pop on the redraw that follows
+function tmAct(fn){ _tmPopUntil = Date.now() + 900; tmBuzz(12); try{ ({start:startTimerFromPicker, pause:timerPause, resume:timerResume, stop:timerStop})[fn](); }catch(e){ console.warn(e); } }
+const TM_C = 2*Math.PI*106;
+// The dial: outer arc = today's hours against today's target; 60 ticks + a sweeping dot = seconds; (strict) inner arc = the countdown
+function tmDialHtml(ls, me){
+  const st = ls.status, isStrict = ls.countdownTargetMs > 0, tgt = effectiveTodayTarget(me) || 4, hrs = todayHoursLive(me), p = Math.min(1, hrs/tgt), hit = hrs >= tgt - 1e-9;
+  const el = ls.startTime ? computeElapsedSeconds(ls) : 0;
+  const sweepSec = st==='break' ? computeBreakSeconds(ls) : el;
+  const sessP = isStrict ? Math.min(1, el/(ls.countdownTargetMs/1000)) : 0, C2 = 2*Math.PI*78;
+  const clock = isStrict ? '-'+fmtHMS(Math.max(0, ls.countdownTargetMs/1000 - el)) : fmtHMS(el);
+  const paper = ls.paperId ? paperById(ls.paperId) : null;
+  const focusLine = isStrict ? 'Strict Countdown' : ([paper?(paper.code+' · '+paper.nick):null, ls.category?TIMER_CATEGORY_LABELS[ls.category]:null].filter(Boolean).join(' · ') || 'General session');
+  const abortHold = isStrict ? ` onpointerdown="startAbortHold()" onpointerup="cancelAbortHold()" onpointerleave="cancelAbortHold()" onpointercancel="cancelAbortHold()"` : '';
+  let center;
+  if(st==='running'){
+    center = `<span class="tm-pill"><i></i>Live</span><div class="tm-focus">${escChat(focusLine)}</div>${ls.itemLabel?`<div class="tm-focus" style="font-weight:600;opacity:.85">${escChat(ls.itemLabel)}</div>`:''}
+      <div class="tm-clock hero-num" id="timer-elapsed-display"${abortHold}>${clock}</div>
+      <div class="tm-sub" id="tm-today-sub">Today <b>${formatHoursAsHM(hrs)}</b> · ${Math.round(p*100)}%</div>`;
+  } else if(st==='break'){
+    center = `<span class="tm-pill"><i></i>On a break</span>
+      <div class="tm-clock sm" id="timer-break-display"${abortHold} style="color:var(--amber)">${fmtHMS(computeBreakSeconds(ls))}</div>
+      <div class="tm-sub">${isStrict?'Left when you resume ':'Studied '}<b id="timer-studied-so-far">${isStrict ? '-'+fmtHMS(Math.max(0, ls.countdownTargetMs/1000 - el)) : fmtHMS(el)}</b></div>
+      <div class="tm-sub" id="tm-today-sub">Today <b>${formatHoursAsHM(hrs)}</b> · ${Math.round(p*100)}%</div>`;
+  } else {
+    center = `<span class="tm-pill"><i></i>${hit?'Target hit':'Ready'}</span>
+      <div class="tm-clock hero-num" id="tm-idle-hours">${formatHoursAsHM(hrs)}</div>
+      <div class="tm-sub" id="tm-today-sub">of <b>${formatHoursAsHM(tgt)}</b> today · ${Math.round(p*100)}%</div>`;
+  }
+  const hold = 2*Math.PI*118;
+  return `<div class="tm-hero ${hit?'hit':''} ${Date.now()<_tmPopUntil?'tm-pop':''}" id="tm-hero" data-st="${st}" role="group" aria-label="Study timer dial" style="--c:${TM_C.toFixed(1)}">
+    <div class="tm-glow"></div>
+    <svg class="tm-svg" viewBox="0 0 240 240" aria-hidden="true">
+      <defs><linearGradient id="tmGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--tc2)"/><stop offset="1" stop-color="var(--tc)"/></linearGradient></defs>
+      <circle class="tm-tick" cx="120" cy="120" r="90" stroke-dasharray="1.6 8.03"/>
+      <circle class="tm-tick maj" cx="120" cy="120" r="90" stroke-dasharray="2.6 45.57" stroke-dashoffset="1.3"/>
+      <circle class="tm-trk" cx="120" cy="120" r="106"/>
+      <circle class="tm-arc" id="tm-arc" cx="120" cy="120" r="106" transform="rotate(-90 120 120)" stroke-dasharray="${TM_C.toFixed(2)}" stroke-dashoffset="${(TM_C*(1-p)).toFixed(2)}"/>
+      ${isStrict ? `<circle class="tm-sess-trk" cx="120" cy="120" r="78"/><circle class="tm-sess" id="tm-sess" cx="120" cy="120" r="78" transform="rotate(-90 120 120)" stroke-dasharray="${C2.toFixed(2)}" stroke-dashoffset="${(C2*(1-sessP)).toFixed(2)}"/>` : ''}
+      ${st!=='idle' ? `<g class="tm-sweep" id="tm-sweep" style="transform:rotate(${(sweepSec*6).toFixed(0)}deg)"><circle cx="120" cy="30" r="7" fill="var(--tc)" opacity=".25"/><circle cx="120" cy="30" r="4.2" fill="var(--tc)"/><path d="M120 30 A90 90 0 0 0 98.7 32.7" fill="none" stroke="var(--tc)" stroke-width="3" stroke-linecap="round" opacity=".5"/></g>` : ''}
+      <circle class="tm-hold" id="tm-hold" cx="120" cy="120" r="118" transform="rotate(-90 120 120)" stroke-dasharray="${hold.toFixed(1)}" stroke-dashoffset="${hold.toFixed(1)}"/>
+    </svg>
+    <div class="tm-center">${center}</div>
+  </div>`;
+}
+// once per second from timerTickBody: move the arc, the sweep and the small lines without touching the DOM structure
+function tmDialTick(ts){
+  const hero = document.getElementById('tm-hero'); if(!hero) return;
+  const me = S.local.myProfile; if(!me) return;
+  const tgt = effectiveTodayTarget(me) || 4, hrs = todayHoursLive(me), p = Math.min(1, hrs/tgt), hit = hrs >= tgt - 1e-9;
+  const arc = document.getElementById('tm-arc'); if(arc) arc.style.strokeDashoffset = (TM_C*(1-p)).toFixed(2);
+  if(hero.classList.contains('hit') !== hit) hero.classList.toggle('hit', hit);
+  const sub = document.getElementById('tm-today-sub');
+  if(sub){ const h = ts && ts.startTime ? `Today <b>${formatHoursAsHM(hrs)}</b> · ${Math.round(p*100)}%` : `of <b>${formatHoursAsHM(tgt)}</b> today · ${Math.round(p*100)}%`; if(sub._h !== h){ sub._h = h; sub.innerHTML = h; } }
+  if(ts && ts.startTime){
+    const sw = document.getElementById('tm-sweep');
+    if(sw){ const sec = ts.status==='break' ? computeBreakSeconds(ts) : computeElapsedSeconds(ts); sw.style.transform = 'rotate('+(sec*6).toFixed(0)+'deg)'; }
+    const se = document.getElementById('tm-sess');
+    if(se && ts.countdownTargetMs > 0){ const C2 = 2*Math.PI*78; se.style.strokeDashoffset = (C2*(1 - Math.min(1, computeElapsedSeconds(ts)/(ts.countdownTargetMs/1000)))).toFixed(2); }
+  }
+}
+// Gestures on the dial: HOLD it (0.55 s, a white ring fills) = start (idle) or full screen (running / break); DOUBLE-TAP = pause / resume.
+// Bound once, delegated, so redraws never lose them; it scrolls normally (touch-action: pan-y) -- moving more than 10 px cancels the hold.
+let _tmG = null, _tmGBound = false, _tmLastTap = 0;
+function tmBindGestures(){
+  if(_tmGBound) return; _tmGBound = true;
+  const end = (cancel)=>{
+    const g = _tmG; if(!g) return; _tmG = null; clearTimeout(g.timer);
+    const hero = g.hero; hero.classList.remove('held', 'holding');
+    if(g.fired || cancel) return;
+    if(performance.now() - g.t0 > 350) return;
+    const now = Date.now(), st = hero.dataset.st, ls = myLiveStatus();
+    if(now - _tmLastTap < 340 && st !== 'idle'){
+      _tmLastTap = 0; if(ls.countdownTargetMs > 0 && st==='running'){ tmBuzz(10); return; } tmAct(st==='running' ? 'pause' : 'resume');
+    } else _tmLastTap = now;
+  };
+  document.addEventListener('pointerdown', e=>{
+    const hero = e.target.closest && e.target.closest('#tm-hero'); if(!hero || (e.pointerType==='mouse' && e.button)) return;
+    const st = hero.dataset.st, ls = myLiveStatus();
+    if(ls.countdownTargetMs > 0 && st==='running' && e.target.closest('#timer-elapsed-display')) return; // that clock already has the 5 s abort-hold
+    if(_tmG) end(true);
+    hero.classList.add('held');
+    const g = _tmG = { hero, x:e.clientX, y:e.clientY, t0:performance.now(), fired:false, timer:0 };
+    requestAnimationFrame(()=>{ if(_tmG === g) hero.classList.add('holding'); });
+    g.timer = setTimeout(()=>{
+      if(_tmG !== g) return; g.fired = true; tmBuzz(20); hero.classList.remove('held', 'holding');
+      if(st === 'idle') tmAct('start'); else openFullscreenTimer();
+    }, 550);
+  }, {passive:true});
+  document.addEventListener('pointermove', e=>{ const g = _tmG; if(g && Math.hypot(e.clientX-g.x, e.clientY-g.y) > 10) end(true); }, {passive:true});
+  ['pointerup'].forEach(ev=>document.addEventListener(ev, ()=>end(false), {passive:true}));
+  ['pointercancel','scroll'].forEach(ev=>document.addEventListener(ev, ()=>end(true), {passive:true, capture:true}));
+  // ripple on every Timer button + haptic tick
+  document.addEventListener('pointerdown', e=>{
+    const b = e.target.closest && e.target.closest('.tm-act,.tm-start'); if(!b || prefersReducedMotion()) return;
+    const r = b.getBoundingClientRect(), d = document.createElement('i'); d.className = 'tm-rp';
+    d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px'; b.appendChild(d); setTimeout(()=>d.remove(), 600);
+  }, {passive:true});
+}
 function timerCardHtml(){
   const me = S.local.myProfile;
   if(!me) return '';
@@ -16490,77 +16813,62 @@ function timerCardHtml(){
   const otherProf = profileById(other);
   const otherInfo = otherLiveStatusInfo(other);
   if(ls.status==='running' || ls.status==='break' || otherInfo.state==='studying' || otherInfo.state==='break') startTimerTick();
+  tmBindGestures();
   const isStrict = ls.countdownTargetMs>0;
-  // Long-press-to-abort wiring, shared by both the running and break clock displays — "the
-  // ticking clock text itself" per the spec. Pointer events cover touch and mouse alike.
-  const abortHold = isStrict ? `onpointerdown="startAbortHold()" onpointerup="cancelAbortHold()" onpointerleave="cancelAbortHold()" onpointercancel="cancelAbortHold()" style="cursor:pointer;user-select:none"` : '';
-  const icoExpand = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>';
-  const fullscreenBtn = `<button class="icon-btn" style="position:absolute;top:10px;right:10px;width:28px;height:28px;z-index:2" onclick="openFullscreenTimer()" aria-label="Full screen">${icoExpand}</button>`;
-
+  const fullscreenBtn = `<button class="tm-full" onclick="openFullscreenTimer()" aria-label="Full screen">${TM_ICO.expand}</button>`;
   let controls = '';
   if(ls.status==='idle'){
     const last = S.local.lastTimerSelection;
     const defaultPaper = last && last.paperId ? last.paperId : '';
     controls = `
-      <div>
-        <select id="timer-paper-select" style="width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 10px;background:var(--surface2);color:var(--text);font-size:12.5px" onchange="renderTimerCategorySelect()">
+      <div class="tm-hint">Hold the dial to start</div>
+      <div class="tm-picker">
+        <select id="timer-paper-select" aria-label="Paper" onchange="renderTimerCategorySelect()">
           <option value="">General / no specific paper</option>
           ${PAPERS.map(p=>`<option value="${p.id}" ${p.id===defaultPaper?'selected':''}>${p.code} — ${p.nick}</option>`).join('')}
         </select>
         <div id="timer-category-select-wrap"></div>
         <div id="timer-item-select-wrap"></div>
       </div>
-      <button class="btn btn-accent" style="width:100%;margin-top:12px" onclick="startTimerFromPicker()">▶ Start Studying</button>
-      <button class="btn" style="width:100%;margin-top:8px" onclick="toggleStrictCountdownPicker()">⏳ Strict Countdown</button>
+      <button class="tm-start" onclick="tmAct('start')">${TM_ICO.play}<span>Start Studying</span></button>
+      <button class="tm-ghost" onclick="toggleStrictCountdownPicker()">${TM_ICO.hourglass}<span>Strict Countdown</span></button>
       ${S._showCountdownPicker ? `
       <div style="margin-top:2px">
-        <div style="font-size:10.5px;color:var(--text-faint);text-align:center;margin:8px 0 4px">No pausing out of it — Break is the only option until time's up.</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">
-          ${STRICT_COUNTDOWN_DURATIONS.map(d=>`<span class="qb-tag" style="cursor:pointer" onclick="startStrictCountdown(${d.ms})">${d.label}</span>`).join('')}
+        <div style="font-size:10.5px;color:var(--text-faint);text-align:center;margin:10px 0 8px">No pausing out of it — Break is the only option until time's up.</div>
+        <div class="tm-chips" style="margin-bottom:0">
+          ${STRICT_COUNTDOWN_DURATIONS.map(d=>`<button class="tm-chip" onclick="startStrictCountdown(${d.ms})">${d.label}</button>`).join('')}
         </div>
       </div>` : ''}
     `;
   } else if(ls.status==='running'){
-    const paper = ls.paperId ? paperById(ls.paperId) : null;
-    const focusLine = isStrict ? 'Strict Countdown' : ([paper?(paper.code+' — '+paper.nick):null, ls.category?TIMER_CATEGORY_LABELS[ls.category]:null].filter(Boolean).join(' · ') || 'General session');
-    const displayText = isStrict ? '-'+fmtHMS(Math.max(0, ls.countdownTargetMs/1000 - computeElapsedSeconds(ls))) : fmtHMS(computeElapsedSeconds(ls));
     controls = `
-      <div style="text-align:center;position:relative">
-        <div style="font-size:11px;color:var(--text-faint);font-weight:700;text-transform:uppercase;letter-spacing:.04em">${escChat(focusLine)}</div>
-        ${ls.itemLabel?`<div style="font-size:12.5px;color:var(--text-muted);margin-top:2px">${escChat(ls.itemLabel)}</div>`:''}
-        <div class="hero-num" id="timer-elapsed-display" ${abortHold} style="font-size:42px;font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0">${displayText}</div>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:10px">
-        <button class="btn" style="flex:1" onclick="timerPause()">⏸ Pause</button>
-        ${isStrict ? '' : `<button class="btn btn-accent" style="flex:1" onclick="timerStop()">⏹ Stop &amp; Log</button>`}
+      <div class="tm-hint">${isStrict ? 'Hold the dial for full screen' : 'Double-tap to pause · hold for full screen'}</div>
+      <div class="tm-acts">
+        <button class="tm-act" onclick="tmAct('pause')">${TM_ICO.pause}<span>Pause</span></button>
+        ${isStrict ? `<button class="tm-act" onclick="openFullscreenTimer()">${TM_ICO.expand}<span>Full screen</span></button>` : `<button class="tm-act pri" onclick="tmAct('stop')">${TM_ICO.stop}<span>Stop &amp; Log</span></button>`}
       </div>
       ${isStrict
-        ? `<div style="text-align:center;margin-top:8px;font-size:10.5px;color:var(--text-faint)">Strict Countdown — no early stop. Hold the clock for 5s if this was started by accident.</div>`
-        : `<div style="text-align:center;margin-top:8px"><button type="button" onclick="timerDiscard()" style="font-size:11.5px;color:var(--text-faint);text-decoration:underline;cursor:pointer;background:none;border:none;padding:10px 16px;min-height:40px">Discard session</button></div>`}
+        ? `<div style="text-align:center;margin-top:10px;font-size:10.5px;color:var(--text-faint)">Strict Countdown — no early stop. Hold the clock for 5s if this was started by accident.</div>`
+        : `<button type="button" class="tm-link" onclick="timerDiscard()">Discard session</button>`}
     `;
   } else { // break
     controls = `
-      <div style="text-align:center;position:relative">
-        <div style="font-size:11px;color:var(--amber);font-weight:700;text-transform:uppercase;letter-spacing:.04em">On a Break</div>
-        <div class="hero-num" id="timer-break-display" ${abortHold} style="font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0;background:none;-webkit-text-fill-color:var(--amber);color:var(--amber)">${fmtHMS(computeBreakSeconds(ls))}</div>
-        <div style="font-size:11px;color:var(--text-faint)">${isStrict?'Time left when you resume: ':'Studied so far: '}<span id="timer-studied-so-far">${isStrict ? '-'+fmtHMS(Math.max(0, ls.countdownTargetMs/1000 - computeElapsedSeconds(ls))) : fmtHMS(computeElapsedSeconds(ls))}</span></div>
+      <div class="tm-hint">Double-tap to resume · hold for full screen</div>
+      <div class="tm-chips">
+        ${BREAK_REASONS.map(r=>`<button class="tm-chip ${ls.breakReason===r?'on':''}" onclick="setBreakReason('${r}')">${r}</button>`).join('')}
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0">
-        ${BREAK_REASONS.map(r=>`<span class="qb-tag" style="cursor:pointer;background:${ls.breakReason===r?'var(--amber-tint)':'var(--surface2)'};border:1px solid ${ls.breakReason===r?'var(--amber)':'var(--border)'}" onclick="setBreakReason('${r}')">${r}</span>`).join('')}
+      <div class="tm-acts">
+        <button class="tm-act pri" onclick="tmAct('resume')">${TM_ICO.play}<span>Resume</span></button>
+        ${isStrict ? `<button class="tm-act" onclick="openFullscreenTimer()">${TM_ICO.expand}<span>Full screen</span></button>` : `<button class="tm-act" onclick="tmAct('stop')">${TM_ICO.stop}<span>Stop &amp; Log</span></button>`}
       </div>
-      <div style="display:flex;gap:8px;margin-top:6px">
-        <button class="btn btn-accent" style="flex:1" onclick="timerResume()">▶ Resume</button>
-        ${isStrict ? '' : `<button class="btn" style="flex:1" onclick="timerStop()">⏹ Stop &amp; Log</button>`}
-      </div>
-      ${isStrict ? `<div style="text-align:center;margin-top:8px;font-size:10.5px;color:var(--text-faint)">You'll get a nudge every 5 minutes you stay on break.</div>` : ''}
+      ${isStrict ? `<div style="text-align:center;margin-top:10px;font-size:10.5px;color:var(--text-faint)">You'll get a nudge every 5 minutes you stay on break.</div>` : ''}
     `;
   }
-
-  const borderColor = ls.status==='running' ? 'var(--good)' : ls.status==='break' ? 'var(--amber)' : 'var(--border)';
   return `
   <div class="section-title timer-card-anchor">Study Timer</div>
-  <div class="card" style="border:1px solid ${borderColor};position:relative">
+  <div class="card tm-card" data-st="${ls.status}" style="--tc:${ls.status==='running'?'var(--good)':ls.status==='break'?'var(--amber)':'var(--active-accent,var(--umang))'}">
     ${ls.status!=='idle' ? fullscreenBtn : ''}
+    ${tmDialHtml(ls, me)}
     ${controls}
     ${isUmangBlockedForViewer() ? `
     <div style="text-align:center;font-size:11px;color:var(--text-faint);margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">🪦 ${escChat(profileById('umang').nick)} is dead for you</div>
@@ -18421,8 +18729,18 @@ function mxPostRender(){ // every render that is NOT a navigation
     if(S._mxCal){ S._mxCal = false; if(S.view === 'planner') mxCal(); }
   }catch(e){}
 }
+// v215: a block that was scrolled straight past (a fast fling over a tall page) is revealed too, so nothing stays hidden above the viewport
+let _mxSweepBound = false;
+function mxSweepBind(){
+  if(_mxSweepBound) return; _mxSweepBound = true; let raf = 0;
+  window.addEventListener('scroll', ()=>{
+    if(raf) return;
+    raf = requestAnimationFrame(()=>{ raf = 0; document.querySelectorAll('.mx-blk:not(.mx-vis)').forEach(el=>{ if(el.getBoundingClientRect().bottom < 0) el.classList.add('mx-vis'); }); });
+  }, {passive:true, capture:true});
+}
 function mxMotionIn(){ // a navigation
   try{
+    mxSweepBind();
     const v = S.view; _mxOn = null; if(v === 'workspace') mxTicks();
     if(prefersReducedMotion() || !('IntersectionObserver' in window)) return;
     const rs = MX_ROOT[v]; const root = rs && document.querySelector(rs); if(!root) return;
@@ -19790,6 +20108,14 @@ function kpiBarList(dataMap, labelFn){
     </div>`).join('');
 }
 // Today's hours + KPIs for ONE profile (yours, or the partner's on their Timer page) -- live region 'kpi'.
+function tkBarList(dataMap, labelFn){
+  const entries = Object.entries(dataMap).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  if(!entries.length) return `<div style="font-size:11.5px;color:var(--text-faint);padding:6px 0 2px">No sessions logged yet today.</div>`;
+  const max = Math.max(...entries.map(e=>e[1]));
+  return entries.map(([k,v])=>`<div><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px"><span style="font-weight:700">${escChat(labelFn(k))}</span><span style="font-variant-numeric:tabular-nums;color:var(--text-faint);font-weight:700">${formatHoursAsHM(v)}</span></div><div class="tkb"><i style="width:${Math.max(4,Math.round(v/max*100))}%"></i></div></div>`).join('');
+}
+// Today's hours + KPIs for ONE profile (yours, or the partner's on their Timer page) -- live region 'kpi'.
+// v215: the hours, the state line and the bar are live-patched (text ticks + a --w variable the bar eases to), so nothing is redrawn while it moves.
 function todaysKpiSection(profileId){
   const pid = profileId || S.local.myProfile;
   const prof = profileById(pid);
@@ -19800,29 +20126,28 @@ function todaysKpiSection(profileId){
   const streakDays = liveStreak(pid);
   const sessionsToday = liveSessionsOnDate(pid, todayStr());
   const pct = target>0 ? Math.min(100, todayH/target*100) : 0;
+  const hit = target>0 && todayH >= target - 1e-9, over = todayH - target;
+  const live = !!timerStateIsLive(S.shared.timerState && S.shared.timerState[pid]);
+  const stateTxt = hit ? `🎯 Target hit${over >= 0.05 ? ' · +'+formatHoursAsHM(over)+' extra' : ''}` : `${formatHoursAsHM(Math.max(0, target-todayH))} to go · ${Math.round(pct)}%`;
   return `
   <div class="section-title">${isMe ? "Today's Study Hours &amp; KPIs" : escChat(prof.nick)+"'s Study Hours &amp; KPIs"}</div>
   <div class="card">
-    <div style="text-align:center;margin-bottom:14px">
-      <div class="hero-num" style="font-size:38px;font-weight:800">${formatHoursAsHM(todayH)}</div>
-      <div style="font-size:11px;color:var(--text-faint)">of ${formatHoursAsHM(target)} target today</div>
-      <div style="height:8px;background:var(--surface2);border-radius:4px;overflow:hidden;margin-top:8px"><div style="height:100%;width:${pct.toFixed(1)}%;background:linear-gradient(135deg,var(--active-accent,var(--umang)),var(--active-accent-2,var(--umang-2)));border-radius:4px"></div></div>
+    <div class="tk-hero">
+      <div class="tk-num hero-num" data-live-tick="kh">${formatHoursAsHM(todayH)}</div>
+      <div class="tk-of">of ${formatHoursAsHM(target)} target today</div>
+      <div class="tk-state ${hit?'hit':''}" data-live-tick="ks">${stateTxt}</div>
+      <div class="tk-bar ${hit?'hit':''} ${live?'live':''}"><i class="tk-fill" data-lk="kb" data-lw="${pct.toFixed(1)}" style="--w:${pct.toFixed(1)}"></i><b style="left:25%"></b><b style="left:50%"></b><b style="left:75%"></b></div>
+      <div class="tk-marks"><span>0</span><span>${formatHoursAsHM(target/2)}</span><span>${formatHoursAsHM(target)}</span></div>
     </div>
-    <div style="display:flex;gap:8px;margin-bottom:16px">
-      <div style="flex:1;text-align:center;background:var(--surface2);border-radius:10px;padding:10px 4px">
-        <div style="font-size:18px;font-weight:800">${streakDays}</div><div style="font-size:9px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.03em">Day Streak</div>
-      </div>
-      <div style="flex:1;text-align:center;background:var(--surface2);border-radius:10px;padding:10px 4px">
-        <div style="font-size:18px;font-weight:800">${formatHoursAsHM(weekH)}</div><div style="font-size:9px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.03em">This Week</div>
-      </div>
-      <div style="flex:1;text-align:center;background:var(--surface2);border-radius:10px;padding:10px 4px">
-        <div style="font-size:18px;font-weight:800">${sessionsToday}</div><div style="font-size:9px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.03em">Sessions</div>
-      </div>
+    <div class="tk-tiles">
+      <div class="tk-tile">${TM_ICO.flame}<div>${streakDays}</div><span>Day streak</span></div>
+      <div class="tk-tile">${TM_ICO.cal}<div>${formatHoursAsHM(weekH)}</div><span>This week</span></div>
+      <div class="tk-tile">${TM_ICO.layers}<div>${sessionsToday}</div><span>Sessions</span></div>
     </div>
-    <div style="font-size:10.5px;font-weight:800;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">By Paper Today</div>
-    ${kpiBarList(hoursByPaperToday(pid), k=>k==='_general'?'General':(paperById(k)?paperById(k).nick:k))}
-    <div style="font-size:10.5px;font-weight:800;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 6px">By Activity Today</div>
-    ${kpiBarList(hoursByCategoryToday(pid), k=>k==='_general'?'General':(TIMER_CATEGORY_LABELS[k]||k))}
+    <div style="font-size:10.5px;font-weight:800;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">By Paper Today</div>
+    <div class="tk-bars">${tkBarList(hoursByPaperToday(pid), k=>k==='_general'?'General':(paperById(k)?paperById(k).nick:k))}</div>
+    <div style="font-size:10.5px;font-weight:800;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 8px">By Activity Today</div>
+    <div class="tk-bars">${tkBarList(hoursByCategoryToday(pid), k=>k==='_general'?'General':(TIMER_CATEGORY_LABELS[k]||k))}</div>
   </div>`;
 }
 // Timer-focused head-to-head — same VS-card + animated-bar visual language as Home's
@@ -25716,11 +26041,11 @@ function snowSettingsBlock(){
 }
 function infernoSettingsBlock(){
   const o = infOpts(), chip = bgChip;
-  const desc = {gentle:'Low, calm flames and a few drifting embers.', intense:'Strong flames with plenty of rising fire flakes.', inferno:'Maximum flame height, spark density, smoke and brightness.'}[o.level];
+  const desc = {gentle:'Low, calm flames and a few drifting embers.', intense:'Strong flames with plenty of rising fire flakes.', inferno:'Maximum flame height, spark density, smoke and brightness.', hellfire:'Beyond Inferno: towering flames, constant surges with shockwaves rolling across the screen, and a storm of sparks. Heaviest on battery.'}[o.level];
   return `<div style="margin-top:14px">
     <div style="font-size:11px;font-weight:700;color:var(--text-faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Fire intensity</div>
     <div style="display:flex;flex-wrap:wrap;gap:8px">
-      ${chip(o.level==='gentle','🕯 Gentle',"setInfernoLevel('gentle')")}${chip(o.level==='intense','🔥 Intense',"setInfernoLevel('intense')")}${chip(o.level==='inferno','🌋 Inferno',"setInfernoLevel('inferno')")}
+      ${chip(o.level==='gentle','🕯 Gentle',"setInfernoLevel('gentle')")}${chip(o.level==='intense','🔥 Intense',"setInfernoLevel('intense')")}${chip(o.level==='inferno','🌋 Inferno',"setInfernoLevel('inferno')")}${chip(o.level==='hellfire','☄️ Hellfire',"setInfernoLevel('hellfire')")}
     </div>
     <div class="settings-row-sub" style="padding:8px 0 0">${desc}</div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px">
@@ -25730,6 +26055,14 @@ function infernoSettingsBlock(){
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px">
       <div><div class="settings-row-lbl">Firelight on screen</div><div class="settings-row-sub" style="padding:0">A warm, flickering glow on the cards near the bottom, as if the fire lights them.</div></div>
       <button class="chl-sw ${o.cards?'on':''}" style="--c1:var(--active-accent,var(--umang))" role="switch" aria-checked="${o.cards}" aria-label="Firelight on screen" onclick="setInfernoOption('cards',${!o.cards})"></button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px">
+      <div><div class="settings-row-lbl">Live fire</div><div class="settings-row-sub" style="padding:0">The fire grows with today's study progress, burns hotter while your timer runs, and erupts when you hit your daily target.</div></div>
+      <button class="chl-sw ${o.live?'on':''}" style="--c1:var(--active-accent,var(--umang))" role="switch" aria-checked="${o.live}" aria-label="Live fire" onclick="setInfernoOption('live',${!o.live})"></button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px">
+      <div><div class="settings-row-lbl">Touch the fire</div><div class="settings-row-sub" style="padding:0">Tap for a surge of flame and sparks, drag to bend the fire with your finger, tilt your phone to lean it.</div></div>
+      <button class="chl-sw ${o.touch?'on':''}" style="--c1:var(--active-accent,var(--umang))" role="switch" aria-checked="${o.touch}" aria-label="Touch the fire" onclick="setInfernoOption('touch',${!o.touch})"></button>
     </div>
   </div>`;
 }
