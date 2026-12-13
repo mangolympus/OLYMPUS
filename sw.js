@@ -334,7 +334,11 @@
 // v209 — Challenges: Daily Bath, "did you do these?" prompt for unticked days, partner's challenges visible read-only, analytics rebuilt (consistency score, calendar, scorecards, deep dive, compare duel/radar/momentum).
 // v214 — Inferno upgrade: Hellfire level, live fire (grows with today's progress, hotter while the timer runs, erupts at the daily target), touch/tilt, light shafts, shockwaves, adaptive quality ladder.
 // v215 — Study Timer: live dial (today's-target arc + seconds sweep), hold-to-start / hold-for-full-screen / double-tap pause gestures, ripple buttons, new Today's Study Hours card, glowing full-screen clock.
-const CACHE_VERSION = 'olympus-v215';
+// v216 — Timer page now holds only the Study Timer and a rebuilt Head-to-Head (Today/Week/Month switch + swipe, tug-of-war bar, mirrored rows, 7-day race); KPI box, plan, sessions and trend removed from it.
+// v217 — Head-to-Head shows names only (no photos); "Strict Countdown" renamed "Countdown" everywhere; new "End countdown" button + sheet (save time studied / end without saving / keep going).
+// v218 — Dial audit: Countdown dial drains like a real countdown (head dot, amber under 10%, red in the last minute, today's progress on the inner ring); lap ring past target; true % beyond 100; press feedback no longer lost after page entry; double-tap pause also in Countdown.
+// v219 — Countdown audit: End button in full screen, an open "End countdown?" sheet now closes itself if the countdown finishes or ends elsewhere.
+const CACHE_VERSION = 'olympus-v219';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
