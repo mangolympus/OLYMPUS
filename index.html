@@ -17207,11 +17207,16 @@ function viewTimerPage(){
     return `<div class="tm-page">
     ${blk('card', `<div class="section-title">Study Timer</div>${liveRegion('partnerCard', vp)}`)}
     ${blk('h2h', `<div class="section-title">Head-to-Head</div>${liveRegion('h2h')}`)}
+    ${blk('sessions', liveRegion('sessions', vp))}
+    ${blk('trend', liveRegion('trend'))}
     </div>`;
   }
   return `<div class="tm-page">
   ${blk('card', timerCardHtml())}
   ${blk('h2h', `<div class="section-title">Head-to-Head</div>${liveRegion('h2h')}`)}
+  ${blk('plan', pendingPlanSection())}
+  ${blk('sessions', liveRegion('sessions', vp))}
+  ${blk('trend', liveRegion('trend'))}
   </div>`;
 }
 

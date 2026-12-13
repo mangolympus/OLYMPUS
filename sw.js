@@ -338,7 +338,8 @@
 // v217 — Head-to-Head shows names only (no photos); "Strict Countdown" renamed "Countdown" everywhere; new "End countdown" button + sheet (save time studied / end without saving / keep going).
 // v218 — Dial audit: Countdown dial drains like a real countdown (head dot, amber under 10%, red in the last minute, today's progress on the inner ring); lap ring past target; true % beyond 100; press feedback no longer lost after page entry; double-tap pause also in Countdown.
 // v219 — Countdown audit: End button in full screen, an open "End countdown?" sheet now closes itself if the countdown finishes or ends elsewhere.
-const CACHE_VERSION = 'olympus-v219';
+// v220 — Timer page: Today's Plan, Today's Sessions and the Study Hours 10-day comparison restored exactly as before (below Head-to-Head); KPI box stays removed.
+const CACHE_VERSION = 'olympus-v220';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
