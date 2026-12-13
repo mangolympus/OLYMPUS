@@ -14142,7 +14142,9 @@ function mergeChatFromRemote(remoteShared){
       if(fin !== existing){ byId[m.id] = fin; changed = true; }
     }
   });
-  const merged = Object.values(byId).sort((a,b)=> new Date(a.createdAt)-new Date(b.createdAt));
+  // v221: parse each createdAt once (the comparator used to build two Date objects per comparison -- ~20 000 for a 950-message chat)
+  const _ms = new Map(); const _k = m=>{ let v = _ms.get(m); if(v === undefined){ v = new Date(m.createdAt).getTime(); _ms.set(m, v); } return v; };
+  const merged = Object.values(byId).sort((a,b)=> _k(a)-_k(b));
   if(merged.length !== (local.messages||[]).length) changed = true;
   local.messages = merged;
   let listChanged = changed; // message list (new/edited message) vs. presence-only (typing / online) -- see applyRemoteChat()
@@ -14562,6 +14564,7 @@ function onChatVisibilityChange(){
 let _chatPollPromise = null;
 // Returns a promise (true = Drive was reached and applied) so the manual refresh button can wait on it and report failure.
 // v131: the timer-driven poll stands aside while an upload is queued or running -- two big transfers at once on a phone connection slow BOTH down.
+let _chatAppliedKey = null; // v221: 'modifiedTime|fingerprint' of the Drive copy the chat poll last applied cleanly
 function pollChatTick(){ if(_driveSavePromise || _syncPending) return Promise.resolve(false); return pollChatUpdates(); }
 function pollChatUpdates(){
   if(S.view!=='chat' || !S.appSession || !isHosted()) return Promise.resolve(false);
@@ -14569,13 +14572,25 @@ function pollChatUpdates(){
   _chatPollPromise = (async()=>{
     try{
       const t0 = Date.now();
-      const remote = await driveSyncLoad();
+      let remote = await driveSyncLoad({lazy:true});
       if(!remote) return false;
+      // v221: Drive unchanged since the copy this phone already applied (and everything of mine was on it) -- nothing to parse or merge.
+      // Only the time-based parts still need a look: the typing / online header, and my read pointer if I scrolled to the newest message.
+      if(remote.__lazy){
+        if(_chatAppliedKey && _chatAppliedKey === remote.mt + '|' + chatFingerprint() && S.view==='chat'){
+          updateChatPresenceUI();
+          if(!document.hidden && chatIsNearBottom() && markChatRead()){ renderChatMessagesOnly(); saveShared(); }
+          return true;
+        }
+        remote = lazyRemote(remote);
+        if(!remote) return false;
+      }
       // v128: applyRemoteChat() redraws only what changed. This used to call saveShared() -- a complete GET + POST of the whole
       // shared file -- every time ANYTHING in chat changed, including the partner's typing flag or online heartbeat, so two phones
       // with the chat open kept re-uploading the entire file in response to each other, which is exactly when simultaneous
       // saves overwrite each other's messages. Now only a moved read pointer (so the sender's ticks turn blue) uploads.
-      applyRemoteChat(remote, t0);
+      const r = applyRemoteChat(remote, t0);
+      _chatAppliedKey = (r.state === 'clean' && _lastDriveModifiedTime) ? _lastDriveModifiedTime + '|' + chatFingerprint() : null;
       return true;
     }catch(e){ console.warn('Chat poll failed', e); return false; }
     finally{ _chatPollPromise = null; }
@@ -15645,7 +15660,7 @@ function sendChatMessage(){
   // Clear the typing indicator immediately — without this it lingers for up to 4 more
   // seconds after the message already arrived on the other person's screen.
   if(S.shared.chat.typingUntil) S.shared.chat.typingUntil[me] = null;
-  saveShared();
+  chatSaveFast();
   if(isNewMessage) notifyPartnerNewMessage(me, text, S.shared.chat.messages[S.shared.chat.messages.length-1].id);
   const btn = document.getElementById('chat-send-btn');
   if(btn){ btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
@@ -15659,7 +15674,7 @@ function sendSticker(char){
     forwarded:false, edited:false, editedAt:null, deleted:false, pinned:false, starredBy:{}, reactions:{}, createdAt:now, updatedAt:now});
   S._chatReplyTo = null; S._chatTray = null;
   if(S.shared.chat.typingUntil) S.shared.chat.typingUntil[me] = null;
-  saveShared(); notifyPartnerNewMessage(me, 'Sticker ' + char, S.shared.chat.messages[S.shared.chat.messages.length-1].id); renderChatPage(); scrollChatToBottom();
+  chatSaveFast(); notifyPartnerNewMessage(me, 'Sticker ' + char, S.shared.chat.messages[S.shared.chat.messages.length-1].id); renderChatPage(); scrollChatToBottom();
 }
 // pollDraftAddOption/pollDraftRemoveOption/pollDraftUpdate/submitPoll/votePoll removed along
 // with the poll feature — nothing can create a poll or change a vote any more. renderPollBubble()
@@ -15702,13 +15717,13 @@ function forwardMessage(id){
     replyTo:null, forwarded:true, edited:false, editedAt:null, deleted:false, pinned:false,
     starredBy:{}, reactions:{}, createdAt:now, updatedAt:now,
   });
-  saveShared(); notifyPartnerNewMessage(me, chatPlainPreview(msg), S.shared.chat.messages[S.shared.chat.messages.length-1].id); renderChatPage(); scrollChatToBottom();
+  chatSaveFast(); notifyPartnerNewMessage(me, chatPlainPreview(msg), S.shared.chat.messages[S.shared.chat.messages.length-1].id); renderChatPage(); scrollChatToBottom();
 }
 function pinChatMessage(id){
   const msg = findMsg(id); if(!msg) return;
   if(!isLiveMsg(id)){ closeChatSheet(); showToast('Archived messages can\'t be pinned.'); renderChatPage(); return; }
   msg.pinned = !msg.pinned; msg.updatedAt = nowISO();
-  closeChatSheet(); saveShared(); renderChatPage();
+  closeChatSheet(); chatSaveFast(); renderChatPage();
 }
 function starChatMessage(id){
   const msg = findMsg(id); if(!msg) return;
@@ -15724,7 +15739,7 @@ function deleteChatMessage(id){
   if(!confirm('Delete this message? This cannot be undone.')){ renderChatPage(); return; }
   msg.deleted = true; msg.text=''; msg.stickerId=null; msg.gifUrl=null; msg.poll=null;
   msg.reactions = {}; msg.pinned=false; msg.updatedAt = nowISO();
-  saveShared(); renderChatPage();
+  chatSaveFast(); renderChatPage();
 }
 function reactToMessage(id, emoji){
   const msg = findMsg(id); if(!msg || msg.deleted){ closeChatSheet(); renderChatPage(); return; }
@@ -15738,7 +15753,7 @@ function reactToMessage(id, emoji){
   });
   if(!hadThis) msg.reactions[emoji] = [...(msg.reactions[emoji]||[]), me];
   msg.updatedAt = nowISO();
-  closeChatSheet(); saveShared(); renderChatPage();
+  closeChatSheet(); chatSaveFast(); renderChatPage();
 }
 
 // ── Selection mode ───────────────────────────────────────────
@@ -15767,7 +15782,7 @@ function deleteSelectedMessages(){
     const m = findMsg(id);
     m.deleted=true; m.text=''; m.stickerId=null; m.gifUrl=null; m.poll=null; m.reactions={}; m.pinned=false; m.updatedAt=nowISO();
   });
-  cancelSelectMode(); saveShared(); renderChatPage();
+  cancelSelectMode(); chatSaveFast(); renderChatPage();
 }
 function starSelectedMessages(){
   const me = S.local.myProfile;
@@ -25335,6 +25350,7 @@ function reconcileOwnSlicesFromRemote(rawRemote, migratedRemote, inSave){
     return true;
   }catch(e){ console.warn('reconcileOwnSlicesFromRemote failed', e); return false; }
 }
+let _procMt = null;   // v221: modifiedTime of the Drive copy this phone has already fully merged (or itself uploaded)
 async function performDriveSaveOnce(){
   _syncPending = false;
   S.syncStatus = 'syncing'; renderNav();
@@ -25352,8 +25368,16 @@ async function performDriveSaveOnce(){
     // successful poll — see refreshOtherProfileDataFromRemote()'s own comment for the full
     // reasoning and exactly what's safe to blindly refresh vs. what still needs a real merge.
     try{
-      const remote = await driveSyncLoad();
+      let remote = await driveSyncLoad({lazy:true});
+      // v221: Drive still holds exactly the state this phone already merged (its last full read, or its own last upload) -- merging it AGAIN
+      // changes nothing, and cost ~100 ms of main-thread time per save (4x slowdown) -- skip it. A partner's/other device's change makes the
+      // modifiedTime differ, so it still goes through the full pipeline below.
+      if(remote && remote.__lazy){
+        if(remote.mt === _procMt) remote = null;
+        else remote = lazyRemote(remote);
+      }
       if(remote){
+        const _mtNow = _lastDriveModifiedTime;
         const migratedRemote = migrateShared(remote); // same shape S.shared expects — see doSync()/initAfterLogin()
         reconcileOwnSlicesFromRemote(remote, migratedRemote, true); // v191: another device of mine may have changed something this phone has not seen -- take it BEFORE uploading, so it is not rolled back
         ownSliceHistoryAdd(remote); // v132 (raw copy -- migrateShared() is not idempotent on lectures/tasks): what Drive held just before this upload -- the older states a simultaneous save could put back
@@ -25367,6 +25391,7 @@ async function performDriveSaveOnce(){
         }
         const timerChanged = refreshOtherProfileDataFromRemote(migratedRemote);
         if(timerChanged) onPartnerTimerChanged(); // this merge used to be silent, so the next poll saw 'nothing new' and never redrew
+        _procMt = _mtNow;
       }
     } catch(e){ console.warn('Pre-save refresh failed, proceeding with local copy:', e); }
     await yieldToMain();
@@ -25376,6 +25401,7 @@ async function performDriveSaveOnce(){
     _lastPostSnapshotAt = snapshotAt; _lastPostDoneAt = Date.now();
     if(S.local){ S.local.ownBase = _baseNow; saveLocal(); } // v191: this phone and Drive agree on these
     // v131: Drive now holds exactly what was just uploaded (needs a server that returns modifiedTime; otherwise the next read is simply a full one)
+    _procMt = (postResp && postResp.modifiedTime) || null; // v221: Drive now holds what this phone itself uploaded -- nothing to merge back
     _known = (postResp && postResp.modifiedTime && _lastPostPayloadStr) ? { mt: postResp.modifiedTime, text: '{"data":' + _lastPostPayloadStr + ',"modifiedTime":' + JSON.stringify(postResp.modifiedTime) + '}' } : null;
     _lastPostPayloadStr = null;
     // Only clear the "not on Drive yet" flag when nothing changed since this upload's body was built.
@@ -25427,12 +25453,14 @@ function flushPendingSaveNow(){
 window.addEventListener('online', ()=>{ _driveRetryN = 0; flushDriveIfDirty(); });
 window.addEventListener('pagehide', ()=>{ try{ flushSharedSave(); }catch(e){} }); // v211
 
+let _fastUntil = 0; // v221: a chat send / sticker / reaction asked for the short upload debounce
+function chatSaveFast(){ _fastUntil = Date.now() + 500; saveShared(); }
 async function driveSyncSave(){
   if(!S.appSession || !isHosted()) return;
   _driveSaveSeq++;
   _syncPending = true;
   clearTimeout(_syncDebounceTimer);
-  _syncDebounceTimer = setTimeout(performDriveSave, 400); // v130: was 900 (and 1500 before that) — see the note above for the bigger factor in perceived save speed
+  _syncDebounceTimer = setTimeout(performDriveSave, Date.now() < _fastUntil ? 70 : 400); // v221: chat sends go out almost at once; v130: was 900 (and 1500 before that) — see the note above for the bigger factor in perceived save speed
 }
 
 // Timer actions (Start/Break/Resume/Complete/Discard) go through this instead of
@@ -25460,13 +25488,17 @@ let _lastDriveModifiedTime = null;
 // still has). Every later read says "send it only if it changed since <modifiedTime>"; when nothing changed the server answers in one tiny call and this
 // copy is used. That covers the 3 s chat poll, the 15 s background poll, the post-upload checks and the read before each save.
 let _known = null; // { mt, text }  text = JSON of {data, modifiedTime}
-async function driveSyncLoad(){
+// v221: driveSyncLoad({lazy:true}) -- when Drive is unchanged it hands back a tiny marker {__lazy:true, mt} instead of parsing the ~730 KB cached copy
+// (8 ms of main-thread time at 4x slowdown, paid on EVERY poll and EVERY save). Callers that can skip the work use the marker; the rest call lazyRemote().
+function lazyRemote(r){ return (r && r.__lazy) ? (_known && _known.mt === r.mt ? JSON.parse(_known.text).data : null) : r; }
+async function driveSyncLoad(opts){
   if(!S.appSession || !isHosted()) return null;
   try{
     let result = await appSyncRequest('GET', null, undefined, _known && _known.mt ? {since: _known.mt} : undefined);
     if(result.unchanged){
       if(_known && _known.mt === result.modifiedTime){
         _lastDriveModifiedTime = _known.mt;
+        if(opts && opts.lazy) return {__lazy:true, mt:_known.mt};
         return JSON.parse(_known.text).data;
       }
       result = await appSyncRequest('GET'); // answer did not match what we hold -- read it in full
