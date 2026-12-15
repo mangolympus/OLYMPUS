@@ -1612,6 +1612,10 @@ body.fullscreen-timer-mode #fullscreen-timer-root{display:flex}
 .chat-select-actions{display:flex;gap:4px}
 
 /* Pinned strip */
+.chat-notif-banner{flex-shrink:0;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;background:var(--amber-tint);border-bottom:1px solid var(--border,rgba(128,128,128,.2));font-size:12px;line-height:1.3}
+.chat-notif-banner .tx{flex:1;min-width:0}
+.chat-notif-banner .go{flex-shrink:0;border:0;border-radius:999px;padding:6px 12px;font-weight:800;font-size:12px;background:var(--active-accent,var(--umang));color:#fff;cursor:pointer}
+.chat-notif-banner .x{flex-shrink:0;border:0;background:transparent;color:inherit;font-size:18px;line-height:1;opacity:.6;cursor:pointer;padding:2px 6px}
 .chat-pinned-strip{flex-shrink:0;display:flex;align-items:center;gap:8px;padding:7px 14px;background:var(--amber-tint);
   border-bottom:1px solid var(--border);font-size:11.5px;color:var(--amber);cursor:pointer;overflow:hidden}
 .chat-pinned-strip svg{width:14px;height:14px;flex-shrink:0}
@@ -2768,7 +2772,9 @@ textarea.pl-in{resize:vertical;min-height:64px}
 .money-view .money-fchip:active{transform:scale(.95)}
 .money-view .money-fchip.on{background:color-mix(in srgb,var(--active-accent,var(--umang)) 16%,var(--card));border-color:color-mix(in srgb,var(--active-accent,var(--umang)) 55%,var(--border));color:var(--active-accent,var(--umang))}
 /* balance pulse */
-.money-view .money-pulse{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin:0 0 4px}
+.money-view .money-pulse{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 4px}
+.money-view .money-pulse>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.money-view .money-pulse>div b{margin-top:0;font-size:15px}
 .money-view .money-pulse>div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:9px 11px;min-width:0}
 .money-view .money-pulse span{display:block;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .money-view .money-pulse b{display:block;font-size:13px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
@@ -2793,7 +2799,13 @@ textarea.pl-in{resize:vertical;min-height:64px}
 .money-view .txn-day:first-child{margin-top:4px}
 .money-view .txn-day em{font-style:normal;font-size:11.5px;letter-spacing:0;font-variant-numeric:tabular-nums}
 .money-view .txn-day em.in{color:var(--good)}.money-view .txn-day em.out{color:var(--danger)}
-.money-view .txn-row{padding:10px 12px;gap:11px;margin-bottom:6px;border-radius:14px}
+.money-view .txn-row{padding:10px 12px;gap:10px;margin-bottom:6px;border-radius:14px}
+.money-view .txn-colhead{display:grid;grid-template-columns:38px 1fr auto;gap:10px;padding:2px 14px 6px 12px;margin-top:6px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.money-view .txn-colhead span:nth-child(2){padding-left:44px}
+.money-view .txn-date{flex:0 0 38px;width:38px;text-align:center;line-height:1.05;color:var(--ink)}
+.money-view .txn-date b{display:block;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.money-view .txn-date span{display:block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:1px}
+.money-view .txn-date i{display:block;font-style:normal;font-size:9px;font-weight:700;color:var(--muted);opacity:.85}
 .money-view .txn-av{width:34px;height:34px;border-radius:50%}
 .money-view .txn-av.in{background:color-mix(in srgb,var(--good) 16%,var(--card));color:var(--good)}
 .money-view .txn-av.out{background:color-mix(in srgb,var(--danger) 14%,var(--card));color:var(--danger)}
@@ -3362,11 +3374,16 @@ body.jy-sheet-open{overflow:hidden}
 .cs-ring.big{--sz:54px}.cs-ring.big::before{inset:5px}.cs-ring.big b{font-size:12.5px}
 .cs-ring.full{background:conic-gradient(var(--green) 100%,var(--green) 0)}
 .cs-ring.full b{color:var(--green)}
-.cs-hd,.cs-line{display:grid;grid-template-columns:16px minmax(0,1fr) repeat(4,24px);gap:2px;align-items:center;padding:0 8px 0 7px}
+.cs-hd,.cs-line{display:grid;grid-template-columns:16px minmax(0,1fr) repeat(3,24px);gap:2px;align-items:center;padding:0 8px 0 7px}
 .cs-hd{white-space:nowrap;letter-spacing:0;font-size:9px;padding-top:9px;padding-bottom:7px;border-bottom:1px solid var(--border);font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted)}
 .cs-hd span:not(:first-child):not(:nth-child(2)){text-align:center;color:var(--c)}
 .cs-row{position:relative;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
 .cs-hd + .cs-row{border-top:0}
+.cs-pm{margin-top:10px;padding:10px 12px 8px}
+.cs-pm-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}.cs-pm-h b{font-size:13px}.cs-pm-h span{font-size:11px;color:var(--text-muted)}
+.cs-pm-r{display:flex;align-items:center;gap:10px;min-height:44px;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.cs-pm-n{flex:1;min-width:0;font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}.cs-pm-n em{font-style:normal;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;background:color-mix(in srgb,var(--text) 9%,transparent);color:var(--text-muted)}
+.cs-pm-f{font-size:10.5px;color:var(--text-faint);padding-top:6px}
 .cs-row::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:var(--pc);background:var(--active-accent,var(--umang));opacity:.55;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 .cs-row.done::after{background:var(--green);opacity:.9}
 .cs-line{min-height:44px}
@@ -3412,7 +3429,10 @@ button.cs-st:active i{transform:scale(.85)}
 .rv-f.on{color:var(--text);border-color:var(--active-accent,var(--umang));background:color-mix(in srgb,var(--active-accent,var(--umang)) 14%,var(--surface))}
 .rv-auto{padding:7px 13px;border-radius:16px;font-size:11.5px;font-weight:800;border:0;color:#fff;background:linear-gradient(135deg,var(--active-accent,var(--umang)),color-mix(in srgb,var(--active-accent,var(--umang)) 60%,#7c5cff));cursor:pointer}
 .rv-tbl{padding:4px 0 6px;overflow:hidden}
-.rv-h,.rv-r{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,58px);gap:6px;align-items:center;padding:6px 10px}
+.rv-h,.rv-r{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,58px);gap:6px;align-items:center;padding:6px 10px}
+.rv-mocks{margin-top:10px}
+.rv-r.rv-m .rv-n{grid-column:1/3;display:flex;align-items:center;gap:8px;font-weight:700}
+.rv-r.rv-m .rv-w{font-style:normal;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;background:color-mix(in srgb,var(--text) 9%,transparent);color:var(--text-muted)}
 .rv-h{position:sticky;top:0;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);padding-top:8px;border-bottom:1px solid var(--border)}
 .rv-h button,.rv-h span:not(:first-child){text-align:center;background:none;border:0;font:inherit;color:var(--c);cursor:pointer;padding:2px 0}
 .rv-r+.rv-r{border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
@@ -5642,7 +5662,7 @@ function checkMilestones(profileId, paperId, chId){
   let changed = false;
   if(chId){
     const c = chapterById(profileId, paperId, chId);
-    if(c && ['lecDone','rev1','rev2','mock'].every(k=>c[k])){
+    if(c && !isPmId(chId) && ['lecDone','rev1','rev2'].every(k=>c[k])){
       const key = `chapter:${profileId}:${paperId}:${chId}`;
       if(!seen[key]){
         seen[key] = true; changed = true;
@@ -5769,8 +5789,36 @@ function addOneDay(iso){
   return localDateStr(d);
 }
 // v191: Practice is gone from the workspace; its entries stay here only so a Planner task made earlier still ticks the flag it always did.
-const CATEGORY_FLAG = {chapters:'lecDone', rev1:'rev1', rev2:'rev2', mock:'mock', practice:'practice'};
-const FLAG_TO_CATEGORY = {lecDone:'chapters', rev1:'rev1', rev2:'rev2', mock:'mock', practice:'practice'};
+const CATEGORY_FLAG = {chapters:'lecDone', rev1:'rev1', rev2:'rev2', mock:'mock', practice:'practice', wmock:'wmock', icai:'icai', pyq:'pyq'};
+// v225: a paper's preparation score is weighted -- lectures/chapters 40, Revision 1 25, Revision 2 15, Written Mock Test 10, ICAI MOCK 5, PYQ 5.
+// The three mocks belong to the PAPER (not to each chapter). Each is stored as a flag on one per-paper record, S.shared.paperMocks[profile][paper]
+// = {id:'pm_<paper>', wmock, icai, pyq, stamp}, and planned exactly like a revision: dates are ordinary Planner tasks (linkType 'chapter',
+// linkCategory wmock/icai/pyq, refId 'pm_<paper>'). chapterById() hands that record back for those tasks, so every place that ticks / dates /
+// prompts for a task works for them with no extra wiring.
+const PM_DEFS = [
+  {cat:'wmock', flag:'wmock', label:'Written Mock Test', long:'Written Mock Test', color:'var(--purple)', w:10},
+  {cat:'icai',  flag:'icai',  label:'ICAI MOCK',         long:'ICAI MOCK',         color:'var(--chetna)', w:5},
+  {cat:'pyq',   flag:'pyq',   label:'PYQ',               long:'PYQ',               color:'var(--blue,var(--umang))', w:5},
+];
+const PREP_WEIGHTS = {lec:40, rev1:25, rev2:15, wmock:10, icai:5, pyq:5};
+const PM_CATS = PM_DEFS.map(d=>d.cat);
+function pmCol(cat){ return PM_DEFS.find(d=>d.cat===cat); }
+function pmId(paperId){ return 'pm_'+paperId; }
+function isPmId(id){ return typeof id==='string' && id.indexOf('pm_')===0; }
+// The profile's mock record for a paper. Only the signed-in person's own record is ever created; anyone else's is read-only (a blank stand-in).
+function paperMockOf(profileId, paperId, create){
+  const pm = S.shared.paperMocks && S.shared.paperMocks[profileId] && S.shared.paperMocks[profileId][paperId];
+  if(pm) return pm;
+  const blank = {id:pmId(paperId), name:'Mock tests', wmock:false, icai:false, pyq:false, stamp:{}};
+  if(create && S.local && profileId===S.local.myProfile && S.shared){
+    if(!S.shared.paperMocks) S.shared.paperMocks = {};
+    if(!S.shared.paperMocks[profileId]) S.shared.paperMocks[profileId] = {};
+    return (S.shared.paperMocks[profileId][paperId] = blank);
+  }
+  return blank;
+}
+function pmDoneCount(profileId, paperId){ const pm = paperMockOf(profileId, paperId); return PM_DEFS.filter(d=>pm[d.flag]).length; }
+const FLAG_TO_CATEGORY = {lecDone:'chapters', rev1:'rev1', rev2:'rev2', mock:'mock', practice:'practice', wmock:'wmock', icai:'icai', pyq:'pyq'};
 // Keeps a linked Planner task's checked state in sync when its source item is toggled
 // directly in the Lecture Tracker or Chapters tab (rather than from the Planner itself).
 function syncPlannerTaskFromSource(linkType, linkCategory, profileId, paperId, refId, doneState){
@@ -6548,7 +6596,7 @@ function paperById(id){ return PAPERS.find(p=>p.id===id); }
 // missing chapter array produces undefined rather than crashing .find().
 function stats(profileId, paperId){ return S.shared.papers?.[profileId]?.[paperId]; }
 function chaptersFor(profileId, paperId){ return S.shared.chapters?.[profileId]?.[paperId] ?? []; }
-function chapterById(profileId, paperId, chId){ return (chaptersFor(profileId,paperId)||[]).find(c=>c.id===chId); }
+function chapterById(profileId, paperId, chId){ return isPmId(chId) ? (chId===pmId(paperId) ? paperMockOf(profileId, paperId, true) : undefined) : (chaptersFor(profileId,paperId)||[]).find(c=>c.id===chId); }
 function lecturesFor(profileId, paperId){ return S.shared.lectures?.[profileId]?.[paperId] ?? []; }
 function mockScoresFor(profileId, paperId){ return S.shared.mockScores?.[profileId]?.[paperId] ?? []; }
 function notesFor(paperId){ return S.shared.notes?.[paperId] ?? []; }
@@ -6574,16 +6622,22 @@ function paperComponents(profileId, paperId){
   }
   // v191: practice and the scored mock list are gone. A paper's preparation is the average of four things: lectures, revision 1, revision 2 and
   // the chapter-wise mock test (the "Mock" column of the Revision planner). `mockAvg` is the same number under its old name, for older call sites.
-  const rev1Pct = pct('rev1'), rev2Pct = pct('rev2'), mockPct = pct('mock');
-  const prepScore = Math.round((lecPct+rev1Pct+rev2Pct+mockPct)/4);
-  return {lecPct, rev1Pct, rev2Pct, mockPct, mockAvg:mockPct, prepScore, total, done:lecDone, lecTotal, usesLectureTracker:trackerInUse};
+  // v225: weighted -- lectures/chapters 40 · Revision 1 25 · Revision 2 15 · Written Mock Test 10 · ICAI MOCK 5 · PYQ 5 (the per-chapter Mock column is gone).
+  // mockPct / mockAvg now mean "the three paper mocks together" (weighted 10:5:5) so every older "Mocks" read-out stays meaningful.
+  const rev1Pct = pct('rev1'), rev2Pct = pct('rev2');
+  const pm = paperMockOf(profileId, paperId);
+  const wmPct = pm.wmock ? 100 : 0, icaiPct = pm.icai ? 100 : 0, pyqPct = pm.pyq ? 100 : 0;
+  const mockPct = Math.round((wmPct*PREP_WEIGHTS.wmock + icaiPct*PREP_WEIGHTS.icai + pyqPct*PREP_WEIGHTS.pyq) / (PREP_WEIGHTS.wmock+PREP_WEIGHTS.icai+PREP_WEIGHTS.pyq));
+  const W = PREP_WEIGHTS;
+  const prepScore = Math.round((lecPct*W.lec + rev1Pct*W.rev1 + rev2Pct*W.rev2 + wmPct*W.wmock + icaiPct*W.icai + pyqPct*W.pyq) / 100);
+  return {lecPct, rev1Pct, rev2Pct, mockPct, mockAvg:mockPct, wmPct, icaiPct, pyqPct, prepScore, total, done:lecDone, lecTotal, usesLectureTracker:trackerInUse};
 }
 function overallPrep(profileId){
   const comps = PAPERS.map(p=>paperComponents(profileId,p.id));
   const avg = k => Math.round(comps.reduce((s,c)=>s+c[k],0)/comps.length);
   return {
     lecPct:avg('lecPct'), rev1Pct:avg('rev1Pct'), rev2Pct:avg('rev2Pct'),
-    mockPct:avg('mockPct'), mockAvg:avg('mockPct'),
+    mockPct:avg('mockPct'), mockAvg:avg('mockPct'), wmPct:avg('wmPct'), icaiPct:avg('icaiPct'), pyqPct:avg('pyqPct'),
     prepScore: avg('prepScore'),
   };
 }
@@ -7664,6 +7718,16 @@ function moneyPageHtml(){
         <div class="hint" style="margin-top:10px; margin-bottom:0;">Combined balance: <b id="money-exp-bal-total" style="color:var(--navy-800);">₹0</b></div>
       </div>
 
+      <div class="card" id="money-month-card">
+        <h2><span class="n">📆</span><span id="money-month-title">This month</span></h2>
+        <div class="stat-grid" style="grid-template-columns:repeat(3,1fr); margin-bottom:0;">
+          <div class="stat-card" style="padding:12px;"><div class="lbl">Money in</div><div class="val" id="money-month-in" style="font-size:15px;color:var(--good);">₹0</div></div>
+          <div class="stat-card" style="padding:12px;"><div class="lbl">Money out</div><div class="val" id="money-month-out" style="font-size:15px;color:var(--danger);">₹0</div></div>
+          <div class="stat-card" style="padding:12px;"><div class="lbl">Net</div><div class="val" id="money-month-net" style="font-size:15px;">₹0</div></div>
+        </div>
+        <div class="hint" style="margin-top:10px; margin-bottom:0;">Real money only — transfers between your own accounts are left out.</div>
+      </div>
+
       <div class="card" id="money-exp-donut-card">
         <h2><span class="n">🍩</span><span id="money-exp-donut-title">Where It Went</span></h2>
         <div class="hint" id="money-exp-donut-hint" style="margin-top:0; margin-bottom:10px;">Tap a slice to see its share.</div>
@@ -8495,18 +8559,15 @@ function moneyPageHtml(){
   function computeBalances(){
     const ob = settings.openingBalances || {};
     const bal = { HDFC: ob.HDFC||0, SBI: ob.SBI||0, Cash: ob.Cash||0 };
-    const ym = todayStr().slice(0,7); let mIn = 0, mOut = 0;
     transactions.forEach(t=>{
       const sign = t.type === 'inflow' ? 1 : -1;
       if(Object.prototype.hasOwnProperty.call(bal, t.source)) bal[t.source] += sign * t.amount;
-      if(!t.transferId && t.category !== 'Inter Bank Transactions' && String(t.date||'').slice(0,7) === ym){ if(sign > 0) mIn += t.amount; else mOut += t.amount; }
     });
     [['hdfc','HDFC'],['sbi','SBI'],['cash','Cash']].forEach(([k,n])=>{ const el = $('money-bal-'+k); el.textContent = fmt(bal[n]); el.classList.toggle('neg', bal[n] < 0); fitVal(el); });
     const total = mySources().reduce((x,n)=> x + (bal[n]||0), 0);
     const w = n => (n<0?'-':'')+'₹'+_inr0.format(Math.round(Math.abs(n))); // whole rupees here: three figures have to fit side by side on a phone
-    const mon = new Date(todayStr()+'T12:00:00').toLocaleDateString('en-IN',{month:'short'});
-    const p = $('money-pulse');
-    if(p) p.innerHTML = `<div><span>Total balance</span><b class="${total<0?'neg':''}">${w(total)}</b></div><div><span>${mon} in</span><b class="in">+${w(mIn)}</b></div><div><span>${mon} out</span><b class="out">-${w(mOut)}</b></div>`;
+    const p = $('money-pulse'); // v222: the month in / out figures moved to the Dashboard ("This month" card); the home screen keeps only the total
+    if(p) p.innerHTML = `<div><span>Total balance</span><b class="${total<0?'neg':''}">${w(total)}</b></div>`;
   }
 
   // ── v182: transactions list — filter chips, date groups with a daily net, windowed rendering ──────────────────────────────────────────
@@ -8610,18 +8671,19 @@ function moneyPageHtml(){
     const shown = all.slice(0, txnLimit);
     _txnMoreAvail = all.length > shown.length;
     // group by day (headers carry that day's net, transfers excluded)
-    let html = '', curDay = null, dayIn = 0, dayOut = 0, rows = '', idx = 0;
-    const flush = ()=>{ if(curDay===null) return; const net = dayIn - dayOut;
-      html += `<div class="txn-day"><span>${escapeHtml(txnDayLabel(curDay))}</span><em class="${net>=0?'in':'out'}">${net>=0?'+':'-'}${fmt(Math.abs(net))}</em></div>${rows}`; rows = ''; dayIn = 0; dayOut = 0; };
+    // v222: ONE continuous list, newest first -- no day / month headers; every row carries its own date in a left-hand column.
+    let html = '<div class="txn-colhead"><span>Date</span><span>Entry</span><span>Amount</span></div>', rows = '', idx = 0;
+    const curYr = todayStr().slice(0,4), MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const dateCol = ymd=>{ const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(ymd||'')); if(!m) return '<div class="txn-date"><b>—</b></div>';
+      return `<div class="txn-date"><b>${+m[3]}</b><span>${MON[+m[2]-1]||''}</span>${m[1]!==curYr?`<i>${m[1]}</i>`:''}</div>`; };
     shown.forEach(t=>{
-      if(t.date !== curDay){ flush(); curDay = t.date; }
       const isIn = t.type === 'inflow', isX = !!t.transferId;
-      if(!isX && t.category !== 'Inter Bank Transactions'){ if(isIn) dayIn += t.amount; else dayOut += t.amount; }
       // Only the first screenful animates in (hundreds of simultaneous CSS animations off-screen were pure paint cost); "show more" batches don't animate.
       const anim = (!keepWindow && idx < 14) ? ` animation:fadeSlideIn var(--dur-fast) var(--ease-out) backwards; animation-delay:${Math.min(idx,12)*25}ms;` : '';
       idx++;
       rows += `
       <div class="rec-item txn-row" data-id="${escapeHtml(t.id)}" style="${anim}">
+        ${dateCol(t.date)}
         <div class="rec-avatar txn-av ${isX?'x':isIn?'in':'out'}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${isX ? _ICON_XFER : isIn ? _ICON_IN : _ICON_OUT}</svg></div>
         <div class="rec-mid">
           <div class="rec-name">${escapeHtml(t.category)}${t.linkedInvoiceNo? ` <span class="txn-tag">🔗 ${escapeHtml(t.linkedInvoiceNo)}</span>` : ''}${isX? ` <span class="txn-tag">🔁 ${isIn?'from':'to'} ${escapeHtml(t.transferPeer||'')}</span>` : ''}</div>
@@ -8630,7 +8692,7 @@ function moneyPageHtml(){
         <div class="rec-amt txn-amt ${isIn?'in':'out'}">${isIn?'+':'-'}${fmt(t.amount)}</div>
       </div>`;
     });
-    flush();
+    html += rows;
     list.innerHTML = html;
     list.onclick = null; // v140: a plain tap does nothing -- entries are edited / deleted only by pressing and holding them
     if(more){ more.hidden = !_txnMoreAvail; const mb = $('money-txn-more-btn'); if(mb) mb.textContent = `Show more (${all.length - shown.length} left)`; }
@@ -9567,6 +9629,15 @@ function moneyPageHtml(){
     $('money-exp-bal-sbi').textContent = fmt(bal.SBI); fitVal($('money-exp-bal-sbi'));
     $('money-exp-bal-cash').textContent = fmt(bal.Cash); fitVal($('money-exp-bal-cash'));
     $('money-exp-bal-total').textContent = fmt(bal.HDFC + bal.SBI + bal.Cash);
+    { // v222: this calendar month, money in vs out (moved here from the Money home screen)
+      const ym = todayStr().slice(0,7); let mIn = 0, mOut = 0;
+      transactions.forEach(t=>{ if(!t.transferId && t.category !== 'Inter Bank Transactions' && String(t.date||'').slice(0,7) === ym){ if(t.type === 'inflow') mIn += t.amount; else mOut += t.amount; } });
+      const net = mIn - mOut, mi = $('money-month-in'), mo = $('money-month-out'), mn = $('money-month-net'), mt = $('money-month-title');
+      if(mt) mt.textContent = new Date(todayStr()+'T12:00:00').toLocaleDateString('en-IN',{month:'long', year:'numeric'}) + ' · in & out';
+      if(mi){ mi.textContent = '+' + fmt(mIn); fitVal(mi); }
+      if(mo){ mo.textContent = '-' + fmt(mOut); fitVal(mo); }
+      if(mn){ mn.textContent = (net<0?'-':'+') + fmt(Math.abs(net)); mn.style.color = net<0 ? 'var(--danger)' : 'var(--good)'; fitVal(mn); }
+    }
 
     // period-scoped data — each transaction counts in full on its own actual date
     const allRealExpenses = transactions.filter(isRealExpense);
@@ -9714,7 +9785,7 @@ function moneyPageHtml(){
     renderThirtyDayTrend(now);
     renderBudgetBurn(range, prevRange);
     renderDonut(range, dctx);
-    syncChips();
+    if(!_chipRaf){ _chipRaf = requestAnimationFrame(()=>{ _chipRaf = 0; syncChips(); }); } // v223: measure the chips AFTER the redraw, not in the middle of it (that forced a second full layout)
     // Fire entrance animations for the new .chart-animate elements, scoped to the Expenses
     // subpage so the Weekly/15-Day trackers (their own bar-grow system) and the Sales
     // dashboard are untouched. triggerChartAnimations() no-ops under reduced motion.
@@ -9781,6 +9852,7 @@ function moneyPageHtml(){
     if(before !== v && !prefersReducedMotion()){ el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
   }
 
+  let _chipRaf = 0;
   function syncChips(){
     const bar = $('money-dash-chips'), pill = $('money-dash-chip-pill'); if(!bar || !pill) return;
     let act = null;
@@ -10804,10 +10876,13 @@ async function init(){
     await loadSettings();
     await loadInvoices();
     await loadTransactions();
-    renderRecords($('money-rec-search') ? $('money-rec-search').value : '');
-    renderDashboard();
-    renderExpenseDashboard();
-    renderTransactionsList($('money-txn-search') ? $('money-txn-search').value : '');
+    // v223: redraw only the page that is on screen. The others redraw themselves in switchTab() the moment they are opened, and re-entering the
+    // Money view calls moneyRefresh() again -- so repainting all four pages on every sync merge / save was ~60% wasted work.
+    if(S.view !== 'money') return;
+    const act = document.querySelector('#money-root .page.active'), pg = act ? act.id : 'money-page-transactions';
+    if(pg === 'money-page-invoices') renderRecords($('money-rec-search') ? $('money-rec-search').value : '');
+    else if(pg === 'money-page-dashboard'){ renderDashboard(); renderExpenseDashboard(); }
+    if(pg === 'money-page-transactions') renderTransactionsList($('money-txn-search') ? $('money-txn-search').value : '');
     computeBalances();
   };
   window.moneySwitchTab = function(name){ switchTab(name); };
@@ -11487,7 +11562,7 @@ const TARGET_TYPES = [
   {id:'practice', label:'Practice / Questions', flag:'practice', short:'Practice / questions', legacy:true},   // v191: retired — no longer offered; targets made earlier still read
   {id:'hours', label:'Study hours', short:'Study hours'},                     // v136: hours logged (any paper, or one paper) between the start and the deadline
   {id:'mock', label:'Mock test average', short:'Mock average (score %)', legacy:true},     // v136 score target; v191: retired (scores are no longer entered)
-  {id:'chmock', label:'Chapter mock tests', flag:'mock', cat:'mock', short:'Chapter mocks'},
+  {id:'chmock', label:'Chapter mock tests', flag:'mock', cat:'mock', short:'Chapter mocks', legacy:true},   // v225: chapter mocks were replaced by the paper's three mocks
   {id:'overall', label:'Percentage completion (overall paper)', short:'Overall readiness'},
   {id:'custom', label:'Custom milestone', short:'Custom (track by hand)'},
 ];
@@ -13572,6 +13647,12 @@ let _heartbeatTickCount = 0;
 // heartbeat stays at roughly every 90 s (6 x 15 s).
 const BG_POLL_MS = 15000;
 const HEARTBEAT_PUSH_EVERY_N_TICKS = 6; // 6 x 15s poll = a Drive push roughly every 90s
+let _pushCheckAt = 0;
+document.addEventListener('visibilitychange', ()=>{   // v224: a phone can keep the app alive for days; the address used to be repaired only at cold start
+  if(document.hidden || !S.appSession || !S.local || !S.local.myProfile) return;
+  if(Date.now() - _pushCheckAt < 300000) return;
+  _pushCheckAt = Date.now(); reconcilePushSubscription();
+});
 function startBackgroundPoll(){
   stopBackgroundPoll();
   _backgroundPollTimer = setInterval(async ()=>{
@@ -13804,7 +13885,7 @@ function chatStatusInfo(otherId){
 const SINGLE_OWNER_SHARED_KEYS = ['logs','targets','chapters','lectures','mockScores','tasks',
   'profileInfo','dailyTargetOverride','prefs','celebratedMilestones','habits','habitLog',
   'diary','plannerTargets','lectureCompletionTarget','papers','milestoneTargets','pushSubscriptions','pushPrefs',
-  'diaryMood','diaryReflections','dailyChallenges','dcState','frChaptersLegacy','challenges','chl2','journey'];
+  'diaryMood','diaryReflections','dailyChallenges','dcState','frChaptersLegacy','challenges','chl2','journey','paperMocks'];
 // v150: frChaptersLegacy (the pre-Ind AS-wise FR chapter list, kept as a backup per profile) is each person's own slice too.
 // v136: the Diary's reflections (and the mistakes log inside them) and the daily-challenge records are each person's own too, but were
 // never registered here, so a partner's save made from a stale copy could roll back a diary entry you had just written, and her diary
@@ -14094,6 +14175,27 @@ function chatClearedAtMax(a, b){
 // v154: reactions and stars belong to the person who made them. The merge below keeps whichever whole copy of a message is newer, so
 // when both phones touched the same message close together (she reacted while I starred it) the older copy's change was thrown away on
 // BOTH phones without a trace. Each person's own entries now come from their own copy: mine from this phone, hers from Drive.
+// v222: a message's CONTENT (text / deleted) belongs to its author. The merge used to keep whichever copy had the newer updatedAt -- but the partner
+// reacting to / starring a message bumps updatedAt too, so a reaction made on a copy that had not yet seen the author's edit (or delete) was the
+// "newer" one and silently put the old text back / un-deleted the message on both phones. A delete is final wherever it is seen; for edits the copy
+// with the later editedAt (the author's own clock) wins.
+function mergeMsgContent(pick, a, b){
+  if(!pick || !a || !b) return pick;
+  const dead = a.deleted ? a : (b.deleted ? b : null);
+  if(dead){
+    if(pick.deleted) return pick;
+    _chatMergeSynth = true;
+    return Object.assign({}, pick, {deleted:true, text:'', stickerId:null, gifUrl:null, poll:null, reactions:{}, pinned:false, updatedAt: nowISO()});
+  }
+  const ea = a.editedAt ? new Date(a.editedAt).getTime() : 0, eb = b.editedAt ? new Date(b.editedAt).getTime() : 0;
+  const src = ea >= eb ? a : b, se = Math.max(ea, eb), pe = pick.editedAt ? new Date(pick.editedAt).getTime() : 0;
+  if(se > pe && src.text !== pick.text){
+    _chatMergeSynth = true;
+    return Object.assign({}, pick, {text:src.text, edited:src.edited, editedAt:src.editedAt, updatedAt: nowISO()});
+  }
+  return pick;
+}
+let _chatMergeSynth = false;   // a merge built a NEW version of a message (neither copy as-is) -- Drive does not have it yet, so it must be uploaded
 function mergeOwnedMsgFields(pick, local, remote, me){
   if(!me || !pick || !local || !remote || pick.deleted || local.deleted || remote.deleted) return pick;
   const other = otherProfileId(me);
@@ -14118,7 +14220,7 @@ function mergeOwnedMsgFields(pick, local, remote, me){
   return Object.assign({}, pick, {starredBy:sb, reactions:rx, updatedAt: nowISO()});
 }
 function mergeChatFromRemote(remoteShared){
-  _chatMergeListChanged = false;
+  _chatMergeListChanged = false; _chatMergeSynth = false;
   if(!remoteShared || !remoteShared.chat) return false;
   let changed = false;
   const remote = remoteShared.chat;
@@ -14137,14 +14239,16 @@ function mergeChatFromRemote(remoteShared){
     else{
       const eT = new Date(existing.updatedAt||existing.createdAt).getTime();
       const rT = new Date(m.updatedAt||m.createdAt).getTime();
-      const pick = rT > eT ? m : existing;
+      const pick0 = rT > eT ? m : existing;
+      const pick = mergeMsgContent(pick0, existing, m);
       const fin = mergeOwnedMsgFields(pick, existing, m, S.local && S.local.myProfile);
+      if(fin !== pick0 && fin !== existing && fin !== m) _chatMergeSynth = true;
       if(fin !== existing){ byId[m.id] = fin; changed = true; }
     }
   });
   // v221: parse each createdAt once (the comparator used to build two Date objects per comparison -- ~20 000 for a 950-message chat)
   const _ms = new Map(); const _k = m=>{ let v = _ms.get(m); if(v === undefined){ v = new Date(m.createdAt).getTime(); _ms.set(m, v); } return v; };
-  const merged = Object.values(byId).sort((a,b)=> _k(a)-_k(b));
+  const merged = Object.values(byId).sort((a,b)=> (_k(a)-_k(b)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)); // equal timestamps: order by id, so both phones always show the same sequence
   if(merged.length !== (local.messages||[]).length) changed = true;
   local.messages = merged;
   let listChanged = changed; // message list (new/edited message) vs. presence-only (typing / online) -- see applyRemoteChat()
@@ -14265,7 +14369,7 @@ function applyRemoteChat(remote, readStartedAt){
     renderNav(); // unread badge
   }
   if(out.readChanged) saveShared();                                        // my read pointer moved: upload so the sender's ticks turn blue promptly
-  else if(out.listChanged) saveShared(null, {skipDrivePush:true});         // local only: Drive already has everything that was just merged
+  else if(out.listChanged) saveShared(null, _chatMergeSynth ? undefined : {skipDrivePush:true}); // local only -- unless the merge built a newer version of a message that Drive lacks
   out.state = chatRepushIfNeeded(remote, readStartedAt);
   return out;
 }
@@ -14589,6 +14693,10 @@ function pollChatUpdates(){
       // shared file -- every time ANYTHING in chat changed, including the partner's typing flag or online heartbeat, so two phones
       // with the chat open kept re-uploading the entire file in response to each other, which is exactly when simultaneous
       // saves overwrite each other's messages. Now only a moved read pointer (so the sender's ticks turn blue) uploads.
+      try{ // v224: keep my copy of HER push address / switches current -- the chat poll is the only thing that runs while a conversation is going on
+        const o = otherProfileId(S.local.myProfile);
+        ['pushSubscriptions','pushPrefs'].forEach(k=>{ if(remote[k] && remote[k][o] !== undefined){ if(!S.shared[k]) S.shared[k] = {}; S.shared[k][o] = remote[k][o]; } });
+      }catch(e){}
       const r = applyRemoteChat(remote, t0);
       _chatAppliedKey = (r.state === 'clean' && _lastDriveModifiedTime) ? _lastDriveModifiedTime + '|' + chatFingerprint() : null;
       return true;
@@ -14624,7 +14732,7 @@ function chatPartsHtml(){
   const sel = !!S._chatSelectMode;
   return {
     header: chatHeaderHtml(),
-    top: ((!sel && !S._chatSearchOpen && pinnedMessages().length) ? chatPinnedStripHtml() : '') + (S._chatSearchOpen ? chatSearchBarHtml() : ''),
+    top: ((!sel && !S._chatSearchOpen) ? chatNotifBannerHtml() : '') + ((!sel && !S._chatSearchOpen && pinnedMessages().length) ? chatPinnedStripHtml() : '') + (S._chatSearchOpen ? chatSearchBarHtml() : ''),
     bottomKind: sel ? 'sel' : 'comp',
     bottom: sel ? chatSelectBarHtml() : chatComposerTopHtml(),
     sheet: chatSheetHtml()
@@ -14688,6 +14796,23 @@ function chatHeaderHtml(){
     </div>
   </div>`;
 }
+// v224: if THIS phone can't receive pushes (permission never given / blocked / no address stored) the partner's messages only arrive while the app is
+// open -- say so, with a one-tap fix, instead of leaving it a mystery. Once a day at most after being dismissed.
+function chatNotifBannerHtml(){
+  try{
+    if(!isHosted() || !S.appSession || !S.local || !S.local.myProfile) return '';
+    if(!pushSupportInfo().supported) return '';
+    if(S.local.chatNotifHide === todayStr()) return '';
+    const me = S.local.myProfile, perm = Notification.permission;
+    const has = !!(S.shared.pushSubscriptions && S.shared.pushSubscriptions[me]);
+    if(perm === 'granted' && has) return '';
+    if(perm === 'granted' && !has) return '';   // being repaired by reconcilePushSubscription()
+    const blocked = perm === 'denied';
+    return `<div class="chat-notif-banner" role="status"><span class="ic">🔔</span><div class="tx">${blocked ? 'Notifications are blocked — you won’t hear about new messages while the app is closed. Allow them in your browser’s site settings.' : 'Notifications are off — you won’t hear about new messages while the app is closed.'}</div>${blocked ? '' : '<button class="go" onclick="chatNotifEnable()">Turn on</button>'}<button class="x" onclick="chatNotifHide()" aria-label="Dismiss">×</button></div>`;
+  }catch(e){ return ''; }
+}
+async function chatNotifEnable(){ await subscribeToPush(); renderChatPage(); }
+function chatNotifHide(){ if(S.local){ S.local.chatNotifHide = todayStr(); saveLocal(); } renderChatPage(); }
 function chatPinnedStripHtml(){
   const pinned = pinnedMessages();
   const latest = pinned[pinned.length-1];
@@ -16383,7 +16508,7 @@ function timerStop(){
   }
 }
 function offerMarkItemComplete(profileId, paperId, category, itemId, itemLabel){
-  const catLabel = {lectures:'lecture', chapters:'chapter', mock:'Mock test', rev1:'Revision 1', rev2:'Revision 2'}[category] || category;
+  const catLabel = {lectures:'lecture', chapters:'chapter', mock:'Mock test', wmock:'Written Mock Test', icai:'ICAI MOCK', pyq:'PYQ', rev1:'Revision 1', rev2:'Revision 2'}[category] || category;
   if(!confirm(`Mark "${itemLabel||catLabel}" as done (${catLabel})?`)) return;
   if(category==='lectures'){
     const l = lecturesFor(profileId, paperId).find(x=>x.id===itemId);
@@ -16645,11 +16770,11 @@ let _lastLiveTargetCheck = 0;
 function stopTimerTick(){ if(_timerTickInterval){ clearInterval(_timerTickInterval); _timerTickInterval=null; } }
 
 // ── Category + item picker (Feature 2 expansion: "what specifically are you studying") ──
-const TIMER_CATEGORY_LABELS = {lectures:'Lectures', chapters:'Chapters', rev1:'Revision 1', rev2:'Revision 2', mock:'Mock test', practice:'Practice'}; // 'practice' stays only to label sessions logged before v191
+const TIMER_CATEGORY_LABELS = {lectures:'Lectures', chapters:'Chapters', rev1:'Revision 1', rev2:'Revision 2', mock:'Mock test', wmock:'Written Mock Test', icai:'ICAI MOCK', pyq:'PYQ', practice:'Practice'}; // 'practice' and the old chapter 'mock' stay only to label sessions logged before
 function timerCategoriesFor(paperId){
   const cats = [];
   if(LECTURE_TRACKER_PAPERS.includes(paperId)) cats.push({id:'lectures', label:'Lectures'});
-  cats.push({id:'chapters', label:'Chapters'}, {id:'rev1', label:'Revision 1'}, {id:'rev2', label:'Revision 2'}, {id:'mock', label:'Mock test'});
+  cats.push({id:'chapters', label:'Chapters'}, {id:'rev1', label:'Revision 1'}, {id:'rev2', label:'Revision 2'}, {id:'wmock', label:'Written Mock Test'}, {id:'icai', label:'ICAI MOCK'}, {id:'pyq', label:'PYQ'});
   return cats;
 }
 function timerCategoryItemsFor(profileId, paperId, category){
@@ -16661,6 +16786,7 @@ function timerCategoryItemsFor(profileId, paperId, category){
   }
   const flag = CATEGORY_FLAG[category];
   if(!flag) return [];
+  if(PM_CATS.includes(category)){ const pm = paperMockOf(profileId, paperId); return pm[flag] ? [] : [{id:pmId(paperId), label:pmCol(category).long}]; }   // v225: one item per paper
   return chaptersFor(profileId, paperId).filter(c=>!c[flag]).map(c=>({id:c.id, label:c.name}));
 }
 function renderTimerCategorySelect(){
@@ -17536,6 +17662,13 @@ function jySyncStamps(){
       });
     });
   });
+  PAPERS.forEach(pp=>{   // v225: the three paper mocks are dated the same way
+    const pm = S.shared.paperMocks && S.shared.paperMocks[me] && S.shared.paperMocks[me][pp.id]; if(!pm) return;
+    PM_DEFS.forEach(d=>{ const k = d.flag, st = pm.stamp;
+      if(pm[k]){ if(!st || !st[k]){ if(!pm.stamp) pm.stamp = {}; pm.stamp[k] = first ? 'base' : today; changed = true; } }
+      else if(st && st[k]){ delete st[k]; changed = true; }
+    });
+  });
   if(first){ j.base = today; changed = true; }
   if(changed) saveShared();
 }
@@ -17565,6 +17698,8 @@ function jyIndex(pid){
   });
   // chapter mocks (stamped when ticked) plus any scored mocks logged before v191, so earlier sprints keep their count
   const mocks = ch.mock.map(x=>x.d);
+  PAPERS.forEach(pp=>{ const pm = S.shared.paperMocks && S.shared.paperMocks[pid] && S.shared.paperMocks[pid][pp.id]; if(!pm) return;
+    PM_DEFS.forEach(d=>{ const st = pm.stamp && pm.stamp[d.flag]; if(pm[d.flag] && st && st!=='base' && st>=JY_START) mocks.push(st); }); });
   PAPERS.forEach(pp=> mockScoresFor(pid, pp.id).forEach(m=>{ if(m && m.date){ const d = studyDayOf(m.date); if(d >= JY_START) mocks.push(d); } }));
   return {hrs, lec, ch, mocks};
 }
@@ -20465,10 +20600,9 @@ function swipeToPaper(dir){
 const REV_COLS = [
   {cat:'rev1', label:'Rev 1', long:'Revision 1', color:'var(--green)',  gap:0},
   {cat:'rev2', label:'Rev 2', long:'Revision 2', color:'var(--amber)',  gap:7, after:'rev1'},   // suggested: a week after Revision 1
-  {cat:'mock', label:'Mock',  long:'Mock test',  color:'var(--purple)', gap:3, after:'rev2'},   // suggested: three days after Revision 2
-];
-const REV_CATS = REV_COLS.map(c=>c.cat);
-function revCol(cat){ return REV_COLS.find(c=>c.cat===cat); }
+];   // v225: the per-chapter Mock column is gone -- Written Mock Test / ICAI MOCK / PYQ are paper-level rows under the chapters (PM_DEFS)
+const REV_CATS = REV_COLS.map(c=>c.cat).concat(PM_CATS);
+function revCol(cat){ return REV_COLS.find(c=>c.cat===cat) || pmCol(cat); }
 function revIndex(pid){
   const m = {};
   manualTasksFor(pid).forEach(t=>{
@@ -20507,7 +20641,7 @@ function revAddDate(pid, paperId, c, cat, date){
   const tasks = S.shared.tasks[pid] || (S.shared.tasks[pid] = []);
   if(tasks.some(t=>t.linkType==='chapter' && t.linkCategory===cat && t.paperId===paperId && t.refId===c.id && !t.done && t.date===date)) return false;
   const paper = paperById(paperId);
-  tasks.push({id:uid(), title:`${paper.code} — ${revCol(cat).long}: ${c.name}`, date, done:false, linkType:'chapter', linkCategory:cat, paperId, refId:c.id, priority:'', notes:''});
+  tasks.push({id:uid(), title: isPmId(c.id) ? `${paper.code} — ${revCol(cat).long}` : `${paper.code} — ${revCol(cat).long}: ${c.name}`, date, done:false, linkType:'chapter', linkCategory:cat, paperId, refId:c.id, priority:'', notes:''});
   return true;
 }
 // One planned date was ticked / un-ticked (Planner, Timer prompt, or the sheet): the chapter's flag follows the LAST open date.
@@ -20536,8 +20670,12 @@ function wsRevision(vp, paperId, isMe){
   const needsPlan = r => r.cells.some(x=>!x.done && !x.open.length);
   const shown = rows.filter(r=> f==='due' ? isDue(r) : (f==='plan' ? needsPlan(r) : true));
   const dueN = rows.filter(isDue).length, planN = rows.filter(needsPlan).length;
+  // v225: the three paper mocks, planned the same way as a revision (their own rows under the chapters)
+  const pmRec = chapterById(vp, paperId, pmId(paperId));
+  const pmRows = PM_DEFS.map(d=>({d, cell:revCell(idx, paperId, pmRec, d.cat)}));
   const upcoming = [];
   rows.forEach(r=>r.cells.forEach((x,k)=>{ if(!x.done && x.next) upcoming.push({r, col:REV_COLS[k], t:x.next}); }));
+  pmRows.forEach(m=>{ if(!m.cell.done && m.cell.next) upcoming.push({r:{c:{id:pmRec.id, name:m.d.long}, i:-1}, col:{cat:m.d.cat, label:'', long:m.d.long, color:m.d.color}, t:m.cell.next}); });
   upcoming.sort((a,b)=>a.t.date.localeCompare(b.t.date));
   const chip = (id, lbl, n)=>`<button type="button" class="rv-f${f===id?' on':''}" onclick="rvSetFilter('${id}')">${lbl}${n!=null?` <em>${n}</em>`:''}</button>`;
   const cellHtml = (r, k)=>{
@@ -20550,6 +20688,7 @@ function wsRevision(vp, paperId, isMe){
   return `
   <div class="rv-sum">
     ${stat.map(s=>`<div class="rv-sc" style="--c:${s.col.color}"><span>${s.col.long}</span><b>${s.done}<em>/${chs.length}</em></b><i><u style="width:${chs.length?Math.round(s.done/chs.length*100):0}%"></u></i><small>${s.planned ? `${s.planned} planned` : (s.done===chs.length && chs.length ? 'all done' : `${s.left} to plan`)}</small></div>`).join('')}
+    <div class="rv-sc" style="--c:var(--purple)"><span>Mocks</span><b>${pmRows.filter(m=>m.cell.done).length}<em>/${PM_DEFS.length}</em></b><i><u style="width:${Math.round(pmRows.filter(m=>m.cell.done).length/PM_DEFS.length*100)}%"></u></i><small>${pmRows.every(m=>m.cell.done) ? 'all done' : (pmRows.filter(m=>!m.cell.done && m.cell.open.length).length ? `${pmRows.filter(m=>!m.cell.done && m.cell.open.length).length} planned` : `${pmRows.filter(m=>!m.cell.done).length} to plan`)}</small></div>
   </div>
   ${upcoming.length ? `<div class="rv-up"><div class="rv-up-h">Coming up</div>${upcoming.slice(0,3).map(u=>{ const d = daysBetweenDates(today, u.t.date); return `<${isMe?'button type="button"':'div'} class="rv-up-r${d<0?' over':(d===0?' today':'')}" ${isMe?`onclick="rvOpen('${paperId}','${u.r.c.id}','${u.col.cat}')"`:''}><i style="background:${u.col.color}"></i><span class="rv-up-n"><b>${u.col.label}</b> ${chapterNameHtml(u.r.c.name)}</span><span class="rv-up-d">${d===0?'Today':(d<0?`${-d}d late`:revShort(u.t.date))}</span></${isMe?'button':'div'}>`; }).join('')}</div>` : ''}
   <div class="rv-bar">
@@ -20560,6 +20699,13 @@ function wsRevision(vp, paperId, isMe){
     <div class="rv-h"><span>Chapter</span>${REV_COLS.map(col=>`<${isMe?'button type="button"':'span'} style="--c:${col.color}" ${isMe?`onclick="rvOpenFill('${col.cat}')" title="Auto-plan ${col.long}"`:''}>${col.label}</${isMe?'button':'span'}>`).join('')}</div>
     ${shown.length ? shown.map(r=>`<div class="rv-r"><div class="rv-n">${r.i+1}. ${chapterNameHtml(r.c.name)}</div>${REV_COLS.map((col,k)=>cellHtml(r,k)).join('')}</div>`).join('')
       : `<div class="rv-empty">${chs.length ? (f==='due' ? 'Nothing due — you are on top of it. 🎉' : 'Every chapter has its dates. 🎉') : 'No chapters yet — add them in the Chapters tab.'}</div>`}
+  </div>
+  <div class="card rv-tbl rv-mocks">
+    <div class="rv-h"><span>Mock tests · whole paper</span><span></span><span></span></div>
+    ${pmRows.map(m=>{ const v = revCellView(m.cell), label = `${m.d.long}: ${v.desc}`, inner = `<b>${v.top}</b>${v.sub?`<small>${v.sub}</small>`:''}`;
+      return `<div class="rv-r rv-m"><div class="rv-n">${escChat(m.d.long)}<em class="rv-w">${m.d.w}%</em></div>${isMe
+        ? `<button type="button" class="rv-c ${v.cls}" style="--c:${m.d.color}" aria-label="${escChat(label)}" onclick="rvOpen('${paperId}','${pmRec.id}','${m.d.cat}')">${inner}</button>`
+        : `<span class="rv-c ${v.cls}" style="--c:${m.d.color}" role="img" aria-label="${escChat(label)}">${inner}</span>`}</div>`; }).join('')}
   </div>
   <div class="rv-hint">${isMe ? 'Tap a cell to set the date or dates for that revision. They appear in your Planner and in the Timer’s Today’s Plan, and a missed date moves to the next day by itself.' : 'Read-only — this is their revision plan.'}</div>
   ${(notesFor(paperId).length || isMe) ? `<button type="button" class="rv-notes-h" onclick="S.rvNotesOpen=!S.rvNotesOpen;renderApp()"><span>Notes & links${notesFor(paperId).length?` <em>${notesFor(paperId).length}</em>`:''}</span><i style="transform:rotate(${S.rvNotesOpen?90:0}deg)">›</i></button>${S.rvNotesOpen ? wsNotes(paperId, isMe) : ''}` : ''}
@@ -20611,7 +20757,7 @@ function rvCellHtml(){
   const sessions = cell.all.slice();
   if(!st.month){ const nx = cell.open[0]; st.month = (nx ? nx.date : today).slice(0,7); }
   return `
-  <div class="lec-edit-header"><span class="lec-edit-title" style="min-width:0;padding-right:10px"><span style="color:${col.color}">${col.long}</span><small class="rv-sub">${paperById(st.paperId).code} · ${chapterNameHtml(c.name)}</small></span>
+  <div class="lec-edit-header"><span class="lec-edit-title" style="min-width:0;padding-right:10px"><span style="color:${col.color}">${col.long}</span><small class="rv-sub">${paperById(st.paperId).code} · ${isPmId(c.id) ? paperById(st.paperId).nick+' · whole paper' : chapterNameHtml(c.name)}</small></span>
     <button class="icon-btn" style="width:28px;height:28px;font-size:13px;flex-shrink:0" onclick="rvClose()">✕</button></div>
   <div class="rv-body">
     ${cell.done
@@ -20765,8 +20911,7 @@ const CS_STAGES = [
   {flag:'lecDone', cat:'chapters', label:'Lecture', long:'Lecture', color:'var(--active-accent,var(--umang))'},
   {flag:'rev1', cat:'rev1', label:'Rev 1', long:'Revision 1', color:'var(--green)'},
   {flag:'rev2', cat:'rev2', label:'Rev 2', long:'Revision 2', color:'var(--amber)'},
-  {flag:'mock', cat:'mock', label:'Mock', long:'Mock test', color:'var(--purple)'},
-];
+];   // v225: no per-chapter Mock stage any more (the paper's three mocks sit under the chapters)
 // From a chapter's status row to that chapter's date sheet in the Revision tab.
 function rvFromChapter(paperId, chId, cat){ S.workspacePaper = paperId; S.workspaceTab = 'notes'; renderApp(); rvOpen(paperId, chId, cat); }
 function wsChapters(profileId, paperId, editable){
@@ -20781,7 +20926,7 @@ function wsChapters(profileId, paperId, editable){
   // v191: the Chapters tab is a status list. Each chapter shows how far it has got through the four stages (Lecture, Rev 1, Rev 2, Mock)
   // as a stepper plus a completion ring. Revision dates and ticks are planned in the Revision tab, so Rev 1 / Rev 2 / Mock here only
   // open that chapter's date sheet; the Lecture stage can still be ticked here.
-  const stages = CS_STAGES, pctOf = c => stages.filter(st=>c[st.flag]).length * 25;
+  const stages = CS_STAGES, pctOf = c => Math.round(stages.filter(st=>c[st.flag]).length / stages.length * 100);
   const status = c => { const n = pctOf(c); return n===100 ? 'done' : (n>0 ? 'prog' : 'none'); };
   const cnt = {done:0, prog:0, none:0}; chs.forEach(c=>cnt[status(c)]++);
   const f = S.csFilter || 'all';
@@ -20806,7 +20951,7 @@ function wsChapters(profileId, paperId, editable){
   };
   return bar + head + `
   <div class="card cs-list" style="padding:0;overflow:hidden">
-    <div class="cs-hd"><span></span><span>Chapter</span>${stages.map(st=>`<span style="--c:${st.color}">${st.flag==='lecDone'?'Lec':(st.flag==='mock'?'Mock':st.label.replace('Rev ','R'))}</span>`).join('')}</div>
+    <div class="cs-hd"><span></span><span>Chapter</span>${stages.map(st=>`<span style="--c:${st.color}">${st.flag==='lecDone'?'Lec':st.label.replace('Rev ','R')}</span>`).join('')}</div>
     ${shown.length ? shown.map(({c,i})=>{
       const expanded = !!(S.expandedChapters && S.expandedChapters[c.id]);
       const topics = c.topics||[], pc = pctOf(c), stt = status(c);
@@ -20838,6 +20983,13 @@ function wsChapters(profileId, paperId, editable){
       </div>`;
     }).join('') : `<div class="rv-empty">${chs.length ? 'No chapters in this group.' : 'No chapters yet.'}</div>`}
   </div>
+  ${(()=>{ const pm = chapterById(profileId, paperId, pmId(paperId)), n = PM_DEFS.filter(d=>pm[d.flag]).length;
+    return `<div class="card cs-pm"><div class="cs-pm-h"><b>Mock tests</b><span>${n} of ${PM_DEFS.length} done</span></div>${PM_DEFS.map(d=>{
+      const on = !!pm[d.flag], lab = `${d.long}: ${on?'done':'not done'}`;
+      return `<div class="cs-pm-r${on?' on':''}"><span class="cs-pm-n">${escChat(d.long)}<em>${d.w}%</em></span>${editable
+        ? `<button type="button" class="cs-st${on?' on':''}" style="--c:${d.color}" aria-label="${escChat(lab)}" onclick="rvFromChapter('${paperId}','${pm.id}','${d.cat}')"><i>${on?'✓':''}</i></button>`
+        : `<span class="cs-st${on?' on':''}" style="--c:${d.color}" role="img" aria-label="${escChat(lab)}"><i>${on?'✓':''}</i></span>`}</div>`; }).join('')}
+    ${editable ? '<div class="cs-pm-f">Tap a tick to plan the date or mark it done — same as a revision.</div>' : ''}</div>`; })()}
   ${editable?`
   <div class="card" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
     <input type="text" id="new-ch-name" placeholder="New chapter name" style="flex:1;min-width:160px;border:1px solid var(--border);border-radius:6px;padding:7px 9px;background:var(--surface2);color:var(--text)">
@@ -22807,8 +22959,8 @@ function statsHoursByPaper(profileId, days){
 // "am I actually revising, or just consuming lectures?" — a question the old stats page
 // couldn't touch even though the data was already being recorded on every timer session.
 function statsHoursByCategory(profileId, days, paperId){
-  const order = ['lectures','chapters','rev1','rev2','mock','practice'];
-  const colors = {lectures:'var(--purple)', chapters:'var(--umang)', rev1:'var(--green)', rev2:'var(--amber)', mock:'var(--chetna)', practice:'var(--text-faint)'};
+  const order = ['lectures','chapters','rev1','rev2','wmock','icai','pyq','mock','practice'];
+  const colors = {lectures:'var(--purple)', chapters:'var(--umang)', rev1:'var(--green)', rev2:'var(--amber)', wmock:'var(--purple)', icai:'var(--chetna)', pyq:'var(--blue,var(--umang))', mock:'var(--chetna)', practice:'var(--text-faint)'};
   const buckets = {}; order.forEach(k=>{ buckets[k]=0; });
   let untagged = 0, total = 0;
   statsLogsInRange(profileId, days).forEach(l=>{
@@ -22818,7 +22970,7 @@ function statsHoursByCategory(profileId, days, paperId){
     if(l.category && buckets.hasOwnProperty(l.category)) buckets[l.category] += h;
     else untagged += h;
   });
-  const rows = order.filter(k=> k!=='practice' || buckets.practice>0).map(k=>({  // 'practice' only shows when old sessions were logged under it
+  const rows = order.filter(k=> (k!=='practice' && k!=='mock') || buckets[k]>0).map(k=>({  // 'practice' only shows when old sessions were logged under it
     id:k, label: TIMER_CATEGORY_LABELS[k] || k, color: colors[k],
     hours: Number(buckets[k].toFixed(1)),
     share: total>0 ? Math.round(buckets[k]/total*100) : 0,
@@ -22963,15 +23115,14 @@ function statsChapterFunnel(profileId, paperId){
   const chs = chaptersFor(profileId, paperId) || [];
   const t = chs.length;
   const n = key => chs.filter(c=>c[key]).length;
-  const fullyDone = chs.filter(c=>c.lecDone && c.rev1 && c.rev2 && c.mock).length;
-  const untouched = chs.filter(c=>!c.lecDone && !c.rev1 && !c.rev2 && !c.mock).length;
+  const fullyDone = chs.filter(c=>c.lecDone && c.rev1 && c.rev2).length;
+  const untouched = chs.filter(c=>!c.lecDone && !c.rev1 && !c.rev2).length;
   return {
     total: t,
     stages: [
       {id:'lecDone',  label:'Lectures done', count:n('lecDone'),  color:'var(--purple)'},
       {id:'rev1',     label:'Revision 1',    count:n('rev1'),     color:'var(--green)'},
       {id:'rev2',     label:'Revision 2',    count:n('rev2'),     color:'var(--amber)'},
-      {id:'mock',     label:'Mock test',     count:n('mock'),     color:'var(--chetna)'},
     ],
     fullyDone, untouched,
     inProgress: Math.max(0, t - fullyDone - untouched),
@@ -23260,7 +23411,7 @@ function statsInsights(pid){
   const tagged = mix.total - mix.untagged;
   if(tagged>=8){
     const lecShare = Math.round(mix.rows.find(r=>r.id==='lectures').hours/tagged*100);
-    const revPr = Math.round((mix.rows.filter(r=>['rev1','rev2','mock'].includes(r.id)).reduce((s,r)=>s+r.hours,0))/tagged*100);
+    const revPr = Math.round((mix.rows.filter(r=>['rev1','rev2','wmock','icai','pyq','mock'].includes(r.id)).reduce((s,r)=>s+r.hours,0))/tagged*100);
     if(lecShare>=65 && revPr<=15) add(2, `${lecShare}% of recent study is lectures`, `Only ${revPr}% went to revision and mocks. Plan some revision dates in the Revision tab before the pile-up grows.`);
   }
   // 9. Streak and consistency
@@ -23331,7 +23482,7 @@ function statsOverview(vp, prof){
   const mixLine = (()=>{
     if(mixTagged < 3) return 'Not enough timed sessions with an activity type yet.';
     const g = id=>mix.rows.find(r=>r.id===id).hours;
-    const rev = g('rev1')+g('rev2'), pr = g('mock'), lec = g('lectures')+g('chapters');
+    const rev = g('rev1')+g('rev2'), pr = g('wmock')+g('icai')+g('pyq')+g('mock'), lec = g('lectures')+g('chapters');
     return `${Math.round(lec/mixTagged*100)}% learning new material (lectures and chapters), ${Math.round(rev/mixTagged*100)}% revising, ${Math.round(pr/mixTagged*100)}% on mock tests.`;
   })();
   const allMocks = statsAllMockSeries(vp);
@@ -23750,7 +23901,9 @@ function statsSubjectView(vp, prof, paperId){
     {k:'lectures',   label:'first-pass lectures', v:comp.lecPct},
     {k:'rev1',       label:'first revision',      v:comp.rev1Pct},
     {k:'rev2',       label:'second revision',     v:comp.rev2Pct},
-    {k:'mock',       label:'chapter mock tests',  v:comp.mockPct},
+    {k:'wmock',      label:'Written Mock Test',   v:comp.wmPct},
+    {k:'icai',       label:'ICAI MOCK',           v:comp.icaiPct},
+    {k:'pyq',        label:'PYQ',                 v:comp.pyqPct},
   ].sort((a,b)=>a.v-b.v);
   const focus = compList[0];
 
@@ -23780,7 +23933,7 @@ function statsSubjectView(vp, prof, paperId){
     ${statsKpi(hours30, 'Hours — last 30d', {decimals:1, suffix:'h'})}
     ${statsKpi(sessions, 'Sessions logged')}
     ${statsKpi(funnel.total, 'Chapters tracked', {sub:`${funnel.fullyDone} fully complete`})}
-    ${statsKpi(Math.round(funnel.stages.find(x=>x.id==='mock').count), 'Mocks done', {sub:`of ${funnel.total} chapters`})}
+    ${statsKpi(pmDoneCount(vp, paperId), 'Mocks done', {sub:`of ${PM_DEFS.length} (Written · ICAI · PYQ)`})}
     ${statsKpi(revPlannedCount(vp, paperId), 'Revision dates planned', {sub:'upcoming'})}
   </div>
 
@@ -23818,23 +23971,22 @@ function statsSubjectView(vp, prof, paperId){
   <div class="card" style="margin-bottom:14px;padding:0;overflow:hidden">
     <div style="display:flex;gap:8px;padding:9px 13px;border-bottom:1px solid var(--border);font-size:9px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em">
       <div style="flex:1">Chapter</div>
-      <div style="width:106px;display:flex;gap:6px;justify-content:flex-end">
+      <div style="width:80px;display:flex;gap:6px;justify-content:flex-end">
         <span style="width:20px;text-align:center">Lec</span>
         <span style="width:20px;text-align:center">R1</span>
         <span style="width:20px;text-align:center">R2</span>
-        <span style="width:20px;text-align:center">Mk</span>
       </div>
     </div>
     ${chs.map(c=>{
       const dot = (on,col)=>`<span style="width:20px;display:flex;justify-content:center"><span style="width:11px;height:11px;border-radius:50%;background:${on?col:'var(--surface2)'};border:1.5px solid ${on?col:'var(--border)'};box-shadow:${on?`0 0 5px color-mix(in srgb, ${col} 60%, transparent)`:'none'}"></span></span>`;
-      const doneCount = [c.lecDone,c.rev1,c.rev2,c.mock].filter(Boolean).length;
+      const doneCount = [c.lecDone,c.rev1,c.rev2].filter(Boolean).length;
       return `<div style="display:flex;align-items:center;gap:8px;padding:9px 13px;border-bottom:1px solid var(--border)">
-        <div style="flex:1;min-width:0;font-size:11.5px;${doneCount===4?'color:var(--text-faint)':''}">
+        <div style="flex:1;min-width:0;font-size:11.5px;${doneCount===3?'color:var(--text-faint)':''}">
           ${escChat(c.name)}
-          ${doneCount===4?'<span style="color:var(--good);margin-left:5px">✓</span>':''}
+          ${doneCount===3?'<span style="color:var(--good);margin-left:5px">✓</span>':''}
         </div>
-        <div style="width:106px;display:flex;gap:6px;justify-content:flex-end">
-          ${dot(c.lecDone,'var(--purple)')}${dot(c.rev1,'var(--green)')}${dot(c.rev2,'var(--amber)')}${dot(c.mock,'var(--chetna)')}
+        <div style="width:80px;display:flex;gap:6px;justify-content:flex-end">
+          ${dot(c.lecDone,'var(--purple)')}${dot(c.rev1,'var(--green)')}${dot(c.rev2,'var(--amber)')}
         </div>
       </div>`;
     }).join('')}
@@ -26115,6 +26267,8 @@ if('serviceWorker' in navigator){
       if(d.go==='stats') openWeeklyReview(); // tapped the Monday review notification
       else if(d.go==='challenges' && !S.dcPopupOpen && S.local && S.local.myProfile) openDailyChallengesPopup(); // tapped a challenge reminder
       else if(d.go==='journey' && S.appSession && S.local && S.local.myProfile) switchView('journey'); // v172: tapped a Road-to-1-May reminder
+    } else if(d.type==='PUSH_SUB_CHANGED'){
+      _pushCheckAt = Date.now(); reconcilePushSubscription();
     } else if(d.type==='PUSH_RECEIVED'){
       const kind = d.payload && d.payload.data && d.payload.data.kind;
       // v128: a chat push used to call pollChatUpdates(), which does nothing unless the chat is the open screen -- so a message that
@@ -26334,9 +26488,26 @@ function pushPrefEnabled(profileId, key){
 // button can say what happened. `opts` = {urgency:'high'|'normal'|..., ttl:seconds}: chat pushes go out as HIGH urgency -- with the
 // default 'normal' Android's Doze mode may hold a push back for minutes until the phone wakes, which is the "notification came
 // late" symptom. `flags.force` skips the dead-endpoint memory (used by the test button).
+// v224: a chat push used to be tried exactly once: one dropped request (lift, lock screen, patchy mobile data) = the partner is never told.
+// Now: keepalive (the browser finishes the request even if the app is backgrounded right after Send), up to 2 retries on a network
+// failure / 5xx (2 s, 6 s), and when the push service says the partner's address is dead the freshest copy is fetched from Drive first
+// (she may have re-subscribed since) and the push goes to the new address before the old one is written off.
+const PUSH_RETRY_MS = [2000, 6000];
+async function refreshPartnerPushSub(pid){
+  try{
+    const r = await driveSyncLoad({lazy:true});
+    const remote = lazyRemote(r);
+    if(!remote) return null;
+    ['pushSubscriptions','pushPrefs'].forEach(k=>{
+      if(remote[k] && remote[k][pid] !== undefined){ if(!S.shared[k]) S.shared[k] = {}; S.shared[k][pid] = remote[k][pid]; }
+    });
+    return (S.shared.pushSubscriptions && S.shared.pushSubscriptions[pid]) || null;
+  }catch(e){ return null; }
+}
 async function sendPush(targetProfileId, title, body, data, opts, flags){
   if(!isHosted() || !S.appSession) return null;
-  const sub = S.shared.pushSubscriptions && S.shared.pushSubscriptions[targetProfileId];
+  let sub = S.shared.pushSubscriptions && S.shared.pushSubscriptions[targetProfileId];
+  if(!sub && flags && flags.chat) sub = await refreshPartnerPushSub(targetProfileId);   // v224: my copy may simply be stale
   if(!sub) return null;
   const dead = (S.local && S.local.deadPush) || {};
   if(!(flags && flags.force) && sub.endpoint && dead[sub.endpoint] && Date.now() - dead[sub.endpoint] < 864e5) return {ok:false, dead:true};
@@ -26353,9 +26524,19 @@ async function sendPush(targetProfileId, title, body, data, opts, flags){
       method:'POST', headers:{'Content-Type':'application/json', 'Authorization':`Bearer ${S.appSession.token}`},
       body: JSON.stringify(payload),
       signal: controller.signal,
+      keepalive: true,
     });
     clearTimeout(timeoutId);
+    if(res.status >= 500 && flags && flags.chat && (flags.attempt||0) < PUSH_RETRY_MS.length){
+      const n = flags.attempt||0; await new Promise(r=>setTimeout(r, PUSH_RETRY_MS[n]));
+      return sendPush(targetProfileId, title, body, data, opts, Object.assign({}, flags, {attempt:n+1}));
+    }
     const result = await res.json().catch(()=>({}));
+    if(result && result.expired && flags && flags.chat && !flags.refreshed){
+      const fresh = await refreshPartnerPushSub(targetProfileId);
+      if(fresh && fresh.endpoint && fresh.endpoint !== sub.endpoint)
+        return sendPush(targetProfileId, title, body, data, opts, Object.assign({}, flags, {refreshed:true}));
+    }
     if(S.local && sub.endpoint){
       if(result && result.expired){
         // v128: remember it on THIS device only. The old code deleted the partner's subscription from the shared file, but
@@ -26372,6 +26553,10 @@ async function sendPush(targetProfileId, title, body, data, opts, flags){
   }catch(err){
     clearTimeout(timeoutId);
     console.warn('Push send failed (non-fatal):', err);
+    if(flags && flags.chat && (flags.attempt||0) < PUSH_RETRY_MS.length){
+      const n = flags.attempt||0; await new Promise(r=>setTimeout(r, PUSH_RETRY_MS[n]));
+      return sendPush(targetProfileId, title, body, data, opts, Object.assign({}, flags, {attempt:n+1}));
+    }
     return null;
   }
 }
@@ -26566,7 +26751,7 @@ function notifyPartnerNewMessage(me, text, mid){
   if(!pushPrefEnabled(other, 'newMessage')) return;
   const prof = profileById(me);
   const preview = String(text||'').replace(/\s+/g,' ').trim().slice(0,120) || 'Sent a message';
-  sendPush(other, `💬 ${prof.nick}`, preview, {url:'./?open=chat', kind:'chat', from:me, ts:Date.now(), mid:mid||null}, {urgency:'high', ttl:86400});
+  sendPush(other, `💬 ${prof.nick}`, preview, {url:'./?open=chat', kind:'chat', from:me, ts:Date.now(), mid:mid||null}, {urgency:'high', ttl:86400}, {chat:true});
 }
 
 // ═════════════════════════════════════════════════════════════════════
