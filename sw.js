@@ -344,7 +344,9 @@
 // v223 — Money: sync/save refreshes redraw only the page on screen (refresh 81→24 ms), dashboard chips measured after redraw; chat & money re-audited (two-phone concurrency, outage recovery, reload persistence, add/edit/delete/search/filters).
 // v224 — Chat notifications: push retries + keepalive, fresh partner address from Drive when the old one is dead, address repaired on every return to the app and on pushsubscriptionchange, "Notifications are off" banner in Chat.
 // v225 — Paper completion = chapters+lectures 40 : Revision 1 25 : Revision 2 15 : Written Mock Test 10 : ICAI MOCK 5 : PYQ 5; per-chapter Mock column removed, three paper-level mocks added under the chapters and planned like revisions.
-const CACHE_VERSION = 'olympus-v225';
+// v226 — Six mocks per paper (Written Mock Test 1/2 = 6+4, ICAI Mock 1/2 = 3+2, PYQ Nov26/May26 = 3+2 of the 20 mock points); Home paper cards redesigned (paper number, progress strip, due badge).
+// v227 — Chetnasya (meditation page under Features, themed per profile) linked to the Meditation challenge; hold the challenge card to change its minutes (counts from tomorrow).
+const CACHE_VERSION = 'olympus-v227';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
