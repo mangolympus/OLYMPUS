@@ -351,7 +351,9 @@
 // v230 — Audit gets a third revision: Revision 3 column in the Revision tab, Chapters tab, Planner, Timer and stats; Audit's 40 revision points split 20 / 12 / 8.
 // v231 — Audit and Direct Tax: the whole 40-point lecture share comes from the Lectures tab (no chapter-tick fallback); their chapters are tracked by revisions only.
 // v232 — AI study chat: longer wait + Try again button, failed replies kept out of the conversation; Trataka: fixed the grey box (Pause-button gloss anchored to the button).
-const CACHE_VERSION = 'olympus-v232';
+// v233 — Chetnasya's recorded music (trk-om / trk-flute / trk-sitar .mp3) is cached in its own long-lived cache, best-effort and offline-ready.
+// v234 — The Chetnasya release gift runs once more (new release id); the first run's seen-marks are removed.
+const CACHE_VERSION = 'olympus-v234';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
@@ -372,9 +374,27 @@ const APP_SHELL = [
   './icon-512-maskable.png',
 ];
 
+// v233: Chetnasya's recorded meditation music (Om chanting, flute, sitar: ~0.8 MB each) sits next to index.html. They live in their own cache that is NOT
+// replaced on every app update, so a release never re-downloads them, and they are fetched best-effort: if a file is not there (not uploaded yet) the install
+// still succeeds and Chetnasya simply plays its built-in synthesized sounds instead.
+const AUDIO_CACHE = 'olympus-audio-v1';
+const AUDIO_FILES = ['./trk-om.mp3', './trk-flute.mp3', './trk-sitar.mp3'];
+const isTrack = (u) => /\/trk-(om|flute|sitar)\.mp3$/.test(u.pathname);
+async function warmAudio() {
+  try {
+    const cache = await caches.open(AUDIO_CACHE);
+    await Promise.all(AUDIO_FILES.map(async (f) => {
+      try {
+        if (await cache.match(f)) return;
+        const res = await fetch(f);
+        if (res && res.status === 200) await cache.put(f, res);
+      } catch (e) { /* offline or not uploaded: fine */ }
+    }));
+  } catch (e) { /* ignore */ }
+}
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(APP_SHELL))
+    caches.open(CACHE_VERSION).then((cache) => cache.addAll(APP_SHELL)).then(() => warmAudio())
   );
 });
 
@@ -382,7 +402,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key))
+        keys.filter((key) => key !== CACHE_VERSION && key !== AUDIO_CACHE).map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
@@ -466,6 +486,19 @@ self.addEventListener('fetch', (event) => {
   // 'push' event, below) that never passes through this fetch handler at all.
   if (url.pathname.startsWith('/api/')) {
     event.respondWith(fetch(req));
+    return;
+  }
+
+  // v233: recorded meditation tracks — cache first from their own long-lived cache, otherwise fetch once and keep (only a complete 200 is stored).
+  if (isTrack(url)) {
+    event.respondWith(
+      caches.open(AUDIO_CACHE).then((cache) =>
+        cache.match(url.pathname.replace(/^.*\//, './')).then((hit) => hit || fetch(req).then((res) => {
+          if (res && res.status === 200) cache.put(url.pathname.replace(/^.*\//, './'), res.clone());
+          return res;
+        }))
+      )
+    );
     return;
   }
 

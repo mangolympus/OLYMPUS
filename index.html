@@ -27714,7 +27714,8 @@ function csLeave(){
 // A one-time event per person: a floating gift appears when the app opens; tapping it plays the reveal (gift opens, party poppers,
 // fireworks, a synthesized fanfare + bansuri melody) and announces Chetnasya. "Seen" is stored per person in S.shared.releaseSeen[me]
 // (so it never repeats on their other devices) and on this device (S.local.giftSeen) as a fallback while the cloud copy is catching up.
-const GF_ID = 'chetnasya';
+const GF_ID = 'chetnasya2';        // v234: the gift runs once more (the first run, id 'chetnasya', is retired and its seen-marks are wiped by gfPurgeLegacy)
+const GF_LEGACY = ['chetnasya'];
 let _gf = null, _gfBoot = Date.now();
 function gfSeen(){
   const me = csMe(); if(!me) return true;
@@ -27745,7 +27746,19 @@ function gfReady(){
   if(document.body.classList.contains('chetnasya-mode')) return false;
   return true;
 }
+function gfPurgeLegacy(){      // once per device: remove the first run's seen-marks so nothing of the earlier event is left behind
+  if(!S.local || S.local.giftPurged === GF_ID || !S.shared) return;
+  let changed = false;
+  GF_LEGACY.forEach(k=>{
+    if(S.local.giftSeen && k in S.local.giftSeen){ delete S.local.giftSeen[k]; changed = true; }
+    Object.keys(S.shared.releaseSeen||{}).forEach(p=>{ const o = S.shared.releaseSeen[p]; if(o && typeof o==='object' && k in o){ delete o[k]; changed = true; } });
+  });
+  S.local.giftPurged = GF_ID;
+  try{ saveLocal(); }catch(e){}
+  if(changed){ try{ saveShared(); }catch(e){} }
+}
 function gfTick(){
+  gfPurgeLegacy();
   const btn = document.getElementById('gf-gift');
   if(gfSeen()){ if(btn && !_gf) btn.remove(); return; }
   if(btn || !gfReady()) return;
@@ -27877,7 +27890,7 @@ function gfLotusSvg(){
 const GF_FEATURES = [
   ['🌬️','Four ways to meditate','Follow the breath, anchor on a sphere, gaze at a candle flame (Trataka) or rest in pure stillness, with a timer from 5 minutes to an hour.'],
   ['🧠','Attention lab','Seven short training rounds: number and pattern recall, Go/No-Go, breath counting, mind-wander catch and more.'],
-  ['🎶','Practice music','Om chanting, bansuri and tanpura, with the sound working offline too.'],
+  ['🎶','Practice music','Recorded Om chanting, flute and sitar for your session, plus ambient sounds like tanpura, bowls and rain. Works offline too.'],
   ['📈','Progress and milestones','Weekly and monthly trends, consistency, and badges as your practice grows.'],
   ['🔗','Linked to your Challenge','Every finished session fills the Meditation challenge by itself. Hold the Meditation card to set your daily minutes; a change counts from tomorrow.','link'],
   ['🎨','Made for you','It wears your own colours, light or dark, and keeps its own private record.']
