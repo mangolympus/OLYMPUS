@@ -346,7 +346,12 @@
 // v225 — Paper completion = chapters+lectures 40 : Revision 1 25 : Revision 2 15 : Written Mock Test 10 : ICAI MOCK 5 : PYQ 5; per-chapter Mock column removed, three paper-level mocks added under the chapters and planned like revisions.
 // v226 — Six mocks per paper (Written Mock Test 1/2 = 6+4, ICAI Mock 1/2 = 3+2, PYQ Nov26/May26 = 3+2 of the 20 mock points); Home paper cards redesigned (paper number, progress strip, due badge).
 // v227 — Chetnasya (meditation page under Features, themed per profile) linked to the Meditation challenge; hold the challenge card to change its minutes (counts from tomorrow).
-const CACHE_VERSION = 'olympus-v227';
+// v228 — Announcements published from Settings always notify the other phone; Home paper buttons simplified (ring + name only).
+// v229 — One-time Chetnasya release gift: a floating gift on app open that reveals the feature with party poppers, fireworks and a synthesized fanfare.
+// v230 — Audit gets a third revision: Revision 3 column in the Revision tab, Chapters tab, Planner, Timer and stats; Audit's 40 revision points split 20 / 12 / 8.
+// v231 — Audit and Direct Tax: the whole 40-point lecture share comes from the Lectures tab (no chapter-tick fallback); their chapters are tracked by revisions only.
+// v232 — AI study chat: longer wait + Try again button, failed replies kept out of the conversation; Trataka: fixed the grey box (Pause-button gloss anchored to the button).
+const CACHE_VERSION = 'olympus-v232';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
@@ -532,7 +537,7 @@ self.addEventListener('push', (event) => {
     // v139: reminder pushes (weekly review, nudges, diary...) carry their own tag so a re-send replaces rather than stacks, and stay on screen until tapped.
     if (!isChat) {
       if (payload.tag || data.tag) options.tag = payload.tag || data.tag;
-      if (data.kind === 'reminder' || data.kind === 'weekly') { options.requireInteraction = true; options.renotify = !!options.tag; }
+      if (data.kind === 'reminder' || data.kind === 'weekly' || data.kind === 'announcement') { options.requireInteraction = true; options.renotify = !!options.tag; }
       if (data.kind === 'session') options.renotify = !!options.tag; // a newer start replaces the old one and buzzes again
     }
     if (isChat) {
