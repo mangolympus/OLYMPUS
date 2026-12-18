@@ -38,8 +38,14 @@
 // just with the corrected model name, since that's the minimal, verifiable fix for the
 // actual error reported. Worth revisiting with current docs (or a web search) if Google
 // later deprecates generateContent itself the same way it deprecated this model.
-const MODEL = 'gemini-3.6-flash';
+// v232: the model can be changed from Vercel (Settings -> Environment Variables -> GEMINI_MODEL) without touching code, which is the quick fix whenever Google
+// retires or renames a model; the constant below is only the default.
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.6-flash';
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+// v232: every call used to wait on Gemini with no time limit, so one slow or hung generation left the app spinning until its own 30 s timeout ("AI request timed
+// out"). Now each attempt is cut off after 20 s and a slow, overloaded (429/500/503) or dropped attempt is retried once. Needs the longer function allowance below.
+export const config = { maxDuration: 60 };
+const ATTEMPT_MS = 20000;
 
 // Generous ceiling — the longest real prompt from index.html (buildProfileSummaryForAI's
 // JSON dump for the AI Coach feature) is well under this. Purely an abuse guard, not a
@@ -108,12 +114,7 @@ export default async function handler(req, res) {
     return;
   }
 
-  let geminiRes;
-  try {
-    geminiRes = await fetch(`${GEMINI_URL}?key=${apiKey}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+  const requestBody = JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
           maxOutputTokens: 2048,
@@ -143,19 +144,34 @@ export default async function handler(req, res) {
         // overriding safetySettings here — no reason for a CA-exam study tool to need
         // anything looser than the default, and loosening it server-side would apply to
         // every feature uniformly, not just the ones that might benefit.
-      }),
-    });
-  } catch (networkErr) {
-    res.status(502).json({ error: `Could not reach Gemini: ${networkErr.message}` });
-    return;
-  }
+  });
 
-  let data;
-  try {
-    data = await geminiRes.json();
-  } catch (parseErr) {
-    res.status(502).json({ error: 'Gemini returned a non-JSON response' });
-    return;
+  let geminiRes, data;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), ATTEMPT_MS);
+    try {
+      geminiRes = await fetch(`${GEMINI_URL}?key=${apiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: requestBody,
+        signal: ctl.signal,
+      });
+      data = await geminiRes.json();
+    } catch (err) {
+      clearTimeout(timer);
+      if (attempt === 1) { console.warn(`ask.js: attempt 1 failed (${err.name}: ${err.message}) — retrying`); continue; }
+      if (err.name === 'AbortError') {
+        res.status(504).json({ error: 'The AI took too long to answer — please try again' });
+      } else {
+        res.status(502).json({ error: `Could not reach Gemini: ${err.message}` });
+      }
+      return;
+    }
+    clearTimeout(timer);
+    // overloaded / transient: one more try
+    if (attempt === 1 && [429, 500, 503].includes(geminiRes.status)) { console.warn(`ask.js: Gemini ${geminiRes.status} — retrying`); continue; }
+    break;
   }
 
   if (!geminiRes.ok) {
