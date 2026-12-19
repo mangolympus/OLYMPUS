@@ -353,7 +353,9 @@
 // v232 — AI study chat: longer wait + Try again button, failed replies kept out of the conversation; Trataka: fixed the grey box (Pause-button gloss anchored to the button).
 // v233 — Chetnasya's recorded music (trk-om / trk-flute / trk-sitar .mp3) is cached in its own long-lived cache, best-effort and offline-ready.
 // v234 — The Chetnasya release gift runs once more (new release id); the first run's seen-marks are removed.
-const CACHE_VERSION = 'olympus-v234';
+// v235 — Paper 6 (IBS) keeps only its six mock tests: chapters removed, the mocks carry the whole 100 (30/20/15/10/15/10).
+// v236 — Papers: removed the "Add chapter" box and the AI Summary Generator from the Chapters tab.
+const CACHE_VERSION = 'olympus-v236';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the

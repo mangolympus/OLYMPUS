@@ -163,7 +163,6 @@ html[data-fx="inferno-day"] .card{border-color:color-mix(in srgb,#ff7a30 22%,var
 .chat-input-row textarea{flex:1;border:1px solid var(--border);border-radius:10px;padding:9px 11px;background:var(--surface2);color:var(--text);font-family:inherit;font-size:12.5px;resize:none;line-height:1.4;min-height:38px}
 .doubt-result{margin-top:12px;background:var(--surface2);border-radius:10px;padding:12px;font-size:12.5px;line-height:1.65;color:var(--text)}
 .doubt-label{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:var(--active-accent,var(--umang));margin-bottom:5px}
-.summary-result{margin-top:12px;background:var(--surface2);border-radius:10px;padding:12px;font-size:12.5px;line-height:1.65;white-space:pre-wrap}
 .confetti-piece{position:absolute;top:-12px;border-radius:2px;animation:confettiFall linear forwards}
 @keyframes confettiFall{
   0%{transform:translateY(0) rotate(0deg);opacity:1}
@@ -3873,10 +3872,8 @@ const DEFAULT_CHAPTERS = {
     'Customs — Valuation under the Customs Act, 1962','Customs — Importation and Exportation of Goods',
     'Customs — Warehousing','Customs — Refund','Foreign Trade Policy',
   ],
-  // ICAI doesn't publish Paper 6 as a chapter-wise module — it's a case-study format testing
-  // integrated knowledge (Strategic Mgmt + other papers), distributed as case studies rather
-  // than chapters. This list is an approximation, not sourced from ICAI's portal like the rest.
-  ibs: ['Strategic Management Concepts','Corporate & Business Level Strategy','Strategic Analysis & Choice','Strategy Implementation & Control','Strategic Cost Management','Digital Transformation & Emerging Tech','Multidisciplinary Case Practice','Strategic Auditing & Governance'],
+  // Paper 6 (IBS) is a case-study paper, not a chapter-wise module. The approximate chapter list that used to be here is gone (v235): it is tracked by its six mocks only.
+  ibs: [],   // v235: Paper 6 is mocks-only (see MOCK_ONLY_PAPERS) -- no chapters
 };
 const NOTE_TYPES = [
   {id:'chart', label:'Chart Notes'}, {id:'quick', label:'Quick Revision'},
@@ -5525,7 +5522,6 @@ window.addEventListener('resize', ()=>{
 const AI_INFO = {
   coach:     {title:'🤖 AI Coach',        body:'Reads all your logged hours, lecture progress, mock scores and streak, then gives you honest written feedback — like a study mentor. Best used once a week, not after every session. Tap Generate and give it 10–15 seconds.'},
   doubt:     {title:'❓ Doubt Solver',     body:'Paste any CA concept, question, or topic you\'re confused about and Gemini will explain it clearly. Works best with specific questions — e.g. "Explain deferred tax with an example" or "What\'s the difference between Ind AS 16 and AS 10?". Results are not from your ICAI material, so verify important details.'},
-  summary:   {title:'📝 AI Summary',       body:'Type a chapter name or topic and Gemini generates a structured revision summary with key points, formulas and memory tips. Great for quick revision before a test. You can also paste your own notes and ask it to condense them.'},
   chat:      {title:'💬 AI Study Chat',    body:'A back-and-forth chat powered by Gemini. Ask anything about your CA syllabus, concepts, exam strategy, or study tips. Each conversation starts fresh — it doesn\'t remember previous chats. Keep questions focused for best results. Each message uses one Gemini API call.'},
 };
 function showAiInfo(key){
@@ -5636,48 +5632,6 @@ async function askDoubt(){
     S.doubtResult = text;
   } catch(e){ S.doubtError = `Error: ${e.message}`; }
   S.doubtLoading = false; renderApp();
-}
-
-// ═══════════════════════════════════════════════════════════
-// AI SUMMARY GENERATOR
-// ═══════════════════════════════════════════════════════════
-function summaryGeneratorBlock(paperId, chapterName){
-  const loading = S.summaryLoading;
-  const result = S.summaryResult;
-  const error = S.summaryError;
-  const defaultTopic = chapterName ? chapterName : '';
-  return `
-  <div style="display:flex;flex-direction:column;gap:8px">
-    <input type="text" id="summary-topic" value="${defaultTopic.replace(/"/g,'&quot;')}" placeholder="Chapter name or topic, e.g. Deferred Tax, Ind AS 115…" style="border:1px solid var(--border);border-radius:8px;padding:9px 12px;background:var(--surface2);color:var(--text);font-family:inherit;font-size:12.5px">
-    <textarea id="summary-notes" rows="2" placeholder="Paste your own notes to condense (optional)" style="border:1px solid var(--border);border-radius:8px;padding:9px 12px;background:var(--surface2);color:var(--text);font-family:inherit;font-size:12.5px;resize:none"></textarea>
-    <button class="btn btn-accent" ${loading?'disabled':''} onclick="generateSummary('${paperId||''}')" style="align-self:flex-start">${loading?'Generating…':'Generate Summary ✦'}</button>
-    ${loading?loadingPulse('Generating summary…'):''}
-    ${error?`<div style="font-size:12px;color:var(--bad)">${error}</div>`:''}
-    ${result&&!loading?`<div class="summary-result">${result}</div>`:''}
-  </div>`;
-}
-async function generateSummary(paperId){
-  const topic = document.getElementById('summary-topic')?.value.trim();
-  const notes = document.getElementById('summary-notes')?.value.trim();
-  if(!topic){ showToast('Enter a chapter name or topic first.'); return; }
-  S.summaryLoading = true; S.summaryResult = null; S.summaryError = null;
-  renderApp();
-  const paperName = paperId ? (paperById(paperId)?.name||'') : '';
-  const vp = S.local?.myProfile;
-  try{
-    const prompt = `${vp?profileInfoPromptBlock(vp):''}You are a CA Final revision tutor. Create a concise revision summary for:
-Topic: ${topic}${paperName?' ('+paperName+')':''}
-${notes?'Student notes to condense:\n'+notes:''}
-
-Format:
-• 5-8 key points as bullet lines
-• 1-2 important formulas or rules if applicable  
-• 1 quick memory tip at the end
-Keep it scannable and under 300 words. No markdown headers — just bullets and short paragraphs.`;
-    const text = await callClaudeAI(prompt);
-    S.summaryResult = text;
-  } catch(e){ S.summaryError = `Error: ${e.message}`; }
-  S.summaryLoading = false; renderApp();
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -5911,6 +5865,12 @@ function hasRev3(paperId){ return REV3_PAPERS.includes(paperId); }
 // v231: Audit and Direct Tax are scored on their LECTURES (the Lectures tab) for the whole 40 points -- never on chapter ticks. Their chapters are tracked by
 // revisions only: no per-chapter Lecture stage, and a chapter is complete once its revisions are done.
 const LEC_ONLY_PAPERS = ['audit','dt'];
+// v235: Paper 6 (IBS) has no chapters or lectures at all -- only the six paper mocks, which carry the WHOLE 100 in their usual proportions (Written 6+4, ICAI 3+2,
+// PYQ 3+2 of 20 become 30+20, 15+10, 15+10 of 100: every mock x5). `migrateShared` keeps such a paper's chapter list empty (and drops chapter-linked Planner dates).
+const MOCK_ONLY_PAPERS = ['ibs'];
+function mocksOnly(paperId){ return MOCK_ONLY_PAPERS.includes(paperId); }
+function pmScale(paperId){ return mocksOnly(paperId) ? 5 : 1; }
+function pmW(d, paperId){ return d.w * pmScale(paperId); }
 function lecOnly(paperId){ return LEC_ONLY_PAPERS.includes(paperId); }
 function chapterFlagsFor(paperId){ return (lecOnly(paperId) ? [] : ['lecDone']).concat(['rev1','rev2'], hasRev3(paperId) ? ['rev3'] : []); }
 function prepWeights(paperId){ return hasRev3(paperId) ? Object.assign({}, PREP_WEIGHTS, {rev1:20, rev2:12, rev3:8}) : Object.assign({}, PREP_WEIGHTS, {rev3:0}); }
@@ -6287,6 +6247,7 @@ function migrateShared(data){
     PAPERS.forEach(pp=>{
       if(!data.papers[p.id][pp.id])   data.papers[p.id][pp.id]    = blankPaperStats();
       if(!data.chapters[p.id][pp.id]) data.chapters[p.id][pp.id]  = defaultChaptersFor(pp.id);
+      if(MOCK_ONLY_PAPERS.includes(pp.id) && data.chapters[p.id][pp.id].length) data.chapters[p.id][pp.id] = [];   // v235: IBS keeps no chapters (always enforced, so an old phone can't bring them back)
       if(!data.mockScores[p.id][pp.id]) data.mockScores[p.id][pp.id] = [];
       if(!data.lectures[p.id][pp.id]){
         data.lectures[p.id][pp.id] = pp.id==='idt' ? freshIdtLectures(p.id)
@@ -6295,6 +6256,10 @@ function migrateShared(data){
       }
     });
   });
+  // v235: Planner dates that pointed at a mocks-only paper's (now deleted) chapters would be orphans -- drop them; its mock dates (refId 'pm_<paper>') stay.
+  if(data.tasks && typeof data.tasks==='object') Object.keys(data.tasks).forEach(pr=>{ const arr = data.tasks[pr]; if(!Array.isArray(arr)) return;
+    const keep = arr.filter(t=>!(t && t.linkType==='chapter' && MOCK_ONLY_PAPERS.includes(t.paperId) && !isPmId(t.refId)));
+    if(keep.length !== arr.length) data.tasks[pr] = keep; });
   if(!data.notes){ data.notes = {}; PAPERS.forEach(pp=> data.notes[pp.id]=[]); }
   if(!data.tasks){ data.tasks = {}; }
   if(!data.logs){ data.logs = {}; }
@@ -6756,17 +6721,18 @@ function paperComponents(profileId, paperId){
   const pm = paperMockOf(profileId, paperId);
   // v226: six mocks, each worth its own share of the 20 points (Written 6+4, ICAI 3+2, PYQ 3+2)
   const wmPct = pmGroupPct(pm,'wmock'), icaiPct = pmGroupPct(pm,'icai'), pyqPct = pmGroupPct(pm,'pyq');
-  const mockPts = PM_DEFS.reduce((a,d)=>a+(pm[d.flag]?d.w:0),0), mockMax = PM_DEFS.reduce((a,d)=>a+d.w,0);
+  const mockPts = PM_DEFS.reduce((a,d)=>a+(pm[d.flag]?pmW(d,paperId):0),0), mockMax = PM_DEFS.reduce((a,d)=>a+pmW(d,paperId),0);
   const mockPct = Math.round(mockPts/mockMax*100);
   const W = prepWeights(paperId);
-  const prepScore = Math.round((lecPct*W.lec + rev1Pct*W.rev1 + rev2Pct*W.rev2 + rev3Pct*W.rev3)/100 + mockPts);
-  return {hasRev3:hasRev3(paperId), lecPct, rev1Pct, rev2Pct, rev3Pct, mockPct, mockAvg:mockPct, wmPct, icaiPct, pyqPct, prepScore, total, done:lecDone, lecTotal, usesLectureTracker:trackerInUse};
+  const prepScore = mocksOnly(paperId) ? Math.round(mockPts) : Math.round((lecPct*W.lec + rev1Pct*W.rev1 + rev2Pct*W.rev2 + rev3Pct*W.rev3)/100 + mockPts);
+  return {mocksOnly:mocksOnly(paperId), hasRev3:hasRev3(paperId), lecPct, rev1Pct, rev2Pct, rev3Pct, mockPct, mockAvg:mockPct, wmPct, icaiPct, pyqPct, prepScore, total, done:lecDone, lecTotal, usesLectureTracker:trackerInUse};
 }
 function overallPrep(profileId){
   const comps = PAPERS.map(p=>paperComponents(profileId,p.id));
   const avg = k => Math.round(comps.reduce((s,c)=>s+c[k],0)/comps.length);
+  const avgCh = k => { const cs = comps.filter(c=>!c.mocksOnly); return cs.length ? Math.round(cs.reduce((s,c)=>s+c[k],0)/cs.length) : 0; };   // v235: a mocks-only paper has no lectures/revisions to average
   return {
-    lecPct:avg('lecPct'), rev1Pct:avg('rev1Pct'), rev2Pct:avg('rev2Pct'),
+    lecPct:avgCh('lecPct'), rev1Pct:avgCh('rev1Pct'), rev2Pct:avgCh('rev2Pct'),
     mockPct:avg('mockPct'), mockAvg:avg('mockPct'), wmPct:avg('wmPct'), icaiPct:avg('icaiPct'), pyqPct:avg('pyqPct'),
     prepScore: avg('prepScore'),
   };
@@ -16903,6 +16869,7 @@ function stopTimerTick(){ if(_timerTickInterval){ clearInterval(_timerTickInterv
 const TIMER_CATEGORY_LABELS = {lectures:'Lectures', chapters:'Chapters', rev1:'Revision 1', rev2:'Revision 2', rev3:'Revision 3', mock:'Mock test', wmock:'Written Mock Test', icai:'ICAI Mock', pyq:'PYQ', wmock1:'Written Mock Test 1', wmock2:'Written Mock Test 2', icai1:'ICAI Mock 1', icai2:'ICAI Mock 2', pyq1:'PYQ Nov26', pyq2:'PYQ May26', practice:'Practice'}; // 'practice', the old chapter 'mock' and the v225 group names stay only to label sessions logged before
 function timerCategoriesFor(paperId){
   const cats = [];
+  if(mocksOnly(paperId)) return PM_DEFS.map(d=>({id:d.cat, label:d.long}));   // v235: Paper 6 = its six mocks only
   if(LECTURE_TRACKER_PAPERS.includes(paperId)) cats.push({id:'lectures', label:'Lectures'});
   cats.push({id:'chapters', label:'Chapters'}, {id:'rev1', label:'Revision 1'}, {id:'rev2', label:'Revision 2'}, ...(hasRev3(paperId) ? [{id:'rev3', label:'Revision 3'}] : []), ...PM_DEFS.map(d=>({id:d.cat, label:d.long})));
   return cats;
@@ -17587,7 +17554,7 @@ function homePaperGridHtml(profileId){
     </svg>`;
 
     // Mini strip: Lectures · Rev 1 · Rev 2 · Mocks
-    const parts = [['Lectures',comp.lecPct,'var(--purple)'],['Revision 1',comp.rev1Pct,'var(--green)'],['Revision 2',comp.rev2Pct,'var(--amber)'],...(comp.hasRev3?[['Revision 3',comp.rev3Pct,'#2EC4B6']]:[]),['Mocks',comp.mockPct,'var(--chetna)']];
+    const parts = comp.mocksOnly ? [['Mocks',comp.mockPct,'var(--chetna)']] : [['Lectures',comp.lecPct,'var(--purple)'],['Revision 1',comp.rev1Pct,'var(--green)'],['Revision 2',comp.rev2Pct,'var(--amber)'],...(comp.hasRev3?[['Revision 3',comp.rev3Pct,'#2EC4B6']]:[]),['Mocks',comp.mockPct,'var(--chetna)']];
     const label = `${p.nick}, paper ${i+1}: ${score}% prepared. ${parts.map(x=>x[0]+' '+x[1]+'%').join(', ')}.${due?` ${due} planned item${due>1?'s':''} due.`:''}`;
 
     return `<button type="button" class="hp-card" aria-label="${escChat(label)}" onclick="openWorkspaceFor('${profileId}','${p.id}')"
@@ -20667,6 +20634,7 @@ const WS_TABS_BASE = [
 // NOT mirrored like DT). Drives the Workspace Lectures tab, Timer/Planner pickers, Stats, Home picker, targets.
 const LECTURE_TRACKER_PAPERS = ['audit','dt','idt'];
 function wsTabsFor(paperId){
+  if(mocksOnly(paperId)) return [{id:'notes', label:'Mock tests'}];   // v235: nothing but the six mocks (and notes) for Paper 6
   return WS_TABS_BASE.filter(t => t.id!=='lectures' || LECTURE_TRACKER_PAPERS.includes(paperId));
 }
 function viewWorkspace(){
@@ -20680,7 +20648,7 @@ function viewWorkspace(){
   const comp = paperComponents(vp, paper.id);
   const idx = PAPERS.findIndex(p=>p.id===paper.id);
   const tabs = wsTabsFor(paper.id);
-  if(!tabs.find(t=>t.id===S.workspaceTab)) S.workspaceTab = 'chapters';
+  if(!tabs.find(t=>t.id===S.workspaceTab)) S.workspaceTab = tabs[0].id;
   let body = '';
   if(S.workspaceTab==='chapters') body = wsChapters(vp, paper.id, isMe);
   else if(S.workspaceTab==='lectures') body = wsLectures(vp, paper.id, isMe);
@@ -20821,10 +20789,11 @@ function wsRevision(vp, paperId, isMe){
   };
   return `
   <div class="rv-sum${COLS.length>2?' s4':''}">
-    ${stat.map(s=>`<div class="rv-sc" style="--c:${s.col.color}"><span>${s.col.long}</span><b>${s.done}<em>/${chs.length}</em></b><i><u style="width:${chs.length?Math.round(s.done/chs.length*100):0}%"></u></i><small>${s.planned ? `${s.planned} planned` : (s.done===chs.length && chs.length ? 'all done' : `${s.left} to plan`)}</small></div>`).join('')}
+    ${(mocksOnly(paperId) ? [] : stat).map(s=>`<div class="rv-sc" style="--c:${s.col.color}"><span>${s.col.long}</span><b>${s.done}<em>/${chs.length}</em></b><i><u style="width:${chs.length?Math.round(s.done/chs.length*100):0}%"></u></i><small>${s.planned ? `${s.planned} planned` : (s.done===chs.length && chs.length ? 'all done' : `${s.left} to plan`)}</small></div>`).join('')}
     <div class="rv-sc" style="--c:var(--purple)"><span>Mocks</span><b>${pmRows.filter(m=>m.cell.done).length}<em>/${PM_DEFS.length}</em></b><i><u style="width:${Math.round(pmRows.filter(m=>m.cell.done).length/PM_DEFS.length*100)}%"></u></i><small>${pmRows.every(m=>m.cell.done) ? 'all done' : (pmRows.filter(m=>!m.cell.done && m.cell.open.length).length ? `${pmRows.filter(m=>!m.cell.done && m.cell.open.length).length} planned` : `${pmRows.filter(m=>!m.cell.done).length} to plan`)}</small></div>
   </div>
   ${upcoming.length ? `<div class="rv-up"><div class="rv-up-h">Coming up</div>${upcoming.slice(0,3).map(u=>{ const d = daysBetweenDates(today, u.t.date); return `<${isMe?'button type="button"':'div'} class="rv-up-r${d<0?' over':(d===0?' today':'')}" ${isMe?`onclick="rvOpen('${paperId}','${u.r.c.id}','${u.col.cat}')"`:''}><i style="background:${u.col.color}"></i><span class="rv-up-n"><b>${u.col.label}</b> ${chapterNameHtml(u.r.c.name)}</span><span class="rv-up-d">${d===0?'Today':(d<0?`${-d}d late`:revShort(u.t.date))}</span></${isMe?'button':'div'}>`; }).join('')}</div>` : ''}
+  ${mocksOnly(paperId) ? '' : `
   <div class="rv-bar">
     <div class="rv-fs">${chip('all','All',chs.length)}${chip('due','Due',dueN)}${chip('plan','To plan',planN)}</div>
     ${isMe ? `<button type="button" class="rv-auto" onclick="rvOpenFill()">✨ Auto-plan</button>` : ''}
@@ -20834,10 +20803,11 @@ function wsRevision(vp, paperId, isMe){
     ${shown.length ? shown.map(r=>`<div class="rv-r"><div class="rv-n">${r.i+1}. ${chapterNameHtml(r.c.name)}</div>${COLS.map((col,k)=>cellHtml(r,k)).join('')}</div>`).join('')
       : `<div class="rv-empty">${chs.length ? (f==='due' ? 'Nothing due — you are on top of it. 🎉' : 'Every chapter has its dates. 🎉') : 'No chapters yet — add them in the Chapters tab.'}</div>`}
   </div>
+  `}
   <div class="card rv-tbl rv-mocks">
     <div class="rv-h"><span>Mock tests · whole paper</span><span></span><span></span></div>
     ${pmRows.map(m=>{ const v = revCellView(m.cell), label = `${m.d.long}: ${v.desc}`, inner = `<b>${v.top}</b>${v.sub?`<small>${v.sub}</small>`:''}`;
-      return `<div class="rv-r rv-m"><div class="rv-n">${escChat(m.d.long)}<em class="rv-w">${m.d.w}%</em></div>${isMe
+      return `<div class="rv-r rv-m"><div class="rv-n">${escChat(m.d.long)}<em class="rv-w">${pmW(m.d,paperId)}%</em></div>${isMe
         ? `<button type="button" class="rv-c ${v.cls}" style="--c:${m.d.color}" aria-label="${escChat(label)}" onclick="rvOpen('${paperId}','${pmRec.id}','${m.d.cat}')">${inner}</button>`
         : `<span class="rv-c ${v.cls}" style="--c:${m.d.color}" role="img" aria-label="${escChat(label)}">${inner}</span>`}</div>`; }).join('')}
   </div>
@@ -21121,19 +21091,10 @@ function wsChapters(profileId, paperId, editable){
   ${(()=>{ const pm = chapterById(profileId, paperId, pmId(paperId)), n = PM_DEFS.filter(d=>pm[d.flag]).length;
     return `<div class="card cs-pm"><div class="cs-pm-h"><b>Mock tests</b><span>${n} of ${PM_DEFS.length} done</span></div>${PM_DEFS.map(d=>{
       const on = !!pm[d.flag], lab = `${d.long}: ${on?'done':'not done'}`;
-      return `<div class="cs-pm-r${on?' on':''}"><span class="cs-pm-n">${escChat(d.long)}<em>${d.w}%</em></span>${editable
+      return `<div class="cs-pm-r${on?' on':''}"><span class="cs-pm-n">${escChat(d.long)}<em>${pmW(d,paperId)}%</em></span>${editable
         ? `<button type="button" class="cs-st${on?' on':''}" style="--c:${d.color}" aria-label="${escChat(lab)}" onclick="rvFromChapter('${paperId}','${pm.id}','${d.cat}')"><i>${on?'✓':''}</i></button>`
         : `<span class="cs-st${on?' on':''}" style="--c:${d.color}" role="img" aria-label="${escChat(lab)}"><i>${on?'✓':''}</i></span>`}</div>`; }).join('')}
     ${editable ? '<div class="cs-pm-f">Tap a tick to plan the date or mark it done — same as a revision.</div>' : ''}</div>`; })()}
-  ${editable?`
-  <div class="card" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-    <input type="text" id="new-ch-name" placeholder="New chapter name" style="flex:1;min-width:160px;border:1px solid var(--border);border-radius:6px;padding:7px 9px;background:var(--surface2);color:var(--text)">
-    <button class="btn btn-accent" onclick="addChapterWs('${profileId}','${paperId}')">+ Add Chapter</button>
-  </div>
-  <div style="margin-top:18px">
-    <div class="section-title" style="margin-top:0"><span>📝 AI Summary Generator</span><button class="ai-info-btn" onclick="showAiInfo('summary')" title="How to use">ⓘ</button></div>
-    <div class="card">${summaryGeneratorBlock(paperId, '')}</div>
-  </div>`:''}
   `;
 }
 // Moves a chapter within its paper's list; order is the array order, so every picker/target list picks it up.
@@ -21255,13 +21216,6 @@ function deleteTopic(profileId, paperId, chId, topicId){
   c.topics = (c.topics||[]).filter(t=>t.id!==topicId);
   saveShared(); renderApp();
 }
-function addChapterWs(profileId, paperId){
-  const name = document.getElementById('new-ch-name').value.trim();
-  if(!name){ showToast('Enter a chapter name.'); return; }
-  chaptersFor(profileId,paperId).push({id:uid(), name, lecDone:false, rev1:false, rev2:false, mock:false, autoRevScheduled:false, topics:[]});
-  saveShared(); renderApp();
-}
-
 // ---- Lecture tracker tab ----
 function parseDurationToHours(dur){
   const m = String(dur||'').match(/^(\d+):(\d+)$/);
@@ -23433,7 +23387,11 @@ function setStatsPaper(id){
 // the overview's per-paper ranking and on each subject page so the number is always
 // explainable rather than a black box.
 function statsCompBars(comp){
-  const rows = [
+  const rows = comp.mocksOnly ? [
+    {label:'Written',    v:comp.wmPct,       color:'var(--purple)'},
+    {label:'ICAI mocks', v:comp.icaiPct,     color:'var(--chetna)'},
+    {label:'PYQs',       v:comp.pyqPct,      color:'var(--blue,var(--umang))'},
+  ] : [
     {label:'Lectures',   v:comp.lecPct,      color:'var(--purple)'},
     {label:'Revision 1', v:comp.rev1Pct,     color:'var(--green)'},
     {label:'Revision 2', v:comp.rev2Pct,     color:'var(--amber)'},
@@ -24034,15 +23992,15 @@ function statsSubjectView(vp, prof, paperId){
 
   // Weakest component drives the "focus next" line — it's the single most actionable thing
   // this page can say, and it's derived, not hardcoded.
-  const compList = [
+  const compList = (comp.mocksOnly ? [] : [
     {k:'lectures',   label:'first-pass lectures', v:comp.lecPct},
     {k:'rev1',       label:'first revision',      v:comp.rev1Pct},
     {k:'rev2',       label:'second revision',     v:comp.rev2Pct},
-    ...(comp.hasRev3 ? [{k:'rev3', label:'third revision', v:comp.rev3Pct}] : []),
+    ...(comp.hasRev3 ? [{k:'rev3', label:'third revision', v:comp.rev3Pct}] : [])]).concat([
     {k:'wmock',      label:'Written Mock Tests',  v:comp.wmPct},
     {k:'icai',       label:'ICAI Mocks',          v:comp.icaiPct},
     {k:'pyq',        label:'PYQs',                v:comp.pyqPct},
-  ].sort((a,b)=>a.v-b.v);
+  ]).sort((a,b)=>a.v-b.v);
   const focus = compList[0];
 
   return `
@@ -24070,17 +24028,18 @@ function statsSubjectView(vp, prof, paperId){
     ${statsKpi(hoursAll, 'Hours invested', {decimals:1, suffix:'h', sub:`${share}% of all study time`})}
     ${statsKpi(hours30, 'Hours — last 30d', {decimals:1, suffix:'h'})}
     ${statsKpi(sessions, 'Sessions logged')}
-    ${statsKpi(funnel.total, 'Chapters tracked', {sub:`${funnel.fullyDone} fully complete`})}
+    ${comp.mocksOnly ? '' : statsKpi(funnel.total, 'Chapters tracked', {sub:`${funnel.fullyDone} fully complete`})}
     ${statsKpi(pmDoneCount(vp, paperId), 'Mocks done', {sub:`of ${PM_DEFS.length} (Written · ICAI · PYQ)`})}
-    ${statsKpi(revPlannedCount(vp, paperId), 'Revision dates planned', {sub:'upcoming'})}
+    ${statsKpi(revPlannedCount(vp, paperId), comp.mocksOnly ? 'Mock dates planned' : 'Revision dates planned', {sub:'upcoming'})}
   </div>
 
   <div class="section-title">Preparation Breakdown</div>
   <div class="card" style="margin-bottom:14px">
-    <div style="font-size:11px;color:var(--text-faint);margin-bottom:10px">The five inputs averaged into this paper's ${comp.prepScore}% score.</div>
+    <div style="font-size:11px;color:var(--text-faint);margin-bottom:10px">${comp.mocksOnly ? `The six mocks make up this paper's whole ${comp.prepScore}% score.` : `The five inputs averaged into this paper's ${comp.prepScore}% score.`}</div>
     ${statsCompBars(comp)}
   </div>
 
+  ${comp.mocksOnly ? '' : `
   <div class="section-title">Chapter Pipeline</div>
   <div class="card" style="margin-bottom:14px">
     ${funnel.total ? `
@@ -24103,7 +24062,7 @@ function statsSubjectView(vp, prof, paperId){
           `${s.count}/${funnel.total}`, {labelWidth:'86px', valueWidth:'48px'})).join('')}
     ` : `<div style="font-size:11.5px;color:var(--text-faint)">No chapters tracked for this paper yet.</div>`}
   </div>
-
+  `}
   ${funnel.total ? `
   <div class="section-title">Chapter Detail</div>
   <div class="card" style="margin-bottom:14px;padding:0;overflow:hidden">
@@ -24170,9 +24129,10 @@ function statsSubjectView(vp, prof, paperId){
       const colA = `var(--${prof.color})`, colB = `var(--${otherProf.color})`;
       const rows = [
         {label:'Preparation', av:comp.prepScore,   bv:otherComp.prepScore,   suffix:'%'},
+        ...(comp.mocksOnly ? [] : [
         {label:'Lectures',    av:comp.lecPct,      bv:otherComp.lecPct,      suffix:'%'},
         {label:'Revision 1',  av:comp.rev1Pct,     bv:otherComp.rev1Pct,     suffix:'%'},
-        {label:'Revision 2',  av:comp.rev2Pct,     bv:otherComp.rev2Pct,     suffix:'%'},
+        {label:'Revision 2',  av:comp.rev2Pct,     bv:otherComp.rev2Pct,     suffix:'%'}]),
         {label:'Mock tests',  av:comp.mockPct,     bv:otherComp.mockPct,     suffix:'%'},
         {label:'Hours',       av:hoursAll,         bv:statsPaperHours(other,paperId,null), suffix:'h', raw:true},
       ];
@@ -24356,7 +24316,7 @@ function settingsSectionAI(){
   const me = S.local.myProfile;
   const info = (S.shared.profileInfo && S.shared.profileInfo[me]) || {};
   return `
-  <div class="settings-row-sub" style="margin-bottom:10px">Answer a few quick questions so the AI Coach, Daily Plan, Doubt Solver, Summary Generator, and Study Chat can tailor themselves to you. Everything here is optional.</div>
+  <div class="settings-row-sub" style="margin-bottom:10px">Answer a few quick questions so the AI Coach, Daily Plan, Doubt Solver, and Study Chat can tailor themselves to you. Everything here is optional.</div>
   <div class="card settings-group">
     <div class="settings-row"><div><div class="settings-row-lbl">Usual wake-up time</div></div>
       <input type="time" value="${info.wakeTime||''}" onchange="setProfileInfo('wakeTime', this.value)"></div>
@@ -24590,7 +24550,7 @@ function settingsSectionAbout(){
     ${aboutFeatureGroup('📅', 'Planner & Milestone Targets', 'Deadline-based targets with pace tracking, and a daily to-do list that stays in sync with your lecture schedule automatically.')}
     ${aboutFeatureGroup('📔', 'Diary', 'A daily performance review — auto-pulled session summary, planned-vs-actual, and structured reflection (energy, focus, mood) that carries unfinished work straight into tomorrow\'s plan.')}
     ${aboutFeatureGroup('✅', 'Daily Habits', 'Simple check-off habits, time-linked habits with real on-time detection, and an auto-tracking habit that ticks itself once you hit your daily study target — no manual entry needed.')}
-    ${aboutFeatureGroup('🤖', 'AI Tools', 'An AI Coach, Doubt Solver, Daily Plan generator, Summary Generator, and Study Chat — all tailored to your own logged progress and the preferences you set, not generic advice.')}
+    ${aboutFeatureGroup('🤖', 'AI Tools', 'An AI Coach, Doubt Solver, Daily Plan generator, and Study Chat — all tailored to your own logged progress and the preferences you set, not generic advice.')}
     ${aboutFeatureGroup('💬', 'Chat & Head-to-Head', 'A private space to talk, nudge each other, and see exactly how your hours, streaks, and targets compare, day by day.')}
     ${aboutFeatureGroup('💰', 'Money', "A personal expense and invoice tracker tucked inside the same app, so it's one less thing to switch apps for.")}
     <div style="padding:4px 16px 16px;font-size:11px;color:var(--text-faint)">Installed as a Progressive Web App — works offline, feels native, and updates itself in the background.</div>
