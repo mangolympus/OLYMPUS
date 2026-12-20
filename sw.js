@@ -355,7 +355,9 @@
 // v234 — The Chetnasya release gift runs once more (new release id); the first run's seen-marks are removed.
 // v235 — Paper 6 (IBS) keeps only its six mock tests: chapters removed, the mocks carry the whole 100 (30/20/15/10/15/10).
 // v236 — Papers: removed the "Add chapter" box and the AI Summary Generator from the Chapters tab.
-const CACHE_VERSION = 'olympus-v236';
+// v237 — Settings > Admin Tools: Umang can switch the Chat feature off/on for both phones (hidden, never deleted).
+// v238 — Journey plan: Sprints 3-6 = study hours + a paper table (rows FR..IDT, columns Lectures + R1); Sprints 7+ add R2 + Mocks.
+const CACHE_VERSION = 'olympus-v238';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
