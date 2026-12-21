@@ -3712,43 +3712,6 @@ button.rv-c:active{transform:scale(.93)}
 .nb-dots i.w{background:var(--amber);box-shadow:0 0 7px color-mix(in srgb,var(--amber) 70%,transparent)}
 .nb-dots i.i{background:var(--active-accent,var(--umang));box-shadow:0 0 7px color-mix(in srgb,var(--active-accent,var(--umang)) 70%,transparent)}
 .hm-home.hm-rvl .notif-banner{animation:jyRise .5s cubic-bezier(.22,.8,.4,1) backwards}
-/* date hero: weekday as a small eyebrow with rules either side */
-.hm-home .home-date-hero{padding:12px 16px}
-.hm-home .home-date-text{display:flex;flex-direction:column-reverse;align-items:center;gap:2px}
-.hm-home .home-date-weekday{margin-top:0;font-size:10.5px;letter-spacing:.22em;display:flex;align-items:center;justify-content:center;gap:9px}
-.home-date-weekday::before,.home-date-weekday::after{content:'';width:20px;height:1px;background:linear-gradient(90deg,transparent,currentColor);opacity:.7}
-.home-date-weekday::after{transform:scaleX(-1)}
-/* countdown: the number lives in a dial; the ring is the road still ahead */
-.hm-home .countdown-card.jy-count{position:relative;overflow:hidden;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;gap:18px;padding:16px 18px}
-.jy-count::before{content:'';position:absolute;left:-18%;top:-50%;width:64%;height:200%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--active-accent,var(--umang)) 22%,transparent),color-mix(in srgb,var(--active-accent,var(--umang)) 6%,transparent) 55%,transparent);animation:hcBreathe 7s ease-in-out infinite}
-html[data-mode="light"] .jy-count::before{background:radial-gradient(closest-side,color-mix(in srgb,var(--active-accent,var(--umang)) 13%,transparent),color-mix(in srgb,var(--active-accent,var(--umang)) 4%,transparent) 55%,transparent)}
-@keyframes hcBreathe{0%,100%{opacity:.55;transform:scale(.93)}50%{opacity:1;transform:scale(1.07)}}
-.hc-dial{position:relative;width:112px;height:112px;flex:0 0 112px}
-.hc-dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.hc-dial circle{fill:none}
-.hc-ticks{stroke:color-mix(in srgb,var(--text) 24%,transparent);stroke-width:3;stroke-dasharray:1.3 4.145}
-.hc-trk{stroke:color-mix(in srgb,var(--text) 9%,var(--surface2));stroke-width:8}
-.hc-arc{stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--active-accent,var(--umang)) 55%,transparent))}
-.hc-dial .countdown-n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;font-size:38px;line-height:1}
-.hc-side{position:relative;min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
-.hc-side .countdown-l{font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--text-muted);line-height:1.25}
-.hc-side .jy-count-sub{font-size:12.5px;font-weight:700;color:var(--text);opacity:.88;margin-top:1px}
-.hc-exam{font-size:10.5px;font-weight:600;color:var(--text-faint);display:flex;align-items:center;gap:6px;margin-top:2px}
-.hc-exam:empty{display:none}
-.hc-exam span{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:9px;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--active-accent,var(--umang)) 14%,transparent);color:var(--active-accent,var(--umang))}
-.hc-side .jy-count-bar{max-width:none;width:100%;margin-top:10px}
-@media (max-width:350px){
-  .hm-home .countdown-card.jy-count{gap:12px;padding:14px}
-  .hc-dial{width:94px;height:94px;flex-basis:94px}
-  .hc-dial .countdown-n{font-size:31px}
-  .hc-side .countdown-l{font-size:10px;letter-spacing:.06em}
-}
-/* today's target: one segment per hour, a live glow at the end of the fill */
-.target-card .tbar{height:12px;border-radius:7px;position:relative}
-.target-card .tbar::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/var(--segs,1) - 2px),color-mix(in srgb,var(--surface) 80%,#000) calc(100%/var(--segs,1) - 2px),color-mix(in srgb,var(--surface) 80%,#000) calc(100%/var(--segs,1)))}
-.target-card .tfill.live{position:relative}
-.target-card .tfill.live::before{content:'';position:absolute;right:0;top:0;bottom:0;width:18px;border-radius:inherit;background:radial-gradient(closest-side,rgba(255,255,255,.7),transparent);animation:hcCap 2.4s ease-in-out infinite}
-@keyframes hcCap{0%,100%{opacity:.9}50%{opacity:.3}}
 /* paper cards: glowing ring, sheen, staggered pop */
 .hp-card{overflow:hidden}
 .hp-card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.07),transparent 42%)}
@@ -3771,7 +3734,7 @@ html[data-mode="light"] .jy-count::before{background:radial-gradient(closest-sid
 .hm-home .card[onclick]{transition:transform .15s ease}
 .hm-home .card[onclick]:active{transform:scale(.985)}
 .hm-blk.hm-off *,.hm-blk.hm-off *::before,.hm-blk.hm-off *::after{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){.jy-count::before,.target-card .tfill.live::before{animation:none}.nb-rest,.nb-toggle svg{transition:none}}
+@media (prefers-reduced-motion:reduce){.nb-rest,.nb-toggle svg{transition:none}}
 /* ═══ v242 — Planner: drag to reorder ═══ */
 .task-grip{border:0;background:transparent;color:var(--text-faint);width:30px;height:32px;margin:-4px -4px -4px 0;border-radius:10px;cursor:grab;flex-shrink:0;display:grid;place-items:center;touch-action:none;-webkit-tap-highlight-color:transparent;opacity:.8}
 .task-grip:hover,.task-grip:focus-visible{background:var(--surface2);color:var(--text);opacity:1}
@@ -17805,7 +17768,7 @@ function homeTargetInnerHtml(vp){
   const remaining = Math.max(0, target-todayH);
   const pct = target>0 ? Math.min(100, todayH/target*100) : 0;
   const hit = target > 0 && todayH >= target - 1e-9, over = todayH - target;
-  return `<div class="tbar"${target>0 && target<=12 ? ` style="--segs:${Math.max(1, Math.round(target))}"` : ''}><div class="tfill${hit ? ' done' : (pct>0 ? ' live' : '')}" style="width:${pct.toFixed(1)}%"></div></div>
+  return `<div class="tbar"><div class="tfill${hit ? ' done' : ''}" style="width:${pct.toFixed(1)}%"></div></div>
       <div class="target-row-nums"><span>Done <b class="cu">${todayH.toFixed(1)}h</b></span>${hit ? `<span class="hit">🎯 Target hit${over >= 0.05 ? ` · <b>+${over.toFixed(1)}h</b> extra` : ''}</span>` : `<span>Left <b>${remaining.toFixed(1)}h</b></span>`}</div>`;
 }
 function homeWeekInnerHtml(vp){
@@ -18672,24 +18635,14 @@ function jyHeadline(ph){
 }
 function jyHomeHtml(vp, isMe, prof, isOverridden){
   const ph = jyPhase(), hd = jyHeadline(ph);
-  // v242: the number sits in a dial -- the ring is the share of the road still ahead (full before the start, empty on exam day), sweeping in on arrival.
-  const HR = 46, HC = 2*Math.PI*HR, rem = ph.phase==='live' ? Math.max(0, Math.min(1, (ph.total - ph.day)/ph.total)) : (ph.phase==='before' ? 1 : 0);
-  const hoff = HC*(1-rem), hid = 'hcg'+(Math.random()*1e6|0);
-  const dial = `<div class="hc-dial"><svg viewBox="0 0 112 112" aria-hidden="true"><defs><linearGradient id="${hid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--active-accent,var(--umang))"/><stop offset="1" stop-color="var(--active-accent-2,var(--umang-2))"/></linearGradient></defs>
-      <circle class="hc-ticks" cx="56" cy="56" r="52"/><circle class="hc-trk" cx="56" cy="56" r="${HR}"/>
-      <circle class="hc-arc hm-ring" cx="56" cy="56" r="${HR}" stroke="url(#${hid})" style="--ring-circ:${HC.toFixed(2)};--ring-offset:${hoff.toFixed(2)}" stroke-dasharray="${HC.toFixed(2)}" stroke-dashoffset="${hoff.toFixed(2)}" transform="rotate(-90 56 56)"/></svg>
-      <div class="countdown-n hero-num" data-countup="${hd.big}">0</div></div>`;
   return `
   <div class="section-title"><span>War Countdown</span><button type="button" class="jy-more" onclick="switchView('journey')">Journey ›</button></div>
   <div class="top-row">
     <div class="card countdown-card jy-count" onclick="switchView('journey')" role="button" tabindex="0" style="cursor:pointer">
-      ${dial}
-      <div class="hc-side">
-        <div class="countdown-l">${hd.small}</div>
-        <div class="jy-count-sub">${hd.sub}</div>
-        <div class="hc-exam">${(ph.phase==='live'||ph.phase==='before') ? `<span>CA Final</span> ${hd.examTxt}` : ''}</div>
-        <div class="jy-count-bar" aria-hidden="true">${Array.from({length:jyN()}, (_,k)=>`<i style="--i:${k}" class="${ph.idx>k?'done':ph.idx===k?'cur':''}"></i>`).join('')}</div>
-      </div>
+      <div class="countdown-n hero-num" data-countup="${hd.big}">0</div>
+      <div class="countdown-l">${hd.small}</div>
+      <div class="jy-count-sub">${hd.sub}</div>
+      <div class="jy-count-bar" aria-hidden="true">${Array.from({length:jyN()}, (_,k)=>`<i style="--i:${k}" class="${ph.idx>k?'done':ph.idx===k?'cur':''}"></i>`).join('')}</div>
     </div>
     <div class="card target-card" ${isMe?`onclick="promptEditTodaysTarget('${vp}')" style="cursor:pointer"`:''}>
       <div style="font-size:11px;color:var(--text-muted);margin-bottom:2px;display:flex;align-items:center;gap:5px">
