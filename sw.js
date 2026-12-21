@@ -357,7 +357,11 @@
 // v236 — Papers: removed the "Add chapter" box and the AI Summary Generator from the Chapters tab.
 // v237 — Settings > Admin Tools: Umang can switch the Chat feature off/on for both phones (hidden, never deleted).
 // v238 — Journey plan: Sprints 3-6 = study hours + a paper table (rows FR..IDT, columns Lectures + R1); Sprints 7+ add R2 + Mocks.
-const CACHE_VERSION = 'olympus-v238';
+// v239 — Journey audit: Back button closes plan/review sheets, rest-day "to go today" chip + TODAY label overlap fixed, goal inputs capped.
+// v240 — Back button audit: sheets, modals, forms and pickers close on Back instead of exiting the app; Targets/Stats "Open in workspace" fixed.
+// v241 — Back button: from Timer / Planner / Journey / Money, Back now goes to Home first; a second Back leaves the app.
+// v242 — Home: reminder tray, countdown dial, hour-segmented target bar, week chart goal line, Features tidy-up; Planner: paper-order default + drag to reorder.
+const CACHE_VERSION = 'olympus-v242';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the

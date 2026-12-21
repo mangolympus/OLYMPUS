@@ -3697,6 +3697,92 @@ button.rv-c:active{transform:scale(.93)}
 .hp-card:focus-visible{outline:2px solid var(--tc);outline-offset:2px}
 .hp-nick{font-size:13.5px;font-weight:800;color:var(--text);letter-spacing:-.01em;line-height:1}
 .hp-due{position:absolute;top:8px;right:8px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;line-height:1;border-radius:999px;background:var(--amber);color:#fff}
+/* ═══ v242 — Home: reminder tray · countdown dial · hour-segmented target bar · goal line on the week chart · icon chips · off-screen pause ═══ */
+.nb-tray{margin:0}
+.nb-rest{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.22,.8,.4,1)}
+.nb-rest>div{overflow:hidden;min-height:0}
+.nb-tray.open .nb-rest{grid-template-rows:1fr}
+.nb-toggle{display:flex;align-items:center;gap:9px;width:100%;padding:9px 13px;margin-bottom:8px;border-radius:14px;border:1px solid color-mix(in srgb,var(--text) 10%,var(--border));background:color-mix(in srgb,var(--text) 4%,var(--surface));color:var(--text-muted);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,background .2s ease}
+.nb-toggle:active{transform:scale(.985)}
+.nb-toggle b{font-weight:800;color:var(--text);letter-spacing:-.005em}
+.nb-toggle svg{width:15px;height:15px;margin-left:auto;flex:0 0 auto;transition:transform .35s cubic-bezier(.22,.8,.4,1)}
+.nb-tray.open .nb-toggle svg{transform:rotate(180deg)}
+.nb-dots{display:inline-flex;gap:4px}
+.nb-dots i{width:8px;height:8px;border-radius:50%;display:block}
+.nb-dots i.w{background:var(--amber);box-shadow:0 0 7px color-mix(in srgb,var(--amber) 70%,transparent)}
+.nb-dots i.i{background:var(--active-accent,var(--umang));box-shadow:0 0 7px color-mix(in srgb,var(--active-accent,var(--umang)) 70%,transparent)}
+.hm-home.hm-rvl .notif-banner{animation:jyRise .5s cubic-bezier(.22,.8,.4,1) backwards}
+/* date hero: weekday as a small eyebrow with rules either side */
+.hm-home .home-date-hero{padding:12px 16px}
+.hm-home .home-date-text{display:flex;flex-direction:column-reverse;align-items:center;gap:2px}
+.hm-home .home-date-weekday{margin-top:0;font-size:10.5px;letter-spacing:.22em;display:flex;align-items:center;justify-content:center;gap:9px}
+.home-date-weekday::before,.home-date-weekday::after{content:'';width:20px;height:1px;background:linear-gradient(90deg,transparent,currentColor);opacity:.7}
+.home-date-weekday::after{transform:scaleX(-1)}
+/* countdown: the number lives in a dial; the ring is the road still ahead */
+.hm-home .countdown-card.jy-count{position:relative;overflow:hidden;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;gap:18px;padding:16px 18px}
+.jy-count::before{content:'';position:absolute;left:-18%;top:-50%;width:64%;height:200%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--active-accent,var(--umang)) 22%,transparent),color-mix(in srgb,var(--active-accent,var(--umang)) 6%,transparent) 55%,transparent);animation:hcBreathe 7s ease-in-out infinite}
+html[data-mode="light"] .jy-count::before{background:radial-gradient(closest-side,color-mix(in srgb,var(--active-accent,var(--umang)) 13%,transparent),color-mix(in srgb,var(--active-accent,var(--umang)) 4%,transparent) 55%,transparent)}
+@keyframes hcBreathe{0%,100%{opacity:.55;transform:scale(.93)}50%{opacity:1;transform:scale(1.07)}}
+.hc-dial{position:relative;width:112px;height:112px;flex:0 0 112px}
+.hc-dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hc-dial circle{fill:none}
+.hc-ticks{stroke:color-mix(in srgb,var(--text) 24%,transparent);stroke-width:3;stroke-dasharray:1.3 4.145}
+.hc-trk{stroke:color-mix(in srgb,var(--text) 9%,var(--surface2));stroke-width:8}
+.hc-arc{stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--active-accent,var(--umang)) 55%,transparent))}
+.hc-dial .countdown-n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;font-size:38px;line-height:1}
+.hc-side{position:relative;min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.hc-side .countdown-l{font-size:11px;font-weight:800;letter-spacing:.09em;color:var(--text-muted);line-height:1.25}
+.hc-side .jy-count-sub{font-size:12.5px;font-weight:700;color:var(--text);opacity:.88;margin-top:1px}
+.hc-exam{font-size:10.5px;font-weight:600;color:var(--text-faint);display:flex;align-items:center;gap:6px;margin-top:2px}
+.hc-exam:empty{display:none}
+.hc-exam span{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:9px;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--active-accent,var(--umang)) 14%,transparent);color:var(--active-accent,var(--umang))}
+.hc-side .jy-count-bar{max-width:none;width:100%;margin-top:10px}
+@media (max-width:350px){
+  .hm-home .countdown-card.jy-count{gap:12px;padding:14px}
+  .hc-dial{width:94px;height:94px;flex-basis:94px}
+  .hc-dial .countdown-n{font-size:31px}
+  .hc-side .countdown-l{font-size:10px;letter-spacing:.06em}
+}
+/* today's target: one segment per hour, a live glow at the end of the fill */
+.target-card .tbar{height:12px;border-radius:7px;position:relative}
+.target-card .tbar::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/var(--segs,1) - 2px),color-mix(in srgb,var(--surface) 80%,#000) calc(100%/var(--segs,1) - 2px),color-mix(in srgb,var(--surface) 80%,#000) calc(100%/var(--segs,1)))}
+.target-card .tfill.live{position:relative}
+.target-card .tfill.live::before{content:'';position:absolute;right:0;top:0;bottom:0;width:18px;border-radius:inherit;background:radial-gradient(closest-side,rgba(255,255,255,.7),transparent);animation:hcCap 2.4s ease-in-out infinite}
+@keyframes hcCap{0%,100%{opacity:.9}50%{opacity:.3}}
+/* paper cards: glowing ring, sheen, staggered pop */
+.hp-card{overflow:hidden}
+.hp-card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.07),transparent 42%)}
+.hp-card .hm-ring{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--tc) 50%,transparent))}
+.hm-anim .hp-card{animation:jyPop .55s cubic-bezier(.3,1.4,.5,1) calc(var(--d,0s) + var(--i,0)*.06s) backwards}
+/* features: icon chips, three across when Challenges is already on Home */
+.features-grid.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hm-home .features-grid.f3 .feature-card:not(.wide){padding:16px 6px}
+.hm-home .feature-card svg{box-sizing:content-box;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--active-accent,var(--umang)) 13%,transparent)}
+/* study hours: goal line, hit days in green, today marked, week totals */
+.week-chart{position:relative}
+.week-tgt{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed color-mix(in srgb,var(--good) 65%,transparent);pointer-events:none}
+.week-tgt em{position:absolute;right:0;top:3px;font-style:normal;font-size:9px;font-weight:800;color:var(--good);background:var(--surface);padding:0 4px;border-radius:4px}
+.week-bar.hit{background:linear-gradient(180deg,color-mix(in srgb,var(--good) 78%,#fff),var(--good));box-shadow:0 0 12px -3px color-mix(in srgb,var(--good) 65%,transparent)}
+.week-date-cell.now{color:var(--active-accent,var(--umang));font-weight:800}
+.week-date-cell.now::after{content:'';display:block;width:4px;height:4px;border-radius:50%;background:currentColor;margin:3px auto 0}
+.week-sum{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:11px;border-top:1px solid color-mix(in srgb,var(--text) 8%,transparent);font-size:10.5px;font-weight:600;color:var(--text-muted)}
+.week-sum b{font-size:13px;font-weight:800;color:var(--text);margin-right:2px}
+/* press feedback on tappable Home cards; loops pause off screen */
+.hm-home .card[onclick]{transition:transform .15s ease}
+.hm-home .card[onclick]:active{transform:scale(.985)}
+.hm-blk.hm-off *,.hm-blk.hm-off *::before,.hm-blk.hm-off *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.jy-count::before,.target-card .tfill.live::before{animation:none}.nb-rest,.nb-toggle svg{transition:none}}
+/* ═══ v242 — Planner: drag to reorder ═══ */
+.task-grip{border:0;background:transparent;color:var(--text-faint);width:30px;height:32px;margin:-4px -4px -4px 0;border-radius:10px;cursor:grab;flex-shrink:0;display:grid;place-items:center;touch-action:none;-webkit-tap-highlight-color:transparent;opacity:.8}
+.task-grip:hover,.task-grip:focus-visible{background:var(--surface2);color:var(--text);opacity:1}
+.task-grip:active{cursor:grabbing}
+.task-row.pd-shift{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.task-row.pd-lifted{position:relative;z-index:6;background:var(--surface);border-radius:14px;box-shadow:0 16px 32px -8px rgba(0,0,0,.45),0 0 0 1.5px var(--active-accent,var(--umang))!important;will-change:transform;cursor:grabbing;touch-action:none}
+.task-row.pd-lifted.pd-drop{transition:transform .19s cubic-bezier(.2,.8,.2,1)}
+body.pd-on{user-select:none;-webkit-user-select:none;cursor:grabbing}
+.pl-foot{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pl-reset{border:1px solid color-mix(in srgb,var(--active-accent,var(--umang)) 40%,transparent);background:color-mix(in srgb,var(--active-accent,var(--umang)) 10%,transparent);color:var(--active-accent,var(--umang));font:inherit;font-size:10.5px;font-weight:800;padding:5px 12px;border-radius:999px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.task-row.pd-shift,.task-row.pd-lifted.pd-drop{transition:none}}
 </style>
 <!-- Money (Umang-only) — html2canvas and jsPDF previously loaded here as blocking
      <script src> tags (~2 MB combined, fetched synchronously on every page load for
@@ -7192,6 +7278,88 @@ function confirmLeaveTest(){
   }
   return false;
 }
+// ── Phone back button for sheets, modals and forms (v240) ─────────────────────
+// Full pages and popups (Stats, Habits, Diary, Targets, Games, Daily Challenges, Chetnasya, Chat, Settings, Workspace) each hold their own history
+// entry. Everything lighter - search, quick log, AI info, Journey plan/review, planner forms and action sheet, lecture/revision sheets, Money
+// sheets, the release gift, the countdown picker - had none, so Back threw the person out of the app with the sheet still open (or left the sheet
+// stuck on top of the next page). This layer watches which of those are showing and keeps exactly one history entry per open one; Back closes the
+// most recently opened. Closing a sheet any other way (tap outside, button, Esc) hands its entry back, so no dead Back presses pile up.
+const BK_LAYERS = [
+  {id:'search',  alive:()=>!!_activeSearchModal,                                   close:()=>{ _activeSearchModal==='quicklog' ? closeQuickLog() : closeSearch(); }},
+  {id:'ai',      alive:()=>!!document.getElementById('ai-info-modal'),            close:()=>closeAiInfo()},
+  {id:'jy',      alive:()=>!!document.getElementById('jy-sheet'),                 close:()=>jyDropSheet()},
+  {id:'lec',     alive:()=>!!document.getElementById('lec-edit-overlay'),         close:()=>closeLectureEditSheet()},
+  {id:'rv',      alive:()=>!!document.getElementById('rv-overlay'),               close:()=>rvClose()},
+  {id:'task',    alive:()=>!!document.getElementById('task-action-overlay'),      close:()=>closeTaskActionSheet()},
+  {id:'padd',    alive:()=>S.view==='planner' && !!S.plannerAddOpen,              close:()=>closeAddTask()},
+  {id:'pedit',   alive:()=>S.view==='planner' && !!S.plannerEditingTaskId,        close:()=>closeEditTask()},
+  {id:'plog',    alive:()=>!!S.editingLogId,                                      close:()=>closeEditLog()},
+  {id:'cdp',     alive:()=>S.view==='timer' && !!S._showCountdownPicker,          close:()=>{ S._showCountdownPicker = false; renderApp(); }},
+  {id:'money',   alive:()=>S.view==='money' && !!document.querySelector('#money-root .modal-bg.show:not(.closing)'), close:()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}))},
+  {id:'gift',    alive:()=>{ const e = document.getElementById('gf-ov'); return !!e && !e.classList.contains('out'); }, close:()=>gfClose()},
+  {id:'chatsheet', alive:()=>!!S._chatSheetFor && !!document.querySelector('.chat-sheet-overlay'), close:()=>dismissChatSheet()},
+];
+let _bkOrder = [], _bkN = 0, _bkSilent = 0, _bkRaf = 0;
+function bkEat(){ window._bkEat = true; setTimeout(()=>{ window._bkEat = false; }, 0); } // the other popstate handlers skip an event this layer has used
+function bkSync(){
+  _bkRaf = 0;
+  const alive = BK_LAYERS.filter(l=>{ try{ return !!l.alive(); }catch(e){ return false; } }).map(l=>l.id);
+  _bkOrder = _bkOrder.filter(id=>alive.includes(id)); alive.forEach(id=>{ if(!_bkOrder.includes(id)) _bkOrder.push(id); });
+  if(alive.length > _bkN){
+    while(_bkN < alive.length){ try{ history.pushState({olympusBk:_bkN+1}, '', location.href); _bkN++; }catch(e){ break; } }
+  } else if(alive.length < _bkN){
+    const n = _bkN - alive.length; _bkN = alive.length;
+    if(history.state && history.state.olympusBk){ _bkSilent++; try{ history.go(-n); }catch(e){ _bkSilent--; } } // only when our entry is on top; otherwise leave it
+  }
+}
+function bkSoon(){ if(!_bkRaf) _bkRaf = requestAnimationFrame(bkSync); }
+window.addEventListener('popstate', ()=>{
+  if(_bkSilent > 0){ _bkSilent--; bkEat(); return; }
+  if(_bkN <= 0 || !_bkOrder.length) return;
+  const top = BK_LAYERS.find(l=>l.id===_bkOrder[_bkOrder.length-1]);
+  _bkOrder.pop(); _bkN--; bkEat();
+  try{ if(top) top.close(); }catch(e){}
+  bkSoon();
+});
+try{ new MutationObserver(bkSoon).observe(document.documentElement, {childList:true, subtree:true, attributes:true, attributeFilter:['class']}); }catch(e){}
+// ── v241: Back from any tab goes to Home first ───────────────────────────────────────────────────────────────────────
+// Tabs push no history by themselves, so Back used to leave the app from Timer / Planner / Journey / Money. While one of those four tabs is showing
+// the page holds ONE extra history entry ("olympusTab"); Back pops it and lands on Home, a second Back leaves the app. Home holds none, hopping
+// between tabs keeps the same entry. Workspace / Settings / Chat keep their own entries on top of it and hand back to their tab as before.
+// The push / pop runs ~250 ms after the switch so it never races the "hand my entry back" history.back() of the page being left.
+const TAB_HIST_VIEWS = ['timer','planner','journey','money'];
+let _tabEntry = false, _tabT = 0;
+function tabHistSchedule(){ clearTimeout(_tabT); _tabT = setTimeout(tabHistApply, 250); }
+function tabHistApply(){
+  _tabT = 0;
+  const st = history.state, mine = !!(st && st.olympusTab);
+  if(mine) _tabEntry = true;
+  if(TAB_HIST_VIEWS.includes(S.view)){
+    if(_tabEntry) return;
+    if(st && typeof st==='object' && Object.keys(st).some(k=>/^olympus/.test(k))) return; // something else is on top of the stack right now
+    try{ history.pushState({olympusTab:1}, '', location.href); _tabEntry = true; }catch(e){}
+  } else if(S.view==='home' && _tabEntry && mine){
+    _tabEntry = false; _bkSilent++; try{ history.back(); }catch(e){ _bkSilent--; }
+  }
+}
+window.addEventListener('popstate', e=>{
+  if(window._bkEat || !_tabEntry) return;
+  if(e.state && e.state.olympusTab) return;           // landed back on the tab entry (a page or sheet above it was closed)
+  _tabEntry = false;                                  // the tab entry itself was popped = "go back"
+  if(TAB_HIST_VIEWS.includes(S.view)) switchView('home');
+  else if(S.view==='home') { try{ history.back(); }catch(err){} } // a stale entry reached Home: keep going, so one Back still leaves the app
+});
+setTimeout(tabHistSchedule, 900);                     // the app can open straight onto a tab (reload, ?open=planner)
+// Popup that hands over to a page: leave the popup (its history entry goes back asynchronously) and only then open the page, otherwise the
+// late "back" lands on the page's new entry and bounces it to the Timer.
+function runAfterBack(exitFn, rootId, fn){
+  const root = document.getElementById(rootId);
+  let fired = false; const go = ()=>{ if(fired) return; fired = true; window.removeEventListener('popstate', h); fn(); };
+  const h = ()=>setTimeout(go, 0);
+  window.addEventListener('popstate', h);
+  exitFn();
+  if(!root || !root.innerHTML.trim()) go(); else setTimeout(go, 500); // closed at once (no history entry), else fallback if no pop arrives
+}
 // ── Phone back button on a paper's workspace ─────────────────────────────────────────────────────────────────────────────
 // The workspace has no on-screen Back button (v152): it holds one history entry while it is open, so the phone/browser back button
 // returns to the Timer page. Leaving by any other route (bottom nav, chat) hands that entry back so Home never needs a double press.
@@ -7209,6 +7377,7 @@ function wsHistLeave(newView){
 }
 window.addEventListener('popstate', e=>{
   if(_wsSilentPops>0){ _wsSilentPops--; return; }
+  if(window._bkEat) return;
   // Landed on an entry that is not the workspace's own while the workspace is showing = the workspace entry was popped = "go back".
   // (Landing on it again after closing a popup that opened on top of it is not.)
   if(_wsHistToken && S.view==='workspace' && !(e.state && e.state.olympusWs===_wsHistToken)){
@@ -7242,6 +7411,7 @@ function switchView(v){
   S._justNavigated=true; renderNav(); renderApp();
   try{ const nb=document.querySelector('#bottomnav button.active'); if(nb){ nb.classList.add('nav-hop'); setTimeout(()=>nb.classList.remove('nav-hop'), 700); } }catch(e){}
   if(enteringChat){ try{ window.scrollTo(0,0); }catch(e){} enterChat(); }
+  tabHistSchedule();
 }
 // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 // v168 — SWIPE BETWEEN PAGES.  Drag sideways anywhere on a page to move to the neighbouring tab (Home ⇄ Timer ⇄ Planner ⇄ Chat ⇄ Settings ⇄ Money).
@@ -7484,6 +7654,7 @@ function _renderAppImpl(){
   if(S.fullscreenTimerOpen && typeof renderFullscreenTimer === 'function') renderFullscreenTimer();
   ensureTimerTickIfLive();
   jyPostRender();
+  if(S.view==='home') hmPauseOffscreen();
 }
 // v123: whatever redraws the screen (poll, push, visibility, navigation), a live session on either phone must have the
 // 1s tick running -- before, only certain cards started it, so e.g. a reload straight onto Home left the clocks frozen.
@@ -11012,7 +11183,7 @@ async function init(){
 // instead of leaving the page.
 // ═══════════════════════════════════════════════════════════
 let _statsHistoryActive = false;
-function onStatsBackButton(){
+function onStatsBackButton(){ if(window._bkEat) return;
   if(S.statsPopupOpen) closeStatsPopup();
 }
 function openStatsPopup(reuse){
@@ -11060,7 +11231,7 @@ function renderStatsPopup(){
 // independent close-on-back behavior.
 // ═══════════════════════════════════════════════════════════
 let _habitsHistoryActive = false;
-function onHabitsBackButton(){
+function onHabitsBackButton(){ if(window._bkEat) return;
   if(S.habitsPopupOpen) closeHabitsPopup();
 }
 function openHabitsPopup(){
@@ -11428,7 +11599,7 @@ function exitDiaryPopup(){
   if(_diaryHistoryActive) history.back();
   else closeDiaryPopup();
 }
-function onDiaryBackButton(){ _diaryHistoryActive = false; closeDiaryPopup(); }
+function onDiaryBackButton(){ if(window._bkEat) return; _diaryHistoryActive = false; closeDiaryPopup(); }
 // The 7 dates (Mon–Sun) of the week containing S.diarySelectedDate, shifted by
 // S.diaryWeekOffset whole weeks via the < / > arrows.
 function diaryWeekDates(){
@@ -11978,9 +12149,9 @@ function computeTargetNotifications(profileId){
     const st = b.sd.status;
     if(st==='ON_TRACK' || st==='COMPLETED') return;
     if(st==='OVERDUE'){
-      out.push({type:'warn', ic:'flag', title:`${escChat(t.title)} — overdue`, text:`${b.toGoTxt} still to go. Open Targets to give it more time or keep going.`});
+      out.push({tid:t.id, type:'warn', ic:'flag', title:`${escChat(t.title)} — overdue`, text:`${b.toGoTxt} still to go. Open Targets to give it more time or keep going.`});
     } else {
-      out.push({type:'warn', ic:'flag', title:`${escChat(t.title)} — ${b.dl} ${tgPlural(b.dl,'day')} left`, text: b.mock ? `Mock average ${b.sd.currentValue}% (goal ${t.targetValue}%)${b.mock.n1<=100 ? ` — aim for ${b.mock.nextTxt} on your next mock.` : '.'}` : `Behind pace: ${b.toGoTxt} to go. You need ${b.needTxt}.`});
+      out.push({tid:t.id, type:'warn', ic:'flag', title:`${escChat(t.title)} — ${b.dl} ${tgPlural(b.dl,'day')} left`, text: b.mock ? `Mock average ${b.sd.currentValue}% (goal ${t.targetValue}%)${b.mock.n1<=100 ? ` — aim for ${b.mock.nextTxt} on your next mock.` : '.'}` : `Behind pace: ${b.toGoTxt} to go. You need ${b.needTxt}.`});
     }
   });
   return out;
@@ -12223,8 +12394,7 @@ function tgCardFootHtml(profileId, t, b){
 // ── Home dashboard widget — Feature: replaces the old "Pending Targets" checklist widget.
 // Surfaces only what needs attention (critical/at-risk/overdue/due-very-soon), soonest and
 // most urgent first — a full target list belongs on the Targets page itself, not Home. ─────
-function targetsNeedsAttentionWidgetHtml(profileId, isMe){
-  if(isMe) refreshAllTargets(profileId); // v134: the other person's are shown too, but only their own phone updates them
+function targetsUrgentList(profileId){
   const all = milestoneTargetsFor(profileId).filter(t=>!t.completedAt);
   const urgent = all.map(t=>({t, sd:targetStatusData(profileId,t)}))
     .filter(x=> x.sd.status==='OVERDUE' || x.sd.status==='CRITICAL' || x.sd.status==='AT_RISK' || x.sd.daysLeft<=2)
@@ -12232,6 +12402,11 @@ function targetsNeedsAttentionWidgetHtml(profileId, isMe){
       const rank = {OVERDUE:0, CRITICAL:1, AT_RISK:2, ON_TRACK:3};
       return (rank[a.sd.status]-rank[b.sd.status]) || (a.sd.daysLeft-b.sd.daysLeft);
     }).slice(0,4);
+  return {all, urgent};
+}
+function targetsNeedsAttentionWidgetHtml(profileId, isMe){
+  if(isMe) refreshAllTargets(profileId); // v134: the other person's are shown too, but only their own phone updates them
+  const {all, urgent} = targetsUrgentList(profileId);
   if(all.length===0) return ''; // nothing to show at all if no targets exist yet — page-level empty state covers onboarding
   return `
   <div class="section-title">${isMe ? 'Needs Attention' : profileById(profileId).nick+"'s Needs Attention"}</div>
@@ -12301,7 +12476,7 @@ function exitTargetsPopup(){
   if(_targetsHistoryActive) history.back();
   else closeTargetsPopup();
 }
-function onTargetsBackButton(){ _targetsHistoryActive = false; closeTargetsPopup(); }
+function onTargetsBackButton(){ if(window._bkEat) return; _targetsHistoryActive = false; closeTargetsPopup(); }
 
 // ── Dashboard (default view) ────────────────────────────────────────────────────────────
 function targetsDashboardHtml(profileId){
@@ -12746,7 +12921,7 @@ function targetDetailHtml(profileId, targetId){
     <div class="mt-chips">${[[3,'+3 days'],[7,'+1 week'],[14,'+2 weeks']].map(([n,l])=>`<button type="button" class="mt-chip" onclick="extendTargetDeadline('${profileId}','${t.id}',${n})">${l}</button>`).join('')}</div>
   </div>` : '';
   const openSyllabus = (b.paper && b.info)
-    ? `<button class="btn" onclick="exitTargetsPopup();openWorkspaceFor('${profileId}','${b.paper.id}','${t.type==='lectures'?'lectures':(['rev1','rev2','chmock'].includes(t.type)?'notes':'chapters')}')">Open ${b.paper.nick} in Syllabus</button>` : '';
+    ? `<button class="btn" onclick="runAfterBack(exitTargetsPopup,'targets-root',()=>openWorkspaceFor('${profileId}','${b.paper.id}','${t.type==='lectures'?'lectures':(['rev1','rev2','chmock'].includes(t.type)?'notes':'chapters')}'))">Open ${b.paper.nick} in Syllabus</button>` : '';
   const actions = b.completed ? `
   <div class="mt-stack" style="margin-bottom:8px">
     <button class="btn" onclick="reopenTarget('${profileId}','${t.id}')">↺ Reopen</button>
@@ -13315,7 +13490,7 @@ function renderTargetsPopup(){
 // ═══════════════════════════════════════════════════════════
 const MANGO_BROS_URL = 'https://mangobros.vercel.app';
 let _gamesHistoryActive = false;
-function onGamesBackButton(){
+function onGamesBackButton(){ if(window._bkEat) return;
   if(S.gamesPopupOpen) closeGamesPopup();
 }
 function openGamesPopup(){
@@ -13409,7 +13584,7 @@ let _fsTimerHistoryActive = false;
 // to 'landscape' because the CSS class (which the old code used as the state signal) was never
 // applied in the success path.
 let _fsWantsLandscape = false;
-function onFullscreenTimerBackButton(){
+function onFullscreenTimerBackButton(){ if(window._bkEat) return;
   if(S.fullscreenTimerOpen) closeFullscreenTimer();
 }
 function openFullscreenTimer(){
@@ -14613,6 +14788,7 @@ async function readLocalSharedQuiet(){
 // consumes it via popstate and we handle that in-app instead of letting the page unload.
 let _chatHistoryActive = false;
 function onChatBackButton(){
+  if(window._bkEat) return;
   if(S.view === 'chat') finishLeavingChat();
 }
 function enterChat(){
@@ -16378,8 +16554,47 @@ function renderNotifBanners(profileId){
   if(S.cloudStorageBroken){
     banners += `<div class="notif-banner warn"><span class="ic">${NOTIF_ICONS.clock}</span><div class="body"><b>Your last save didn't go through</b>There may be a connection issue — don't rely on sync right now. <span onclick="exportMyData()" style="text-decoration:underline;cursor:pointer;font-weight:700">Export a backup</span> to be safe.</div></div>`;
   }
-  banners += notifs.map(n=>`<div class="notif-banner ${n.type}" id="notif-${n.key}"><span class="ic">${NOTIF_ICONS[n.ic]}</span><div class="body"${n.act?` onclick="${n.act}" style="cursor:pointer"`:''}><b>${n.title}</b>${n.text}</div><button onclick="dismissNotif('${n.key}')" style="background:none;border:none;cursor:pointer;color:inherit;opacity:.6;font-size:14px;padding:0 2px;flex-shrink:0">✕</button></div>`).join('');
-  return banners;
+  // v242: a target that "Needs Attention" right below already shows is not announced a second time up here (its device notification still goes out
+  // above); and a long pile of reminders folds into the first two + one "n more" row, so the date and the countdown stay on the first screen.
+  const dup = homeNeedsAttentionIds(profileId);
+  const shown = notifs.filter(n=>!(n.tid && dup.has(n.tid)));
+  const one = n=>`<div class="notif-banner ${n.type}" id="notif-${n.key}" data-nt="${n.type}"><span class="ic">${NOTIF_ICONS[n.ic]}</span><div class="body"${n.act?` onclick="${n.act}" style="cursor:pointer"`:''}><b>${n.title}</b>${n.text}</div><button onclick="dismissNotif('${n.key}')" aria-label="Dismiss" style="background:none;border:none;cursor:pointer;color:inherit;opacity:.6;font-size:14px;padding:0 2px;flex-shrink:0">✕</button></div>`;
+  if(shown.length <= NB_MAX + 1) return banners + shown.map(one).join(''); // folding a single banner would save nothing
+  return banners + `<div class="nb-tray${S._notifTrayOpen?' open':''}" id="nb-tray">${shown.slice(0, NB_MAX).map(one).join('')}<div class="nb-rest" id="nb-rest"${S._notifTrayOpen?'':' inert'}><div>${shown.slice(NB_MAX).map(one).join('')}</div></div>${nbToggleHtml(shown.slice(NB_MAX))}</div>`;
+}
+const NB_MAX = 2;
+function nbToggleHtml(rest){
+  const warn = rest.filter(n=>n.type==='warn').length, info = rest.length - warn;
+  return `<button type="button" class="nb-toggle" id="nb-toggle" onclick="toggleNotifTray()" aria-expanded="${S._notifTrayOpen?'true':'false'}" aria-controls="nb-rest"><span class="nb-dots" aria-hidden="true">${warn?'<i class="w"></i>':''}${info?'<i class="i"></i>':''}</span><b><span class="nb-n">${rest.length}</span> <span class="nb-w">${S._notifTrayOpen?'fewer':'more'} reminder${rest.length===1?'':'s'}</span></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`;
+}
+function toggleNotifTray(){
+  S._notifTrayOpen = !S._notifTrayOpen;
+  const tray = document.getElementById('nb-tray'); if(!tray) return;
+  tray.classList.toggle('open', S._notifTrayOpen);
+  const rest = document.getElementById('nb-rest'); if(rest){ if(S._notifTrayOpen) rest.removeAttribute('inert'); else rest.setAttribute('inert',''); }
+  const t = document.getElementById('nb-toggle'); if(t){ t.setAttribute('aria-expanded', S._notifTrayOpen ? 'true' : 'false'); const w = t.querySelector('.nb-w'); if(w) w.textContent = (S._notifTrayOpen ? 'fewer' : 'more') + ' reminder' + (t.querySelector('.nb-n').textContent==='1' ? '' : 's'); }
+}
+// A banner was dismissed: keep the tray tidy (top two stay on top, the count follows, an emptied tray unwraps).
+function notifTrayRefresh(){
+  const tray = document.getElementById('nb-tray'); if(!tray) return;
+  const all = [...tray.querySelectorAll('.notif-banner')];
+  if(all.length <= NB_MAX + 1){ const frag = document.createDocumentFragment(); all.forEach(b=>frag.appendChild(b)); tray.replaceWith(frag); return; }
+  const rest = tray.querySelector('#nb-rest'), inner = rest && rest.firstElementChild, tg = tray.querySelector('#nb-toggle');
+  const top = all.slice(0, NB_MAX); top.forEach(b=>{ if(b.parentElement !== tray) tray.insertBefore(b, rest); });
+  const restItems = all.slice(NB_MAX); restItems.forEach(b=>{ if(b.parentElement !== inner) inner.appendChild(b); });
+  const n = tray.querySelector('.nb-n'); if(n) n.textContent = String(restItems.length);
+  const w = tray.querySelector('.nb-w'); if(w) w.textContent = (S._notifTrayOpen ? 'fewer' : 'more') + ' reminder' + (restItems.length===1 ? '' : 's');
+  const warn = restItems.filter(b=>b.dataset.nt==='warn').length, info = restItems.length - warn, dots = tg && tg.querySelector('.nb-dots');
+  if(dots) dots.innerHTML = (warn ? '<i class="w"></i>' : '') + (info ? '<i class="i"></i>' : '');
+}
+// The targets "Needs Attention" lists on Home right now (own Home, card visible, Targets tab) -- empty set when it is not on screen.
+function homeNeedsAttentionIds(profileId){
+  try{
+    if(S.view !== 'home') return new Set();
+    const lay = homeLayoutFor(S.local.myProfile);
+    if(lay.hidden.targets || jyProgTab() !== 'targets') return new Set();
+    return new Set(targetsUrgentList(profileId).urgent.map(x=>x.t.id));
+  }catch(e){ return new Set(); }
 }
 // Feature 4 (In-App Reminders to Push Notifications): the first time a given reminder key
 // appears on a given study-day, escalate it to a real device notification (requireInteraction
@@ -16759,6 +16974,7 @@ const LIVE_BUILDERS = {
   homeLive:    pid => homeLiveCardHtml(pid),
   homeTarget:  pid => homeTargetInnerHtml(pid),
   homeWeek:    pid => homeWeekInnerHtml(pid),
+  homeWeekSum: pid => weekChartExtras(pid, S.homeWeekOffset||0).sum,
   hh:          range => hhBody(range),
   chlHome:     pid => homeDailyChallengesCard(pid),     // v163: study challenges move with the running timer on Home too
 };
@@ -17484,7 +17700,7 @@ function openStrictCountdownFromHome(){
   S._showCountdownPicker = true;
   switchView('timer');
 }
-function featuresGridHtml(){
+function featuresGridHtml(skipChallenges){
   const icoCountdown = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12M6 22h12M8 2c0 4 3 6 4 8 1-2 4-4 4-8M8 22c0-4 3-6 4-8 1 2 4 4 4 8"/></svg>';
   const icoChallenges = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M17 5h3a2 2 0 01-2 4M7 5H4a2 2 0 002 4"/></svg>';
   const icoGames = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="12" r="1" fill="currentColor"/><circle cx="18" cy="15" r="1" fill="currentColor"/></svg>';
@@ -17493,12 +17709,12 @@ function featuresGridHtml(){
   const icoLotus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c2.2 2.2 3 4.6 3 7s-1.2 4.6-3 6c-1.8-1.4-3-3.6-3-6s.8-4.8 3-7z"/><path d="M9 12.5C6.2 12 4.2 10.4 3 8c2.6.1 4.6.9 6 2.4M15 12.5c2.8-.5 4.8-2.1 6-4.5-2.6.1-4.6.9-6 2.4"/><path d="M3 18c3 1.6 6 2.2 9 2.2s6-.6 9-2.2"/></svg>';
   const cards = [
     {label:'Countdown', icon:icoCountdown, onclick:"openStrictCountdownFromHome()"},
-    {label:'Challenges', icon:icoChallenges, onclick:"openDailyChallengesPopup()"},
+    ...(skipChallenges ? [] : [{label:'Challenges', icon:icoChallenges, onclick:"openDailyChallengesPopup()"}]),
     {label:'Games', icon:icoGames, onclick:"openGamesPopup()"},
     {label:'Diary', icon:icoDiary, onclick:"openDiary()"},
     {label:'Chetnasya', icon:icoLotus, onclick:"openChetnasya()", wide:true, sub:csTileSub()},
   ];
-  return `<div class="features-grid">
+  return `<div class="features-grid${cards.filter(c=>!c.wide).length===3 ? ' f3' : ''}">
     ${cards.map(c=>`<button class="feature-card${c.wide?' wide':''}" onclick="${c.onclick}">${c.icon}<span>${c.label}${c.wip?' <span style="opacity:.55;font-weight:700;font-size:9px;letter-spacing:.04em">(WIP)</span>':''}${c.sub?`<small class="fc-sub">${c.sub}</small>`:''}</span></button>`).join('')}
   </div>`;
 }
@@ -17572,7 +17788,7 @@ function homePaperGridHtml(profileId){
     const label = `${p.nick}, paper ${i+1}: ${score}% prepared. ${parts.map(x=>x[0]+' '+x[1]+'%').join(', ')}.${due?` ${due} planned item${due>1?'s':''} due.`:''}`;
 
     return `<button type="button" class="hp-card" aria-label="${escChat(label)}" onclick="openWorkspaceFor('${profileId}','${p.id}')"
-      style="background:${tBg};border:1.5px solid ${tBdr};--tc:${tc}">
+      style="background:${tBg};border:1.5px solid ${tBdr};--tc:${tc};--i:${i}">
       ${due ? `<span class="hp-due" aria-hidden="true">${due}</span>` : ''}
       ${ring}
       <div class="hp-nick">${p.nick}</div>
@@ -17589,13 +17805,14 @@ function homeTargetInnerHtml(vp){
   const remaining = Math.max(0, target-todayH);
   const pct = target>0 ? Math.min(100, todayH/target*100) : 0;
   const hit = target > 0 && todayH >= target - 1e-9, over = todayH - target;
-  return `<div class="tbar"><div class="tfill${hit ? ' done' : ''}" style="width:${pct.toFixed(1)}%"></div></div>
+  return `<div class="tbar"${target>0 && target<=12 ? ` style="--segs:${Math.max(1, Math.round(target))}"` : ''}><div class="tfill${hit ? ' done' : (pct>0 ? ' live' : '')}" style="width:${pct.toFixed(1)}%"></div></div>
       <div class="target-row-nums"><span>Done <b class="cu">${todayH.toFixed(1)}h</b></span>${hit ? `<span class="hit">🎯 Target hit${over >= 0.05 ? ` · <b>+${over.toFixed(1)}h</b> extra` : ''}</span>` : `<span>Left <b>${remaining.toFixed(1)}h</b></span>`}</div>`;
 }
 function homeWeekInnerHtml(vp){
   const off = S.homeWeekOffset||0;
+  const x = weekChartExtras(vp, off);
   return `<div class="week-vals">${weekValsRow(vp, off)}</div>
-    <div class="week-bars">${weekBars(vp, off)}</div>`;
+    <div class="week-chart"><div class="week-bars">${weekBars(vp, off)}</div>${x.line}</div>`;
 }
 function viewHome(){
   const vp = S.viewingProfile;
@@ -17614,7 +17831,7 @@ function viewHome(){
     habits: ()=> isMe ? liveRegion('chlHome', vp) : '',
     targets: ()=> jyProgressHtml(vp, isMe),
     features: ()=> `<div class="section-title"><span>Features</span></div>
-  ${featuresGridHtml()}`,
+  ${featuresGridHtml(isMe && !homeLayoutFor(S.local.myProfile).hidden.habits)}`,
     papers: ()=> `<div class="section-title">Papers</div>
   ${homePaperGridHtml(vp)}`,
     lectures: ()=> homeLectureCompletionBlock(vp),
@@ -17629,6 +17846,7 @@ function viewHome(){
   <div class="card">
     ${liveRegion('homeWeek', vp)}
     <div class="week-dates">${weekDatesRow(S.homeWeekOffset||0)}</div>
+    ${liveRegion('homeWeekSum', vp)}
   </div>
   `,
     compare: ()=> `<div class="section-title"><span>Inter-Profile Comparison</span></div>
@@ -18083,7 +18301,8 @@ function jyGraphInner(b, ctx){
             else o += `<text x="${(bx+bw+3).toFixed(1)}" y="${(ym+yv)/2+3}" class="jy-todaygap" text-anchor="start">−${lab(need)}</text>`;
           }
           o += `<line x1="${(bx-6).toFixed(1)}" x2="${(bx+bw+6).toFixed(1)}" y1="${ym.toFixed(1)}" y2="${ym.toFixed(1)}" class="jy-pace"/><path d="M${(bx-12).toFixed(1)},${(ym-3.6).toFixed(1)}L${(bx-6).toFixed(1)},${ym.toFixed(1)}L${(bx-12).toFixed(1)},${(ym+3.6).toFixed(1)}Z" class="jy-pacetri"/>`;
-          if(need > 1e-9) o += `<text x="${mid.toFixed(1)}" y="${(ym-4.5).toFixed(1)}" class="jy-todaylbl" text-anchor="middle">TODAY ${lab(mark)}</text>`;
+          const tyv = Math.min(yv, g ? yg : yv) - 7, tlY = Math.abs((ym-4.5) - tyv) < 13 ? ym+10 : ym-4.5; // v239: when today's line sits at the goal, the label goes under the line so it no longer prints over the "0/120" value
+          if(need > 1e-9) o += `<text x="${mid.toFixed(1)}" y="${tlY.toFixed(1)}" class="jy-todaylbl" text-anchor="middle">TODAY ${lab(mark)}</text>`;
           else o += `<text x="${mid.toFixed(1)}" y="${(ym+9).toFixed(1)}" class="jy-todaylbl ok" text-anchor="middle">TODAY ✓</text>`;
         } else if(g && v < g && yv - yg >= 15 && it.state==='past') o += `<text x="${mid.toFixed(1)}" y="${((yv+yg)/2+3).toFixed(1)}" class="jy-gap" text-anchor="middle">−${lab(g-v)}</text>`;
       }
@@ -18151,7 +18370,7 @@ function jyChartHeadInner(b){
       if(rem <= 1e-9) tags += left > 1 ? `<span class="jy-tag up">🎉 ${plural(left-1,'day')} to spare</span>` : `<span class="jy-tag up">🎉 Goal met today</span>`;
       else if(sLeft > 0) tags += metric==='cons' ? `<span class="jy-tag dn">Need ${jyNum(rem)} more on-target day${rem===1?'':'s'} · ${plural(sLeft,'study day')} left</span>` : `<span class="jy-tag dn">Need ${f(rem/sLeft)} a day · ${plural(sLeft,'study day')} left</span>`;
       else tags += `<span class="jy-tag dn">No study days left</span>`;
-      if(st.consDays > 0 && rem > 1e-9){ // v201: what is left TODAY to reach today's milestone (the sprint's own remainder is already in the head above)
+      if(st.consDays > 0 && rem > 1e-9 && sLeft > 0 && !jyIsRest(todayStr())){ // v239: no "to go today" on a rest day or once the study days are over; v201: what is left TODAY to reach today's milestone (the sprint's own remainder is already in the head above)
         const mark = g*Math.min(1, st.elapsed/st.consDays), need = mark - m.v;
         tags += need > 1e-9 ? `<span class="jy-tag dn">🎯 Today's milestone ${f(mark)} · ${f(need)} to go today</span>` : `<span class="jy-tag up">🎯 Today's milestone ${f(mark)} reached${need < -0.049 ? ' · '+f(-need)+' ahead' : ''}</span>`;
       }
@@ -18453,14 +18672,24 @@ function jyHeadline(ph){
 }
 function jyHomeHtml(vp, isMe, prof, isOverridden){
   const ph = jyPhase(), hd = jyHeadline(ph);
+  // v242: the number sits in a dial -- the ring is the share of the road still ahead (full before the start, empty on exam day), sweeping in on arrival.
+  const HR = 46, HC = 2*Math.PI*HR, rem = ph.phase==='live' ? Math.max(0, Math.min(1, (ph.total - ph.day)/ph.total)) : (ph.phase==='before' ? 1 : 0);
+  const hoff = HC*(1-rem), hid = 'hcg'+(Math.random()*1e6|0);
+  const dial = `<div class="hc-dial"><svg viewBox="0 0 112 112" aria-hidden="true"><defs><linearGradient id="${hid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--active-accent,var(--umang))"/><stop offset="1" stop-color="var(--active-accent-2,var(--umang-2))"/></linearGradient></defs>
+      <circle class="hc-ticks" cx="56" cy="56" r="52"/><circle class="hc-trk" cx="56" cy="56" r="${HR}"/>
+      <circle class="hc-arc hm-ring" cx="56" cy="56" r="${HR}" stroke="url(#${hid})" style="--ring-circ:${HC.toFixed(2)};--ring-offset:${hoff.toFixed(2)}" stroke-dasharray="${HC.toFixed(2)}" stroke-dashoffset="${hoff.toFixed(2)}" transform="rotate(-90 56 56)"/></svg>
+      <div class="countdown-n hero-num" data-countup="${hd.big}">0</div></div>`;
   return `
   <div class="section-title"><span>War Countdown</span><button type="button" class="jy-more" onclick="switchView('journey')">Journey ›</button></div>
   <div class="top-row">
     <div class="card countdown-card jy-count" onclick="switchView('journey')" role="button" tabindex="0" style="cursor:pointer">
-      <div class="countdown-n hero-num" data-countup="${hd.big}">0</div>
-      <div class="countdown-l">${hd.small}</div>
-      <div class="jy-count-sub">${hd.sub}</div>
-      <div class="jy-count-bar" aria-hidden="true">${Array.from({length:jyN()}, (_,k)=>`<i style="--i:${k}" class="${ph.idx>k?'done':ph.idx===k?'cur':''}"></i>`).join('')}</div>
+      ${dial}
+      <div class="hc-side">
+        <div class="countdown-l">${hd.small}</div>
+        <div class="jy-count-sub">${hd.sub}</div>
+        <div class="hc-exam">${(ph.phase==='live'||ph.phase==='before') ? `<span>CA Final</span> ${hd.examTxt}` : ''}</div>
+        <div class="jy-count-bar" aria-hidden="true">${Array.from({length:jyN()}, (_,k)=>`<i style="--i:${k}" class="${ph.idx>k?'done':ph.idx===k?'cur':''}"></i>`).join('')}</div>
+      </div>
     </div>
     <div class="card target-card" ${isMe?`onclick="promptEditTodaysTarget('${vp}')" style="cursor:pointer"`:''}>
       <div style="font-size:11px;color:var(--text-muted);margin-bottom:2px;display:flex;align-items:center;gap:5px">
@@ -18568,7 +18797,7 @@ let _jyPlan = null;
 function jyOpenGoals(i){ jyOpenPlan(i); }
 function jyOpenPlan(i, tab){
   const me = jyMe(); if(!me) return;
-  jyCloseSheet();
+  jyDropSheet();
   _jyPlan = {i: Math.max(0, Math.min(jyN()-1, i|0)), tab: tab || 'goals'};
   const ov = document.createElement('div');
   ov.className = 'modal-overlay jy-sheet-ov'; ov.id = 'jy-sheet'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Your plan');
@@ -18754,6 +18983,7 @@ function setHistLeave(newView){
 }
 window.addEventListener('popstate', e=>{
   if(_setSilentPops>0){ _setSilentPops--; return; }
+  if(window._bkEat) return;
   if(_setHistToken && S.view==='settings' && !(e.state && e.state.olympusSet===_setHistToken)){
     _setHistToken = 0; closeSettingsPage();
   }
@@ -18798,7 +19028,7 @@ function jyEnsureGoal(i){
 }
 function jySetGoal(i, key, paper, val){
   if(!jyMe()) return;
-  const raw = String(val).trim(), v = raw==='' ? 0 : Math.max(0, Math.round((Number(raw)||0)*10)/10);
+  const raw = String(val).trim(), v = raw==='' ? 0 : Math.min(key==='hours' ? 24*jySprint(i).days : 9999, Math.max(0, Math.round((Number(raw)||0)*10)/10)); // capped: a typo like 1000000 must not stretch the graph
   if(v===0 && !jyGoalOf(jyMe(), i)) return; // nothing typed, nothing stored
   const g = jyEnsureGoal(i);
   const tk = paper ? key+'.'+paper : key;
@@ -18924,7 +19154,7 @@ function jyPlanTableHtml(i, g, cols){
 }
 function jySetCell(i, paper, col, val){
   if(!jyMe()) return;
-  const raw = String(val).trim(), v = raw==='' ? 0 : Math.max(0, Math.round(Number(raw)||0));
+  const raw = String(val).trim(), v = raw==='' ? 0 : Math.min(999, Math.max(0, Math.round(Number(raw)||0)));
   if(v===0 && !jyGoalOf(jyMe(), i)) return;
   const g = jyEnsureGoal(i); if(!g.pp) g.pp = {};
   if(!g.pp[paper]) g.pp[paper] = {};
@@ -18960,7 +19190,7 @@ function jyReviewReadHtml(rv){
 }
 function jyOpenReview(i){
   const me = jyMe(); if(!me) return;
-  jyCloseSheet();
+  jyDropSheet();
   const st = jyStats(me, i), rv = ((jyStore(me)||{}).reviews||{})[String(i+1)] || {};
   const rows = jyRowsFor({}, {list:[st]});
   const cols = ['var(--'+profileById(me).color+')'];
@@ -18980,7 +19210,9 @@ function jyOpenReview(i){
   ov.addEventListener('click', e=>{ if(e.target===ov) jyCloseSheet(); });
   document.body.appendChild(ov); document.body.classList.add('jy-sheet-open');
 }
-function jyCloseSheet(){ const el = document.getElementById('jy-sheet'); if(el) el.remove(); document.body.classList.remove('jy-sheet-open'); }
+// v240: the phone's Back button is handled by the shared layer (BK_LAYERS 'jy'). jyDropSheet swaps one sheet for another; jyCloseSheet closes.
+function jyDropSheet(){ const el = document.getElementById('jy-sheet'); if(el) el.remove(); document.body.classList.remove('jy-sheet-open'); }
+function jyCloseSheet(){ jyDropSheet(); }
 function jyReviewNext(i, how){
   if(how==='split') jyApplySplit(i+1, true);
   else { const j = jyStore(jyMe(), true), src = j.goals[String(i+1)]; if(src) j.goals[String(i+2)] = JSON.parse(JSON.stringify(Object.assign({}, src, {t: Object.assign({}, src.t||{})}))); }
@@ -19162,6 +19394,17 @@ function jyToggleMsAll(){ S.local.jyMsAll = !S.local.jyMsAll; saveLocal(); jyRef
 // bars grow, runners run, numbers count up). The inner motion lives only on .hm-anim, which is removed after ~2.4 s, so the live regions
 // that redraw every second (timer, target) never replay it. Reduced motion: none of this runs and nothing is ever hidden.
 let _hmIO = null, _hmRvT = 0;
+// v242: a Home card that is scrolled out of view stops its looping animations (blinking sprint marker, pulses, glows) -- it is a long page, and
+// nothing off screen needs to be drawn 60 times a second. They resume the moment the card comes back within a screen of the viewport.
+let _hmPIO = null;
+function hmPauseOffscreen(){
+  try{
+    if(_hmPIO){ _hmPIO.disconnect(); _hmPIO = null; }
+    const home = document.querySelector('.hm-home'); if(!home || !('IntersectionObserver' in window)) return;
+    _hmPIO = new IntersectionObserver(es=>{ es.forEach(e=>e.target.classList.toggle('hm-off', !e.isIntersecting)); }, {rootMargin:'160px 0px'});
+    home.querySelectorAll('.hm-blk').forEach(el=>_hmPIO.observe(el));
+  }catch(e){}
+}
 function hmMotionIn(){
   const home = document.querySelector('.hm-home'); if(!home || prefersReducedMotion() || !('IntersectionObserver' in window)) return;
   if(_hmIO){ _hmIO.disconnect(); _hmIO = null; }
@@ -20183,12 +20426,26 @@ function weekBars(profileId, offset){
   const days = [];
   for(let i=6;i>=0;i--){ days.push(new Date(endDay.getTime()-i*86400000)); }
   const hoursArr = days.map(d=>liveHoursOnDate(profileId, localDateStr(d)));
-  const max = Math.max(1, ...hoursArr);
+  const tg = Number(S.shared.targets && S.shared.targets[profileId]) || 0, today = todayStr();
+  const max = Math.max(1, tg, ...hoursArr); // v242: the daily minimum is on the same scale, so the goal line is always on the chart
   return days.map((d,i)=>{
     const h = hoursArr[i];
     const pct = h>0 ? Math.max(4, Math.round(h/max*100)) : 2;
-    return `<div class="week-bar-col"><div class="week-bar" style="height:${pct}%"></div></div>`;
+    const hit = tg > 0 && h >= tg - 1e-9, now = localDateStr(d) === today;
+    return `<div class="week-bar-col"><div class="week-bar${hit?' hit':''}${now?' now':''}" style="height:${pct}%"></div></div>`;
   }).join('');
+}
+// v242: the goal line + the week's totals under the bars
+function weekChartExtras(profileId, offset){
+  offset = offset||0;
+  const now = new Date(todayStr()+'T00:00:00'), endDay = new Date(now.getTime() + offset*7*86400000), days = [];
+  for(let i=6;i>=0;i--){ days.push(new Date(endDay.getTime()-i*86400000)); }
+  const hrs = days.map(d=>liveHoursOnDate(profileId, localDateStr(d)));
+  const tg = Number(S.shared.targets && S.shared.targets[profileId]) || 0, max = Math.max(1, tg, ...hrs);
+  const total = hrs.reduce((a,b)=>a+b, 0), hit = tg > 0 ? hrs.filter(h=>h >= tg - 1e-9).length : 0;
+  const line = tg > 0 ? `<i class="week-tgt" style="bottom:${(tg/max*100).toFixed(1)}%"><em>${jyH(tg)}</em></i>` : '';
+  const sum = total > 0 ? `<div class="week-sum"><span><b>${jyH(total)}</b> this week</span><span><b>${jyH(total/7)}</b> / day</span>${tg > 0 ? `<span><b>${hit}/7</b> on target</span>` : ''}</div>` : '';
+  return {line, sum};
 }
 function weekValsRow(profileId, offset){
   offset = offset||0;
@@ -20207,7 +20464,8 @@ function weekDatesRow(offset){
   const endDay = new Date(now.getTime() + offset*7*86400000);
   const days = [];
   for(let i=6;i>=0;i--){ days.push(new Date(endDay.getTime()-i*86400000)); }
-  return days.map(d=>`<div class="week-date-cell">${d.getMonth()+1}/${d.getDate()}</div>`).join('');
+  const today = todayStr();
+  return days.map(d=>`<div class="week-date-cell${localDateStr(d)===today?' now':''}">${d.getMonth()+1}/${d.getDate()}</div>`).join('');
 }
 function weekRangeLabel(offset){
   offset = offset||0;
@@ -20477,8 +20735,8 @@ function hhBody(range){
   ${sylEmpty ? `<div class="hh-note">Nothing logged yet — lectures, revision and mocks show here as you go.</div>` : syl.map(r=>r.html).join('')}
   <div class="hh-sec">Readiness by paper <em>prep score</em></div>
   ${papEmpty ? `<div class="hh-note">No paper has a prep score yet.</div>` : hhPaperRows()}
-  <div class="hh-sec">Road to 1 May · sprint grades</div>
-  ${hhRoadHtml()}`;
+  ${range==='road' ? `<div class="hh-sec">Road to 1 May · sprint grades</div>
+  ${hhRoadHtml()}` : ''}`;
 }
 function comparisonBlock(){
   if(isUmangBlockedForViewer()) return `<div class="card hh-card"><div class="hh-note" style="margin:0">Comparison isn't available right now.</div></div>`;
@@ -22142,7 +22400,9 @@ function combinedTaskList(profileId, dateFilter){
   let all = manualTasksFor(profileId).map(t=>({
     id:t.id, title:t.title, done:t.done, notes:t.notes||'', priority:t.priority||'',
     meta:t.date||'', date:t.date||'', rolledFrom:t.rolledFrom||'',
-    editable:true, isManual:true,
+    editable:true, isManual:true, paperId:t.paperId||'',
+    // v242: a hand-set position only counts for the day it was set on (a task moved to another day starts from the default again)
+    ord:(typeof t.ord==='number' && t.ordDate===t.date) ? t.ord : null,
     del:`deleteManualTask('${profileId}','${t.id}')`,
     sortKey:t.date||''
   })).sort((a,b)=>(a.sortKey||'').localeCompare(b.sortKey||''));
@@ -22151,7 +22411,37 @@ function combinedTaskList(profileId, dateFilter){
   // dateFilter is empty the list is simply empty; the only place a default date gets set is
   // switchView() on first entering Planner, not here.
   all = all.filter(t=>t.date===dateFilter);
+  // v242: Paper 1 → Paper 6 by default (tasks that belong to no paper last, then the order they were added). Once tasks have been dragged, that
+  // order wins; anything added afterwards lands under it, in paper order, until it is dragged too.
+  const pIdx = t=>{ const i = PAPERS.findIndex(p=>p.id===t.paperId); return i<0 ? PAPERS.length : i; };
+  all.forEach((t,i)=>{ t._i = i; });
+  const ranked = all.some(t=>t.ord!=null);
+  all.sort((a,b)=>{
+    if(ranked){ if(a.ord!=null && b.ord!=null) return a.ord-b.ord; if(a.ord!=null) return -1; if(b.ord!=null) return 1; }
+    return (pIdx(a)-pIdx(b)) || (a._i-b._i);
+  });
   return all;
+}
+// Save the on-screen order of one day (ids top → bottom).
+function plCommitOrder(profileId, ids, date){
+  const list = manualTasksFor(profileId);
+  ids.forEach((id,i)=>{ const t = list.find(x=>x.id===id); if(t){ t.ord = i; t.ordDate = date; } });
+  saveShared();
+}
+function plResetOrder(){
+  const me = S.local.myProfile, d = S.plannerDateFilter; if(!d) return;
+  manualTasksFor(me).forEach(t=>{ if(t.date===d){ delete t.ord; delete t.ordDate; } });
+  saveShared(); showToast('Back to paper order.'); renderApp();
+}
+// Keyboard / screen-reader route: focus the grip, Arrow Up / Down moves the task one place.
+function plGripKey(ev, pid, tid){
+  const dir = ev.key==='ArrowUp' ? -1 : ev.key==='ArrowDown' ? 1 : 0; if(!dir) return;
+  ev.preventDefault();
+  const list = combinedTaskList(pid, S.plannerDateFilter), ids = list.map(t=>t.id), i = ids.indexOf(tid), j = i + dir;
+  if(i<0 || j<0 || j>=ids.length) return;
+  ids.splice(j, 0, ids.splice(i,1)[0]);
+  plCommitOrder(pid, ids, S.plannerDateFilter); renderApp();
+  setTimeout(()=>{ const g = document.querySelector('.task-row[data-task-id="'+tid+'"] .task-grip'); if(g) g.focus(); }, 30);
 }
 
 function plRelDay(iso){
@@ -22172,7 +22462,7 @@ function plPickDate(btn){
   try{ if(inp.showPicker){ inp.showPicker(); return; } }catch(e){}
   try{ inp.focus(); inp.click(); }catch(e){}
 }
-function plTaskRowHtml(t, vp, isMe){
+function plTaskRowHtml(t, vp, isMe, canDrag){
   return `<div class="task-row${t.done?' is-done':''}" data-task-id="${t.id}" data-profile="${vp}" data-editable="${isMe?'1':'0'}"${t.priority?` data-prio="${t.priority}"`:''}>
     <div class="task-check ${t.done?'on':''}" role="checkbox" aria-checked="${t.done?'true':'false'}" ${isMe?`onclick="toggleManualTask('${vp}','${t.id}')"`:''} style="cursor:${isMe?'pointer':'default'}">${t.done?'✓':''}</div>
     <div class="task-body">
@@ -22180,6 +22470,7 @@ function plTaskRowHtml(t, vp, isMe){
       ${t.rolledFrom?`<div class="task-meta roll">↷ Moved from ${new Date(t.rolledFrom+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})} — wasn't done that day</div>`:''}
       ${t.notes?`<div class="task-notes">${escChat(t.notes)}</div>`:''}
     </div>
+    ${isMe && canDrag?`<button type="button" class="task-grip" aria-label="Reorder task. Drag, or press arrow up or down" onkeydown="plGripKey(event,'${vp}','${t.id}')"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></button>`:''}
     ${isMe?`<button type="button" class="task-more" aria-label="Task actions" onclick="openTaskActionSheet('${vp}','${t.id}')">⋯</button>`:''}
   </div>`;
 }
@@ -22211,8 +22502,8 @@ function viewPlanner(){
     <div class="pl-prog-row"><span>${total ? `<b>${done}</b> of <b>${total}</b> done` : 'No tasks'}</span>${total ? `<span class="pl-pct">${pct}%</span>` : ''}</div>
     <div class="pl-prog"><i style="width:${pct}%"></i></div>
     ${total===0 ? `<div class="pl-empty"><div class="ic">📋</div><div>${dateFilter?'Nothing due on this day.':'Pick a day to see its tasks.'}</div>${isMe?`<button class="btn btn-sm" onclick="openAddTask()">+ Add a task</button>`:''}</div>`
-      : combined.map(t=>plTaskRowHtml(t, vp, isMe)).join('')}
-    ${isMe && total ? `<div class="pl-foot">Tap the circle to complete · ⋯ or long-press for edit, move, delete</div>` : ''}
+      : combined.map(t=>plTaskRowHtml(t, vp, isMe, total>1)).join('')}
+    ${isMe && total ? `<div class="pl-foot"><span>${total>1?'Hold &amp; drag to reorder<br>':''}Tap the circle to complete · ⋯ edit, move, delete</span>${combined.some(t=>t.ord!=null)?`<button type="button" class="pl-reset" onclick="plResetOrder()">↺ Paper order</button>`:''}</div>` : ''}
   </div>`;
   const cal = `
   <div class="section-title">Calendar — ${nick}</div>
@@ -22395,22 +22686,93 @@ function resetFuturePlanner(){
   showToast(`Planner reset — ${doomed.length} upcoming task${doomed.length>1?'s':''} removed.`);
   renderApp();
 }
+// ── v242: Planner — press-and-drag to prioritise ─────────────────────────────────────────────────────────────────────────
+// Grab the ⠿ grip (instant) or hold a task for a moment, then drag it up or down; the others slide out of the way. Dropping saves that order for the
+// day (task.ord / task.ordDate). While a row is lifted the page does not scroll with the finger, but edging the finger near the top or the bottom
+// scrolls it for you. Nothing is re-rendered until the drop, so nothing jumps under the finger.
+let _pd = null;
+function plRowsOf(row){ return [...row.parentElement.querySelectorAll(':scope > .task-row[data-task-id][data-editable="1"]')]; }
+function plLift(row, clientY, fromHold){
+  if(_pd) return true;
+  const rows = plRowsOf(row); if(rows.length < 2) return false;
+  const rc = rows.map(r=>r.getBoundingClientRect()), sy = window.scrollY;
+  _pd = { row, rows, idx: rows.indexOf(row), tops: rc.map(r=>r.top+sy), hs: rc.map(r=>r.height), startY: clientY, lastY: clientY, sc0: sy, target: rows.indexOf(row), moved: false, fromHold: !!fromHold, raf: 0, pid: row.dataset.profile, date: S.plannerDateFilter };
+  row.classList.add('pd-lifted'); row.parentElement.classList.add('pd-active'); document.body.classList.add('pd-on');
+  rows.forEach(r=>{ if(r!==row) r.classList.add('pd-shift'); });
+  if(navigator.vibrate){ try{ navigator.vibrate(12); }catch(_){} }
+  _pd.raf = requestAnimationFrame(plDragTick);
+  return true;
+}
+function plSlotTops(d){ // where every row would sit if the dragged one were dropped at index d.target
+  const order = []; d.rows.forEach((r,i)=>{ if(i!==d.idx) order.push(i); }); order.splice(d.target, 0, d.idx);
+  const top = {}; let y = d.tops[0]; order.forEach(i=>{ top[i] = y; y += d.hs[i]; });
+  return top;
+}
+function plDragTick(){
+  const d = _pd; if(!d) return;
+  if(!d.row.isConnected){ plDragEnd(true); return; }       // the page re-rendered under us: let go quietly
+  const vh = window.innerHeight; let sp = 0;
+  if(d.lastY < 96) sp = -Math.ceil((96 - d.lastY)/6); else if(d.lastY > vh - 130) sp = Math.ceil((d.lastY - (vh - 130))/6);
+  if(sp) window.scrollBy(0, sp);
+  const dy = (d.lastY - d.startY) + (window.scrollY - d.sc0);
+  d.row.style.transform = `translateY(${dy}px) scale(1.015)`;
+  const c = d.tops[d.idx] + d.hs[d.idx]/2 + dy;
+  let t = 0; d.rows.forEach((r,i)=>{ if(i!==d.idx && d.tops[i] + d.hs[i]/2 < c) t++; });
+  if(t !== d.target){
+    d.target = t; const top = plSlotTops(d);
+    d.rows.forEach((r,i)=>{ if(i!==d.idx) r.style.transform = `translateY(${top[i]-d.tops[i]}px)`; });
+    if(navigator.vibrate){ try{ navigator.vibrate(5); }catch(_){} }
+  }
+  d.raf = requestAnimationFrame(plDragTick);
+}
+function plDragEnd(cancel){
+  const d = _pd; if(!d) return; _pd = null; cancelAnimationFrame(d.raf);
+  const parent = d.row.parentElement;
+  const finish = ()=>{
+    d.rows.forEach(r=>{ r.classList.remove('pd-shift','pd-lifted','pd-drop'); r.style.transform = ''; });
+    if(parent) parent.classList.remove('pd-active'); document.body.classList.remove('pd-on');
+  };
+  if(cancel || !d.row.isConnected || !parent){ finish(); return; }
+  if(d.fromHold && !d.moved){ finish(); openTaskActionSheet(d.pid, d.row.dataset.taskId); return; } // a plain hold: the actions, as before
+  const slot = plSlotTops(d)[d.idx];
+  d.row.classList.add('pd-drop'); d.row.style.transform = `translateY(${slot - d.tops[d.idx]}px)`;
+  setTimeout(()=>{
+    const newOrder = []; d.rows.forEach((r,i)=>{ if(i!==d.idx) newOrder.push(r); }); newOrder.splice(d.target, 0, d.row);
+    const changed = d.target !== d.idx;
+    if(parent.isConnected){ const after = d.rows[d.rows.length-1].nextSibling; newOrder.forEach(r=>parent.insertBefore(r, after)); }
+    finish();
+    if(changed){ plCommitOrder(d.pid, newOrder.map(r=>r.dataset.taskId), d.date); renderApp(); }
+  }, 190);
+}
+document.addEventListener('pointerdown', e=>{
+  const g = e.target.closest && e.target.closest('.task-grip'); if(!g) return;
+  const row = g.closest('.task-row[data-task-id]'); if(!row || row.dataset.editable!=='1') return;
+  if(e.pointerType==='mouse' && e.button!==0) return;
+  e.preventDefault(); _clearTaskLongPress();
+  plLift(row, e.clientY, false);
+}, {passive:false});
+document.addEventListener('pointermove', e=>{ if(!_pd) return; _pd.lastY = e.clientY; if(Math.abs(e.clientY - _pd.startY) > 6) _pd.moved = true; }, {passive:true});
+document.addEventListener('pointerup', ()=>{ if(_pd) plDragEnd(false); }, true);
+document.addEventListener('pointercancel', ()=>{ if(_pd) plDragEnd(true); }, true);
+document.addEventListener('touchmove', e=>{ if(_pd && e.cancelable) e.preventDefault(); }, {passive:false});
+window.addEventListener('blur', ()=>{ if(_pd) plDragEnd(true); });
 // ── Planner task long-press actions (edit / move to next day / delete) ──
 let _taskLpTimer = null, _taskLpStart = null;
 function _clearTaskLongPress(){ if(_taskLpTimer){ clearTimeout(_taskLpTimer); _taskLpTimer = null; } _taskLpStart = null; }
 document.addEventListener('pointerdown', e=>{
   const row = e.target.closest && e.target.closest('.task-row[data-task-id]');
   if(!row || row.dataset.editable!=='1') return;
-  if(e.target.closest('.task-check')) return;           // tapping the box completes the task — never a long-press
+  if(e.target.closest('.task-check, .task-grip, .task-more')) return;  // the circle completes, the grip drags at once, ⋯ has its own button
   if(e.pointerType==='mouse' && e.button!==0) return;
   _clearTaskLongPress();
   _taskLpStart = {x:e.clientX, y:e.clientY};
-  const pid = row.dataset.profile, tid = row.dataset.taskId;
+  const pid = row.dataset.profile, tid = row.dataset.taskId, pointerId = e.pointerId;
+  // v242: holding the row lifts it so it can be dragged; letting go without moving still opens edit / move / delete, as before.
   _taskLpTimer = setTimeout(()=>{
-    _taskLpTimer = null; _taskLpStart = null;
-    if(navigator.vibrate){ try{ navigator.vibrate(15); }catch(_){} }
-    openTaskActionSheet(pid, tid);
-  }, 500);
+    const st = _taskLpStart; _taskLpTimer = null; _taskLpStart = null;
+    if(!row.isConnected) return;
+    if(!plLift(row, st ? st.y : 0, true)){ if(navigator.vibrate){ try{ navigator.vibrate(15); }catch(_){} } openTaskActionSheet(pid, tid); }
+  }, 380);
 }, {passive:true});
 document.addEventListener('pointermove', e=>{
   if(_taskLpTimer && _taskLpStart && (Math.abs(e.clientX-_taskLpStart.x)>8 || Math.abs(e.clientY-_taskLpStart.y)>8)) _clearTaskLongPress();
@@ -24270,7 +24632,7 @@ function statsSubjectView(vp, prof, paperId){
   </div>
 
   <div class="card" style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap">
-    <button class="btn btn-accent" style="flex:1;min-width:140px" onclick="exitStatsPopup(); openWorkspaceFor('${vp}','${paperId}','chapters')">Open ${paper.nick} workspace</button>
+    <button class="btn btn-accent" style="flex:1;min-width:140px" onclick="runAfterBack(exitStatsPopup,'stats-root',()=>openWorkspaceFor('${vp}','${paperId}','chapters'))">Open ${paper.nick} workspace</button>
     <button class="btn" style="flex:1;min-width:120px" onclick="setStatsPaper(null)">← All papers</button>
   </div>
   `;
@@ -25295,6 +25657,7 @@ function dismissNotif(key){
   saveLocal();
   const el = document.getElementById('notif-'+key);
   if(el) el.remove();
+  notifTrayRefresh();
 }
 // Admin announcement — Umang-only in Settings, but the banner and its dismissal live in
 // S.shared (not S.local.dismissedNotifs like the per-device notifs above), so either
@@ -27699,7 +28062,7 @@ function openDailyChallengesPopup(){
   document.body.classList.add('daily-challenges-mode');
   renderDailyChallengesPopup();
 }
-function _onDCBackButton(){ if(S._c2Sheet){ c2CloseSheet(); try{ history.pushState({olympusDC:true},'',location.href); }catch(e){} return; } closeDailyChallengesPopup(); }
+function _onDCBackButton(){ if(window._bkEat) return; if(S._c2Sheet){ c2CloseSheet(); try{ history.pushState({olympusDC:true},'',location.href); }catch(e){} return; } closeDailyChallengesPopup(); }
 function _onDCKey(e){ if(e.key==='Escape'){ if(S._c2Sheet) c2CloseSheet(); else exitDailyChallengesPopup(); } }
 function closeDailyChallengesPopup(){
   if(_dcHistoryActive){ window.removeEventListener('popstate', _onDCBackButton); _dcHistoryActive = false; }
@@ -27777,6 +28140,7 @@ function closeChetnasya(){
 }
 function exitChetnasya(){ if(_csHist) history.back(); else closeChetnasya(); }
 function csBackButton(){
+  if(window._bkEat) return;
   let handled = false;
   try{ const f = csFrame(); handled = !!(f && f.contentWindow.MindForge.back()); }catch(e){}
   if(handled){ try{ history.pushState({olympusCS:true}, '', location.href); }catch(e){} return; }
