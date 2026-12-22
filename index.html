@@ -103,14 +103,52 @@ html[data-fx="inferno-day"] .card{border-color:color-mix(in srgb,#ff7a30 22%,var
 #app-root.view-enter{animation:viewFadeSlide .28s cubic-bezier(.22,.8,.4,1)}
 
 
-/* GRAND CELEBRATION (v155, v156: background-only) — fireworks + confetti cannons drawn over the app, never blocking it (no card, no taps captured) */
+/* GRAND CELEBRATION (v155, v156: background-only · v244: premium engine) — fireworks + confetti drawn over the app, never blocking it (no taps captured) */
 .grand-celeb{position:fixed;inset:0;z-index:950;pointer-events:none;opacity:0;animation:gcFadeIn .3s ease forwards}
 .grand-celeb.out{animation:gcFadeOut .6s ease forwards}
 @keyframes gcFadeIn{to{opacity:1}}
 @keyframes gcFadeOut{from{opacity:1}to{opacity:0}}
 .gc-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-/* CONFETTI */
-.confetti-layer{position:fixed;inset:0;pointer-events:none;z-index:900;overflow:hidden}
+/* CONFETTI (v244: a short canvas pop; the stage is the same engine as the grand show) */
+.confetti-layer{position:fixed;inset:0;pointer-events:none;z-index:900;overflow:hidden;transition:opacity .5s ease}
+.confetti-layer.out{opacity:0}
+/* Grand banner: a dark glass pill at the top — medal flips in, the title builds letter by letter in gold, a light sweeps across */
+.gc-banner{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));z-index:951;width:min(92vw,400px);pointer-events:none;display:flex;align-items:center;gap:13px;padding:11px 18px 12px 12px;border-radius:22px;
+  background:linear-gradient(135deg,rgba(38,28,70,.94),rgba(18,14,38,.94));border:1px solid rgba(255,214,120,.5);color:#fff;overflow:hidden;
+  box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.05) inset,0 0 34px rgba(255,190,70,.28);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  opacity:0;transform:translateX(-50%) translateY(-26px) scale(.9);animation:gcBanIn .62s cubic-bezier(.2,1.25,.4,1) .1s forwards}
+.gc-banner::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:gcSweep 1.5s ease .8s 2}
+.gc-banner.out{animation:gcBanOut .55s ease forwards}
+@keyframes gcBanIn{to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes gcBanOut{from{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}to{opacity:0;transform:translateX(-50%) translateY(-18px) scale(.96)}}
+@keyframes gcSweep{to{left:130%}}
+.gc-medal{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:27px;line-height:1;background:radial-gradient(circle at 34% 28%,#FFF4C2,#FFCA3A 48%,#E08A00);
+  box-shadow:0 0 0 3px rgba(255,214,120,.35),0 0 26px rgba(255,190,70,.7),inset 0 -3px 6px rgba(120,60,0,.35);animation:gcMedal 1s cubic-bezier(.2,1.2,.4,1) .15s both,gcGlow 2s ease-in-out 1.1s infinite}
+@keyframes gcMedal{from{transform:rotateY(-540deg) scale(.2);opacity:0}to{transform:none;opacity:1}}
+@keyframes gcGlow{50%{box-shadow:0 0 0 5px rgba(255,214,120,.25),0 0 38px rgba(255,200,80,.95),inset 0 -3px 6px rgba(120,60,0,.35)}}
+.gc-txt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.gc-txt small{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FFD98A;opacity:.9}
+.gc-txt b{font-size:19px;line-height:1.15;font-weight:800;letter-spacing:.01em;display:block}
+.gc-txt b span{display:inline-block;background:linear-gradient(180deg,#FFF6CC,#FFD04A 55%,#F0A100);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;opacity:0;transform:translateY(12px) scale(.7);animation:gcLetter .5s cubic-bezier(.2,1.4,.4,1) calc(.45s + var(--i)*34ms) forwards}
+@keyframes gcLetter{to{opacity:1;transform:none}}
+.gc-sub{font-size:12px;color:#E6E0FF;opacity:.88;line-height:1.35}
+.gc-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.gc-chips i{font-style:normal;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);color:#FFF1CF}
+/* Milestone toast: glass pill, glowing badge, spring entrance, a light sweep and a draining timer line */
+.milestone-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-18px) scale(.92);z-index:901;max-width:min(92vw,420px);
+  background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  border:1px solid color-mix(in srgb,var(--amber,#D9973F) 55%,var(--border));box-shadow:var(--shadow),0 0 26px color-mix(in srgb,var(--amber,#D9973F) 26%,transparent);border-radius:16px;
+  padding:9px 18px 11px 10px;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:10px;opacity:0;overflow:hidden;
+  animation:toastIn .5s cubic-bezier(.2,1.3,.4,1) forwards, toastOut .4s ease 3s forwards}
+.milestone-toast .mt-ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:radial-gradient(circle at 34% 28%,#FFF4C2,#FFCA3A 55%,#E08A00);box-shadow:0 0 14px rgba(255,190,70,.65);animation:mtPop .7s cubic-bezier(.2,1.5,.4,1) .12s both}
+.milestone-toast .mt-tx{min-width:0;overflow-wrap:anywhere;line-height:1.3}
+.milestone-toast::after{content:'';position:absolute;top:0;bottom:0;left:-50%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:gcSweep 1.1s ease .45s 1}
+.milestone-toast .mt-bar{position:absolute;left:0;bottom:0;height:2.5px;width:100%;background:linear-gradient(90deg,#FFCA3A,#FF8A3D);transform-origin:left;animation:mtBar 3.2s linear forwards}
+@keyframes mtPop{from{transform:scale(.2) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes mtBar{to{transform:scaleX(0)}}
+@keyframes toastIn{to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(-50%) translateY(-14px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.gc-banner,.milestone-toast{animation-duration:.01s!important}.gc-medal,.gc-txt b span,.milestone-toast .mt-ic,.milestone-toast .mt-bar{animation:none!important;opacity:1;transform:none}.gc-banner::after,.milestone-toast::after{display:none}}
 .loading-dots{display:flex;justify-content:center;gap:5px;margin-bottom:8px}
 .loading-dots span{width:6px;height:6px;border-radius:50%;background:var(--active-accent,var(--umang));animation:dotPulse 1.1s ease-in-out infinite}
 .loading-dots span:nth-child(2){animation-delay:.15s}
@@ -163,17 +201,6 @@ html[data-fx="inferno-day"] .card{border-color:color-mix(in srgb,#ff7a30 22%,var
 .chat-input-row textarea{flex:1;border:1px solid var(--border);border-radius:10px;padding:9px 11px;background:var(--surface2);color:var(--text);font-family:inherit;font-size:12.5px;resize:none;line-height:1.4;min-height:38px}
 .doubt-result{margin-top:12px;background:var(--surface2);border-radius:10px;padding:12px;font-size:12.5px;line-height:1.65;color:var(--text)}
 .doubt-label{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:var(--active-accent,var(--umang));margin-bottom:5px}
-.confetti-piece{position:absolute;top:-12px;border-radius:2px;animation:confettiFall linear forwards}
-@keyframes confettiFall{
-  0%{transform:translateY(0) rotate(0deg);opacity:1}
-  100%{transform:translateY(115vh) rotate(540deg);opacity:.85}
-}
-.milestone-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%) translateY(-14px);z-index:901;
-  background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:14px;
-  padding:11px 18px;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:8px;opacity:0;
-  animation:toastIn .4s ease forwards, toastOut .4s ease 2.6s forwards}
-@keyframes toastIn{to{opacity:1;transform:translateX(-50%) translateY(0)}}
-@keyframes toastOut{to{opacity:0;transform:translateX(-50%) translateY(-14px)}}
 
 /* CHART ENTRANCE ANIMATIONS
    Every element below already renders its correct final state with no JS involved —
@@ -4081,38 +4108,17 @@ function triggerChartAnimations(container){
     el.classList.add('play');
   });
 }
-const CONFETTI_COLORS = ['var(--umang)','var(--umang-2)','var(--chetna)','var(--chetna-2)','var(--green)','var(--amber)','var(--purple)'];
-function fireConfetti(){
-  if(prefersReducedMotion()) return;
-  const layer = document.createElement('div');
-  layer.className = 'confetti-layer';
-  const count = 34;
-  for(let i=0;i<count;i++){
-    const p = document.createElement('div');
-    p.className = 'confetti-piece';
-    const size = 5+Math.random()*5;
-    p.style.width = size+'px';
-    p.style.height = (size*0.4+Math.random()*size*0.6)+'px';
-    p.style.left = (Math.random()*100)+'vw';
-    p.style.background = CONFETTI_COLORS[Math.floor(Math.random()*CONFETTI_COLORS.length)];
-    p.style.animationDuration = (1.4+Math.random()*0.9)+'s';
-    p.style.animationDelay = (Math.random()*0.35)+'s';
-    layer.appendChild(p);
-  }
-  document.body.appendChild(layer);
-  setTimeout(()=>layer.remove(), 2600);
-}
+function fireConfetti(){ playMini('', false); }   // small pop (the Journey sprint-goal burst calls this directly)
 function showMilestoneToast(text){
   const t = document.createElement('div');
-  t.className = 'milestone-toast';
-  // Use textContent for the user-supplied text so chapter names / target titles containing
-  // HTML characters (e.g. "<", "&") don't inject markup. The emoji prefix is a literal
-  // string constant so it's safe to set via innerHTML first; the span text is then written
-  // with textContent, which treats it as a plain string regardless of content.
-  t.innerHTML = '🎉 <span></span>';
-  t.querySelector('span').textContent = text;
+  t.className = 'milestone-toast'; t.setAttribute('role','status');
+  // Built from elements with textContent, so chapter names / target titles containing HTML characters ("<", "&") can never inject markup.
+  const ic = document.createElement('span'); ic.className = 'mt-ic'; ic.textContent = '🎉';
+  const tx = document.createElement('span'); tx.className = 'mt-tx'; tx.textContent = text;
+  const bar = document.createElement('i'); bar.className = 'mt-bar';
+  t.appendChild(ic); t.appendChild(tx); t.appendChild(bar);
   document.body.appendChild(t);
-  setTimeout(()=>t.remove(), 3100);
+  setTimeout(()=>t.remove(), 3500);
 }
 // v139: celebrations go through ONE queue. Before, every call fired confetti + a toast straight away, so (a) two that happened together
 // (the daily target and the minimum-hours line are usually the same number) drew two toasts on top of each other, (b) one fired while the
@@ -4142,8 +4148,7 @@ function pumpCelebrations(){
     return;
   }
   _celebLastText = text; _celebLastAt = Date.now();
-  fireConfetti();
-  showMilestoneToast(text);
+  playMini(text, true);
   setTimeout(()=>{ _celebBusy = false; pumpCelebrations(); }, 3300);
 }
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) pumpCelebrations(); });
@@ -4159,12 +4164,14 @@ function gcHM(hours){
   return h ? (mm ? `${h}h ${mm}m` : `${h}h`) : `${mm}m`;
 }
 
-// ── v156: celebration audio (synthesized with Web Audio — no sound files to download or cache) ──────────────────────────────
-// Target = brass-style fanfare + crowd cheer + sparkles; Planner = brighter bell run + sparkles. Fireworks add soft "pops" as they burst.
-// On/off is a per-device setting (Settings → Display → Celebrations). Browsers only let a page make sound after the person has touched
-// it once, so the audio engine is created on the first tap; if the phone still refuses, the celebration simply plays silent.
+// ── v156/v244: celebration audio (synthesized with Web Audio — no sound files to download or cache) ────────────────────────
+// Target = brass fanfare (filter-swept, detuned) over a string pad, timpani, cymbal swell, bell sparkles and an applauding crowd; Epic (streaks,
+// perfect day) adds a key-change lift; Planner = a brighter bell run. Fireworks: a rising whistle at launch, a low boom + crackle at each burst,
+// panned to where the burst is on screen, all through a small hall reverb. On/off is a per-device setting (Settings → Display → Celebrations).
+// Browsers only let a page make sound after the person has touched it once, so the audio engine is created on the first tap; if the phone still
+// refuses, the celebration simply plays silent.
 function celebSoundOn(){ return !(S.local && S.local.celebSound === false); }
-let _gcCtx = null, _gcNoise = null;
+let _gcCtx = null, _gcNoise = null, _gcIR = null;
 function gcAudioCtx(){
   try{
     const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return null;
@@ -4183,135 +4190,367 @@ function gcNoiseBuf(c){
   for(let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
   return (_gcNoise = b);
 }
-// Returns {pop(), stop()} or null when sound is off / unavailable.
+function gcReverbIR(c){   // a small hall: two seconds of darkening, decaying noise (generated once, a few hundred KB)
+  if(_gcIR && _gcIR.sampleRate===c.sampleRate) return _gcIR;
+  const len = Math.floor(c.sampleRate*2.1), b = c.createBuffer(2, len, c.sampleRate);
+  for(let ch=0;ch<2;ch++){ const d = b.getChannelData(ch); let lp = 0;
+    for(let i=0;i<len;i++){ const t = i/len; lp += ((Math.random()*2-1) - lp)*(.55 - .42*t); d[i] = lp*Math.pow(1-t, 3.2)*1.6; } }
+  return (_gcIR = b);
+}
+// One audio "voice kit" over a master bus + reverb. Shared by the grand show and the small chime.
+function gcKit(c, level){
+  const master = c.createGain(); master.gain.value = level;
+  const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 5; master.connect(comp); comp.connect(c.destination);
+  let rev = null, wet = null;
+  try{ rev = c.createConvolver(); rev.buffer = gcReverbIR(c); wet = c.createGain(); wet.gain.value = .34; master.connect(rev); rev.connect(wet); wet.connect(comp); }catch(e){ rev = null; }
+  const hasPan = typeof c.createStereoPanner === 'function';
+  const t0 = c.currentTime + .04;
+  const dest = (pan)=>{ if(!hasPan || !pan) return master; const p = c.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan)); p.connect(master); return p; };
+  const hz = n => 440*Math.pow(2, (n-69)/12);
+  const env = (g, t, a, d, vol)=>{ g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol), t+a); g.gain.exponentialRampToValueAtTime(.0001, t+a+d); };
+  const kit = {c, master, comp, t0, hz,
+    // plain oscillator note
+    tone(f, t, dur, type, vol, o){ o = o || {};
+      const os = c.createOscillator(), g = c.createGain(); os.type = type; os.frequency.setValueAtTime(f, t0+t);
+      if(o.glide) os.frequency.exponentialRampToValueAtTime(o.glide, t0+t+dur);
+      if(o.det) os.detune.value = o.det;
+      env(g, t0+t, o.a||.02, dur, vol); os.connect(g); g.connect(dest(o.pan)); os.start(t0+t); os.stop(t0+t+dur+(o.a||.02)+.05); },
+    // brass: two detuned saws through a low-pass that opens on the attack (the "blaaat")
+    brass(f, t, dur, vol, pan){
+      const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.Q.value = 2.2;
+      fl.frequency.setValueAtTime(500, t0+t); fl.frequency.exponentialRampToValueAtTime(Math.min(5200, f*7), t0+t+.07); fl.frequency.exponentialRampToValueAtTime(Math.max(900,f*2.6), t0+t+dur);
+      const g = c.createGain(); env(g, t0+t, .035, dur, vol); fl.connect(g); g.connect(dest(pan));
+      [-7,7].forEach(d=>{ const os = c.createOscillator(); os.type = 'sawtooth'; os.frequency.setValueAtTime(f, t0+t); os.detune.value = d; os.connect(fl); os.start(t0+t); os.stop(t0+t+dur+.1); }); },
+    // slow string / choir pad
+    pad(f, t, dur, vol, pan){
+      const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = 2200;
+      const g = c.createGain(); g.gain.setValueAtTime(.0001, t0+t); g.gain.linearRampToValueAtTime(vol, t0+t+.55); g.gain.setValueAtTime(vol, t0+t+dur*.55); g.gain.exponentialRampToValueAtTime(.0001, t0+t+dur);
+      fl.connect(g); g.connect(dest(pan));
+      [-9,0,9].forEach(d=>{ const os = c.createOscillator(); os.type = 'triangle'; os.frequency.value = f; os.detune.value = d; os.connect(fl); os.start(t0+t); os.stop(t0+t+dur+.1); }); },
+    // FM bell: a glassy ring
+    bell(f, t, dur, vol, pan, bright){
+      const car = c.createOscillator(), mod = c.createOscillator(), mg = c.createGain(), g = c.createGain();
+      car.type = 'sine'; mod.type = 'sine'; car.frequency.value = f; mod.frequency.value = f*3.5;
+      mg.gain.setValueAtTime(f*(bright||1.6), t0+t); mg.gain.exponentialRampToValueAtTime(.01, t0+t+dur*.6);
+      mod.connect(mg); mg.connect(car.frequency); env(g, t0+t, .005, dur, vol); car.connect(g); g.connect(dest(pan));
+      car.start(t0+t); mod.start(t0+t); car.stop(t0+t+dur+.05); mod.stop(t0+t+dur+.05); },
+    noise(t, dur, f, q, vol, type, pan, a){
+      const src = c.createBufferSource(); src.buffer = gcNoiseBuf(c); src.loop = true;
+      const fl = c.createBiquadFilter(); fl.type = type||'bandpass'; fl.frequency.value = f; fl.Q.value = q||1;
+      const g = c.createGain(); env(g, t0+t, a || Math.min(.03,dur/3), dur, vol);
+      src.connect(fl); fl.connect(g); g.connect(dest(pan)); src.start(t0+t, Math.random()*.5); src.stop(t0+t+dur+(a||.03)+.05); },
+    timp(t, vol){ this.tone(118, t, .55, 'sine', vol, {glide:44, a:.006}); this.noise(t, .08, 260, 1.2, vol*.6, 'lowpass'); },
+    swell(t, dur, vol){ const src = c.createBufferSource(); src.buffer = gcNoiseBuf(c); src.loop = true; const fl = c.createBiquadFilter(); fl.type = 'highpass'; fl.frequency.setValueAtTime(4200, t0+t); fl.frequency.exponentialRampToValueAtTime(7600, t0+t+dur*.5);
+      const g = c.createGain(); g.gain.setValueAtTime(.0001, t0+t); g.gain.exponentialRampToValueAtTime(vol, t0+t+dur*.38); g.gain.exponentialRampToValueAtTime(.0001, t0+t+dur);
+      src.connect(fl); fl.connect(g); g.connect(master); src.start(t0+t, Math.random()*.5); src.stop(t0+t+dur+.05); },
+    applause(from, to, n, vol){ for(let i=0;i<n;i++){ const t = from + Math.random()*(to-from), fade = 1 - (t-from)/(to-from)*.55;
+      this.noise(t, .035+Math.random()*.07, 1300+Math.random()*2700, .8, (vol*.55+Math.random()*vol*.6)*fade, 'bandpass', Math.random()*1.6-.8); }
+      this.noise(from, to-from, 800, .4, vol*.5, 'bandpass', 0, .6); },
+    sparkles(from, to, n, vol, notes){ for(let i=0;i<n;i++){ const t = from + Math.random()*(to-from), nt = notes[(Math.random()*notes.length)|0];
+      this.bell(hz(nt), t, .9 + Math.random()*.5, vol*(.6+Math.random()*.6), Math.random()*1.7-.85, 1.1); } },
+    fadeOut(){ try{ const t = c.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(.0001, t+.4); setTimeout(()=>{ try{ master.disconnect(); comp.disconnect(); if(rev){ rev.disconnect(); wet.disconnect(); } }catch(e){} }, 3000); }catch(e){} }
+  };
+  return kit;
+}
+// Returns {launch(pan), pop(pan,size,type), stop()} or null when sound is off / unavailable.
 function gcAudioStart(kind){
   if(!celebSoundOn()) return null;
   const c = gcAudioCtx(); if(!c) return null;
   try{
-    const now = c.currentTime + 0.04;
-    const master = c.createGain(); master.gain.value = 0.34;
-    const comp = c.createDynamicsCompressor(); master.connect(comp); comp.connect(c.destination);
-    const tone = (f, t, dur, type, vol, glide)=>{
-      const o = c.createOscillator(), g = c.createGain();
-      o.type = type; o.frequency.setValueAtTime(f, now+t); if(glide) o.frequency.exponentialRampToValueAtTime(glide, now+t+dur);
-      g.gain.setValueAtTime(0.0001, now+t); g.gain.exponentialRampToValueAtTime(vol, now+t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, now+t+dur);
-      o.connect(g); g.connect(master); o.start(now+t); o.stop(now+t+dur+0.05);
-    };
-    const noise = (t, dur, f, q, vol, type)=>{
-      const src = c.createBufferSource(); src.buffer = gcNoiseBuf(c); src.loop = true;
-      const flt = c.createBiquadFilter(); flt.type = type||'bandpass'; flt.frequency.value = f; flt.Q.value = q||1;
-      const g = c.createGain(); g.gain.setValueAtTime(0.0001, now+t); g.gain.exponentialRampToValueAtTime(vol, now+t+Math.min(0.03,dur/3)); g.gain.exponentialRampToValueAtTime(0.0001, now+t+dur);
-      src.connect(flt); flt.connect(g); g.connect(master); src.start(now+t, Math.random()*0.5); src.stop(now+t+dur+0.05);
-    };
-    const hz = n => 440*Math.pow(2, (n-69)/12);           // MIDI note -> Hz
+    const k = gcKit(c, .36), hz = k.hz;
     if(kind === 'planner'){
-      [79,83,86,91].forEach((n,i)=>{ tone(hz(n), i*0.10, 0.55, 'sine', 0.30); tone(hz(n)*2, i*0.10, 0.35, 'sine', 0.08); });   // G5 B5 D6 G6 bell run
-      [79,83,86,91].forEach(n=> tone(hz(n), 0.46, 1.5, 'triangle', 0.14));                                                    // ringing chord
-      tone(hz(103), 0.5, 0.9, 'sine', 0.06);
+      [79,83,86,91,95].forEach((n,i)=>{ k.bell(hz(n), i*.11, 1.3, .30, (i-2)*.28); k.tone(hz(n)*2, i*.11, .3, 'sine', .05); });   // G5 B5 D6 G6 B6 bell run
+      [67,71,74,79].forEach(n=> k.pad(hz(n), .45, 2.6, .07, (Math.random()-.5)*.6));                                         // G major pad
+      [79,83,86,91].forEach(n=> k.tone(hz(n), .55, 1.8, 'triangle', .10));
+      k.sparkles(.7, 2.8, 12, .06, [91,95,98,103]); k.swell(.45, 1.6, .05);
     } else {
-      [60,64,67,72].forEach((n,i)=>{ tone(hz(n), i*0.13, 0.22, 'sawtooth', 0.16); tone(hz(n)*2, i*0.13, 0.22, 'square', 0.04); }); // C E G C fanfare
-      [60,64,67,72,76].forEach(n=>{ tone(hz(n), 0.56, 1.6, 'sawtooth', 0.10); tone(hz(n), 0.56, 1.6, 'triangle', 0.12); });       // held chord
-      tone(110, 0.0, 0.5, 'sine', 0.30, 45);                                                                                     // timpani-ish thump
-      tone(hz(84), 1.5, 0.9, 'sine', 0.07);
-      for(let i=0;i<46;i++) noise(0.55 + Math.random()*2.3, 0.05 + Math.random()*0.08, 1400+Math.random()*2400, 0.8, 0.05 + Math.random()*0.05); // applause
-      noise(0.5, 1.8, 900, 0.4, 0.035);                                                                                              // crowd swell
+      [60,64,67,72].forEach((n,i)=>{ k.brass(hz(n), i*.13, i===3 ? .9 : .2, .17, (i-1.5)*.15); k.tone(hz(n)*2, i*.13, .2, 'square', .03); });  // C E G C fanfare
+      [48,55,60,64,67,72,76].forEach((n,i)=> k.brass(hz(n), .58, 1.9, .075, (i-3)*.12));                                                     // held chord
+      [60,64,67,72].forEach(n=> k.pad(hz(n), .5, 3.2, .06, (Math.random()-.5)*.8));
+      k.timp(0, .30); [.13,.26,.40].forEach(t=>k.timp(t, .14)); k.timp(.58, .34);
+      k.swell(.5, 1.7, .06); k.applause(.7, 3.5, 54, .05);
+      if(kind === 'epic'){   // key change: a lift up a whole step into a second chord, bigger swell
+        [62,66,69,74].forEach((n,i)=> k.brass(hz(n), 2.45+i*.1, i===3 ? 1.7 : .16, .17, (i-1.5)*.15));
+        [50,57,62,66,69,74,78].forEach((n,i)=> k.brass(hz(n), 3.05, 2.1, .075, (i-3)*.12));
+        k.timp(2.45, .3); k.timp(3.05, .36); k.swell(2.9, 2.2, .075); k.applause(3.0, 5.4, 46, .05);
+        k.sparkles(3.1, 5.2, 14, .06, [86,90,93,98]);
+      }
+      k.sparkles(.9, 3.2, 12, .05, [84,88,91,96]);
     }
-    for(let i=0;i<9;i++) tone(2200 + Math.random()*2600, 0.6 + Math.random()*1.9, 0.18, 'sine', 0.035);                              // sparkles
-    let lastPop = 0;
+    let lastPop = 0, pops = 0;
     return {
-      pop(){ const t = c.currentTime; if(t-lastPop < 0.22) return; lastPop = t;
-        const o = c.createOscillator(), g = c.createGain(); o.type='sine'; o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(40, t+0.16);
-        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.20, t+0.01); g.gain.exponentialRampToValueAtTime(0.0001, t+0.2);
-        o.connect(g); g.connect(master); o.start(t); o.stop(t+0.25);
-        const src = c.createBufferSource(); src.buffer = gcNoiseBuf(c); const f = c.createBiquadFilter(); f.type='highpass'; f.frequency.value=1500;
-        const ng = c.createGain(); ng.gain.setValueAtTime(0.0001, t); ng.gain.exponentialRampToValueAtTime(0.10, t+0.005); ng.gain.exponentialRampToValueAtTime(0.0001, t+0.14);
-        src.connect(f); f.connect(ng); ng.connect(master); src.start(t, Math.random()*0.5); src.stop(t+0.18); },
-      stop(){ try{ const t = c.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0.0001, t+0.35); setTimeout(()=>{ try{ master.disconnect(); comp.disconnect(); }catch(e){} }, 600); }catch(e){} }
+      launch(pan){ const t = c.currentTime - k.t0 + .005; if(pops > 40) return;
+        const os = c.createOscillator(), g = c.createGain(), fl = c.createBiquadFilter(), p = (c.createStereoPanner ? c.createStereoPanner() : null);
+        os.type = 'triangle'; os.frequency.setValueAtTime(420, c.currentTime); os.frequency.exponentialRampToValueAtTime(1700, c.currentTime+.62);
+        fl.type = 'bandpass'; fl.frequency.value = 1500; fl.Q.value = 1.2;
+        g.gain.setValueAtTime(.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(.05, c.currentTime+.12); g.gain.exponentialRampToValueAtTime(.0001, c.currentTime+.66);
+        os.connect(fl); fl.connect(g); if(p){ p.pan.value = Math.max(-1,Math.min(1,pan||0)); g.connect(p); p.connect(k.master); } else g.connect(k.master);
+        os.start(c.currentTime); os.stop(c.currentTime+.7); },
+      pop(pan, size, type){ const now = c.currentTime; if(now-lastPop < .07 || pops > 40) return; lastPop = now; pops++; size = size || 1;
+        const tt = now - k.t0;                       // kit times are relative to t0
+        k.tone(160, tt, .3, 'sine', .2*size, {glide:38, a:.008, pan});              // boom
+        k.noise(tt, .22, 900, .5, .13*size, 'lowpass', pan, .004);                   // body of the bang
+        k.noise(tt, .16, 3200, .7, .08*size, 'highpass', pan, .003);                  // snap
+        const cr = (type==='chrys' || type==='willow') ? 7 : type==='ring' ? 3 : 4;
+        for(let i=0;i<cr;i++) k.noise(tt+.12+Math.random()*.75, .025+Math.random()*.03, 3000+Math.random()*3500, 1, .05+Math.random()*.05, 'highpass', (pan||0)+(Math.random()-.5)*.3); },   // crackle
+      stop(){ k.fadeOut(); }
     };
   }catch(e){ console.warn('Celebration audio failed:', e); return null; }
 }
+// A soft rising three-note chime for the small celebrations (chapter done, target hit, milestone). Same on/off setting.
+function gcChime(){
+  if(!celebSoundOn()) return;
+  const c = gcAudioCtx(); if(!c) return;
+  try{ const k = gcKit(c, .3), hz = k.hz;
+    [88,91,95].forEach((n,i)=> k.bell(hz(n), i*.09, 1.15, .24, (i-1)*.25, 1.2));
+    k.pad(hz(76), .12, 1.4, .035, 0); k.sparkles(.3, 1.0, 4, .035, [100,103,107]);
+    setTimeout(()=>k.fadeOut(), 2600);
+  }catch(e){}
+}
+// ── v244: CELEBRATION ENGINE ─────────────────────────────────────────────────────────────────────────────────────────────
+// One stage (a canvas laid over the app that never takes a tap) draws everything: glowing fireworks with streaking trails (peony, chrysanthemum
+// with crackle, ring, palm, golden willow, heart), rockets that leave an ember tail, light flashes and shockwave rings, and confetti that really
+// tumbles (shaped pieces flipping in 3D, flutter, shimmer as they turn) plus curling streamers from the cannons. Sparks are additive, so
+// overlapping bursts glow instead of muddying. Frame-rate independent; it drops to a lighter show by itself if the phone struggles.
+// The sound is synthesized (Web Audio): brass fanfare, bell chimes, crowd, rocket whistles, bursts with a low boom + crackle, all panned to where
+// the burst is on screen and sent through a small hall reverb. Nothing to download. Visuals honour reduced motion; sound the Settings switch.
+const FX_PAL = [
+  {c:['#FFE08A','#FFC83D','#FFF6D8'], tail:'#FF9F1C'},   // gold
+  {c:['#FF9DBD','#FF4D8D','#FFE0EC'], tail:'#C2185B'},   // rose
+  {c:['#9BDAFF','#3FA9FF','#E6F6FF'], tail:'#1565C0'},   // azure
+  {c:['#93F7C6','#2ED47A','#E6FFF1'], tail:'#00A86B'},   // emerald
+  {c:['#CFB2FF','#8F5BFF','#F0E8FF'], tail:'#5E35B1'},   // violet
+  {c:['#FFB98A','#FF6B3D','#FFE8DA'], tail:'#D84315'},   // ember
+];
+const FX_CONF = ['#FF5A7A','#FFC83D','#3FA9FF','#2ED47A','#A66BFF','#FF8A3D','#FFFFFF','#FFE08A','#7FE6FF','#FF7AC6'];
+const _fxSpr = {};
+function fxSprite(hex){          // soft glow dot, built once per colour
+  if(_fxSpr[hex]) return _fxSpr[hex];
+  const s = 48, c = document.createElement('canvas'); c.width = c.height = s;
+  const x = c.getContext('2d'), n = parseInt(hex.slice(1),16), r = (n>>16)&255, g = (n>>8)&255, b = n&255;
+  const gr = x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);
+  gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.16,`rgba(${r},${g},${b},.95)`); gr.addColorStop(.5,`rgba(${r},${g},${b},.28)`); gr.addColorStop(1,`rgba(${r},${g},${b},0)`);
+  x.fillStyle = gr; x.fillRect(0,0,s,s);
+  return (_fxSpr[hex] = c);
+}
+function fxStage(opts){
+  opts = opts || {};
+  const root = document.createElement('div'); root.className = (opts.cls || 'grand-celeb') + ' fx-stage'; root.setAttribute('aria-hidden','true');
+  const cv = document.createElement('canvas'); cv.className = 'gc-canvas'; root.appendChild(cv); document.body.appendChild(root);
+  const st = {ok:false, W:window.innerWidth, H:window.innerHeight, root, onBurst:null, onLaunch:null};
+  const W = st.W, H = st.H; let ctx = null, dpr = 1;
+  try{ dpr = Math.min(window.devicePixelRatio||1, 2); cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); ctx = cv.getContext('2d'); st.ok = !!ctx; }catch(e){ ctx = null; }
+  const A = [], Cf = [], tl = [];
+  let q = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ? .8 : 1, raf = 0, last = 0, t0 = 0, wantClose = false, closed = false, slow = 0, onDone = null, rainEnd = 0, rainAcc = 0, rainRate = 0, now0 = 0;
+  const R = (a,b)=> a + Math.random()*(b-a);
+  const pickC = arr => arr[(Math.random()*arr.length)|0];
+
+  function spark(x,y,vx,vy,o){ A.push({k:0,x,y,vx,vy,g:o.g,d:o.d,life:1,dec:o.dec,tl:o.tl||0,sz:o.sz||1.6,c1:o.c1,c2:o.c2||o.c1,glow:o.glow||0,ph:Math.random()*6,tw:o.tw||0,die:o.die||null}); }
+  function flash(x,y,col,s){ A.push({k:2,x,y,col,life:1,R:150*s}); }
+  function ring(x,y,col,s){ A.push({k:3,x,y,r:5,vr:6*s,life:1,col}); }
+  function crackle(p){ for(let i=0;i<5;i++){ const a = Math.random()*6.283, v = R(.6,2); spark(p.x,p.y,Math.cos(a)*v,Math.sin(a)*v,{g:.03,d:.94,dec:.05,tl:.8,sz:1.2,c1:'#FFFFFF',c2:'#FFD27A',tw:1}); } }
+  function burst(x,y,pal,type,sc){
+    sc = sc || 1; if(A.length > 950) return;
+    const c = pal.c, tail = pal.tail, size = ({peony:1,chrys:1.15,ring:.85,palm:.95,willow:1.05,heart:.9})[type] || 1;
+    flash(x,y,c[0],.9*sc); ring(x,y,c[2],sc);
+    if(st.onBurst) st.onBurst(x/W*2-1, size*sc, type);
+    if(type==='peony' || type==='chrys'){
+      const ch = type==='chrys', n = Math.round((ch?62:80)*q*sc), sp = R(5.2,7)*Math.sqrt(sc);
+      for(let i=0;i<n;i++){
+        const u = Math.random()*2-1, a = Math.random()*6.283, pr = Math.sqrt(1-u*u)*(.9+Math.random()*.14), v = sp;
+        spark(x,y,Math.cos(a)*pr*v,Math.sin(a)*pr*v,{g:ch?.05:.045,d:ch?.968:.962,dec:ch?R(.0075,.011):R(.011,.017),tl:ch?2.6:1.5,sz:ch?2.1:1.9,c1:pickC(c),c2:tail,glow:i%4===0,tw:1,die:ch&&Math.random()<.38?crackle:null});
+      }
+    } else if(type==='ring'){
+      const n = Math.round(54*q*sc), sp = R(5.4,6.4)*Math.sqrt(sc), tilt = R(.28,.85), rot = R(0,6.283), cr = Math.cos(rot), sr = Math.sin(rot), col = pickC(c);
+      for(let i=0;i<n;i++){ const a = i/n*6.283, ux = Math.cos(a)*sp, uy = Math.sin(a)*sp*tilt;
+        spark(x,y,ux*cr-uy*sr,ux*sr+uy*cr,{g:.035,d:.962,dec:.014,tl:1.8,sz:1.7,c1:col,c2:tail,glow:i%4===0,tw:1}); }
+      for(let i=0;i<Math.round(14*q);i++){ const a = Math.random()*6.283, v = R(.3,1.6); spark(x,y,Math.cos(a)*v,Math.sin(a)*v,{g:.03,d:.95,dec:.03,tl:.6,sz:1.3,c1:'#FFFFFF',c2:col,tw:1}); }
+    } else if(type==='willow'){
+      const n = Math.round(60*q*sc), sp = R(3.4,4.8)*Math.sqrt(sc);
+      for(let i=0;i<n;i++){ const a = Math.random()*6.283, v = sp*(.55+Math.random()*.5);
+        spark(x,y,Math.cos(a)*v,Math.sin(a)*v,{g:.034,d:.978,dec:R(.0042,.0058),tl:3.4,sz:1.6,c1:'#FFE29A',c2:'#FF9F1C',glow:i%6===0,tw:1}); }
+    } else if(type==='palm'){
+      const arms = 7, rot = R(0,6.283);
+      for(let a=0;a<arms;a++){ const ang = rot + a/arms*6.283;
+        for(let j=0;j<Math.round(9*Math.max(.6,q));j++){ const v = (2.6+j*.72)*Math.sqrt(sc);
+          spark(x,y,Math.cos(ang)*v,Math.sin(ang)*v,{g:.06,d:.955,dec:.0105,tl:2.2,sz:2.1,c1:pickC(c),c2:tail,glow:j===8,tw:1}); } }
+    } else if(type==='heart'){
+      const n = Math.round(58*q*sc), k = .26*Math.sqrt(sc);
+      for(let i=0;i<n;i++){ const t = i/n*6.283, hx = 16*Math.pow(Math.sin(t),3), hy = -(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+        spark(x,y,hx*k,hy*k,{g:.018,d:.955,dec:.012,tl:.9,sz:2,c1:i%2?c[1]:c[0],c2:tail,glow:i%6===0,tw:1}); }
+    }
+  }
+  function rocket(x,ty,pal,type,sc){
+    A.push({k:1,x,y:H+6,vx:R(-.45,.45),vy:-Math.sqrt(2*.17*Math.max(120,H-ty)),g:.17,ty,pal,type,sc:sc||1,life:1,c1:'#FFE9B0'});
+    if(st.onLaunch) st.onLaunch(x/W*2-1);
+  }
+  function conf(x,y,vx,vy,o){
+    if(Cf.length > 380) return; o = o || {};
+    const sh = Math.random(); // 0 rect · 1 ribbon · 2 round · 3 diamond
+    Cf.push({k:0,x,y,vx,vy,shape:sh<.5?0:sh<.72?1:sh<.9?2:3,w:R(5,9.5),h:R(7,13),rot:R(0,6.283),vr:R(-.28,.28),flip:R(0,6.283),vf:R(.08,.32),ph:R(0,6.283),col:pickC(FX_CONF),term:R(2.6,4.4),age:0,life:1,g:o.g||.2});
+  }
+  function streamer(x,y,vx,vy,col){ const pts = []; for(let i=0;i<10;i++) pts.push({x:x-i*.01,y:y+i*.01}); Cf.push({k:1,pts,x,y,vx,vy,col,ph:R(0,6.283),amp:R(1.4,2.8),age:0,life:1}); }
+  function cannon(x,dir,s){
+    s = s || 1; const n = Math.round(48*s*q);
+    flash(x,H-8,'#FFE9A8',.9*s);
+    for(let i=0;i<n;i++){ const a = -Math.PI/2 + dir*R(.1,.82), v = R(11,20)*Math.sqrt(s)+ (i%7===0?3:0); conf(x,H+6,Math.cos(a)*v,Math.sin(a)*v); }
+    for(let i=0;i<2;i++){ const a = -Math.PI/2 + dir*R(.2,.7), v = R(12,17); streamer(x,H+6,Math.cos(a)*v,Math.sin(a)*v,pickC(FX_CONF)); }
+    for(let i=0;i<Math.round(10*q);i++){ const a = -Math.PI/2 + dir*R(.05,.9), v = R(5,10); spark(x,H,Math.cos(a)*v,Math.sin(a)*v,{g:.2,d:.95,dec:.03,tl:1.2,sz:1.5,c1:'#FFE9A8',c2:'#FF9F1C',tw:1}); }
+  }
+  function rain(ms, density){ rainEnd = now0 + ms; rainRate = (density||1)*.9; }
+  function at(ms, fn){ tl.push({t:ms,f:fn}); tl.sort((a,b)=>a.t-b.t); }
+
+  function finish(){
+    if(closed) return; closed = true; cancelAnimationFrame(raf);
+    root.classList.add('out'); setTimeout(()=>{ try{ root.remove(); }catch(e){} if(onDone) onDone(); }, 520);
+  }
+  function destroy(){ closed = true; cancelAnimationFrame(raf); try{ root.remove(); }catch(e){} }
+
+  function frame(now){
+    raf = requestAnimationFrame(frame); if(closed) return;
+    if(!t0){ t0 = now; last = now; }
+    now0 = now - t0; const dt = Math.min(50, now - last); last = now; const k = Math.max(.5, Math.min(2.5, dt/16.667));
+    slow += dt > 27 ? 1 : -1; if(slow < 0) slow = 0; if(slow > 26 && q > .5) q = .55;
+    while(tl.length && tl[0].t <= now0) tl.shift().f();
+    if(now0 < rainEnd){ rainAcc += rainRate*k*q; while(rainAcc >= 1){ rainAcc--; conf(R(0,W),-14,R(-1.2,1.2),R(1.2,3),{g:.12}); } }
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    // additive pass: sparks, rockets, flashes, rings
+    ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    for(let i=A.length-1;i>=0;i--){
+      const p = A[i];
+      if(p.k===0){
+        const dr = 1-(1-p.d)*k; p.vx *= dr; p.vy = p.vy*dr + p.g*k; p.x += p.vx*k; p.y += p.vy*k; p.life -= p.dec*k;
+        if(p.life <= 0 || p.y > H+40){ if(p.die && p.life<=0) p.die(p); A.splice(i,1); continue; }
+        let al = Math.min(1, p.life*1.7); if(p.tw){ p.ph += .55*k; al *= .66 + .34*Math.sin(p.ph); }
+        ctx.globalAlpha = al; ctx.strokeStyle = p.life > .42 ? p.c1 : p.c2; ctx.lineWidth = p.sz*(.55+.45*p.life);
+        ctx.beginPath(); ctx.moveTo(p.x - p.vx*p.tl, p.y - p.vy*p.tl); ctx.lineTo(p.x + .01, p.y); ctx.stroke();
+        if(p.glow && p.life > .25){ ctx.globalAlpha = al*.55; const s = 7 + 6*p.life; ctx.drawImage(fxSprite(p.c1), p.x-s, p.y-s, s*2, s*2); }
+      } else if(p.k===1){
+        p.vy += p.g*k; p.x += p.vx*k; p.y += p.vy*k;
+        if(Math.random() < .9) spark(p.x,p.y,R(-.4,.4),R(.4,1.3),{g:.03,d:.94,dec:.055,tl:0,sz:1.3,c1:'#FFB347',c2:'#FF6B00'});
+        ctx.globalAlpha = 1; ctx.drawImage(fxSprite('#FFD27A'), p.x-9, p.y-9, 18, 18);
+        if(p.y <= p.ty || p.vy >= -.5){ burst(p.x,p.y,p.pal,p.type,p.sc); A.splice(i,1); }
+      } else if(p.k===2){
+        p.life -= .07*k; if(p.life <= 0){ A.splice(i,1); continue; }
+        ctx.globalAlpha = p.life*p.life*.3; const s = p.R*(1.2-.2*p.life); ctx.drawImage(fxSprite(p.col), p.x-s, p.y-s, s*2, s*2);
+      } else {
+        p.life -= .05*k; if(p.life <= 0){ A.splice(i,1); continue; }
+        p.r += p.vr*k; p.vr *= 1-.1*k; ctx.globalAlpha = p.life*.32; ctx.lineWidth = .8 + 1.6*p.life; ctx.strokeStyle = p.col;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.283); ctx.stroke();
+      }
+    }
+    if(A.length > 1100) A.splice(0, A.length-1100);
+    // confetti + streamers pass
+    ctx.globalCompositeOperation = 'source-over';
+    for(let i=Cf.length-1;i>=0;i--){
+      const p = Cf[i]; p.age += dt;
+      if(p.k===0){
+        p.vx *= 1-.03*k; if(p.vy < 0) p.vy *= 1-.05*k; p.vy += p.g*k; if(p.vy > p.term) p.vy += (p.term-p.vy)*.12*k;
+        p.ph += .07*k; p.x += (p.vx + Math.sin(p.ph)*.7)*k; p.y += p.vy*k; p.rot += p.vr*k; p.flip += p.vf*k;
+        if(p.y > H+24 || p.x < -40 || p.x > W+40){ Cf.splice(i,1); continue; }
+        if(p.age > 6500){ p.life -= .03*k; if(p.life <= 0){ Cf.splice(i,1); continue; } }
+        const cf = Math.cos(p.flip), cr = Math.cos(p.rot), sr = Math.sin(p.rot);
+        ctx.setTransform(cr*dpr, sr*dpr, -sr*cf*dpr, cr*cf*dpr, p.x*dpr, p.y*dpr);
+        ctx.globalAlpha = p.life*(.78 + .22*Math.abs(cf)); ctx.fillStyle = Math.abs(cf) < .28 ? '#FFFFFF' : p.col;
+        if(p.shape===0) ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+        else if(p.shape===1) ctx.fillRect(-1.3,-p.h*.95,2.6,p.h*1.9);
+        else if(p.shape===2){ ctx.beginPath(); ctx.arc(0,0,p.w*.42,0,6.283); ctx.fill(); }
+        else { ctx.beginPath(); ctx.moveTo(0,-p.h*.6); ctx.lineTo(p.w*.5,0); ctx.lineTo(0,p.h*.6); ctx.lineTo(-p.w*.5,0); ctx.closePath(); ctx.fill(); }
+      } else {
+        p.vx *= 1-.02*k; p.vy += .16*k; if(p.vy > 4) p.vy += (4-p.vy)*.1*k; p.x += p.vx*k; p.y += p.vy*k; p.ph += .16*k;
+        const pts = p.pts; pts[0].x = p.x; pts[0].y = p.y;
+        for(let j=1;j<pts.length;j++){ let dx = pts[j].x-pts[j-1].x + Math.sin(p.ph + j*.7)*p.amp*1.5, dy = pts[j].y-pts[j-1].y - .6, d = Math.hypot(dx,dy) || 1; pts[j].x = pts[j-1].x + dx/d*4.6; pts[j].y = pts[j-1].y + dy/d*4.6; }
+        if(p.age > 2300){ p.life -= .04*k; if(p.life <= 0 || p.y > H+60){ Cf.splice(i,1); continue; } }
+        ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalAlpha = p.life*.92; ctx.strokeStyle = p.col; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
+        for(let j=1;j<pts.length-1;j++){ const mx = (pts[j].x+pts[j+1].x)/2, my = (pts[j].y+pts[j+1].y)/2; ctx.quadraticCurveTo(pts[j].x,pts[j].y,mx,my); }
+        ctx.stroke();
+      }
+    }
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalAlpha = 1;
+    if(wantClose && !A.length && !Cf.length && !tl.length && now0 > rainEnd) finish();
+  }
+  if(st.ok) raf = requestAnimationFrame(frame);
+  Object.assign(st, {burst, rocket, cannon, rain, flash, ring, at, finish, destroy,
+    closeWhenIdle(){ wantClose = true; }, whenDone(fn){ onDone = fn; }, isClosed(){ return closed; }});
+  return st;
+}
+function fxPickType(finale){
+  if(finale) return Math.random()<.5 ? 'willow' : 'chrys';
+  const r = Math.random();
+  return r<.30 ? 'peony' : r<.52 ? 'chrys' : r<.68 ? 'ring' : r<.80 ? 'willow' : r<.92 ? 'palm' : 'heart';
+}
+// The show itself. target: full display · planner: lighter, greener/golder · epic (streak / perfect day): longer with a double finale.
+function fxGrandShow(st, item, audio){
+  const W = st.W, H = st.H, kind = String(item.kind||'target'), epic = !!item.epic || /^c2-/.test(kind), planner = kind==='planner';
+  const pals = planner ? [0,3,2] : [0,1,2,3,4,5]; let lastP = -1;
+  const pal = ()=>{ let i, g = 0; do{ i = pals[(Math.random()*pals.length)|0]; }while(i===lastP && pals.length>1 && ++g<6); lastP = i; return FX_PAL[i]; };
+  const R = (a,b)=> a + Math.random()*(b-a);
+  if(audio){ st.onBurst = (pan,size,type)=>audio.pop(pan,size,type); st.onLaunch = pan=>audio.launch(pan); }
+  st.flash(W/2, H*.38, '#FFE9A8', 1.3);
+  st.cannon(0,1,1); st.cannon(W,-1,1);
+  const n = planner ? 5 : (epic ? 12 : 8); let t = 500;
+  for(let i=0;i<n;i++){
+    const x = W*(.14 + .72*((i*.618+Math.random()*.25)%1));
+    st.at(t, ()=>st.rocket(x, R(H*.12,H*.46), pal(), fxPickType(false), 1));
+    if(i===2 || (epic && i===7)) st.at(t+260, ()=>{ st.cannon(0,1,.7); st.cannon(W,-1,.7); });
+    t += R(300,520);
+  }
+  const fin = (k0)=>{ // finale: a volley across the whole sky
+    const cnt = epic ? 9 : 6;
+    for(let j=0;j<cnt;j++){ const x = W*(.1 + .8*(j/(cnt-1))) + R(-20,20); st.at(k0 + j*85, ()=>st.rocket(x, R(H*.1,H*.42), j%2 ? FX_PAL[0] : pal(), fxPickType(true), 1.1)); }
+    st.at(k0 + 1100, ()=>{ const hp = planner ? FX_PAL[3] : FX_PAL[1]; st.rocket(W*.5, H*.24, hp, 'heart', 1.15); });
+  };
+  const tf = t + 450; fin(tf); st.rain(epic ? 4200 : 3200, 1);
+  if(epic){ st.at(tf+3400, ()=>fin(0.1)); }
+  st.at(tf + (epic ? 4600 : 3300), ()=>st.closeWhenIdle());
+}
+function fxHeroBanner(item){
+  const el = document.createElement('div'); el.className = 'gc-banner'; el.setAttribute('role','status');
+  const mk = (tag, cls, txt)=>{ const e = document.createElement(tag); if(cls) e.className = cls; if(txt!=null) e.textContent = txt; return e; };
+  el.setAttribute('aria-label', [item.title, item.sub].filter(Boolean).join('. '));
+  el.appendChild(mk('div','gc-medal',item.icon || '🏆'));
+  const t = mk('div','gc-txt'); t.appendChild(mk('small','',item.kicker || 'Well done'));
+  const b = mk('b',''); b.setAttribute('aria-hidden','true');
+  String(item.title || 'Victory!').split('').forEach((ch,i)=>{ const s = mk('span','',ch===' ' ? '\u00a0' : ch); s.style.setProperty('--i', i); b.appendChild(s); });
+  t.appendChild(b);
+  if(item.sub) t.appendChild(mk('span','gc-sub',item.sub));
+  el.appendChild(t); document.body.appendChild(el);
+  setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>el.remove(), 600); }, 5400);
+  return el;
+}
 function playGrandCelebration(item, onClosed){
   try{ snowBurst(); }catch(e){}
-  // v156: a background gesture only -- fireworks + confetti cannons + sound + haptics + the usual small toast line. No card, nothing to tap
-  // or dismiss (the layer ignores touches, so whatever you are doing carries on), and it removes itself when the show is over.
   const reduced = prefersReducedMotion();
-  const root = document.createElement('div');
-  root.className = 'grand-celeb'; root.setAttribute('aria-hidden','true');
-  root.innerHTML = '<canvas class="gc-canvas"></canvas>';
-  document.body.appendChild(root);
   try{ if(navigator.vibrate && !reduced) navigator.vibrate([70,40,70,40,70,60,260]); }catch(e){}
-  const audio = gcAudioStart(item.sound || (item.kind==='planner' ? 'planner' : 'target'));
-  // The one-line message (screen readers get it too, like any milestone toast).
-  const head = String(item.title||'Victory!'); const msg = head.charAt(0) + head.slice(1).toLowerCase() + (item.sub ? ' ' + item.sub : '');
-  showMilestoneToast(msg);
-
-  let raf = 0, closed = false, autoTimer = 0, stopLaunch = false;
-  const cv = root.querySelector('.gc-canvas'); let ctx = null, W = 0, H = 0;
-  const parts = [];
+  const audio = gcAudioStart((item.sound==='planner' || item.kind==='planner') ? 'planner' : ((item.epic || /^c2-/.test(String(item.kind||''))) ? 'epic' : 'target'));
+  fxHeroBanner(item);
+  let closed = false, st = null, safety = 0;
+  const close = ()=>{
+    if(closed) return; closed = true; clearTimeout(safety);
+    if(audio) audio.stop();
+    if(st && !st.isClosed()) st.destroy();
+    if(onClosed) onClosed();
+  };
   if(!reduced){
-    try{
-      const dpr = Math.min(window.devicePixelRatio||1, 2);
-      W = window.innerWidth; H = window.innerHeight;
-      cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
-      ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
-    }catch(e){ ctx = null; }
-  }
-  const rnd = (a,b)=> a + Math.random()*(b-a);
-  const pick = ()=> GC_COLORS[(Math.random()*GC_COLORS.length)|0];
-  function cannon(x, dir){                           // confetti cannon from a bottom corner
-    for(let i=0;i<46;i++){
-      const a = (-Math.PI/2) + dir*rnd(0.15,0.75), v = rnd(9,17);
-      parts.push({t:'c', x, y:H+6, vx:Math.cos(a)*v, vy:Math.sin(a)*v, g:.30, drag:.985, w:rnd(5,9), h:rnd(3,6), r:rnd(0,6.28), vr:rnd(-.3,.3), life:1, decay:rnd(.006,.011), col:pick()});
-    }
-  }
-  function rocket(){                                  // firework: rises, then bursts
-    parts.push({t:'r', x:rnd(W*.15,W*.85), y:H+4, vx:rnd(-.6,.6), vy:-rnd(11,15), g:.18, tx:rnd(H*.12,H*.5), col:pick(), life:1});
-  }
-  function burst(x, y, col){
-    const n = 54;
-    for(let i=0;i<n;i++){
-      const a = (i/n)*6.283 + rnd(-.05,.05), v = rnd(2.2,6.2);
-      parts.push({t:'s', x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, g:.07, drag:.965, life:1, decay:rnd(.012,.02), col: Math.random()<.25 ? '#FFFFFF' : col, sz:rnd(1.6,2.8)});
-    }
-    if(audio) audio.pop();
-  }
-  let started = performance.now(), nextRocket = 300;
-  function frame(now){
-    raf = requestAnimationFrame(frame);
-    if(!ctx) return;
-    const el = now - started;
-    if(!stopLaunch && el > nextRocket){ rocket(); nextRocket += rnd(260,520); if(el > 4200) stopLaunch = true; }
-    ctx.clearRect(0,0,W,H);
-    for(let i=parts.length-1;i>=0;i--){
-      const p = parts[i];
-      if(p.t==='r'){
-        p.x += p.vx; p.y += p.vy; p.vy += p.g;
-        ctx.fillStyle = p.col; ctx.globalAlpha = 1; ctx.fillRect(p.x-1.5, p.y-1.5, 3, 3);
-        if(p.y <= p.tx || p.vy >= -1){ burst(p.x, p.y, p.col); parts.splice(i,1); }
-        continue;
-      }
-      p.vx *= p.drag; p.vy = p.vy*p.drag + p.g; p.x += p.vx; p.y += p.vy; p.life -= p.decay;
-      if(p.life <= 0 || p.y > H+30){ parts.splice(i,1); continue; }
-      ctx.globalAlpha = Math.max(0, Math.min(1, p.life*1.4)); ctx.fillStyle = p.col;
-      if(p.t==='c'){ p.r += p.vr; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); }
-      else { ctx.beginPath(); ctx.arc(p.x,p.y,p.sz,0,6.283); ctx.fill(); }
-    }
-    ctx.globalAlpha = 1;
-    if(parts.length > 700) parts.splice(0, parts.length-700);
-    if(stopLaunch && !parts.length){ close(); }       // show over -> tidy up
-  }
-  if(ctx){
-    cannon(0, 1); cannon(W, -1);
-    setTimeout(()=>{ if(!closed && ctx){ cannon(0,1); cannon(W,-1); } }, 1400);
-    raf = requestAnimationFrame(frame);
-  }
-  function close(){
-    if(closed) return; closed = true;
-    clearTimeout(autoTimer); cancelAnimationFrame(raf);
-    root.classList.add('out');
-    setTimeout(()=>{ if(audio) audio.stop(); root.remove(); if(onClosed) onClosed(); }, reduced ? 20 : 600);
-  }
-  autoTimer = setTimeout(close, reduced ? 3200 : 8000);   // safety net (e.g. a hidden tab pauses the animation frames)
+    st = fxStage({cls:'grand-celeb'});
+    if(st.ok){ fxGrandShow(st, item, audio); st.whenDone(close); } else { st.destroy(); st = null; setTimeout(close, 3400); }
+  } else setTimeout(close, 3400);
+  safety = setTimeout(close, reduced ? 4000 : 20000);   // safety net (a hidden tab pauses animation frames)
+}
+// Small celebration (milestones): a pop of confetti from both corners, a golden burst up top, a soft chime, a glass toast.
+function playMini(text, withToast){
+  try{ gcChime(); }catch(e){}
+  try{ if(navigator.vibrate && !prefersReducedMotion()) navigator.vibrate([25,30,45]); }catch(e){}
+  if(withToast) showMilestoneToast(text);
+  if(prefersReducedMotion()) return;
+  const st = fxStage({cls:'confetti-layer'}); if(!st.ok){ st.destroy(); return; }
+  const W = st.W, H = st.H;
+  st.cannon(0,1,.6); st.cannon(W,-1,.6);
+  st.at(170, ()=>st.burst(W*.5, Math.min(H*.28,230), FX_PAL[0], 'peony', .6));
+  st.at(420, ()=>st.burst(W*(Math.random()<.5?.22:.78), H*.3, FX_PAL[(Math.random()*6)|0], 'ring', .5));
+  st.rain(1000, .55); st.at(1500, ()=>st.closeWhenIdle());
+  setTimeout(()=>st.destroy(), 9000);
 }
 // Queue a grand celebration (plays next, ahead of any waiting small toasts; one of each kind at a time).
 function celebrateGrand(item){
@@ -17458,12 +17697,16 @@ function pendingItemsFor(profileId){
   const items = [];
   (S.shared.tasks[profileId]||[]).forEach(t=>{
     if((t.linkType==='lecture' || t.linkType==='chapter') && !t.done && t.date && t.date<=todayStr()){
-      items.push({paperId:t.paperId, itemId:t.refId, label:t.title, date:t.date, category:t.linkType==='lecture'?'lectures':t.linkCategory});
+      items.push({paperId:t.paperId, itemId:t.refId, label:t.title, date:t.date, category:t.linkType==='lecture'?'lectures':t.linkCategory, tid:t.id});
     }
   });
+  // v244: the list follows the Planner. Older days first (as before), and inside each day the same order the Planner shows -- Paper 1 → 6 by default,
+  // or whatever order was dragged there -- so a reorder in the Planner shows up here the next time this page draws.
+  const pos = {};
+  [...new Set(items.map(it=>it.date))].forEach(d=>{ const m = {}; combinedTaskList(profileId, d).forEach((t,i)=>{ m[t.id] = i; }); pos[d] = m; });
   // v191: a revision planned on several dates shows once (its earliest due date) — doing it closes that one date
   const seen = new Set();
-  return items.sort((a,b)=>a.date.localeCompare(b.date)).filter(it=>{ const k = it.paperId+'|'+it.category+'|'+it.itemId; if(seen.has(k)) return false; seen.add(k); return true; }).slice(0,8);
+  return items.sort((a,b)=>a.date.localeCompare(b.date) || ((pos[a.date][a.tid]??999)-(pos[b.date][b.tid]??999))).filter(it=>{ const k = it.paperId+'|'+it.category+'|'+it.itemId; if(seen.has(k)) return false; seen.add(k); return true; }).slice(0,8);
 }
 function pendingPlanSection(){
   const me = S.local.myProfile;

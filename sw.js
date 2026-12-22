@@ -362,7 +362,8 @@
 // v241 — Back button: from Timer / Planner / Journey / Money, Back now goes to Home first; a second Back leaves the app.
 // v242 — Home: reminder tray, countdown dial, hour-segmented target bar, week chart goal line, Features tidy-up; Planner: paper-order default + drag to reorder.
 // v243 — Home: date hero, War Countdown card and today's target card put back exactly as in v241 (other v242 changes stay).
-const CACHE_VERSION = 'olympus-v243';
+// v244 — Celebrations: new fireworks/confetti engine, richer synthesized sound, premium toast + banner; Timer "Today's Plan" follows Planner order.
+const CACHE_VERSION = 'olympus-v244';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
