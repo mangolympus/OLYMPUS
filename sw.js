@@ -363,7 +363,8 @@
 // v242 — Home: reminder tray, countdown dial, hour-segmented target bar, week chart goal line, Features tidy-up; Planner: paper-order default + drag to reorder.
 // v243 — Home: date hero, War Countdown card and today's target card put back exactly as in v241 (other v242 changes stay).
 // v244 — Celebrations: new fireworks/confetti engine, richer synthesized sound, premium toast + banner; Timer "Today's Plan" follows Planner order.
-const CACHE_VERSION = 'olympus-v244';
+// v245 — Planner Timeline (planned vs performed slots, Umang only); Targets get a start date + target date.
+const CACHE_VERSION = 'olympus-v245';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the

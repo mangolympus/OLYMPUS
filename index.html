@@ -103,6 +103,92 @@ html[data-fx="inferno-day"] .card{border-color:color-mix(in srgb,#ff7a30 22%,var
 #app-root.view-enter{animation:viewFadeSlide .28s cubic-bezier(.22,.8,.4,1)}
 
 
+/* PLANNER TIMELINE (v245) — paper colours are for this screen only; bright for Night, deeper for Day */
+:root{--tl-fr:#D64545;--tl-afm:#E8711A;--tl-audit:#E3AE00;--tl-dt:#2F6FDB;--tl-idt:#1F9D63;
+  --tl-on-fr:#fff;--tl-on-afm:#fff;--tl-on-audit:#1a1300;--tl-on-dt:#fff;--tl-on-idt:#fff}
+html[data-mode="dark"]{--tl-fr:#FF6B6B;--tl-afm:#FF9F43;--tl-audit:#FFD93D;--tl-dt:#5AA9FF;--tl-idt:#4FCB92;
+  --tl-on-fr:#2a0808;--tl-on-afm:#2a1500;--tl-on-audit:#2a2200;--tl-on-dt:#061a33;--tl-on-idt:#052617}
+.p-fr{--c:var(--tl-fr);--on:var(--tl-on-fr)}.p-afm{--c:var(--tl-afm);--on:var(--tl-on-afm)}.p-audit{--c:var(--tl-audit);--on:var(--tl-on-audit)}
+.p-dt{--c:var(--tl-dt);--on:var(--tl-on-dt)}.p-idt{--c:var(--tl-idt);--on:var(--tl-on-idt)}.p-gen{--c:var(--text-faint);--on:var(--bg)}
+.tl-seg{display:flex;gap:4px;padding:3px;margin:0 0 6px;background:var(--surface2);border:1px solid var(--border);border-radius:14px}
+.tl-seg button{flex:1;border:0;background:transparent;color:var(--text-muted);font:inherit;font-size:12.5px;font-weight:800;padding:8px 6px;border-radius:10px;cursor:pointer;transition:background .2s,color .2s}
+.tl-seg button.on{background:var(--accent-gradient,var(--active-accent));color:var(--on-accent,#fff);box-shadow:0 4px 12px color-mix(in srgb,var(--active-accent) 30%,transparent)}
+.tl-card{padding:8px 8px 8px;margin-top:0}
+.tl-bar{display:flex;align-items:center;gap:6px;justify-content:space-between;margin-bottom:6px}
+.tl-bar .pl-daywrap{flex:1;display:flex;justify-content:center}
+.tl-bar2{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.tl-today,.tl-add{border:1px solid var(--accent-border,var(--border));background:var(--accent-surface,var(--surface2));color:var(--active-accent);font:inherit;font-size:12px;font-weight:800;padding:7px 12px;border-radius:999px;cursor:pointer}
+.tl-add{margin-left:auto;background:var(--accent-gradient,var(--active-accent));color:var(--on-accent,#fff);border:0}
+.tl-n-seg{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:2px}
+.tl-n-seg button{border:0;background:transparent;color:var(--text-muted);font:inherit;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;cursor:pointer}
+.tl-n-seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm,0 1px 2px rgba(0,0,0,.2))}
+.tl-sum{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--text-muted);margin:0 2px 8px}
+.tl-sum b{color:var(--text);font-weight:800}.tl-sum u{text-decoration:none;color:var(--green,#4FCB92);font-weight:800}
+.tl-sum .k{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--active-accent)}.tl-sum .k.pf{background:var(--active-accent)}
+.tl-note{font-size:11px;color:var(--text-faint);margin:-4px 2px 8px}
+.tl-loose{display:flex;gap:6px;overflow-x:auto;margin:0 0 8px;padding:2px 2px 4px;align-items:center;-webkit-overflow-scrolling:touch}
+.tl-ll{font-size:10.5px;font-weight:800;color:var(--text-faint);flex:none;text-transform:uppercase;letter-spacing:.06em}
+.tl-chip{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--c) 55%,var(--border));background:color-mix(in srgb,var(--c) 12%,var(--surface));color:var(--text);font:inherit;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer}
+.tl-chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}.tl-chip em{font-style:normal;font-weight:800;color:var(--active-accent);font-size:10.5px}.tl-chip.dn{opacity:.55;text-decoration:line-through}
+.tl-dh{display:flex;padding-left:46px}
+.tl-dcell{flex:1;min-width:0;border:0;background:transparent;color:var(--text-muted);font:inherit;text-align:center;padding:2px 0 5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0}
+.tl-dcell small{font-size:10px;font-weight:700}.tl-dcell b{font-size:15px;color:var(--text);font-weight:800;line-height:1.25;min-width:26px;border-radius:999px}.tl-dcell em{font-style:normal;font-size:9.5px;color:var(--text-faint)}
+.tl-dcell.now b{background:var(--active-accent);color:var(--on-accent,#fff)}
+.tl-scroll{height:max(360px,calc(100dvh - 210px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-top:1px solid var(--border);border-radius:0 0 10px 10px}
+.tl-grid{position:relative;display:flex;padding-top:0}
+.tl-axis{position:relative;flex:none;width:46px}
+.tl-axis span{position:absolute;right:6px;transform:translateY(-50%);font-size:10px;font-weight:700;color:var(--text-faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl-axis span:first-child{transform:none}.tl-axis sup{font-size:7.5px;margin-left:1px}
+.tl-cols{position:relative;flex:1;display:flex;min-width:0}
+.tl-col{position:relative;flex:1;min-width:0;display:flex;gap:2px;padding:0 1px;border-left:1px solid var(--border);
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--tl-h) - 1px),color-mix(in srgb,var(--text) 9%,transparent) calc(var(--tl-h) - 1px),color-mix(in srgb,var(--text) 9%,transparent) var(--tl-h))}
+.tl-col.today{background-color:color-mix(in srgb,var(--active-accent) 5%,transparent)}
+.tl-lane{position:relative;min-width:0;flex:1}.tl-lane.pl{flex:1.15}.tl-lane.pf{flex:.85;border-left:1px dashed color-mix(in srgb,var(--text) 14%,transparent)}.tl-lane.off{opacity:.35}
+.tl-slot{position:absolute;left:1px;right:1px;border-radius:9px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 15%,var(--surface));color:color-mix(in srgb,var(--c) 70%,var(--text));overflow:hidden;padding:3px 6px 3px 7px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column;gap:0;box-sizing:border-box;transition:box-shadow .2s,transform .15s}
+.tl-slot:focus-visible{outline:2px solid var(--active-accent);outline-offset:1px}
+.tl-slot::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.tl-fill{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--c) 34%,transparent);pointer-events:none;border-radius:0 0 7px 7px}
+.tl-slot>*:not(.tl-fill){position:relative}
+.tl-n{font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:.02em}.tl-t,.tl-i{font-size:10.5px;font-weight:600;opacity:.88;line-height:1.25;font-variant-numeric:tabular-nums}
+.tl-b{position:absolute!important;top:3px;right:4px;font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px;background:var(--c);color:var(--on)}
+.tl-b.miss{background:var(--bad);color:#fff}.tl-b.live,.tl-b.now{animation:tlPulse 1.6s ease-in-out infinite}
+.tl-slot.s-miss{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--bad) 14%,var(--surface)) 0 6px,color-mix(in srgb,var(--c) 10%,var(--surface)) 6px 12px);border-style:dashed}
+.tl-slot.s-live{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 40%,transparent),0 0 16px color-mix(in srgb,var(--c) 45%,transparent)}
+.tl-slot.s-done{background:color-mix(in srgb,var(--c) 26%,var(--surface))}
+.tl-slot.lifted{z-index:6;transform:scale(1.025);box-shadow:0 12px 28px rgba(0,0,0,.45);transition:none}
+.tl-slot.tl-sm{padding:2px 3px 2px 5px;border-radius:7px}.tl-slot.tl-sm .tl-n{font-size:10px}.tl-slot.tl-sm .tl-b{font-size:8px;top:2px;right:2px;padding:0 3px}.tl-slot.tl-sm::before{width:3px}.tl-slot.tl-sm .tl-t{font-size:8.5px}
+.tl-rz{position:absolute!important;left:0;right:0;bottom:0;height:16px;touch-action:none;cursor:ns-resize}
+.tl-rz::after{content:'';position:absolute;left:50%;bottom:4px;width:26px;height:3px;margin-left:-13px;border-radius:2px;background:currentColor;opacity:.5}
+.tl-sess{position:absolute;left:1px;right:1px;border-radius:7px;background:var(--c);color:var(--on);padding:2px 5px;overflow:hidden;font-size:10px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.tl-sess b{display:block;font-size:10.5px}.tl-sess span{font-weight:700;opacity:.85}
+.tl-sess.live{animation:tlPulse 1.6s ease-in-out infinite;box-shadow:0 0 14px color-mix(in srgb,var(--c) 70%,transparent)}
+.tl-now{position:absolute;height:0;border-top:2px solid var(--bad);z-index:4;pointer-events:none}.tl-now i{position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.tl-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 2px 2px;font-size:10.5px;font-weight:700;color:var(--text-muted)}
+.tl-legend span i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin-right:4px}.tl-lg2{margin-left:auto;color:var(--text-faint);font-weight:600}
+.tl-tip{position:fixed;z-index:1000;pointer-events:none;background:var(--surface);color:var(--text);border:1px solid var(--accent-border,var(--border));box-shadow:var(--shadow);border-radius:10px;padding:5px 10px;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
+body.tl-dragging{-webkit-user-select:none;user-select:none}
+.lec-edit-sheet.tl-sheet{padding:10px 16px calc(18px + env(safe-area-inset-bottom));max-height:90dvh;overflow-y:auto;overscroll-behavior:contain}
+.tl-sheet input,.tl-sheet select{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 10px;box-sizing:border-box;max-width:100%}
+.tl-sh-row2 label input{width:100%}
+.tl-sh-lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text-faint);margin:12px 0 6px}.tl-sh-lbl small{text-transform:none;letter-spacing:0;font-weight:600}
+.tl-pp{display:flex;gap:6px;flex-wrap:wrap}
+.tl-pp button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--border));background:var(--surface2);color:var(--text);font:inherit;font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:999px;cursor:pointer}
+.tl-pp button i{width:10px;height:10px;border-radius:50%;background:var(--c)}.tl-pp button.on{background:var(--c);color:var(--on);border-color:var(--c)}.tl-pp button.on i{background:var(--on)}
+.tl-sh-row2{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--text-muted)}.tl-sh-row2 label{display:flex;flex-direction:column;gap:4px;flex:1;font-weight:700}.tl-sh-row2 input,.tl-sh-row2 select,#tl-note{font:inherit}
+#tl-note{width:100%}
+.tl-dchips{display:flex;gap:6px;margin-top:8px}.tl-dchips button,.tl-days button{border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);font:inherit;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer}
+.tl-days{display:flex;gap:5px;flex-wrap:wrap}.tl-days button.on{background:var(--active-accent);color:var(--on-accent,#fff);border-color:var(--active-accent)}
+.tl-sh-stat{margin:4px 0 4px}.tl-sh-bar{height:8px;border-radius:5px;background:var(--surface2);overflow:hidden}.tl-sh-bar i{display:block;height:100%;background:var(--accent-gradient,var(--active-accent));border-radius:5px}
+.tl-sh-row{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--text-muted);margin-top:6px;align-items:center}.tl-sh-row b{color:var(--text)}
+.tl-b2{font-style:normal;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--text-muted)}
+.tl-b2.done{background:color-mix(in srgb,var(--green,#4FCB92) 22%,transparent);color:var(--green,#4FCB92)}.tl-b2.miss{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}.tl-b2.live,.tl-b2.part{background:color-mix(in srgb,var(--amber,#D9973F) 22%,transparent);color:var(--amber,#D9973F)}
+.tl-task{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}.tl-task span{flex:1;min-width:0;overflow-wrap:anywhere}.tl-task.dn span{text-decoration:line-through;color:var(--text-faint)}.tl-task select{font-size:11px;max-width:96px;padding:5px 6px}
+.tl-sh-empty{font-size:12px;color:var(--text-faint);padding:6px 0}
+.tl-sh-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tl-sh-btns .btn-accent{flex:1}
+.tl-strip{padding:4px 0}.tl-srow{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border);cursor:pointer}.tl-srow:last-child{border-bottom:0}
+.tl-srow>i{width:6px;align-self:stretch;border-radius:3px;background:var(--c)}.tl-srow>div{flex:1;min-width:0}.tl-srow b{display:block;font-size:12.5px}.tl-srow small{font-size:10.5px;color:var(--text-faint)}.tl-srow>span{font-size:11px;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums}
+@keyframes tlPulse{50%{opacity:.7}}
+@media (prefers-reduced-motion:reduce){.tl-b.live,.tl-b.now,.tl-sess.live{animation:none}}
 /* GRAND CELEBRATION (v155, v156: background-only · v244: premium engine) — fireworks + confetti drawn over the app, never blocking it (no taps captured) */
 .grand-celeb{position:fixed;inset:0;z-index:950;pointer-events:none;opacity:0;animation:gcFadeIn .3s ease forwards}
 .grand-celeb.out{animation:gcFadeOut .6s ease forwards}
@@ -7499,6 +7585,7 @@ const BK_LAYERS = [
   {id:'cdp',     alive:()=>S.view==='timer' && !!S._showCountdownPicker,          close:()=>{ S._showCountdownPicker = false; renderApp(); }},
   {id:'money',   alive:()=>S.view==='money' && !!document.querySelector('#money-root .modal-bg.show:not(.closing)'), close:()=>document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}))},
   {id:'gift',    alive:()=>{ const e = document.getElementById('gf-ov'); return !!e && !e.classList.contains('out'); }, close:()=>gfClose()},
+  {id:'tl',      alive:()=>!!document.getElementById('tl-overlay'),               close:()=>tlCloseSheet()},
   {id:'chatsheet', alive:()=>!!S._chatSheetFor && !!document.querySelector('.chat-sheet-overlay'), close:()=>dismissChatSheet()},
 ];
 let _bkOrder = [], _bkN = 0, _bkSilent = 0, _bkRaf = 0;
@@ -7856,6 +7943,7 @@ function _renderAppImpl(){
   if(S.fullscreenTimerOpen && typeof renderFullscreenTimer === 'function') renderFullscreenTimer();
   ensureTimerTickIfLive();
   jyPostRender();
+  if(S.view==='planner' && tlMode()){ try{ tlPostRender(); }catch(e){} }
   if(S.view==='home') hmPauseOffscreen();
 }
 // v123: whatever redraws the screen (poll, push, visibility, navigation), a live session on either phone must have the
@@ -12369,6 +12457,7 @@ function computeTargetNotifications(profileId){
 function planThisTarget(profileId, targetId){
   const t = targetById(profileId, targetId); if(!t) return;
   const sd = targetStatusData(profileId, t);
+  const planBase = (t.startDate && t.startDate > todayStr()) ? t.startDate : todayStr();   // v245: a target that starts later is planned from its start date
   if(sd.remaining<=0){ showToast('Nothing left to plan — this target is already met.'); return; }
   if(!t.plannedTaskIds) t.plannedTaskIds = [];
   // Drop references to tasks that no longer exist (deleted independently in Planner) so we
@@ -12382,12 +12471,12 @@ function planThisTarget(profileId, targetId){
   if(!S.shared.tasks[profileId]) S.shared.tasks[profileId] = [];
   if(t.type==='hours' || t.type==='mock'){
     if(existingOpen.length===0){
-      const dlGap = daysBetweenDates(todayStr(), t.deadline), spanDays = dlGap>=0 ? dlGap+1 : 7, b0 = targetBrief(profileId, t);
+      const dlGap = daysBetweenDates(planBase, t.deadline), spanDays = dlGap>=0 ? dlGap+1 : 7, b0 = targetBrief(profileId, t);
       const paper = t.paperId ? paperById(t.paperId) : null, newIds = [];
       if(t.type==='hours'){
         const per = Math.max(0.5, Math.round(Math.max(0, b0.need)*2)/2 || 1); // half-hour steps
         for(let i = 0; i < Math.min(spanDays, 14); i++){
-          const d = new Date(); d.setDate(d.getDate()+i);
+          const d = new Date(planBase+'T12:00:00'); d.setDate(d.getDate()+i);
           const task = {id:uid(), title:`Study ${paper ? paper.nick : ''}${paper ? ': ' : 'for '}${tgFmt(per)}h`, date:todayStr(d), done:false, linkType:null, priority:t.priority, notes:'Created from Targets — "Plan This Target".'};
           S.shared.tasks[profileId].push(task); newIds.push(task.id);
         }
@@ -12395,7 +12484,7 @@ function planThisTarget(profileId, targetId){
       } else {
         const weeks = Math.max(1, Math.min(6, Math.ceil(spanDays/7)));
         for(let i = 0; i < weeks; i++){
-          const d = new Date(); d.setDate(d.getDate()+Math.min(spanDays-1, i*7));
+          const d = new Date(planBase+'T12:00:00'); d.setDate(d.getDate()+Math.min(spanDays-1, i*7));
           const task = {id:uid(), title:`Take a ${paper ? paper.nick : ''} mock test (aim ${b0.mock && b0.mock.n1<=100 ? b0.mock.nextTxt : t.targetValue+'%'})`.replace('  ',' '), date:todayStr(d), done:false, linkType:null, priority:t.priority, notes:'Created from Targets — "Plan This Target".'};
           S.shared.tasks[profileId].push(task); newIds.push(task.id);
         }
@@ -12432,9 +12521,9 @@ function planThisTarget(profileId, targetId){
     const toCreate = pendingItems.slice(0, neededCount);
     // v127: spread the items across today..deadline (the next 7 days if it is already overdue). It used to schedule exactly one a day
     // from today, which ignored the deadline and the pace the card says you need (62 lectures became 62 days).
-    const dlGap = daysBetweenDates(todayStr(), t.deadline);
+    const dlGap = daysBetweenDates(planBase, t.deadline);
     const spanDays = dlGap>=0 ? dlGap+1 : 7;
-    spreadNote = toCreate.length>1 ? `, about ${fmtPerDay(toCreate.length/spanDays)} a day until ${fmtShortDate(targetDateFromToday(spanDays-1))}` : '';
+    spreadNote = toCreate.length>1 ? `, about ${fmtPerDay(toCreate.length/spanDays)} a day until ${fmtShortDate(tgAddDays(planBase, spanDays-1))}` : '';
     const newIds = [];
     let createdNow = 0;
     toCreate.forEach((item, i)=>{
@@ -12442,7 +12531,7 @@ function planThisTarget(profileId, targetId){
       // Item already has an open Planner task → reuse it instead of stacking a duplicate on top.
       const dup = manualTasksFor(profileId).find(x=>x.linkType===linkType && x.linkCategory===linkCategory && x.paperId===t.paperId && x.refId===item.refId && !x.done);
       if(dup){ newIds.push(dup.id); return; }
-      const d = new Date(); d.setDate(d.getDate()+Math.min(spanDays-1, Math.floor(i*spanDays/toCreate.length))); // evenly across the days, last item lands by the deadline
+      const d = new Date(planBase+'T12:00:00'); d.setDate(d.getDate()+Math.min(spanDays-1, Math.floor(i*spanDays/toCreate.length))); // evenly across the days, last item lands by the deadline
       const task = {id:uid(), title:item.label, date:todayStr(d), done:false,
         linkType, linkCategory, paperId:t.paperId, refId:item.refId,
         priority:t.priority, notes:'Created from Targets — "Plan This Target".'};
@@ -12562,7 +12651,8 @@ function targetMockBrief(profileId, t, sd, paper, mine, completed, overdue){
 function mtCardHtml(profileId, target, opts){
   const b = targetBrief(profileId, target);
   const style = `--mt-color:${b.sd.meta.color};--mt-tint:${b.sd.meta.tint}`;
-  const sub = `${b.paper ? b.paper.code+' · '+b.paper.nick : 'General'} · due ${fmtShortDate(target.deadline)}`;
+  const notStarted = !b.completed && target.startDate && target.startDate > todayStr();
+  const sub = `${b.paper ? b.paper.code+' · '+b.paper.nick : 'General'} · ${notStarted ? 'starts '+fmtShortDate(target.startDate)+' · ' : ''}due ${fmtShortDate(target.deadline)}`;
   const left = b.completed ? '<b>Goal reached</b>' : `<b>${b.toGoTxt}</b> to go`;
   const right = b.completed ? (target.completedAt ? `done ${fmtShortDate(target.completedAt)}` : '')
     : (b.overdue ? `<b>${-b.dl}</b> ${tgPlural(-b.dl,'day')} overdue` : (b.dl===0 ? '<b>Due today</b>' : `<b>${b.dl}</b> ${tgPlural(b.dl,'day')} left`));
@@ -12599,6 +12689,7 @@ function tgCardFootHtml(profileId, t, b){
 function targetsUrgentList(profileId){
   const all = milestoneTargetsFor(profileId).filter(t=>!t.completedAt);
   const urgent = all.map(t=>({t, sd:targetStatusData(profileId,t)}))
+    .filter(x=> !(x.t.startDate && x.t.startDate > todayStr()))   // v245: a target that has not started yet never nags
     .filter(x=> x.sd.status==='OVERDUE' || x.sd.status==='CRITICAL' || x.sd.status==='AT_RISK' || x.sd.daysLeft<=2)
     .sort((a,b)=>{
       const rank = {OVERDUE:0, CRITICAL:1, AT_RISK:2, ON_TRACK:3};
@@ -12749,7 +12840,7 @@ function applyTargetIdea(i){
   const x = (S._targetIdeas||[])[i]; if(!x) return;
   const g = id => document.getElementById(id);
   if(S.targetsView==='create' && g('mtc-paper')){
-    g('mtc-paper').value = x.paperId; g('mtc-type').value = x.type; g('mtc-value').value = x.value; g('mtc-deadline').value = targetDateFromToday(x.days);
+    g('mtc-paper').value = x.paperId; g('mtc-type').value = x.type; g('mtc-value').value = x.value; g('mtc-deadline').value = targetDateFromToday(x.days); if(g('mtc-start')) g('mtc-start').value = todayStr();
     g('mtc-title').value = '';
     g('mtc-value').dataset.kind = tgFormKind(x.type); // the idea already carries a sensible goal: don't swap it for the default
     setTargetUnitToggle(x.unit); onTargetTypeChange();
@@ -12760,7 +12851,7 @@ function applyTargetIdea(i){
 
 // ── The form (new + edit share it) ───────────────────────────────────────────────────────────────────────────────────
 // Goal quick-picks, "by when" quick-picks and a live line that says what the goal actually takes (items per day, and how that
-// compares with your recent lecture pace). Start date and priority were dropped: nothing useful depended on them.
+// compares with your recent lecture pace). v245: the start date is back as a choice (study-hours targets count from it).
 function openTargetCreateForm(draft){ S.targetsProfile = S.local.myProfile; S.targetsView = 'create'; S.targetsDraft = draft || null; renderTargetsPopup(); }
 function targetFormHtml(profileId, existing, draft){
   const e = existing || null, d = draft || {};
@@ -12770,6 +12861,7 @@ function targetFormHtml(profileId, existing, draft){
   const unit = type==='overall' || type==='mock' ? 'percent' : (type==='hours' ? 'count' : (e ? (e.unit||'percent') : (d.unit||'percent')));
   const val = e ? e.targetValue : (d.value!=null ? d.value : tgFormDefault(kind));
   const dl = e ? e.deadline : ((d.deadline && d.deadline>=todayStr()) ? d.deadline : targetDateFromToday(d.days||14));
+  const sd0 = e ? (e.startDate || todayStr()) : todayStr();   // v245: the start date can be chosen (past, today or a later day)
   const title = e ? e.title : (d.title||'');
   const ideas = e ? [] : targetSuggestions(profileId);
   S._targetIdeas = ideas;
@@ -12792,10 +12884,13 @@ function targetFormHtml(profileId, existing, draft){
         </div>
       </div>
     </div>
-    <div class="mt-form-row"><label>By when</label>
-      <div class="mt-chips">${[[7,'1 week'],[14,'2 weeks'],[30,'1 month']].map(([n,l])=>`<button type="button" class="mt-chip" data-due="${n}" onclick="setTargetDue(${n})">${l}</button>`).join('')}</div>
-      <input type="date" id="mtc-deadline" value="${dl}" oninput="refreshTargetFormPreview()" onchange="refreshTargetFormPreview()">
+    <div class="mt-pair">
+      <div class="mt-form-row" style="flex:1"><label>Start date</label>
+        <input type="date" id="mtc-start" value="${sd0}" oninput="refreshTargetFormPreview()" onchange="refreshTargetFormPreview()"></div>
+      <div class="mt-form-row" style="flex:1"><label>Target date</label>
+        <input type="date" id="mtc-deadline" value="${dl}" oninput="refreshTargetFormPreview()" onchange="refreshTargetFormPreview()"></div>
     </div>
+    <div class="mt-chips" style="margin:-2px 0 8px"><span class="mt-note" style="align-self:center">Finish within</span>${[[7,'1 week'],[14,'2 weeks'],[30,'1 month']].map(([n,l])=>`<button type="button" class="mt-chip" data-due="${n}" onclick="setTargetDue(${n})">${l}</button>`).join('')}</div>
     <div id="mtc-preview" class="mt-preview"></div>
     <div class="mt-form-row"><label>Name (optional)</label>
       <input type="text" id="mtc-title" maxlength="80" value="${escChat(title)}"></div>
@@ -12822,7 +12917,7 @@ function targetFormDraft(){
   return {
     paperId: g('mtc-paper').value, type,
     unit: (type==='overall' || type==='mock') ? 'percent' : (type==='hours' ? 'count' : ((tog && tog.dataset.unit) || 'percent')),
-    targetValue: Number(g('mtc-value').value), deadline: g('mtc-deadline').value, title: (g('mtc-title').value||'').trim(),
+    targetValue: Number(g('mtc-value').value), deadline: g('mtc-deadline').value, startDate: (g('mtc-start') && g('mtc-start').value) || todayStr(), title: (g('mtc-title').value||'').trim(),
   };
 }
 function autoTargetTitle(d){
@@ -12860,7 +12955,9 @@ function setTargetUnitToggle(unit){
   refreshTargetFormPreview();
 }
 function setTargetGoal(v){ const i = document.getElementById('mtc-value'); if(i) i.value = v; const ty = document.getElementById('mtc-type'); if(ty && tgFormKind(ty.value)!=='items') refreshTargetFormPreview(); else setTargetUnitToggle('percent'); }
-function setTargetDue(n){ const i = document.getElementById('mtc-deadline'); if(i) i.value = targetDateFromToday(n); refreshTargetFormPreview(); }
+// v245: "finish within N days" counts from the chosen start date (or from today when the start is already past)
+function tgFormBase(){ const st = document.getElementById('mtc-start'), t = todayStr(); return (st && st.value && st.value > t) ? st.value : t; }
+function setTargetDue(n){ const i = document.getElementById('mtc-deadline'); if(i) i.value = tgAddDays(tgFormBase(), n); refreshTargetFormPreview(); }
 // items/day you have actually been finishing lately (lectures carry a completion date; chapters do not)
 function recentLecturePace(profileId, paperId){
   const today = todayStr();
@@ -12876,13 +12973,15 @@ function targetPreview(profileId, d, existing){
   if(d.unit==='percent' && d.targetValue>100) return {warn:true, html:"A percentage goal can't be above 100%."};
   if(d.type==='mock' && !d.paperId) return {warn:true, html:'Pick the paper for the mock average.'};
   if(!d.deadline) return {html:'Pick a deadline to see the daily pace this needs.'};
-  const dl = daysBetweenDates(today, d.deadline);
+  const base = (d.startDate && d.startDate > today) ? d.startDate : today;   // a later start: the pace is counted from that day
+  if(d.startDate && d.startDate > d.deadline) return {warn:true, html:'The start date is after the target date.'};
+  const dl = daysBetweenDates(base, d.deadline);
   const timeTxt = dl===0 ? 'today' : `${dl} ${tgPlural(dl,'day')}`;
   const passed = dl<0 ? ' That date has already passed.' : '';
   const tmp = Object.assign({}, existing||{}, {id:'preview', type:d.type, paperId:d.paperId, unit:d.unit, targetValue:d.targetValue, deadline:d.deadline,
     manualProgress: (existing && existing.type==='custom') ? (existing.manualProgress||0) : 0});
   if(d.type==='hours'){
-    const start = (existing && existing.startDate) || today, done = tgRound1(targetHoursSince(profileId, {paperId:d.paperId, startDate:start}));
+    const start = d.startDate || (existing && existing.startDate) || today, done = tgRound1(targetHoursSince(profileId, {paperId:d.paperId, startDate:start}));
     const left = Math.max(0, tgRound1(d.targetValue - done)), where = d.paperId ? (paperById(d.paperId)||{}).nick : 'all papers';
     if(left<=0) return {warn:true, html:`You have already logged <b>${done}h</b> on ${where} since this started. Set a higher goal.`};
     let html = `<b>${left}h</b> to go on ${where} (${done}h logged since the start).`, warn = dl<0;
@@ -12936,7 +13035,7 @@ function refreshTargetFormPreview(){
   const d = targetFormDraft();
   const existing = S.targetsView==='edit' ? targetById(me, S.targetEditId) : null;
   document.querySelectorAll('#targets-root [data-goal]').forEach(b=> b.classList.toggle('active', (tgFormKind(d.type)!=='items' || d.unit==='percent') && Number(b.dataset.goal)===d.targetValue));
-  document.querySelectorAll('#targets-root [data-due]').forEach(b=> b.classList.toggle('active', d.deadline===targetDateFromToday(Number(b.dataset.due))));
+  document.querySelectorAll('#targets-root [data-due]').forEach(b=> b.classList.toggle('active', d.deadline===tgAddDays(tgFormBase(), Number(b.dataset.due))));
   const gc = document.getElementById('mtc-goal-chips'); if(gc) gc.style.display = (tgFormKind(d.type)!=='items' || d.unit==='percent') ? '' : 'none';
   const ti = document.getElementById('mtc-title'); if(ti) ti.placeholder = d.type==='custom' ? 'Name this target (e.g. 10 mock tests)' : autoTargetTitle(d);
   const r = targetPreview(me, d, existing);
@@ -12950,15 +13049,17 @@ function readTargetForm(existing){
   if(d.unit==='percent' && d.targetValue>100){ showToast("A percentage goal can't be above 100."); return null; }
   if(d.type==='hours' && d.targetValue>2000){ showToast('That is a lot of hours. Pick a goal under 2000.'); return null; }
   if(d.type==='mock' && !d.paperId){ showToast('Pick the paper for the mock average.'); return null; }
-  if(!d.deadline){ showToast('Pick a deadline.'); return null; }
-  if(d.deadline < todayStr() && !(existing && existing.deadline===d.deadline)){ showToast('Pick a deadline from today onward.'); return null; }
+  if(!d.deadline){ showToast('Pick a target date.'); return null; }
+  if(!d.startDate){ showToast('Pick a start date.'); return null; }
+  if(d.startDate > d.deadline){ showToast('The start date must be on or before the target date.'); return null; }
+  if(d.deadline < todayStr() && !(existing && existing.deadline===d.deadline)){ showToast('Pick a target date from today onward.'); return null; }
   if(d.type==='custom' && !d.title){ showToast('Name this custom target.'); return null; }
   if(!d.title) d.title = autoTargetTitle(d);
   return d;
 }
 function submitCreateTarget(profileId){
   const d = readTargetForm(null); if(!d) return;
-  const t = createTarget(profileId, {title:d.title, paperId:d.paperId, type:d.type, unit:d.unit, targetValue:d.targetValue, startDate:todayStr(), deadline:d.deadline, priority:'med'});
+  const t = createTarget(profileId, {title:d.title, paperId:d.paperId, type:d.type, unit:d.unit, targetValue:d.targetValue, startDate:d.startDate, deadline:d.deadline, priority:'med'});
   S.targetsDraft = null;
   S.targetDetailId = t.id; S.targetsView = 'detail'; // straight to the plan, so you see what it takes
   renderTargetsPopup();
@@ -12983,14 +13084,15 @@ function submitEditTarget(profileId, targetId){
   const t = targetById(profileId, targetId);
   if(!t){ showToast('This target no longer exists.'); S.targetsView='dashboard'; renderTargetsPopup(); return; }
   const d = readTargetForm(t); if(!d) return;
-  const {title, paperId, type, unit, targetValue, deadline} = d;
+  const {title, paperId, type, unit, targetValue, deadline, startDate} = d;
   const measureChanged = t.type!==type || (t.paperId||'')!==(paperId||'') || t.unit!==unit;
   const hadPlan = (t.plannedTaskIds||[]).length>0 && (measureChanged || t.deadline!==deadline);
-  Object.assign(t, {title, paperId, type, unit, targetValue, deadline, updatedAt: Date.now()}); // start date + priority stay as they were
+  const startChanged = (t.startDate||'') !== startDate;
+  Object.assign(t, {title, paperId, type, unit, targetValue, deadline, startDate, updatedAt: Date.now()}); // priority stays as it was
   if(type==='custom' && t.manualProgress===undefined) t.manualProgress = 0;
   // What "progress" means changed (other paper / type / unit): the old once-a-day snapshots no longer describe this target,
   // so pace starts over from today rather than mixing two different measures.
-  if(measureChanged) t.progressLog = [];
+  if(measureChanged || startChanged) t.progressLog = [];
   // A finished target whose goal was raised past what's done becomes active again; otherwise it just stays finished.
   if(t.completedAt && targetCurrentValue(profileId, t) < t.targetValue){ t.completedAt = null; forgetTargetCelebration(profileId, t.id); }
   try{ ensureTargetSnapshot(profileId, t); }catch(err){ console.warn('[Targets] snapshot error on edit:', err); }
@@ -13074,7 +13176,7 @@ function targetDetailHtml(profileId, targetId){
   const ro = profileId !== S.local.myProfile; // v134: the other person's target: everything visible (KPIs, charts), nothing editable
   const b = targetBrief(profileId, t);
   const style = `--mt-color:${b.sd.meta.color};--mt-tint:${b.sd.meta.tint}`;
-  const sub = `${b.paper ? b.paper.code+' · '+b.paper.nick : 'General'} · ${targetTypeInfo(t.type).short} · due ${fmtShortDate(t.deadline)}`;
+  const sub = `${b.paper ? b.paper.code+' · '+b.paper.nick : 'General'} · ${targetTypeInfo(t.type).short} · ${(t.startDate && t.startDate>todayStr()) ? 'starts '+fmtShortDate(t.startDate)+' · ' : ''}due ${fmtShortDate(t.deadline)}`;
   const head = `<div class="card mt-card" ${ro?'':`data-mt-edit="${t.id}"`} style="${style};cursor:default;margin-bottom:12px">
     <div class="mt-head">
       <div style="min-width:0"><div class="mt-title" style="font-size:16px">${escChat(t.title)}</div><div class="mt-sub">${sub}</div></div>
@@ -14372,7 +14474,7 @@ function chatStatusInfo(otherId){
 const SINGLE_OWNER_SHARED_KEYS = ['logs','targets','chapters','lectures','mockScores','tasks',
   'profileInfo','dailyTargetOverride','prefs','celebratedMilestones','habits','habitLog',
   'diary','plannerTargets','lectureCompletionTarget','papers','milestoneTargets','pushSubscriptions','pushPrefs',
-  'diaryMood','diaryReflections','dailyChallenges','dcState','frChaptersLegacy','challenges','chl2','journey','paperMocks','chetnasya','releaseSeen'];   // v227: chetnasya = each person's own meditation record
+  'diaryMood','diaryReflections','dailyChallenges','dcState','frChaptersLegacy','challenges','chl2','journey','paperMocks','chetnasya','releaseSeen','tlSlots'];   // v227: chetnasya = each person's own meditation record
 // v150: frChaptersLegacy (the pre-Ind AS-wise FR chapter list, kept as a backup per profile) is each person's own slice too.
 // v136: the Diary's reflections (and the mistakes log inside them) and the daily-challenge records are each person's own too, but were
 // never registered here, so a partner's save made from a stale copy could roll back a diary entry you had just written, and her diary
@@ -17631,7 +17733,7 @@ function timerCardHtml(){
   let controls = '';
   if(ls.status==='idle'){
     const last = S.local.lastTimerSelection;
-    const defaultPaper = last && last.paperId ? last.paperId : '';
+    const defaultPaper = tlActiveSlotPaper(S.local.myProfile) || (last && last.paperId ? last.paperId : '');   // v245: inside a Timeline slot the timer opens on that slot's paper
     controls = `
       <div class="tm-hint">Hold the dial to start</div>
       <div class="tm-picker">
@@ -17710,10 +17812,10 @@ function pendingItemsFor(profileId){
 }
 function pendingPlanSection(){
   const me = S.local.myProfile;
-  const items = pendingItemsFor(me);
-  if(!items.length) return `<div class="section-title">Today's Plan</div><div class="card" style="text-align:center;color:var(--text-faint);font-size:12.5px;padding:20px">Nothing overdue — you're all caught up! 🎉</div>`;
+  const items = pendingItemsFor(me), slotsStrip = tlTodayStripHtml(me);
+  if(!items.length) return slotsStrip + `<div class="section-title">Today's Plan</div><div class="card" style="text-align:center;color:var(--text-faint);font-size:12.5px;padding:20px">Nothing overdue — you're all caught up! 🎉</div>`;
   const scrollStyle = items.length>3 ? 'max-height:172px;overflow-y:auto;-webkit-overflow-scrolling:touch' : '';
-  return `
+  return slotsStrip + `
   <div class="section-title">Today's Plan</div>
   <div class="card" style="padding:4px 0;${scrollStyle}">
     ${items.map(it=>{
@@ -22670,10 +22772,407 @@ function plTaskRowHtml(t, vp, isMe, canDrag){
     ${isMe?`<button type="button" class="task-more" aria-label="Task actions" onclick="openTaskActionSheet('${vp}','${t.id}')">⋯</button>`:''}
   </div>`;
 }
+// ═══ v245: PLANNER TIMELINE ══════════════════════════════════════════════════════════════════════════════════════════════
+// A day / 3-day / week time grid inside the Planner. Each day has two lanes side by side: PLANNED (the slots you make: "Audit 2–6 pm") and
+// PERFORMED (what the timer actually recorded), so planned vs performed reads at a glance. Planner tasks attach to the slot of their paper
+// automatically (or to the slot you pick), and the slot shows how much of its time was really studied.
+//  • Data: S.shared.tlSlots[profile] = {since, slots:[{id, date, s, e, paperId, note, rid?}]}  (s / e = minutes of the STUDY day, which runs 5:00 → 5:00;
+//    1:00 am is 1500). A single-owner key like tasks/logs. `since` = the day the Timeline was first opened: performed time is only shown from then on.
+//  • Task ↔ slot: a Planner task has an optional `slot` (a slot id, or 'none'); without it the task belongs to the first slot of its paper that day.
+//  • Papers 1–5 only (IBS is mocks, not planned here). Colours are for this screen only. Slots on one day can never overlap.
+//  • Who: TL_ENABLED_FOR below. Today only Umang; add 'chetna' there when it should open for both profiles.
+const TL_ENABLED_FOR = ['umang'];
+const TL_PAPERS = ['fr','afm','audit','dt','idt'];
+const TL_D0 = 300, TL_D1 = 1740, TL_SNAP = 15, TL_MIN = 15, TL_H = 56;       // study day 5:00 → 5:00 (+24 h), snap 15 min, 56 px an hour
+let _tlDrag = null, _tlGuard = 0, _tlTimer = 0;
+function tlOn(){ const me = S.local && S.local.myProfile; return !!me && TL_ENABLED_FOR.includes(me) && S.viewingProfile===me; }
+function tlMode(){ return tlOn() && S.local.tlMode==='timeline'; }
+function tlN(){ return [1,3,7].includes(S.local && S.local.tlDays) ? S.local.tlDays : 1; }
+function tlStore(pid, create){
+  if(!S.shared.tlSlots || typeof S.shared.tlSlots!=='object') S.shared.tlSlots = {};
+  let st = S.shared.tlSlots[pid];
+  if(!st && create) st = S.shared.tlSlots[pid] = {since: todayStr(), slots: []};
+  if(st && !Array.isArray(st.slots)) st.slots = [];
+  return st || null;
+}
+function tlSlots(pid, date){ const st = tlStore(pid); return st ? st.slots.filter(x=>x.date===date).sort((a,b)=>a.s-b.s) : []; }
+function tlSince(pid){ const st = tlStore(pid); return st ? (st.since||todayStr()) : todayStr(); }
+const tlPaperName = id => { const p = paperById(id); return p ? p.nick : 'General'; };
+function tlClock(m){ m = ((Math.round(m)%1440)+1440)%1440; const h = Math.floor(m/60), mm = m%60, ap = h>=12 ? 'pm' : 'am', h12 = h%12===0 ? 12 : h%12; return mm ? `${h12}:${String(mm).padStart(2,'0')} ${ap}` : `${h12} ${ap}`; }
+function tlInput(m){ m = ((Math.round(m)%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); }
+function tlParse(v, asEnd, startM){ if(!/^\d\d:\d\d$/.test(v||'')) return null; let m = Number(v.slice(0,2))*60 + Number(v.slice(3)); if(m < TL_D0) m += 1440; if(asEnd && m===TL_D0 && startM>TL_D0) m = TL_D1; return m; }
+function tlDur(m){ m = Math.max(0, Math.round(m)); const h = Math.floor(m/60), mm = m%60; return h ? (mm ? `${h}h ${String(mm).padStart(2,'0')}m` : `${h}h`) : `${mm}m`; }
+function tlMinOf(iso, date){ return Math.round((new Date(iso) - new Date(date+'T05:00:00'))/60000) + TL_D0; }
+function tlNowM(){ return tlMinOf(new Date().toISOString(), todayStr()); }
+const tlY = m => (m - TL_D0) / 60 * TL_H;
+function tlSessions(pid, date){
+  const out = [];
+  ((S.shared.logs && S.shared.logs[pid]) || []).forEach(l=>{
+    if(l.date!==date || !l.startTime || !(l.hours>0)) return;
+    const s = Math.max(TL_D0, tlMinOf(l.startTime, date)), e = Math.min(TL_D1, tlMinOf(l.startTime, date) + Math.max(1, Math.round(l.hours*60)));
+    if(e > s) out.push({id:l.id, paperId:l.paperId||'', s, e, label:l.itemLabel||'', live:false});
+  });
+  const L = (typeof liveSessionInfo==='function') ? liveSessionInfo(pid) : null;
+  if(L && L.date===date && L.ts && L.ts.startTime){
+    const s0 = tlMinOf(new Date(L.ts.startTime).toISOString(), date), s = Math.max(TL_D0, s0), e = Math.min(TL_D1, Math.max(s0+1, s0 + Math.round(L.hours*60)));
+    if(e > s) out.push({id:'live', paperId:L.paperId||'', s, e, label:'Running now', live:true});
+  }
+  return out.sort((a,b)=>a.s-b.s);
+}
+function tlOverlapMin(a, b){ return Math.max(0, Math.min(a.e,b.e) - Math.max(a.s,b.s)); }
+// How a slot went: minutes of the SAME paper actually studied inside its window
+function tlSlotPerf(slot, sess){ let m = 0; sess.forEach(x=>{ if(x.paperId===slot.paperId) m += tlOverlapMin(slot, x); }); return Math.min(m, slot.e-slot.s); }
+function tlSlotState(slot, date, perfMin, pid){
+  const plan = slot.e - slot.s, today = todayStr();
+  if(date < tlSince(pid)) return 'na';
+  if(date > today) return 'plan';
+  const now = tlNowM();
+  if(date===today && now < slot.s) return 'plan';
+  if(date===today && now <= slot.e) return perfMin>0 ? 'live' : 'now';
+  const pct = perfMin/plan;
+  return pct>=.9 ? 'done' : (perfMin>0 ? 'part' : 'miss');
+}
+const TL_STATE_TXT = {plan:'Planned', now:'Now · not started', live:'In progress', done:'Done', part:'Partly done', miss:'Missed', na:''};
+// Planner tasks of one day, in Planner order, attached to slots
+function tlTaskMap(pid, date){
+  const slots = tlSlots(pid, date), by = {}, loose = [];
+  slots.forEach(s=>{ by[s.id] = []; });
+  combinedTaskList(pid, date).forEach(t=>{
+    const raw = manualTasksFor(pid).find(x=>x.id===t.id), ov = raw && raw.slot;
+    let sl = null;
+    if(ov==='none') sl = null;
+    else if(ov && by[ov]) sl = slots.find(s=>s.id===ov);
+    else if(t.paperId) sl = slots.find(s=>s.paperId===t.paperId) || null;
+    if(sl) by[sl.id].push(t); else loose.push(t);
+  });
+  return {slots, by, loose};
+}
+function tlConflict(pid, date, s, e, ignoreId){ return tlSlots(pid, date).find(x=>x.id!==ignoreId && s < x.e && e > x.s) || null; }
+function tlDayStats(pid, date){
+  const slots = tlSlots(pid, date), sess = date>=tlSince(pid) ? tlSessions(pid, date) : [];
+  const planned = slots.reduce((a,x)=>a+(x.e-x.s),0), onPlan = slots.reduce((a,x)=>a+tlSlotPerf(x,sess),0);
+  const studied = date>=tlSince(pid) ? Math.round((typeof liveHoursOnDate==='function' ? liveHoursOnDate(pid,date) : hoursOnDate(pid,date))*60) : 0;
+  return {slots, sess, planned, onPlan, studied, extra: Math.max(0, studied-onPlan)};
+}
+// ── view ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+function tlAnchor(){ return S.tlAnchor || todayStr(); }
+function tlDates(){
+  const n = tlN(); let a = tlAnchor();
+  if(n===7){ const d = new Date(a+'T12:00:00'); d.setDate(d.getDate() - ((d.getDay()+6)%7)); a = localDateStr(d); }
+  return Array.from({length:n}, (_,i)=>tgAddDays(a, i));
+}
+function tlSegHtml(){
+  if(!tlOn()) return '';
+  const m = tlMode();
+  return `<div class="tl-seg" role="tablist" aria-label="Planner view"><button type="button" role="tab" aria-selected="${!m}" class="${m?'':'on'}" onclick="tlSetMode('list')">☰ List</button><button type="button" role="tab" aria-selected="${m}" class="${m?'on':''}" onclick="tlSetMode('timeline')">▦ Timeline</button></div>`;
+}
+async function tlSetMode(m){
+  if(!tlOn()) return;
+  S.local.tlMode = m; S._tlScroll = null;
+  if(m==='timeline' && !tlStore(S.local.myProfile)){ tlStore(S.local.myProfile, true); saveShared(); }
+  try{ await saveLocal(); }catch(e){}
+  renderApp();
+}
+function tlSetDays(n){ S.local.tlDays = n; S._tlScroll = null; try{ saveLocal(); }catch(e){} tlRedraw(); }
+function tlStep(dir){ S.tlAnchor = tgAddDays(tlAnchor(), dir*tlN()); S._tlScroll = null; tlRedraw(); }
+function tlToday(){ S.tlAnchor = todayStr(); S._tlScroll = null; tlRedraw(); }
+function tlGoDate(v){ if(/^\d{4}-\d\d-\d\d$/.test(v||'')){ S.tlAnchor = v; S._tlScroll = null; tlRedraw(); } }
+function tlHeadLabel(dates){
+  const f = (d, o)=>new Date(d+'T12:00:00').toLocaleDateString('en-IN', o);
+  if(dates.length===1) return {a:f(dates[0],{weekday:'short', day:'numeric', month:'short'}), b: dates[0]===todayStr() ? 'Today' : (typeof plRelDay==='function' ? plRelDay(dates[0]) : '')};
+  return {a:`${f(dates[0],{day:'numeric', month:'short'})} – ${f(dates[dates.length-1],{day:'numeric', month:'short'})}`, b: dates.includes(todayStr()) ? 'This ' + (dates.length===7?'week':'stretch') : ''};
+}
+function tlBlockHtml(sl, date, pid, tm, sess, n){
+  const perf = tlSlotPerf(sl, sess), st = tlSlotState(sl, date, perf, pid), plan = sl.e - sl.s, pct = Math.round(perf/plan*100);
+  const tasks = (tm.by[sl.id]||[]), tdone = tasks.filter(t=>t.done).length, h = Math.max(14, (plan/60*TL_H) - 2);
+  const c = n===1 ? '' : ' tl-sm';
+  const name = tlPaperName(sl.paperId);
+  const sub = (h < 34 || n>1) ? '' : `<span class="tl-t">${tlClock(sl.s)} – ${tlClock(sl.e)}</span>`;
+  const info = (n===1 && h >= 56) ? `<span class="tl-i">${tasks.length ? `${tdone}/${tasks.length} tasks · ` : ''}${st==='na' ? tlDur(plan) : `${tlDur(perf)} of ${tlDur(plan)}`}</span>` : '';
+  const badge = (st==='na' || st==='plan') ? '' : `<em class="tl-b ${st}">${st==='live'||st==='now' ? '●' : (st==='done' ? '✓' : (st==='miss' ? '✕' : pct+'%'))}</em>`;
+  const fill = (st==='na'||st==='plan'||st==='now') ? '' : `<i class="tl-fill" style="height:${Math.min(100,pct)}%"></i>`;
+  return `<div class="tl-slot p-${sl.paperId} s-${st}${c}" role="button" tabindex="0" data-slot="${sl.id}" aria-label="${escChat(name)} ${tlClock(sl.s)} to ${tlClock(sl.e)}${st!=='na'?', '+TL_STATE_TXT[st]:''}"
+    style="top:${tlY(sl.s)+1}px;height:${h}px" onpointerdown="tlSlotDown(event,'${sl.id}')" onclick="tlSlotClick(event,'${sl.id}')" onkeydown="tlSlotKey(event,'${sl.id}')">${fill}<b class="tl-n">${escChat(name)}</b>${badge}${sub}${info}${h>=40 ? '<span class="tl-rz" aria-hidden="true"></span>' : ''}</div>`;
+}
+function tlSessHtml(x, n){
+  const h = Math.max(6, (x.e-x.s)/60*TL_H - 1), name = tlPaperName(x.paperId), big = h >= 30 && n===1;
+  return `<div class="tl-sess p-${x.paperId||'gen'}${x.live?' live':''}" style="top:${tlY(x.s)}px;height:${h}px" onclick="tlSessInfo('${x.id}','${x.s}','${x.e}','${x.paperId}')" role="button" aria-label="Studied ${escChat(name)} ${tlDur(x.e-x.s)}">${big ? `<b>${escChat(name)}</b><span>${tlDur(x.e-x.s)}</span>` : ''}</div>`;
+}
+function tlSessInfo(id, s, e, paperId){
+  const l = id==='live' ? null : ((S.shared.logs[S.local.myProfile]||[]).find(x=>x.id===id));
+  showToast(`${tlPaperName(paperId)} · ${tlClock(+s)} – ${tlClock(+e)} · ${tlDur(e-s)}${l && l.itemLabel ? ' · '+l.itemLabel : (id==='live' ? ' · running now' : '')}`);
+}
+function tlHtml(pid){
+  const dates = tlDates(), n = dates.length, today = todayStr(), lab = tlHeadLabel(dates), since = tlSince(pid);
+  const dayData = dates.map(d=>({d, tm: tlTaskMap(pid, d), st: tlDayStats(pid, d)}));
+  const wk = (d)=>new Date(d+'T12:00:00').toLocaleDateString('en-IN',{weekday: n===1?'long':'short'});
+  const hours = []; for(let m = TL_D0; m < TL_D1; m += 60) hours.push(m);
+  const nowM = tlNowM(), showNow = dates.includes(today) && nowM>=TL_D0 && nowM<=TL_D1;
+  const head = n===1 ? '' : `<div class="tl-dh"><span class="tl-ax0"></span>${dayData.map(x=>{ const dd = new Date(x.d+'T12:00:00'); return `<button type="button" class="tl-dcell${x.d===today?' now':''}" onclick="S.local.tlDays=1;S.tlAnchor='${x.d}';S._tlScroll=null;tlRedraw()" aria-label="Open ${x.d}"><small>${wk(x.d)}</small><b>${dd.getDate()}</b><em>${x.st.planned ? tlDur(x.st.planned) : '·'}</em></button>`; }).join('')}</div>`;
+  const cols = dayData.map(x=>{
+    const sess = x.d>=since ? x.st.sess : [];
+    return `<div class="tl-col${x.d===today?' today':''}" data-date="${x.d}">
+      <div class="tl-lane pl" data-date="${x.d}" onclick="tlTapNew(event,'${x.d}')">${x.st.slots.map(sl=>tlBlockHtml(sl, x.d, pid, x.tm, sess, n)).join('')}</div>
+      <div class="tl-lane pf${x.d<since?' off':''}">${sess.map(s=>tlSessHtml(s,n)).join('')}</div>
+    </div>`;
+  }).join('');
+  const one = dayData[0];
+  const sum = n===1 ? (()=>{ const s = one.st, pc = s.planned ? Math.round(s.onPlan/s.planned*100) : 0;
+    return `<div class="tl-sum"><span><i class="k pl"></i>Planned <b>${s.planned ? tlDur(s.planned) : '—'}</b></span><span><i class="k pf"></i>${one.d<since ? 'Studied <b>—</b>' : `On plan <b>${tlDur(s.onPlan)}</b>${s.planned ? ` <u>${pc}%</u>` : ''}`}</span>${one.d>=since && s.extra>0 ? `<span>Extra <b>${tlDur(s.extra)}</b></span>` : ''}</div>${one.d<since ? '<div class="tl-note">Performed time shows from '+new Date(since+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' onward.</div>' : ''}`; })() : '';
+  const loose = n===1 ? (()=>{ const L = one.tm.loose; if(!L.length) return ''; 
+    return `<div class="tl-loose"><span class="tl-ll">Not in a slot</span>${L.map(t=>{ const ok = TL_PAPERS.includes(t.paperId); return `<button type="button" class="tl-chip p-${t.paperId||'gen'}${t.done?' dn':''}" onclick="${ok?`tlNewForPaper('${t.paperId}','${one.d}')`:`showToast('This task has no paper, so it stays outside the slots.')`}"><i></i>${escChat(t.title.length>34 ? t.title.slice(0,33)+'…' : t.title)}${ok?'<em>＋ slot</em>':''}</button>`; }).join('')}</div>`; })() : '';
+  return `${tlSegHtml()}
+  <div class="card tl-card">
+    <div class="tl-bar">
+      <button type="button" class="pl-step" onclick="tlStep(-1)" aria-label="Previous">‹</button>
+      <div class="pl-daywrap"><button type="button" class="pl-daylabel" onclick="plPickDate(this)" aria-label="Pick a date"><b>${lab.a}</b>${lab.b?`<em class="${/Today|This/.test(lab.b)?'now':''}">${lab.b}</em>`:''}</button><input type="date" class="pl-date-hidden" tabindex="-1" aria-hidden="true" value="${dates[0]}" onchange="tlGoDate(this.value)"></div>
+      <button type="button" class="pl-step" onclick="tlStep(1)" aria-label="Next">›</button>
+    </div>
+    <div class="tl-bar2"><button type="button" class="tl-today" onclick="tlToday()">Today</button>
+      <div class="tl-n-seg" role="group" aria-label="Days shown">${[1,3,7].map(k=>`<button type="button" class="${tlN()===k?'on':''}" aria-pressed="${tlN()===k}" onclick="tlSetDays(${k})">${k}d</button>`).join('')}</div>
+      <button type="button" class="tl-add" onclick="tlNewDefault()">＋ Slot</button></div>
+    ${sum}${loose}
+    ${head}
+    <div class="tl-scroll" id="tl-scroll"><div class="tl-grid" style="height:${(TL_D1-TL_D0)/60*TL_H}px">
+      <div class="tl-axis">${hours.map(m=>`<span style="top:${tlY(m)}px">${tlClock(m).replace(':00','')}${m>=1440?'<sup>+1</sup>':''}</span>`).join('')}</div>
+      <div class="tl-cols" style="--tl-h:${TL_H}px">${cols}${showNow ? `<div class="tl-now" style="top:${tlY(Math.min(nowM,TL_D1))}px;left:${dates.indexOf(today)/n*100}%;width:${100/n}%"><i></i></div>` : ''}</div>
+    </div></div>
+    <div class="tl-legend">${TL_PAPERS.map(id=>`<span class="p-${id}"><i></i>${paperById(id).nick}</span>`).join('')}<span class="tl-lg2">outlined = planned · solid = studied</span></div>
+  </div>`;
+}
+function tlRedraw(){
+  const root = document.getElementById('tl-root'); if(!root || !tlMode()) return renderApp();
+  const sc = document.getElementById('tl-scroll'); if(sc) S._tlScroll = sc.scrollTop;
+  root.innerHTML = tlHtml(S.local.myProfile);
+  tlPostRender();
+}
+function tlPostRender(){
+  const sc = document.getElementById('tl-scroll'); if(!sc) return;
+  if(S._tlScroll==null){
+    const me = S.local.myProfile, dates = tlDates(); let m = null;
+    if(dates.includes(todayStr())) m = tlNowM() - 90;
+    else { const all = dates.flatMap(d=>tlSlots(me,d)); if(all.length) m = Math.min(...all.map(x=>x.s)) - 30; }
+    sc.scrollTop = Math.max(0, tlY(Math.max(TL_D0, m==null ? 480 : m)));
+    S._tlScroll = sc.scrollTop;
+  } else sc.scrollTop = S._tlScroll;
+}
+document.addEventListener('scroll', e=>{ if(e.target && e.target.id==='tl-scroll') S._tlScroll = e.target.scrollTop; }, true);
+// keep "now" and the running session moving while the timeline is on screen
+setInterval(()=>{ try{ if(S.view==='planner' && tlMode() && !_tlDrag && !document.getElementById('tl-overlay') && !document.hidden) tlRedraw(); }catch(e){} }, 30000);
+// ── slot sheet ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+function tlTapNew(ev, date){
+  if(ev.target.closest('.tl-slot')) return;
+  if(performance.now() - _tlGuard < 500) return;
+  const lane = ev.currentTarget, r = lane.getBoundingClientRect();
+  let s = Math.floor((TL_D0 + (ev.clientY - r.top)/TL_H*60)/30)*30; s = Math.max(TL_D0, Math.min(TL_D1-TL_MIN, s));
+  tlNewAt(date, s);
+}
+function tlNewAt(date, s, paperId){
+  const me = S.local.myProfile; s = Math.max(TL_D0, Math.min(TL_D1-TL_MIN, s));
+  if(date < todayStr()){ showToast('Slots are for today and later days.'); return; }
+  let hit = tlSlots(me,date).find(x=>s>=x.s && s<x.e); if(hit) s = hit.e;
+  if(s > TL_D1-TL_MIN){ showToast('No room left on this day.'); return; }
+  let e = Math.min(TL_D1, s+60); const nx = tlSlots(me,date).find(x=>x.s>=s+0 && x.s < e && x.id); if(nx) e = nx.s;
+  if(e - s < TL_MIN){ showToast('No free time here — pick an open spot.'); return; }
+  tlOpenSheet(null, {date, s, e, paperId: paperId || '', note:''});
+}
+function tlNewDefault(){
+  const me = S.local.myProfile, dates = tlDates(), today = todayStr();
+  const d = dates.find(x=>x>=today) || today, base = d===today ? Math.max(TL_D0, Math.ceil((tlNowM()+10)/30)*30) : 540;
+  tlNewAt(d, base);
+}
+function tlNewForPaper(paperId, date){
+  const me = S.local.myProfile; let s = date===todayStr() ? Math.max(TL_D0, Math.ceil((tlNowM()+10)/30)*30) : 540;
+  for(let g=0; g<48; g++){ if(!tlConflict(me, date, s, s+60)) break; s += 30; }
+  tlNewAt(date, s, paperId);
+}
+function tlSlotClick(ev, id){ ev.stopPropagation(); if(performance.now() - _tlGuard < 500) return; tlOpenSheet(id); }
+function tlCloseSheet(){ const el = document.getElementById('tl-overlay'); if(el) el.remove(); S._tlDraft = null; }
+function tlSheetTasksHtml(pid, sl){
+  const tm = tlTaskMap(pid, sl.date), list = tm.by[sl.id] || [], others = tm.slots;
+  if(!list.length) return `<div class="tl-sh-empty">No Planner tasks in this slot. Tasks for ${escChat(tlPaperName(sl.paperId))} on this day attach here by themselves.</div>`;
+  return list.map(t=>`<div class="tl-task${t.done?' dn':''}"><div class="task-check ${t.done?'on':''}" role="checkbox" aria-checked="${t.done}" onclick="tlToggleTask('${t.id}')">${t.done?'✓':''}</div>
+    <span>${escChat(t.title)}</span>
+    <select aria-label="Move task" onchange="tlMoveTask('${t.id}',this.value)"><option value="">Auto</option>${others.map(o=>`<option value="${o.id}" ${(manualTasksFor(pid).find(x=>x.id===t.id)||{}).slot===o.id?'selected':''}>${escChat(tlPaperName(o.paperId))} ${tlClock(o.s)}</option>`).join('')}<option value="none" ${(manualTasksFor(pid).find(x=>x.id===t.id)||{}).slot==='none'?'selected':''}>No slot</option></select></div>`).join('');
+}
+function tlOpenSheet(id, draft){
+  const me = S.local.myProfile; tlCloseSheet();
+  const sl = id ? tlSlots(me, (tlStore(me).slots.find(x=>x.id===id)||{}).date).find(x=>x.id===id) : null;
+  if(id && !sl) return;
+  const d = sl ? Object.assign({}, sl) : draft; S._tlDraft = {id: id||null, paperId: d.paperId||''};
+  const sess = d.date >= tlSince(me) ? tlSessions(me, d.date) : [];
+  const perf = sl ? tlSlotPerf(sl, sess) : 0, plan = d.e - d.s, st = sl ? tlSlotState(sl, d.date, perf, me) : 'plan', pct = Math.round(perf/plan*100);
+  const dayName = new Date(d.date+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short', day:'numeric', month:'short'});
+  const stats = sl && st!=='na' ? `<div class="tl-sh-stat"><div class="tl-sh-bar"><i style="width:${Math.min(100,pct)}%"></i></div><div class="tl-sh-row"><span>Planned <b>${tlDur(plan)}</b></span><span>Studied in this slot <b>${tlDur(perf)}</b> · ${pct}%</span><span class="tl-b2 ${st}">${TL_STATE_TXT[st]}</span></div></div>` : '';
+  const repeat = !sl ? `<div class="tl-sh-lbl">Also repeat on <small>(optional)</small></div>
+    <div class="tl-days">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((n,i)=>`<button type="button" data-wd="${(i+1)%7}" onclick="this.classList.toggle('on')">${n}</button>`).join('')}</div>
+    <div class="tl-sh-row2"><span>for the next</span><select id="tl-weeks"><option value="1">1 week</option><option value="2">2 weeks</option><option value="4" selected>4 weeks</option><option value="8">8 weeks</option></select></div>` : '';
+  const ov = document.createElement('div'); ov.className = 'lec-edit-overlay'; ov.id = 'tl-overlay';
+  ov.innerHTML = `<div class="lec-edit-sheet tl-sheet" id="tl-sheet" role="dialog" aria-label="${sl?'Slot':'New slot'}">
+    <div class="oly-sheet-handle"></div>
+    <div class="lec-edit-header"><span class="lec-edit-title">${sl ? 'Slot' : 'New slot'} · ${dayName}</span><button class="icon-btn" style="width:28px;height:28px;font-size:13px;flex-shrink:0" onclick="tlCloseSheet()" aria-label="Close">✕</button></div>
+    ${stats}
+    <div class="tl-sh-lbl">Paper</div>
+    <div class="tl-pp">${TL_PAPERS.map(p=>`<button type="button" class="p-${p}${p===d.paperId?' on':''}" data-p="${p}" onclick="tlPickPaper('${p}')"><i></i>${paperById(p).nick}</button>`).join('')}</div>
+    <div class="tl-sh-row2"><label>From <input type="time" id="tl-s" value="${tlInput(d.s)}" step="300"></label><label>To <input type="time" id="tl-e" value="${tlInput(d.e)}" step="300"></label></div>
+    <div class="tl-dchips">${[[60,'1h'],[90,'1.5h'],[120,'2h'],[180,'3h'],[240,'4h']].map(([m,l])=>`<button type="button" onclick="tlDurChip(${m})">${l}</button>`).join('')}</div>
+    <div class="tl-sh-lbl">Note <small>(optional)</small></div><input type="text" id="tl-note" maxlength="60" placeholder="e.g. Ch 4 revision" value="${escChat(d.note||'')}">
+    ${repeat}
+    ${sl ? `<div class="tl-sh-lbl">Planner tasks in this slot</div><div id="tl-sh-tasks">${tlSheetTasksHtml(me, sl)}</div>
+      <div class="tl-sh-lbl">Split</div><div class="tl-sh-row2"><label>Second part starts <input type="time" id="tl-sp" value="${tlInput(Math.round((d.s+d.e)/2/15)*15)}" step="300"></label><button type="button" class="btn btn-sm" onclick="tlSplit('${sl.id}')">✂ Split</button></div>` : ''}
+    <div class="tl-sh-btns"><button class="btn btn-accent" onclick="tlSave()">${sl?'Save':'Add slot'}</button>${sl ? `<button class="btn" style="color:var(--bad)" onclick="tlDelete('${sl.id}')">🗑 Delete</button>${sl.rid ? `<button class="btn" style="color:var(--bad)" onclick="tlDelete('${sl.id}',true)">🗑 This + later repeats</button>` : ''}` : ''}</div>
+  </div>`;
+  ov.addEventListener('pointerdown', e=>{ if(e.target===ov) tlCloseSheet(); });
+  S._tlDraft.date = d.date;
+  document.body.appendChild(ov);
+  if(typeof olyAttachSheetDrag==='function') olyAttachSheetDrag(document.getElementById('tl-sheet'), ov, tlCloseSheet);
+}
+function tlPickPaper(p){ if(S._tlDraft) S._tlDraft.paperId = p; document.querySelectorAll('#tl-sheet .tl-pp button').forEach(b=>b.classList.toggle('on', b.dataset.p===p)); }
+function tlDurChip(m){ const s = tlParse(document.getElementById('tl-s').value, false); if(s==null) return; document.getElementById('tl-e').value = tlInput(Math.min(TL_D1, s+m)); }
+function tlRead(){
+  const D = S._tlDraft; if(!D) return null;
+  if(!D.paperId){ showToast('Pick a paper for this slot.'); return null; }
+  const s = tlParse(document.getElementById('tl-s').value, false), e = s==null ? null : tlParse(document.getElementById('tl-e').value, true, s);
+  if(s==null || e==null){ showToast('Set the start and end time.'); return null; }
+  if(e - s < TL_MIN){ showToast('A slot needs at least 15 minutes (the day runs 5 am to 5 am).'); return null; }
+  return {s, e, paperId: D.paperId, note: (document.getElementById('tl-note').value||'').trim()};
+}
+function tlSave(){
+  const me = S.local.myProfile, D = S._tlDraft, v = tlRead(); if(!v) return;
+  const st = tlStore(me, true);
+  if(D.id){
+    const sl = st.slots.find(x=>x.id===D.id); if(!sl) return tlCloseSheet();
+    const c = tlConflict(me, sl.date, v.s, v.e, sl.id);
+    if(c){ showToast(`Overlaps ${tlPaperName(c.paperId)} ${tlClock(c.s)} – ${tlClock(c.e)}. Slots can't overlap.`); return; }
+    Object.assign(sl, v);
+    saveShared(); tlCloseSheet(); tlRedraw(); showToast('Slot saved.'); return;
+  }
+  const c0 = tlConflict(me, D.date, v.s, v.e);
+  if(c0){ showToast(`Overlaps ${tlPaperName(c0.paperId)} ${tlClock(c0.s)} – ${tlClock(c0.e)}. Slots can't overlap.`); return; }
+  const wds = [...document.querySelectorAll('#tl-sheet .tl-days button.on')].map(b=>Number(b.dataset.wd));
+  const weeks = Number((document.getElementById('tl-weeks')||{}).value) || 1, rid = wds.length ? uid() : undefined;
+  const mk = date => ({id:uid(), date, s:v.s, e:v.e, paperId:v.paperId, note:v.note, ...(rid?{rid}:{})});
+  st.slots.push(mk(D.date)); let added = 1, skipped = 0;
+  if(wds.length){
+    for(let k=1; k<=weeks*7; k++){
+      const d = tgAddDays(D.date, k), wd = new Date(d+'T12:00:00').getDay();
+      if(!wds.includes(wd)) continue;
+      if(tlConflict(me, d, v.s, v.e)){ skipped++; continue; }
+      st.slots.push(mk(d)); added++;
+    }
+  }
+  saveShared(); tlCloseSheet(); tlRedraw();
+  showToast(added>1 ? `Added ${added} slots${skipped?` (${skipped} skipped — already something there)`:''}.` : 'Slot added.');
+}
+function tlDelete(id, series){
+  const me = S.local.myProfile, st = tlStore(me); if(!st) return;
+  const sl = st.slots.find(x=>x.id===id); if(!sl) return;
+  if(!confirm(series ? 'Delete this slot and all later repeats of it?' : 'Delete this slot? Planner tasks stay where they are.')) return;
+  st.slots = st.slots.filter(x=> series ? !(x.rid && x.rid===sl.rid && x.date>=sl.date) : x.id!==id);
+  saveShared(); tlCloseSheet(); tlRedraw();
+}
+function tlSplit(id){
+  const me = S.local.myProfile, st = tlStore(me), sl = st && st.slots.find(x=>x.id===id); if(!sl) return;
+  const m = tlParse(document.getElementById('tl-sp').value, false);
+  if(m==null || m - sl.s < TL_MIN || sl.e - m < TL_MIN){ showToast('Pick a split time at least 15 minutes inside the slot.'); return; }
+  const second = {id:uid(), date:sl.date, s:m, e:sl.e, paperId:sl.paperId, note:''};
+  sl.e = m; st.slots.push(second); saveShared(); tlRedraw(); tlOpenSheet(second.id);
+  showToast('Split in two — change the paper of the second part if you like.');
+}
+function tlToggleTask(tid){ const me = S.local.myProfile; toggleManualTask(me, tid); }
+function tlMoveTask(tid, val){
+  const me = S.local.myProfile, t = manualTasksFor(me).find(x=>x.id===tid); if(!t) return;
+  if(val) t.slot = val; else delete t.slot;
+  saveShared(); tlRedraw();
+  const D = S._tlDraft; if(D && D.id) tlOpenSheet(D.id);
+}
+// ── drag to move / resize ──────────────────────────────────────────────────────────────────────────────────────────────────────
+function tlSlotKey(ev, id){
+  if(ev.key==='Enter' || ev.key===' '){ ev.preventDefault(); tlOpenSheet(id); return; }
+  const dir = ev.key==='ArrowUp' ? -1 : ev.key==='ArrowDown' ? 1 : 0; if(!dir) return;
+  ev.preventDefault();
+  const me = S.local.myProfile, st = tlStore(me), sl = st && st.slots.find(x=>x.id===id); if(!sl) return;
+  let s = sl.s, e = sl.e; const step = TL_SNAP*dir;
+  if(ev.shiftKey) e += step; else { s += step; e += step; }
+  if(s < TL_D0 || e > TL_D1 || e - s < TL_MIN || tlConflict(me, sl.date, s, e, id)) return;
+  sl.s = s; sl.e = e; saveShared(); tlRedraw();
+  const el = document.querySelector(`.tl-slot[data-slot="${id}"]`); if(el) el.focus();
+}
+function tlSlotDown(ev, id){
+  if(ev.pointerType==='mouse' && ev.button!==0) return;
+  const me = S.local.myProfile, st = tlStore(me), sl = st && st.slots.find(x=>x.id===id); if(!sl) return;
+  const el = ev.currentTarget, sc = document.getElementById('tl-scroll');
+  const others = tlSlots(me, sl.date).filter(x=>x.id!==id);
+  const prevEnd = Math.max(TL_D0, ...others.filter(x=>x.e<=sl.s).map(x=>x.e)), nextS = Math.min(TL_D1, ...others.filter(x=>x.s>=sl.e).map(x=>x.s));
+  _tlDrag = {id, el, sl, sc, y0: ev.clientY, sc0: sc ? sc.scrollTop : 0, y: ev.clientY, s0: sl.s, e0: sl.e, s: sl.s, e: sl.e, lo: prevEnd, hi: nextS,
+    mode: ev.target.closest && ev.target.closest('.tl-rz') ? 'rz' : null, lifted: false, x0: ev.clientX, pid: ev.pointerId, raf: 0};
+  if(_tlDrag.mode==='rz') tlLift(); else _tlDrag.timer = setTimeout(()=>{ if(_tlDrag && !_tlDrag.lifted){ _tlDrag.mode = 'mv'; tlLift(); } }, 380);
+  document.addEventListener('pointermove', tlDragMove, true); document.addEventListener('pointerup', tlDragEnd, true); document.addEventListener('pointercancel', tlDragEnd, true);
+  document.addEventListener('touchmove', tlTouchBlock, {passive:false, capture:true});
+}
+function tlTouchBlock(e){ if(_tlDrag && _tlDrag.lifted && e.cancelable) e.preventDefault(); }
+function tlLift(){
+  const D = _tlDrag; if(!D) return; D.lifted = true; clearTimeout(D.timer);
+  D.el.classList.add('lifted'); document.body.classList.add('tl-dragging');
+  try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
+  try{ D.el.setPointerCapture(D.pid); }catch(e){}
+  D.tip = document.createElement('div'); D.tip.className = 'tl-tip'; document.body.appendChild(D.tip); tlDragPaint();
+  const loop = ()=>{ if(!_tlDrag) return; const sc = D.sc; if(sc){ const r = sc.getBoundingClientRect(); let v = 0; if(D.y < r.top+48) v = -10; else if(D.y > r.bottom-48) v = 10; if(v){ sc.scrollTop += v; tlDragPaint(); } } D.raf = requestAnimationFrame(loop); };
+  D.raf = requestAnimationFrame(loop);
+}
+function tlDragMove(ev){
+  const D = _tlDrag; if(!D) return; D.y = ev.clientY;
+  if(!D.lifted){ if(Math.abs(ev.clientY-D.y0) > 8 || Math.abs(ev.clientX-D.x0) > 8) tlDragCancel(); return; }
+  if(ev.cancelable) ev.preventDefault(); tlDragPaint();
+}
+function tlDragPaint(){
+  const D = _tlDrag; if(!D || !D.lifted) return;
+  const dy = (D.y - D.y0) + ((D.sc ? D.sc.scrollTop : 0) - D.sc0), dm = Math.round(dy/TL_H*60/TL_SNAP)*TL_SNAP;
+  if(D.mode==='mv'){ const dur = D.e0 - D.s0; D.s = Math.max(D.lo, Math.min(D.hi-dur, D.s0+dm)); D.e = D.s + dur; }
+  else { D.s = D.s0; D.e = Math.max(D.s0+TL_MIN, Math.min(D.hi, D.e0+dm)); }
+  D.el.style.top = (tlY(D.s)+1)+'px'; D.el.style.height = Math.max(14, (D.e-D.s)/60*TL_H-2)+'px';
+  if(D.tip){ D.tip.textContent = `${tlClock(D.s)} – ${tlClock(D.e)} · ${tlDur(D.e-D.s)}`; const r = D.el.getBoundingClientRect(); D.tip.style.top = Math.max(8, r.top-30)+'px'; D.tip.style.left = Math.max(8, Math.min(window.innerWidth-190, r.left))+'px'; }
+}
+function tlDragCancel(){ const D = _tlDrag; if(!D) return; tlDragCleanup(); }
+function tlDragCleanup(){
+  const D = _tlDrag; if(!D) return; clearTimeout(D.timer); cancelAnimationFrame(D.raf);
+  document.removeEventListener('pointermove', tlDragMove, true); document.removeEventListener('pointerup', tlDragEnd, true); document.removeEventListener('pointercancel', tlDragEnd, true);
+  document.removeEventListener('touchmove', tlTouchBlock, true);
+  document.body.classList.remove('tl-dragging'); D.el.classList.remove('lifted'); if(D.tip) D.tip.remove();
+  _tlDrag = null;
+}
+function tlDragEnd(ev){
+  const D = _tlDrag; if(!D) return;
+  const lifted = D.lifted, changed = D.s!==D.s0 || D.e!==D.e0, cancelled = ev && ev.type==='pointercancel';
+  const keep = {id:D.id, s:D.s, e:D.e};
+  if(lifted) _tlGuard = performance.now();                       // the tap that ends a drag must not open the sheet
+  tlDragCleanup();
+  if(lifted && !cancelled && changed){
+    const me = S.local.myProfile, sl = tlStore(me).slots.find(x=>x.id===keep.id);
+    if(sl && !tlConflict(me, sl.date, keep.s, keep.e, sl.id)){ sl.s = keep.s; sl.e = keep.e; saveShared(); }
+  }
+  if(lifted) tlRedraw();
+}
+// ── hooks into the rest of the app ────────────────────────────────────────────────────────────────────────────────────
+function tlActiveSlotPaper(pid){
+  if(!TL_ENABLED_FOR.includes(pid)) return '';
+  const now = tlNowM(), s = tlSlots(pid, todayStr()).find(x=>now >= x.s-10 && now <= x.e);
+  return s ? s.paperId : '';
+}
+// Timer page: today's slots above Today's Plan, with how each went
+function tlTodayStripHtml(pid){
+  if(!TL_ENABLED_FOR.includes(pid)) return '';
+  const d = todayStr(), slots = tlSlots(pid, d); if(!slots.length) return '';
+  const sess = tlSessions(pid, d);
+  return `<div class="section-title">Today's slots</div>
+  <div class="card tl-strip">${slots.map(sl=>{ const perf = tlSlotPerf(sl, sess), st = tlSlotState(sl, d, perf, pid), plan = sl.e-sl.s;
+    return `<div class="tl-srow p-${sl.paperId} s-${st}" onclick="S.local.tlMode='timeline';S.tlAnchor=todayStr();S._tlScroll=null;switchView('planner')" role="button" tabindex="0"><i></i><div><b>${escChat(tlPaperName(sl.paperId))}</b><small>${tlClock(sl.s)} – ${tlClock(sl.e)}</small></div><span>${st==='plan'||st==='na' ? tlDur(plan) : `${tlDur(perf)} / ${tlDur(plan)}`}</span><em class="tl-b2 ${st}">${TL_STATE_TXT[st]||''}</em></div>`; }).join('')}</div>`;
+}
 function viewPlanner(){
   const vp = S.viewingProfile;
   if(vp==='umang' && isUmangBlockedForViewer()) return blockedScreenHtml();
   const isMe = vp === S.local.myProfile;
+  if(tlMode()) return `<div class="pl-page"><div id="tl-root">${tlHtml(vp)}</div></div>`;   // v245: Timeline view (Umang)
   const dateFilter = S.plannerDateFilter || null;
   const combined = combinedTaskList(vp, dateFilter);
   const nick = profileById(vp).nick;
@@ -22707,7 +23206,7 @@ function viewPlanner(){
   const chat = `
   <div class="section-title"><span>AI Study Chat</span><button class="ai-info-btn" onclick="showAiInfo('chat')" title="How to use" aria-label="How to use AI Study Chat">ⓘ</button></div>
   <div class="card pl-chat">${aiChatBlock()}</div>`;
-  return `<div class="pl-page">${blk('todo',todo)}${blk('cal',cal)}${blk('chat',chat)}</div>`;
+  return `<div class="pl-page">${tlSegHtml()}${blk('todo',todo)}${blk('cal',cal)}${blk('chat',chat)}</div>`;
 }
 function openAddTask(){ S.plannerAddOpen = true; renderApp(); }
 function closeAddTask(){ S.plannerAddOpen = false; renderApp(); }
