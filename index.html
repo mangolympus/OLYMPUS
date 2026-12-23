@@ -144,22 +144,22 @@ html[data-mode="dark"]{--tl-fr:#FF6B6B;--tl-afm:#FF9F43;--tl-audit:#FFD93D;--tl-
   background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--tl-h) - 1px),color-mix(in srgb,var(--text) 9%,transparent) calc(var(--tl-h) - 1px),color-mix(in srgb,var(--text) 9%,transparent) var(--tl-h))}
 .tl-col.today{background-color:color-mix(in srgb,var(--active-accent) 5%,transparent)}
 .tl-lane{position:relative;min-width:0;flex:1}.tl-lane.pl{flex:1.15}.tl-lane.pf{flex:.85;border-left:1px dashed color-mix(in srgb,var(--text) 14%,transparent)}.tl-lane.off{opacity:.35}
-.tl-slot{position:absolute;left:1px;right:1px;border-radius:9px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 15%,var(--surface));color:color-mix(in srgb,var(--c) 70%,var(--text));overflow:hidden;padding:3px 6px 3px 7px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column;gap:0;box-sizing:border-box;transition:box-shadow .2s,transform .15s}
+.tl-slot{position:absolute;left:1px;right:1px;border-radius:9px;border:1.5px solid color-mix(in srgb,var(--c) 72%,#000);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 88%,#fff),var(--c));color:var(--on);box-shadow:0 1px 3px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.28);overflow:hidden;padding:3px 6px 3px 7px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column;gap:0;box-sizing:border-box;transition:box-shadow .2s,transform .15s}
 .tl-slot:focus-visible{outline:2px solid var(--active-accent);outline-offset:1px}
-.tl-slot::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
-.tl-fill{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--c) 34%,transparent);pointer-events:none;border-radius:0 0 7px 7px}
+.tl-slot::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:color-mix(in srgb,var(--c) 70%,#000);opacity:.55}
+.tl-fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 66%,#000),color-mix(in srgb,var(--c) 78%,#000));border-top:2px solid rgba(255,255,255,.55);pointer-events:none;border-radius:0 0 7px 7px;transition:height .5s}
 .tl-slot>*:not(.tl-fill){position:relative}
 .tl-n{font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:.02em}.tl-t,.tl-i{font-size:10.5px;font-weight:600;opacity:.88;line-height:1.25;font-variant-numeric:tabular-nums}
-.tl-b{position:absolute!important;top:3px;right:4px;font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px;background:var(--c);color:var(--on)}
+.tl-b{position:absolute!important;top:3px;right:4px;font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px;background:var(--on);color:var(--c);box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .tl-b.miss{background:var(--bad);color:#fff}.tl-b.live,.tl-b.now{animation:tlPulse 1.6s ease-in-out infinite}
-.tl-slot.s-miss{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--bad) 14%,var(--surface)) 0 6px,color-mix(in srgb,var(--c) 10%,var(--surface)) 6px 12px);border-style:dashed}
-.tl-slot.s-live{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 40%,transparent),0 0 16px color-mix(in srgb,var(--c) 45%,transparent)}
-.tl-slot.s-done{background:color-mix(in srgb,var(--c) 26%,var(--surface))}
+.tl-slot.s-miss{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 52%,var(--surface)) 0 6px,color-mix(in srgb,var(--c) 34%,var(--surface)) 6px 12px);border-style:dashed;color:var(--text);box-shadow:none}.tl-slot.s-miss .tl-fill{background:color-mix(in srgb,var(--c) 60%,#000)}
+.tl-slot.s-live{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent),0 0 18px color-mix(in srgb,var(--c) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.28)}
+.tl-slot.s-done{box-shadow:0 1px 3px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.25)}
 .tl-slot.lifted{z-index:6;transform:scale(1.025);box-shadow:0 12px 28px rgba(0,0,0,.45);transition:none}
 .tl-slot.tl-sm{padding:2px 3px 2px 5px;border-radius:7px}.tl-slot.tl-sm .tl-n{font-size:10px}.tl-slot.tl-sm .tl-b{font-size:8px;top:2px;right:2px;padding:0 3px}.tl-slot.tl-sm::before{width:3px}.tl-slot.tl-sm .tl-t{font-size:8.5px}
 .tl-rz{position:absolute!important;left:0;right:0;bottom:0;height:16px;touch-action:none;cursor:ns-resize}
 .tl-rz::after{content:'';position:absolute;left:50%;bottom:4px;width:26px;height:3px;margin-left:-13px;border-radius:2px;background:currentColor;opacity:.5}
-.tl-sess{position:absolute;left:1px;right:1px;border-radius:7px;background:var(--c);color:var(--on);padding:2px 5px;overflow:hidden;font-size:10px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.tl-sess{position:absolute;left:1px;right:1px;border-radius:7px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.26) 0 4px,transparent 4px 8px),var(--c);border:1px solid color-mix(in srgb,var(--c) 70%,#000);color:var(--on);padding:2px 5px;overflow:hidden;font-size:10px;font-weight:800;line-height:1.2;cursor:pointer;box-sizing:border-box}
 .tl-sess b{display:block;font-size:10.5px}.tl-sess span{font-weight:700;opacity:.85}
 .tl-sess.live{animation:tlPulse 1.6s ease-in-out infinite;box-shadow:0 0 14px color-mix(in srgb,var(--c) 70%,transparent)}
 .tl-now{position:absolute;height:0;border-top:2px solid var(--bad);z-index:4;pointer-events:none}.tl-now i{position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
@@ -189,6 +189,26 @@ body.tl-dragging{-webkit-user-select:none;user-select:none}
 .tl-srow>i{width:6px;align-self:stretch;border-radius:3px;background:var(--c)}.tl-srow>div{flex:1;min-width:0}.tl-srow b{display:block;font-size:12.5px}.tl-srow small{font-size:10.5px;color:var(--text-faint)}.tl-srow>span{font-size:11px;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums}
 @keyframes tlPulse{50%{opacity:.7}}
 @media (prefers-reduced-motion:reduce){.tl-b.live,.tl-b.now,.tl-sess.live{animation:none}}
+
+.tl-slot .tl-note2{display:block;font-size:10px;font-weight:600;font-style:italic;opacity:.9;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-n i{font-style:normal;font-size:10px;font-weight:600;opacity:.85;margin-left:4px;font-variant-numeric:tabular-nums}
+.tl-zoom{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:2px}
+.tl-zoom button{border:0;background:transparent;color:var(--text);font:inherit;font-size:15px;font-weight:800;width:28px;height:26px;border-radius:999px;cursor:pointer;line-height:1}.tl-zoom button:disabled{opacity:.3;cursor:default}
+.tl-empty{font-size:12px;color:var(--text-muted);margin:0 2px 8px;padding:8px 10px;border:1px dashed var(--border);border-radius:10px;line-height:1.45}.tl-empty b{color:var(--text)}
+.tl-empty button{border:0;background:none;color:var(--active-accent);font:inherit;font-weight:800;padding:0;cursor:pointer;text-decoration:underline}
+.tl-actions{display:flex;margin-top:8px}.tl-actions button{flex:1;border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);font:inherit;font-size:12px;font-weight:800;padding:9px;border-radius:12px;cursor:pointer}
+.tl-wk{margin:10px 2px 2px}.tl-wkh{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--text-faint);margin-bottom:6px}.tl-wkh b{color:var(--text);font-size:12px}
+.tl-wkrow{display:flex;align-items:center;gap:8px;font-size:11.5px;margin:4px 0}.tl-wkrow>b{width:44px;font-weight:800}.tl-wkrow .bar{flex:1;height:8px;border-radius:5px;background:var(--surface2);overflow:hidden}.tl-wkrow .bar i{display:block;height:100%;background:var(--c);border-radius:5px}.tl-wkrow>span{color:var(--text-muted);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+.tl-addt{display:flex;gap:8px;margin-top:8px}.tl-addt input{flex:1;font:inherit;font-size:13px}
+.tl-sh-note{font-size:11px;color:var(--text-faint);margin-top:10px;line-height:1.4}
+.tl-cp-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.tl-cp-days button{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);font:inherit;padding:7px 0;border-radius:10px;cursor:pointer}
+.tl-cp-days button b{font-size:10px;font-weight:700}.tl-cp-days button span{font-size:15px;font-weight:800;color:var(--text)}
+.tl-cp-days button.on{background:var(--active-accent);border-color:var(--active-accent);color:var(--on-accent,#fff)}.tl-cp-days button.on span{color:var(--on-accent,#fff)}
+.tl-cp-days button i{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--amber,#D9973F)}
+.tl-cf{display:block;width:100%;text-align:left;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;padding:10px 12px;border-radius:12px;margin-bottom:6px;cursor:pointer}.tl-cf b{display:block;font-size:13px}.tl-cf span{font-size:11px;color:var(--text-muted)}
+.tl-legend .tl-lg2{display:inline}
+.tl-bar2{gap:6px}.tl-add{white-space:nowrap;flex:none;padding:7px 11px;border-radius:999px}.tl-today{white-space:nowrap;flex:none;padding:7px 10px}.tl-n-seg button{padding:5px 9px}
 /* GRAND CELEBRATION (v155, v156: background-only · v244: premium engine) — fireworks + confetti drawn over the app, never blocking it (no taps captured) */
 .grand-celeb{position:fixed;inset:0;z-index:950;pointer-events:none;opacity:0;animation:gcFadeIn .3s ease forwards}
 .grand-celeb.out{animation:gcFadeOut .6s ease forwards}
@@ -635,15 +655,6 @@ body.chat-kb .bottomnav{display:none}
 @media (max-height:620px){ body.chat-kb > header{display:none} }
 #chat-root{display:none;width:100%}
 body.chat-mode #chat-root{display:block}
-/* v168 PAGE SWIPE — the little tab that slides in from the edge while you drag towards the next / previous page. */
-#page-swipe-hint{position:fixed;top:46%;left:0;z-index:90;display:flex;align-items:center;gap:7px;padding:9px 14px 9px 10px;
-  border-radius:0 24px 24px 0;background:var(--surface);color:var(--text-muted);border:1px solid var(--border);border-left:none;
-  box-shadow:0 6px 22px rgba(0,0,0,.28);font-size:11.5px;font-weight:800;letter-spacing:.02em;pointer-events:none;opacity:0;
-  transform:translateX(-110%);will-change:transform,opacity;transition:background .15s,color .15s,box-shadow .15s}
-#page-swipe-hint.r{left:auto;right:0;border-radius:24px 0 0 24px;border-left:1px solid var(--border);border-right:none;flex-direction:row-reverse;
-  padding:9px 10px 9px 14px;transform:translateX(110%)}
-#page-swipe-hint svg{width:18px;height:18px;flex-shrink:0}
-#page-swipe-hint.ready{background:var(--active-accent,var(--umang));color:#fff;border-color:transparent;box-shadow:0 6px 24px color-mix(in srgb,var(--active-accent,var(--umang)) 55%,transparent)}
 /* MONEY PAGE — a real 5th tab like Home/Timer/Planner (header + bottom nav stay put so
    switching to/from it feels like changing tabs, not leaving into a separate window). The
    FAB (Quick study log) is hidden since it isn't relevant here. #money-root itself stays a
@@ -7488,6 +7499,17 @@ function chatFeatureOn(){
   const p = S.shared && S.shared.prefs && S.shared.prefs.umang;
   return !(p && p.chatDisabled);
 }
+// v246: the switch arrives on the OTHER phone through the normal sync (prefs.umang is Umang's own slice). That arrival used to change the
+// data without redrawing anything, so Chinnu's tab bar kept showing Chat -- and a phone sitting inside Chat stayed there -- until some
+// unrelated redraw. Every place that takes in remote data compares the switch before/after and calls this when it flipped.
+function chatFeatureChanged(){
+  try{
+    renderNav();
+    const on = chatFeatureOn();
+    if(!on && S.view==='chat') switchView('home');
+    if(typeof showToast==='function') showToast(on ? 'Chat is back on.' : 'Chat has been switched off.');
+  }catch(e){ console.warn('chatFeatureChanged failed', e); }
+}
 function navItems(){
   const items = NAV_ITEMS.filter(n=> n.id!=='chat' || chatFeatureOn());
   if(S.local.myProfile === 'umang' || S.local.myProfile === 'chetna') items.push({id:'money', label:'Money'});
@@ -7702,171 +7724,7 @@ function switchView(v){
   if(enteringChat){ try{ window.scrollTo(0,0); }catch(e){} enterChat(); }
   tabHistSchedule();
 }
-// ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
-// v168 — SWIPE BETWEEN PAGES.  Drag sideways anywhere on a page to move to the neighbouring tab (Home ⇄ Timer ⇄ Planner ⇄ Chat ⇄ Settings ⇄ Money).
-//   • The page follows the finger 1:1 with a tab peeking in from the edge ("‹ Planner") that fills in when letting go would switch; a light tick
-//     marks the moment it crosses the line. Release past ~22 % of the width -- or flick quickly -- to go; otherwise it springs back.
-//   • At the first / last page it rubber-bands instead of doing nothing, so you can feel the end of the row.
-//   • It never fights anything that already owns a sideways drag: text fields, sliders, sideways-scrolling strips (unless already scrolled to their
-//     end), the money charts (data-noswipe), message bubbles' swipe-to-reply (rightwards only) and any open sheet / dialog / fullscreen timer.
-//   • Touch only (a mouse has the bottom nav); honours "reduce motion" (switches with no movement).
-// ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
-const PS_OVERLAYS = '.modal-overlay,.search-overlay,.chat-sheet-overlay,.splash-overlay,.modal-bg,[aria-modal="true"]';
-function psPages(){ return navItems().map(n=>n.id); }
-function psCurrent(){ return S.view==='workspace' ? 'timer' : S.view; }
-function psViewEl(){
-  if(S.view==='chat') return document.querySelector('#chat-root .chat-page') || document.getElementById('chat-root');
-  if(S.view==='money') return document.getElementById('money-root');
-  return document.getElementById('app-root');
-}
-function psHint(){
-  let h = document.getElementById('page-swipe-hint');
-  if(!h){ h = document.createElement('div'); h.id = 'page-swipe-hint'; h.setAttribute('aria-hidden','true'); document.body.appendChild(h); }
-  return h;
-}
-// Can the finger that went down on `t` hand this sideways drag to the page? dir = -1 (dragging left) / +1 (dragging right).
-function psAllowed(t, dir){
-  if(!t || !t.closest) return false;
-  if(t.closest('input,textarea,select,[contenteditable="true"],[data-noswipe],canvas,.ch-handle,svg [draggable]')) return false;
-  if(t.closest('.chat-row') && dir>0) return false; // swipe-to-reply
-  for(let el=t; el && el!==document.body; el=el.parentElement){
-    const cs = getComputedStyle(el);
-    if((cs.overflowX==='auto' || cs.overflowX==='scroll') && el.scrollWidth > el.clientWidth + 2){
-      const atStart = el.scrollLeft <= 1, atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
-      if(dir<0 ? !atEnd : !atStart) return false; // it can still scroll that way: let it
-    }
-  }
-  return true;
-}
-function psAvailable(){
-  if(!S.appSession && !(S.local && S.local.myProfile)) return false;
-  const nav = document.getElementById('bottomnav');
-  if(!nav || getComputedStyle(nav).display==='none') return false;      // overlays / keyboard-over-chat hide the nav: no page swiping then
-  if(S.view==='workspace' || S.view==='settings' || S.fullscreenTimerOpen || S._chatSelectMode) return false;
-  if(psOverlayOpen()) return false;
-  return true;
-}
-// An overlay only blocks swiping while it is actually SHOWING. (v170 fix: the Money page keeps its closed .modal-bg elements in the DOM with display:none --
-// counting those as "open" switched page swiping off on every page after the first visit to Money / Chat.)
-function psOverlayOpen(){
-  const els = document.querySelectorAll(PS_OVERLAYS);
-  for(const el of els){
-    if(!el.getClientRects().length) continue;               // display:none (or detached) = closed
-    const cs = getComputedStyle(el);
-    if(cs.visibility==='hidden' || cs.pointerEvents==='none' || parseFloat(cs.opacity)===0) continue;
-    return true;
-  }
-  return false;
-}
-(function pageSwipeInit(){
-  if(window._pageSwipeBound) return; window._pageSwipeBound = true;
-  let g = null;
-  const W = ()=> Math.max(280, window.innerWidth || 360);
-  function reset(animate){
-    if(!g) return;
-    const el = g.el, hint = document.getElementById('page-swipe-hint');
-    if(hint){ hint.style.transition = 'transform .2s, opacity .2s'; hint.style.opacity = '0'; hint.style.transform = hint.classList.contains('r') ? 'translateX(110%)' : 'translateX(-110%)'; }
-    if(el && g.locked==='h'){
-      if(animate && !prefersReducedMotion() && el.animate){
-        const from = el.style.transform || 'none', fo = el.style.opacity || '1';
-        el.style.transform = ''; el.style.opacity = '';
-        try{ el.animate([{transform:from, opacity:fo},{transform:'none', opacity:1}], {duration:200, easing:'cubic-bezier(.22,.8,.4,1)'}); }catch(e){}
-      } else { el.style.transform = ''; el.style.opacity = ''; }
-    }
-    g = null;
-  }
-  document.addEventListener('touchstart', e=>{
-    if(g){ reset(false); }
-    if(e.touches.length!==1 || !psAvailable()) return;
-    const t = e.touches[0];
-    g = { x0:t.clientX, y0:t.clientY, t0:e.timeStamp, tgt:e.target, locked:null, dx:0, last:[{x:t.clientX,t:e.timeStamp}], ready:false, to:null, dir:0, el:null };
-  }, {passive:true});
-  document.addEventListener('touchmove', e=>{
-    if(!g) return;
-    if(e.touches.length!==1){ reset(false); return; }
-    const t = e.touches[0], dx = t.clientX - g.x0, dy = t.clientY - g.y0;
-    if(g.locked==='v') return;
-    if(!g.locked){
-      if(Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)*1.25){ g.locked = 'v'; return; }
-      if(Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)*1.25) return;   // thumbs swipe a little diagonally: 1.25:1 is enough
-      const dir = dx<0 ? -1 : 1;
-      if(!e.cancelable || !psAllowed(g.tgt, dir)){ g.locked = 'v'; return; }   // browser already took the gesture as a scroll: don't fight it
-      const order = psPages(), i = order.indexOf(psCurrent());
-      if(i<0){ g.locked = 'v'; return; }
-      g.dir = dir; g.el = psViewEl();
-      if(g.el) g.el.classList.remove('view-enter','entering');   // their fill-mode:both animations would otherwise hold the page still and ignore the finger
-      g.to = order[i - dir];                      // dragging right (+) reveals the page on the LEFT, i.e. the previous one
-      g.locked = 'h';
-      if(g.to){
-        const hint = psHint(), n = navItems().find(x=>x.id===g.to);
-        hint.className = dir>0 ? '' : 'r';
-        hint.innerHTML = (ICONS[g.to]||'') + '<span>' + (n ? n.label : '') + '</span>';
-        hint.style.transition = 'none';
-      }
-    }
-    // locked horizontal: the page follows the finger
-    if(e.cancelable) e.preventDefault();
-    g.dx = dx;
-    g.last.push({x:t.clientX, t:e.timeStamp}); if(g.last.length>5) g.last.shift();
-    const w = W(), thr = Math.max(60, w*0.18), has = !!g.to;
-    const shown = has ? dx : Math.sign(dx) * Math.min(46, Math.abs(dx)*0.22);   // rubber band at either end
-    const prog = has ? Math.min(1, Math.abs(dx)/thr) : 0;
-    if(!prefersReducedMotion() && g.el){
-      g.el.style.transform = `translateX(${shown}px)`;
-      g.el.style.opacity = String(Math.max(.45, 1 - Math.abs(dx)/(w*1.1)));
-    }
-    if(has){
-      const hint = psHint();
-      hint.style.opacity = String(Math.min(1, prog*1.6));
-      hint.style.transform = `translateX(${(g.dir>0 ? -1 : 1) * (1 - prog) * 110}%)`;
-      const ready = prog >= 1;
-      if(ready !== g.ready){
-        g.ready = ready; hint.classList.toggle('ready', ready);
-        try{ if(navigator.vibrate && !prefersReducedMotion()) navigator.vibrate(ready ? 9 : 0); }catch(_){}
-      }
-    }
-  }, {passive:false});
-  function finish(e){
-    if(!g) return;
-    if(e.type==='touchcancel' || g.locked!=='h'){ reset(true); return; }
-    const w = W(), thr = Math.max(60, w*0.18);
-    // velocity over the last ~100 ms of the drag (px per ms), signed like dx
-    const b = g.last[g.last.length-1]; let a = g.last[0];
-    for(const smp of g.last){ if(b.t - smp.t <= 120){ a = smp; break; } }     // the freshest ~120 ms of movement, not the whole drag
-    const dt = Math.max(1, b.t - a.t), v = (b.x - a.x)/dt;
-    const flick = Math.abs(v) > 0.35 && Math.abs(g.dx) > 24 && Math.sign(v)===Math.sign(g.dx);
-    const go = !!g.to && (Math.abs(g.dx) >= thr || flick) && Math.sign(g.dx)===g.dir;
-    if(!go){ reset(true); return; }
-    const to = g.to, dir = g.dir, el = g.el, hint = document.getElementById('page-swipe-hint');
-    if(hint){ hint.style.transition = 'opacity .12s'; hint.style.opacity = '0'; }
-    const rm = prefersReducedMotion();
-    let an = null;
-    const done = ()=>{
-      if(an){ try{ an.cancel(); }catch(err){} an = null; }   // the slide-out holds its end state (fill:forwards) -- release it before the page is reused
-      if(el){ el.style.transform = ''; el.style.opacity = ''; }
-      g = null;
-      switchView(to);
-      if(S.view!==to) return;                    // refused (e.g. leaving a test in progress): stay put
-      const nel = psViewEl();
-      if(nel){
-        nel.classList.remove('view-enter','entering');
-        if(!rm && nel.animate){
-          try{ nel.animate([{transform:`translateX(${-dir*34}px)`, opacity:0},{transform:'none', opacity:1}], {duration:230, easing:'cubic-bezier(.22,.8,.4,1)'}); }catch(err){}
-        }
-      }
-    };
-    if(rm || !el || !el.animate){ done(); return; }
-    // slide the old page the rest of the way out (carrying on in the direction of the drag), then swap
-    const cur = el.style.transform || 'none', co = el.style.opacity || '1';
-    let finished = false; const once = ()=>{ if(finished) return; finished = true; done(); };
-    try{
-      an = el.animate([{transform:cur, opacity:co},{transform:`translateX(${dir*w*0.32}px)`, opacity:0}], {duration:140, easing:'cubic-bezier(.4,0,1,1)', fill:'forwards'});
-      an.onfinish = once; setTimeout(once, 220);
-    }catch(err){ once(); }
-  }
-  document.addEventListener('touchend', finish, {passive:true});
-  document.addEventListener('touchcancel', finish, {passive:true});
-})();
+// (v246: the sideways page-to-page swipe was removed — pages change from the bottom bar and the Back button only.)
 function setViewingProfile(id){
   if(!confirmLeaveTest()) return;
   // Reset the planner date filter when switching profiles so the new profile's planner
@@ -14502,6 +14360,7 @@ const SINGLE_OWNER_SHARED_KEYS = ['logs','targets','chapters','lectures','mockSc
 function refreshOtherProfileDataFromRemote(freshRemote){
   const me = S.local.myProfile;
   if(!me || !freshRemote) return;
+  const _chatWas = chatFeatureOn();
   const other = otherProfileId(me);
   // v123: tell the caller whether the partner's LOGGED hours / target changed, not just their timer -- otherwise a finished
   // session (or a manual log) on their phone updated the data silently and the screen kept showing the old totals until
@@ -14526,6 +14385,7 @@ function refreshOtherProfileDataFromRemote(freshRemote){
     }
   });
   const timerChanged = mergeTimerStateFromRemote(freshRemote); // separate, timestamp-guarded merge — see its own comment above
+  if(chatFeatureOn() !== _chatWas) chatFeatureChanged();
   return timerChanged || before !== slice();
 }
 // ═══ MONEY SYNC ═════════════════════════════════════════════════════════════════════════════════════════════════════════
@@ -15167,7 +15027,7 @@ function chatTeardown(){
     saveShared();
   }
 }
-// v168: Chat is a tab now, so it is also left by tapping another tab (or swiping to one) -- not only by the back button. Same cleanup, and the
+// v168: Chat is a tab now, so it is also left by tapping another tab -- not only by the back button. Same cleanup, and the
 // history entry Chat pushed on the way in (plus the paper page's handed-over one, if Chat was opened from there) is quietly removed, so the phone's
 // back button behaves exactly as it did before Chat was opened. Called from switchView() BEFORE S.view changes.
 function leaveChatForNav(){
@@ -22783,7 +22643,9 @@ function plTaskRowHtml(t, vp, isMe, canDrag){
 //  • Who: TL_ENABLED_FOR below. Today only Umang; add 'chetna' there when it should open for both profiles.
 const TL_ENABLED_FOR = ['umang'];
 const TL_PAPERS = ['fr','afm','audit','dt','idt'];
-const TL_D0 = 300, TL_D1 = 1740, TL_SNAP = 15, TL_MIN = 15, TL_H = 56;       // study day 5:00 → 5:00 (+24 h), snap 15 min, 56 px an hour
+const TL_D0 = 300, TL_D1 = 1740, TL_SNAP = 15, TL_MIN = 15;       // study day 5:00 → 5:00 (+24 h), snap 15 min
+const TL_HS = [44, 60, 84, 120];                                  // pixels an hour: the − / ＋ buttons step through these
+function tlH(){ const i = S.local && S.local.tlZoom; return TL_HS[Number.isInteger(i) && i>=0 && i<TL_HS.length ? i : 1]; }
 let _tlDrag = null, _tlGuard = 0, _tlTimer = 0;
 function tlOn(){ const me = S.local && S.local.myProfile; return !!me && TL_ENABLED_FOR.includes(me) && S.viewingProfile===me; }
 function tlMode(){ return tlOn() && S.local.tlMode==='timeline'; }
@@ -22795,7 +22657,18 @@ function tlStore(pid, create){
   if(st && !Array.isArray(st.slots)) st.slots = [];
   return st || null;
 }
-function tlSlots(pid, date){ const st = tlStore(pid); return st ? st.slots.filter(x=>x.date===date).sort((a,b)=>a.s-b.s) : []; }
+// Slots of one day, sorted. Indexed once per change (the index is rebuilt when a slot is added / removed / edited, or when a sync swaps the data).
+let _tlRev = 0, _tlIdx = null;
+function tlSlotIdx(pid){
+  const st = tlStore(pid); if(!st) return null;
+  if(!_tlIdx || _tlIdx.arr!==st.slots || _tlIdx.rev!==_tlRev || _tlIdx.n!==st.slots.length || _tlIdx.pid!==pid){
+    const m = new Map(); st.slots.forEach(x=>{ let a = m.get(x.date); if(!a) m.set(x.date, a = []); a.push(x); }); m.forEach(a=>a.sort((p,q)=>p.s-q.s));
+    _tlIdx = {arr:st.slots, rev:_tlRev, n:st.slots.length, pid, m};
+  }
+  return _tlIdx.m;
+}
+function tlSlots(pid, date){ const m = tlSlotIdx(pid); return (m && m.get(date)) || []; }
+function tlCommit(){ _tlRev++; saveShared(); }
 function tlSince(pid){ const st = tlStore(pid); return st ? (st.since||todayStr()) : todayStr(); }
 const tlPaperName = id => { const p = paperById(id); return p ? p.nick : 'General'; };
 function tlClock(m){ m = ((Math.round(m)%1440)+1440)%1440; const h = Math.floor(m/60), mm = m%60, ap = h>=12 ? 'pm' : 'am', h12 = h%12===0 ? 12 : h%12; return mm ? `${h12}:${String(mm).padStart(2,'0')} ${ap}` : `${h12} ${ap}`; }
@@ -22804,10 +22677,13 @@ function tlParse(v, asEnd, startM){ if(!/^\d\d:\d\d$/.test(v||'')) return null; 
 function tlDur(m){ m = Math.max(0, Math.round(m)); const h = Math.floor(m/60), mm = m%60; return h ? (mm ? `${h}h ${String(mm).padStart(2,'0')}m` : `${h}h`) : `${mm}m`; }
 function tlMinOf(iso, date){ return Math.round((new Date(iso) - new Date(date+'T05:00:00'))/60000) + TL_D0; }
 function tlNowM(){ return tlMinOf(new Date().toISOString(), todayStr()); }
-const tlY = m => (m - TL_D0) / 60 * TL_H;
+const tlY = m => (m - TL_D0) / 60 * tlH();
+let _tlPass = null;   // while the timeline is being drawn: the logs grouped by day once, instead of scanning them for every day
+function tlPassBegin(pid){ const m = new Map(); ((S.shared.logs && S.shared.logs[pid]) || []).forEach(l=>{ if(!l.date) return; let a = m.get(l.date); if(!a) m.set(l.date, a = []); a.push(l); }); _tlPass = {pid, m}; }
+function tlPassEnd(){ _tlPass = null; }
 function tlSessions(pid, date){
-  const out = [];
-  ((S.shared.logs && S.shared.logs[pid]) || []).forEach(l=>{
+  const out = [], src = (_tlPass && _tlPass.pid===pid) ? (_tlPass.m.get(date) || []) : ((S.shared.logs && S.shared.logs[pid]) || []);
+  src.forEach(l=>{
     if(l.date!==date || !l.startTime || !(l.hours>0)) return;
     const s = Math.max(TL_D0, tlMinOf(l.startTime, date)), e = Math.min(TL_D1, tlMinOf(l.startTime, date) + Math.max(1, Math.round(l.hours*60)));
     if(e > s) out.push({id:l.id, paperId:l.paperId||'', s, e, label:l.itemLabel||'', live:false});
@@ -22835,14 +22711,15 @@ function tlSlotState(slot, date, perfMin, pid){
 const TL_STATE_TXT = {plan:'Planned', now:'Now · not started', live:'In progress', done:'Done', part:'Partly done', miss:'Missed', na:''};
 // Planner tasks of one day, in Planner order, attached to slots
 function tlTaskMap(pid, date){
-  const slots = tlSlots(pid, date), by = {}, loose = [];
+  const slots = tlSlots(pid, date), by = {}, loose = [], raw = new Map(manualTasksFor(pid).map(t=>[t.id, t]));
   slots.forEach(s=>{ by[s.id] = []; });
   combinedTaskList(pid, date).forEach(t=>{
-    const raw = manualTasksFor(pid).find(x=>x.id===t.id), ov = raw && raw.slot;
+    const r = raw.get(t.id), ov = r && r.slot;
     let sl = null;
     if(ov==='none') sl = null;
     else if(ov && by[ov]) sl = slots.find(s=>s.id===ov);
     else if(t.paperId) sl = slots.find(s=>s.paperId===t.paperId) || null;
+    t.slotOv = ov || '';
     if(sl) by[sl.id].push(t); else loose.push(t);
   });
   return {slots, by, loose};
@@ -22869,46 +22746,68 @@ function tlSegHtml(){
 async function tlSetMode(m){
   if(!tlOn()) return;
   S.local.tlMode = m; S._tlScroll = null;
-  if(m==='timeline' && !tlStore(S.local.myProfile)){ tlStore(S.local.myProfile, true); saveShared(); }
+  if(m==='timeline'){ S.tlAnchor = S.plannerDateFilter || todayStr(); if(!tlStore(S.local.myProfile)){ tlStore(S.local.myProfile, true); tlCommit(); } }
+  else if(tlN()===1 && S.tlAnchor) S.plannerDateFilter = S.tlAnchor;           // the List opens on the day the Timeline was showing
   try{ await saveLocal(); }catch(e){}
   renderApp();
 }
-function tlSetDays(n){ S.local.tlDays = n; S._tlScroll = null; try{ saveLocal(); }catch(e){} tlRedraw(); }
-function tlStep(dir){ S.tlAnchor = tgAddDays(tlAnchor(), dir*tlN()); S._tlScroll = null; tlRedraw(); }
-function tlToday(){ S.tlAnchor = todayStr(); S._tlScroll = null; tlRedraw(); }
-function tlGoDate(v){ if(/^\d{4}-\d\d-\d\d$/.test(v||'')){ S.tlAnchor = v; S._tlScroll = null; tlRedraw(); } }
+function tlSetDays(n){ S.local.tlDays = n; S._tlScroll = null; try{ saveLocal(); }catch(e){} tlSyncDay(); tlRedraw(); }
+function tlSyncDay(){ if(tlN()===1) S.plannerDateFilter = tlAnchor(); }          // List and Timeline stay on the same day
+function tlOpenDay(d){ S.local.tlDays = 1; S.tlAnchor = d; S._tlScroll = null; try{ saveLocal(); }catch(e){} tlSyncDay(); tlRedraw(); }
+function tlZoom(dir){
+  const i0 = Number.isInteger(S.local.tlZoom) ? S.local.tlZoom : 1, i1 = Math.max(0, Math.min(TL_HS.length-1, i0+dir)); if(i1===i0) return;
+  const sc = document.getElementById('tl-scroll'), h0 = tlH();
+  const mid = sc ? TL_D0 + (sc.scrollTop + sc.clientHeight/2)/h0*60 : null;       // keep the time in the middle of the screen where it is
+  S.local.tlZoom = i1; try{ saveLocal(); }catch(e){}
+  S._tlScroll = sc ? Math.max(0, (mid-TL_D0)/60*tlH() - sc.clientHeight/2) : null; S._tlForced = true;
+  tlRedraw();
+}
+function tlStep(dir){ S.tlAnchor = tgAddDays(tlAnchor(), dir*tlN()); S._tlScroll = null; tlSyncDay(); tlRedraw(); }
+function tlToday(){ S.tlAnchor = todayStr(); S._tlScroll = null; tlSyncDay(); tlRedraw(); }
+function tlGoDate(v){ if(/^\d{4}-\d\d-\d\d$/.test(v||'')){ S.tlAnchor = v; S._tlScroll = null; tlSyncDay(); tlRedraw(); } }
 function tlHeadLabel(dates){
   const f = (d, o)=>new Date(d+'T12:00:00').toLocaleDateString('en-IN', o);
   if(dates.length===1) return {a:f(dates[0],{weekday:'short', day:'numeric', month:'short'}), b: dates[0]===todayStr() ? 'Today' : (typeof plRelDay==='function' ? plRelDay(dates[0]) : '')};
   return {a:`${f(dates[0],{day:'numeric', month:'short'})} – ${f(dates[dates.length-1],{day:'numeric', month:'short'})}`, b: dates.includes(todayStr()) ? 'This ' + (dates.length===7?'week':'stretch') : ''};
 }
 function tlBlockHtml(sl, date, pid, tm, sess, n){
-  const perf = tlSlotPerf(sl, sess), st = tlSlotState(sl, date, perf, pid), plan = sl.e - sl.s, pct = Math.round(perf/plan*100);
-  const tasks = (tm.by[sl.id]||[]), tdone = tasks.filter(t=>t.done).length, h = Math.max(14, (plan/60*TL_H) - 2);
-  const c = n===1 ? '' : ' tl-sm';
-  const name = tlPaperName(sl.paperId);
-  const sub = (h < 34 || n>1) ? '' : `<span class="tl-t">${tlClock(sl.s)} – ${tlClock(sl.e)}</span>`;
-  const info = (n===1 && h >= 56) ? `<span class="tl-i">${tasks.length ? `${tdone}/${tasks.length} tasks · ` : ''}${st==='na' ? tlDur(plan) : `${tlDur(perf)} of ${tlDur(plan)}`}</span>` : '';
-  const badge = (st==='na' || st==='plan') ? '' : `<em class="tl-b ${st}">${st==='live'||st==='now' ? '●' : (st==='done' ? '✓' : (st==='miss' ? '✕' : pct+'%'))}</em>`;
+  const perf = tlSlotPerf(sl, sess), st = tlSlotState(sl, date, perf, pid), plan = sl.e - sl.s, pct = Math.round(perf/plan*100), H = tlH();
+  const tasks = (tm.by[sl.id]||[]), tdone = tasks.filter(t=>t.done).length, h = Math.max(14, (plan/60*H) - 2), one = n===1;
+  const name = escChat(tlPaperName(sl.paperId));
+  const inline = one && h >= 18 && h < 38;                                  // short slot: name and time share one line
+  const head = h < 18 ? '' : `<b class="tl-n">${name}${inline ? ` <i>${tlClock(sl.s)}–${tlClock(sl.e)}</i>` : ''}</b>`;
+  const sub = (one && h >= 38) ? `<span class="tl-t">${tlClock(sl.s)} – ${tlClock(sl.e)}</span>` : '';
+  const note = (one && sl.note && h >= 62) ? `<span class="tl-note2">${escChat(sl.note)}</span>` : '';
+  const info = (one && h >= 84) ? `<span class="tl-i">${tasks.length ? `${tdone}/${tasks.length} tasks · ` : ''}${st==='na' ? tlDur(plan) : `${tlDur(perf)} of ${tlDur(plan)}`}</span>` : '';
+  const badge = (st==='na' || st==='plan' || h < 18) ? '' : `<em class="tl-b ${st}">${st==='live'||st==='now' ? '●' : (st==='done' ? '✓' : (st==='miss' ? '✕' : pct+'%'))}</em>`;
   const fill = (st==='na'||st==='plan'||st==='now') ? '' : `<i class="tl-fill" style="height:${Math.min(100,pct)}%"></i>`;
-  return `<div class="tl-slot p-${sl.paperId} s-${st}${c}" role="button" tabindex="0" data-slot="${sl.id}" aria-label="${escChat(name)} ${tlClock(sl.s)} to ${tlClock(sl.e)}${st!=='na'?', '+TL_STATE_TXT[st]:''}"
-    style="top:${tlY(sl.s)+1}px;height:${h}px" onpointerdown="tlSlotDown(event,'${sl.id}')" onclick="tlSlotClick(event,'${sl.id}')" onkeydown="tlSlotKey(event,'${sl.id}')">${fill}<b class="tl-n">${escChat(name)}</b>${badge}${sub}${info}${h>=40 ? '<span class="tl-rz" aria-hidden="true"></span>' : ''}</div>`;
+  return `<div class="tl-slot p-${sl.paperId} s-${st}${one?'':' tl-sm'}" role="button" tabindex="0" data-slot="${sl.id}" aria-label="${name} ${tlClock(sl.s)} to ${tlClock(sl.e)}${st!=='na'?', '+TL_STATE_TXT[st]:''}${sl.note?', '+escChat(sl.note):''}"
+    style="top:${tlY(sl.s)+1}px;height:${h}px" onpointerdown="tlSlotDown(event,'${sl.id}')" onclick="tlSlotClick(event,'${sl.id}')" onkeydown="tlSlotKey(event,'${sl.id}')">${fill}${head}${badge}${sub}${note}${info}${h>=40 ? '<span class="tl-rz" aria-hidden="true"></span>' : ''}</div>`;
 }
 function tlSessHtml(x, n){
-  const h = Math.max(6, (x.e-x.s)/60*TL_H - 1), name = tlPaperName(x.paperId), big = h >= 30 && n===1;
+  const h = Math.max(6, (x.e-x.s)/60*tlH() - 1), name = tlPaperName(x.paperId), big = h >= 30 && n===1;
   return `<div class="tl-sess p-${x.paperId||'gen'}${x.live?' live':''}" style="top:${tlY(x.s)}px;height:${h}px" onclick="tlSessInfo('${x.id}','${x.s}','${x.e}','${x.paperId}')" role="button" aria-label="Studied ${escChat(name)} ${tlDur(x.e-x.s)}">${big ? `<b>${escChat(name)}</b><span>${tlDur(x.e-x.s)}</span>` : ''}</div>`;
 }
 function tlSessInfo(id, s, e, paperId){
   const l = id==='live' ? null : ((S.shared.logs[S.local.myProfile]||[]).find(x=>x.id===id));
   showToast(`${tlPaperName(paperId)} · ${tlClock(+s)} – ${tlClock(+e)} · ${tlDur(e-s)}${l && l.itemLabel ? ' · '+l.itemLabel : (id==='live' ? ' · running now' : '')}`);
 }
+function tlWeekHtml(dayData){
+  const by = {}; TL_PAPERS.forEach(id=>{ by[id] = {plan:0, done:0}; });
+  dayData.forEach(x=>{ const sess = x.st.sess; x.st.slots.forEach(sl=>{ const b = by[sl.paperId]; if(!b) return; b.plan += sl.e-sl.s; b.done += tlSlotPerf(sl, sess); }); });
+  const rows = TL_PAPERS.filter(id=>by[id].plan>0); if(!rows.length) return '';
+  const tp = rows.reduce((a,id)=>a+by[id].plan,0), td = rows.reduce((a,id)=>a+by[id].done,0);
+  return `<div class="tl-wk"><div class="tl-wkh"><b>By paper</b><span>studied in slots / planned · ${tlDur(td)} / ${tlDur(tp)}</span></div>${rows.map(id=>{ const b = by[id], pc = Math.min(100, Math.round(b.done/b.plan*100)); return `<div class="tl-wkrow p-${id}"><b>${paperById(id).nick}</b><div class="bar"><i style="width:${pc}%"></i></div><span>${tlDur(b.done)} / ${tlDur(b.plan)}</span></div>`; }).join('')}</div>`;
+}
 function tlHtml(pid){
-  const dates = tlDates(), n = dates.length, today = todayStr(), lab = tlHeadLabel(dates), since = tlSince(pid);
+  tlPassBegin(pid);
+  try{
+  const dates = tlDates(), n = dates.length, today = todayStr(), lab = tlHeadLabel(dates), since = tlSince(pid), H = tlH();
   const dayData = dates.map(d=>({d, tm: tlTaskMap(pid, d), st: tlDayStats(pid, d)}));
   const wk = (d)=>new Date(d+'T12:00:00').toLocaleDateString('en-IN',{weekday: n===1?'long':'short'});
   const hours = []; for(let m = TL_D0; m < TL_D1; m += 60) hours.push(m);
   const nowM = tlNowM(), showNow = dates.includes(today) && nowM>=TL_D0 && nowM<=TL_D1;
-  const head = n===1 ? '' : `<div class="tl-dh"><span class="tl-ax0"></span>${dayData.map(x=>{ const dd = new Date(x.d+'T12:00:00'); return `<button type="button" class="tl-dcell${x.d===today?' now':''}" onclick="S.local.tlDays=1;S.tlAnchor='${x.d}';S._tlScroll=null;tlRedraw()" aria-label="Open ${x.d}"><small>${wk(x.d)}</small><b>${dd.getDate()}</b><em>${x.st.planned ? tlDur(x.st.planned) : '·'}</em></button>`; }).join('')}</div>`;
+  const head = n===1 ? '' : `<div class="tl-dh"><span class="tl-ax0"></span>${dayData.map(x=>{ const dd = new Date(x.d+'T12:00:00'); return `<button type="button" class="tl-dcell${x.d===today?' now':''}" onclick="tlOpenDay('${x.d}')" aria-label="Open ${x.d}"><small>${wk(x.d)}</small><b>${dd.getDate()}</b><em>${x.st.planned ? tlDur(x.st.planned) : '·'}</em></button>`; }).join('')}</div>`;
   const cols = dayData.map(x=>{
     const sess = x.d>=since ? x.st.sess : [];
     return `<div class="tl-col${x.d===today?' today':''}" data-date="${x.d}">
@@ -22918,10 +22817,12 @@ function tlHtml(pid){
   }).join('');
   const one = dayData[0];
   const sum = n===1 ? (()=>{ const s = one.st, pc = s.planned ? Math.round(s.onPlan/s.planned*100) : 0;
-    return `<div class="tl-sum"><span><i class="k pl"></i>Planned <b>${s.planned ? tlDur(s.planned) : '—'}</b></span><span><i class="k pf"></i>${one.d<since ? 'Studied <b>—</b>' : `On plan <b>${tlDur(s.onPlan)}</b>${s.planned ? ` <u>${pc}%</u>` : ''}`}</span>${one.d>=since && s.extra>0 ? `<span>Extra <b>${tlDur(s.extra)}</b></span>` : ''}</div>${one.d<since ? '<div class="tl-note">Performed time shows from '+new Date(since+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' onward.</div>' : ''}`; })() : '';
-  const loose = n===1 ? (()=>{ const L = one.tm.loose; if(!L.length) return ''; 
-    return `<div class="tl-loose"><span class="tl-ll">Not in a slot</span>${L.map(t=>{ const ok = TL_PAPERS.includes(t.paperId); return `<button type="button" class="tl-chip p-${t.paperId||'gen'}${t.done?' dn':''}" onclick="${ok?`tlNewForPaper('${t.paperId}','${one.d}')`:`showToast('This task has no paper, so it stays outside the slots.')`}"><i></i>${escChat(t.title.length>34 ? t.title.slice(0,33)+'…' : t.title)}${ok?'<em>＋ slot</em>':''}</button>`; }).join('')}</div>`; })() : '';
-  return `${tlSegHtml()}
+    const free = s.planned ? Math.max(0, (TL_D1-TL_D0) - s.planned) : 0;
+    return `<div class="tl-sum"><span><i class="k pl"></i>Planned <b>${s.planned ? tlDur(s.planned) : '—'}</b>${s.slots.length ? ` <small>· ${s.slots.length} slot${s.slots.length>1?'s':''}</small>` : ''}</span><span><i class="k pf"></i>${one.d<since ? 'Studied <b>—</b>' : `On plan <b>${tlDur(s.onPlan)}</b>${s.planned ? ` <u>${pc}%</u>` : ''}`}</span>${one.d>=since && s.extra>0 ? `<span>Extra <b>${tlDur(s.extra)}</b></span>` : ''}</div>${one.d<since ? '<div class="tl-note">Performed time shows from '+new Date(since+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' onward.</div>' : ''}${!s.slots.length && one.d>=todayStr() ? `<div class="tl-empty"><b>Nothing planned yet.</b> Tap an empty spot on the grid, press ＋ Slot${tlHasAnyBefore(pid, one.d) ? ', or <button type="button" onclick="tlOpenCopyFrom()">copy an earlier day</button>' : ''}.</div>` : ''}`; })() : '';
+  const loose = n===1 ? (()=>{ const L = one.tm.loose; if(!L.length) return '';
+    return `<div class="tl-loose"><span class="tl-ll">Not in a slot</span>${L.map(t=>{ const ok = TL_PAPERS.includes(t.paperId) && !t.slotOv; return `<button type="button" class="tl-chip p-${t.paperId||'gen'}${t.done?' dn':''}" onclick="${ok?`tlNewForPaper('${t.paperId}','${one.d}')`:`showToast('${t.slotOv==='none' ? 'You kept this task out of the slots. Open a slot to put it back on Auto.' : 'This task has no paper, so it stays outside the slots.'}')`}"><i></i>${escChat(t.title.length>34 ? t.title.slice(0,33)+'…' : t.title)}${ok?'<em>＋ slot</em>':''}</button>`; }).join('')}</div>`; })() : '';
+  const zi = Number.isInteger(S.local.tlZoom) ? S.local.tlZoom : 1;
+  const out = `${tlSegHtml()}
   <div class="card tl-card">
     <div class="tl-bar">
       <button type="button" class="pl-step" onclick="tlStep(-1)" aria-label="Previous">‹</button>
@@ -22930,19 +22831,25 @@ function tlHtml(pid){
     </div>
     <div class="tl-bar2"><button type="button" class="tl-today" onclick="tlToday()">Today</button>
       <div class="tl-n-seg" role="group" aria-label="Days shown">${[1,3,7].map(k=>`<button type="button" class="${tlN()===k?'on':''}" aria-pressed="${tlN()===k}" onclick="tlSetDays(${k})">${k}d</button>`).join('')}</div>
+      <div class="tl-zoom" role="group" aria-label="Zoom"><button type="button" onclick="tlZoom(-1)" aria-label="Zoom out" ${zi===0?'disabled':''}>−</button><button type="button" onclick="tlZoom(1)" aria-label="Zoom in" ${zi===TL_HS.length-1?'disabled':''}>＋</button></div>
       <button type="button" class="tl-add" onclick="tlNewDefault()">＋ Slot</button></div>
     ${sum}${loose}
     ${head}
-    <div class="tl-scroll" id="tl-scroll"><div class="tl-grid" style="height:${(TL_D1-TL_D0)/60*TL_H}px">
+    <div class="tl-scroll" id="tl-scroll"><div class="tl-grid" style="height:${(TL_D1-TL_D0)/60*H}px">
       <div class="tl-axis">${hours.map(m=>`<span style="top:${tlY(m)}px">${tlClock(m).replace(':00','')}${m>=1440?'<sup>+1</sup>':''}</span>`).join('')}</div>
-      <div class="tl-cols" style="--tl-h:${TL_H}px">${cols}${showNow ? `<div class="tl-now" style="top:${tlY(Math.min(nowM,TL_D1))}px;left:${dates.indexOf(today)/n*100}%;width:${100/n}%"><i></i></div>` : ''}</div>
+      <div class="tl-cols" style="--tl-h:${H}px">${cols}${showNow ? `<div class="tl-now" style="top:${tlY(Math.min(nowM,TL_D1))}px;left:${dates.indexOf(today)/n*100}%;width:${100/n}%"><i></i></div>` : ''}</div>
     </div></div>
-    <div class="tl-legend">${TL_PAPERS.map(id=>`<span class="p-${id}"><i></i>${paperById(id).nick}</span>`).join('')}<span class="tl-lg2">outlined = planned · solid = studied</span></div>
+    <div class="tl-legend">${TL_PAPERS.map(id=>`<span class="p-${id}"><i></i>${paperById(id).nick}</span>`).join('')}<span class="tl-lg2">solid = planned · striped = studied</span></div>
+    ${n===1 ? '<div class="tl-actions"><button type="button" onclick="tlOpenCopy()">⧉ Copy this day to other days</button></div>' : tlWeekHtml(dayData)}
   </div>`;
+  return out;
+  } finally { tlPassEnd(); }
 }
+function tlHasAnyBefore(pid, date){ const st = tlStore(pid); return !!(st && st.slots.some(x=>x.date!==date)); }
 function tlRedraw(){
   const root = document.getElementById('tl-root'); if(!root || !tlMode()) return renderApp();
-  const sc = document.getElementById('tl-scroll'); if(sc) S._tlScroll = sc.scrollTop;
+  const sc = document.getElementById('tl-scroll'); if(sc && S._tlScroll!=null && !S._tlForced) S._tlScroll = sc.scrollTop;
+  S._tlForced = false;
   root.innerHTML = tlHtml(S.local.myProfile);
   tlPostRender();
 }
@@ -22955,16 +22862,31 @@ function tlPostRender(){
     sc.scrollTop = Math.max(0, tlY(Math.max(TL_D0, m==null ? 480 : m)));
     S._tlScroll = sc.scrollTop;
   } else sc.scrollTop = S._tlScroll;
+  try{ _tlSigV = tlSig(); }catch(e){}
 }
 document.addEventListener('scroll', e=>{ if(e.target && e.target.id==='tl-scroll') S._tlScroll = e.target.scrollTop; }, true);
-// keep "now" and the running session moving while the timeline is on screen
-setInterval(()=>{ try{ if(S.view==='planner' && tlMode() && !_tlDrag && !document.getElementById('tl-overlay') && !document.hidden) tlRedraw(); }catch(e){} }, 30000);
+// keep "now" and the running session moving while the timeline is on screen: slide the now-line in place, redraw only when something changed state
+let _tlScrollAt = 0, _tlSigV = '';
+document.addEventListener('scroll', e=>{ if(e.target && e.target.id==='tl-scroll') _tlScrollAt = performance.now(); }, {capture:true, passive:true});
+function tlSig(){
+  const me = S.local.myProfile, dates = tlDates(); tlPassBegin(me);
+  try{ return dates.map(d=>{ const sess = d>=tlSince(me) ? tlSessions(me,d) : []; return tlSlots(me,d).map(sl=>sl.id+tlSlotState(sl,d,tlSlotPerf(sl,sess),me)+Math.round(tlSlotPerf(sl,sess)/5)).join(',')+'|'+sess.map(x=>Math.round(x.e)).join(','); }).join(';'); }
+  finally { tlPassEnd(); }
+}
+function tlTick(){
+  if(S.view!=='planner' || !tlMode() || _tlDrag || document.hidden || document.getElementById('tl-overlay')) return;
+  const nowEl = document.querySelector('#tl-root .tl-now');
+  if(nowEl){ const m = tlNowM(); nowEl.style.top = tlY(Math.min(Math.max(m,TL_D0),TL_D1))+'px'; }
+  if(performance.now() - _tlScrollAt < 2000) return;
+  const sig = tlSig(); if(sig!==_tlSigV){ _tlSigV = sig; tlRedraw(); }
+}
+setInterval(()=>{ try{ tlTick(); }catch(e){} }, 30000);
 // ── slot sheet ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 function tlTapNew(ev, date){
   if(ev.target.closest('.tl-slot')) return;
   if(performance.now() - _tlGuard < 500) return;
   const lane = ev.currentTarget, r = lane.getBoundingClientRect();
-  let s = Math.floor((TL_D0 + (ev.clientY - r.top)/TL_H*60)/30)*30; s = Math.max(TL_D0, Math.min(TL_D1-TL_MIN, s));
+  let s = Math.floor((TL_D0 + (ev.clientY - r.top)/tlH()*60)/30)*30; s = Math.max(TL_D0, Math.min(TL_D1-TL_MIN, s));
   tlNewAt(date, s);
 }
 function tlNewAt(date, s, paperId){
@@ -23004,9 +22926,10 @@ function tlOpenSheet(id, draft){
   const perf = sl ? tlSlotPerf(sl, sess) : 0, plan = d.e - d.s, st = sl ? tlSlotState(sl, d.date, perf, me) : 'plan', pct = Math.round(perf/plan*100);
   const dayName = new Date(d.date+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short', day:'numeric', month:'short'});
   const stats = sl && st!=='na' ? `<div class="tl-sh-stat"><div class="tl-sh-bar"><i style="width:${Math.min(100,pct)}%"></i></div><div class="tl-sh-row"><span>Planned <b>${tlDur(plan)}</b></span><span>Studied in this slot <b>${tlDur(perf)}</b> · ${pct}%</span><span class="tl-b2 ${st}">${TL_STATE_TXT[st]}</span></div></div>` : '';
-  const repeat = !sl ? `<div class="tl-sh-lbl">Also repeat on <small>(optional)</small></div>
+  const today0 = todayStr();
+  const repeat = `<div class="tl-sh-lbl">${sl?'Also copy to':'Also repeat on'} <small>(optional)</small></div>
     <div class="tl-days">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((n,i)=>`<button type="button" data-wd="${(i+1)%7}" onclick="this.classList.toggle('on')">${n}</button>`).join('')}</div>
-    <div class="tl-sh-row2"><span>for the next</span><select id="tl-weeks"><option value="1">1 week</option><option value="2">2 weeks</option><option value="4" selected>4 weeks</option><option value="8">8 weeks</option></select></div>` : '';
+    <div class="tl-sh-row2"><span>for the next</span><select id="tl-weeks"><option value="1">1 week</option><option value="2">2 weeks</option><option value="4" selected>4 weeks</option><option value="8">8 weeks</option></select></div>`;
   const ov = document.createElement('div'); ov.className = 'lec-edit-overlay'; ov.id = 'tl-overlay';
   ov.innerHTML = `<div class="lec-edit-sheet tl-sheet" id="tl-sheet" role="dialog" aria-label="${sl?'Slot':'New slot'}">
     <div class="oly-sheet-handle"></div>
@@ -23014,13 +22937,15 @@ function tlOpenSheet(id, draft){
     ${stats}
     <div class="tl-sh-lbl">Paper</div>
     <div class="tl-pp">${TL_PAPERS.map(p=>`<button type="button" class="p-${p}${p===d.paperId?' on':''}" data-p="${p}" onclick="tlPickPaper('${p}')"><i></i>${paperById(p).nick}</button>`).join('')}</div>
+    <div class="tl-sh-row2"><label>Day <input type="date" id="tl-date" value="${d.date}" ${sl && d.date<today0 ? '' : `min="${today0}"`}></label></div>
     <div class="tl-sh-row2"><label>From <input type="time" id="tl-s" value="${tlInput(d.s)}" step="300"></label><label>To <input type="time" id="tl-e" value="${tlInput(d.e)}" step="300"></label></div>
     <div class="tl-dchips">${[[60,'1h'],[90,'1.5h'],[120,'2h'],[180,'3h'],[240,'4h']].map(([m,l])=>`<button type="button" onclick="tlDurChip(${m})">${l}</button>`).join('')}</div>
     <div class="tl-sh-lbl">Note <small>(optional)</small></div><input type="text" id="tl-note" maxlength="60" placeholder="e.g. Ch 4 revision" value="${escChat(d.note||'')}">
     ${repeat}
     ${sl ? `<div class="tl-sh-lbl">Planner tasks in this slot</div><div id="tl-sh-tasks">${tlSheetTasksHtml(me, sl)}</div>
+      <div class="tl-addt"><input type="text" id="tl-newtask" maxlength="80" placeholder="Add a task to this slot…" onkeydown="if(event.key==='Enter'){event.preventDefault();tlAddTask('${sl.id}')}"><button type="button" class="btn btn-sm" onclick="tlAddTask('${sl.id}')">Add</button></div>
       <div class="tl-sh-lbl">Split</div><div class="tl-sh-row2"><label>Second part starts <input type="time" id="tl-sp" value="${tlInput(Math.round((d.s+d.e)/2/15)*15)}" step="300"></label><button type="button" class="btn btn-sm" onclick="tlSplit('${sl.id}')">✂ Split</button></div>` : ''}
-    <div class="tl-sh-btns"><button class="btn btn-accent" onclick="tlSave()">${sl?'Save':'Add slot'}</button>${sl ? `<button class="btn" style="color:var(--bad)" onclick="tlDelete('${sl.id}')">🗑 Delete</button>${sl.rid ? `<button class="btn" style="color:var(--bad)" onclick="tlDelete('${sl.id}',true)">🗑 This + later repeats</button>` : ''}` : ''}</div>
+    <div class="tl-sh-btns"><button class="btn btn-accent" onclick="tlSave()">${sl?'Save':'Add slot'}</button>${sl && d.date===today0 ? `<button class="btn" onclick="tlStartTimer('${sl.id}')">▶ Timer</button>` : ''}${sl ? `<button class="btn" style="color:var(--bad)" onclick="tlDelete('${sl.id}')">🗑 Delete</button>${sl.rid ? `<button class="btn" style="color:var(--bad)" onclick="tlDelete('${sl.id}',true)">🗑 This + later repeats</button>` : ''}` : ''}</div>
   </div>`;
   ov.addEventListener('pointerdown', e=>{ if(e.target===ov) tlCloseSheet(); });
   S._tlDraft.date = d.date;
@@ -23035,56 +22960,142 @@ function tlRead(){
   const s = tlParse(document.getElementById('tl-s').value, false), e = s==null ? null : tlParse(document.getElementById('tl-e').value, true, s);
   if(s==null || e==null){ showToast('Set the start and end time.'); return null; }
   if(e - s < TL_MIN){ showToast('A slot needs at least 15 minutes (the day runs 5 am to 5 am).'); return null; }
-  return {s, e, paperId: D.paperId, note: (document.getElementById('tl-note').value||'').trim()};
+  const dEl = document.getElementById('tl-date'), date = dEl && /^\d{4}-\d\d-\d\d$/.test(dEl.value) ? dEl.value : D.date;
+  if(date !== D.date && date < todayStr()){ showToast('Slots are for today and later days.'); return null; }
+  return {s, e, paperId: D.paperId, date, note: (document.getElementById('tl-note').value||'').trim()};
+}
+function tlRepeatDates(from, wds, weeks){
+  const out = [];
+  for(let k=1; k<=weeks*7; k++){ const d = tgAddDays(from, k); if(wds.includes(new Date(d+'T12:00:00').getDay())) out.push(d); }
+  return out;
 }
 function tlSave(){
   const me = S.local.myProfile, D = S._tlDraft, v = tlRead(); if(!v) return;
-  const st = tlStore(me, true);
-  if(D.id){
-    const sl = st.slots.find(x=>x.id===D.id); if(!sl) return tlCloseSheet();
-    const c = tlConflict(me, sl.date, v.s, v.e, sl.id);
-    if(c){ showToast(`Overlaps ${tlPaperName(c.paperId)} ${tlClock(c.s)} – ${tlClock(c.e)}. Slots can't overlap.`); return; }
-    Object.assign(sl, v);
-    saveShared(); tlCloseSheet(); tlRedraw(); showToast('Slot saved.'); return;
-  }
-  const c0 = tlConflict(me, D.date, v.s, v.e);
-  if(c0){ showToast(`Overlaps ${tlPaperName(c0.paperId)} ${tlClock(c0.s)} – ${tlClock(c0.e)}. Slots can't overlap.`); return; }
+  const st = tlStore(me, true); let sl = null, moved = false;
+  if(D.id){ sl = st.slots.find(x=>x.id===D.id); if(!sl) return tlCloseSheet(); }
+  const c = tlConflict(me, v.date, v.s, v.e, sl && sl.id);
+  if(c){ showToast(`Overlaps ${tlPaperName(c.paperId)} ${tlClock(c.s)} – ${tlClock(c.e)} on ${new Date(v.date+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}. Slots can't overlap.`); return; }
   const wds = [...document.querySelectorAll('#tl-sheet .tl-days button.on')].map(b=>Number(b.dataset.wd));
-  const weeks = Number((document.getElementById('tl-weeks')||{}).value) || 1, rid = wds.length ? uid() : undefined;
-  const mk = date => ({id:uid(), date, s:v.s, e:v.e, paperId:v.paperId, note:v.note, ...(rid?{rid}:{})});
-  st.slots.push(mk(D.date)); let added = 1, skipped = 0;
+  const weeks = Number((document.getElementById('tl-weeks')||{}).value) || 1;
+  if(sl){
+    moved = sl.date !== v.date;
+    if(moved) manualTasksFor(me).forEach(t=>{ if(t.slot===sl.id) delete t.slot; });      // a pinned task would otherwise point at a slot on another day
+    Object.assign(sl, {s:v.s, e:v.e, paperId:v.paperId, note:v.note, date:v.date});
+  } else { sl = {id:uid(), date:v.date, s:v.s, e:v.e, paperId:v.paperId, note:v.note}; st.slots.push(sl); }
+  let added = 0, skipped = 0;
   if(wds.length){
-    for(let k=1; k<=weeks*7; k++){
-      const d = tgAddDays(D.date, k), wd = new Date(d+'T12:00:00').getDay();
-      if(!wds.includes(wd)) continue;
-      if(tlConflict(me, d, v.s, v.e)){ skipped++; continue; }
-      st.slots.push(mk(d)); added++;
-    }
+    const rid = sl.rid || (sl.rid = uid());
+    tlRepeatDates(v.date, wds, weeks).forEach(d=>{
+      if(tlConflict(me, d, v.s, v.e)){ skipped++; return; }
+      st.slots.push({id:uid(), date:d, s:v.s, e:v.e, paperId:v.paperId, note:v.note, rid}); added++;
+    });
   }
-  saveShared(); tlCloseSheet(); tlRedraw();
-  showToast(added>1 ? `Added ${added} slots${skipped?` (${skipped} skipped — already something there)`:''}.` : 'Slot added.');
+  tlCommit(); tlCloseSheet();
+  if(moved && tlN()===1){ S.tlAnchor = v.date; S._tlScroll = null; tlSyncDay(); }
+  tlRedraw();
+  showToast(added ? `Saved + ${added} more slot${added>1?'s':''}${skipped?` (${skipped} skipped — already something there)`:''}.` : moved ? 'Slot moved.' : D.id ? 'Slot saved.' : 'Slot added.');
 }
 function tlDelete(id, series){
   const me = S.local.myProfile, st = tlStore(me); if(!st) return;
   const sl = st.slots.find(x=>x.id===id); if(!sl) return;
   if(!confirm(series ? 'Delete this slot and all later repeats of it?' : 'Delete this slot? Planner tasks stay where they are.')) return;
-  st.slots = st.slots.filter(x=> series ? !(x.rid && x.rid===sl.rid && x.date>=sl.date) : x.id!==id);
-  saveShared(); tlCloseSheet(); tlRedraw();
+  const gone = new Set(st.slots.filter(x=> series ? (x.rid && x.rid===sl.rid && x.date>=sl.date) || x.id===id : x.id===id).map(x=>x.id));
+  st.slots = st.slots.filter(x=>!gone.has(x.id));
+  manualTasksFor(me).forEach(t=>{ if(t.slot && gone.has(t.slot)) delete t.slot; });
+  tlCommit(); tlCloseSheet(); tlRedraw();
 }
 function tlSplit(id){
   const me = S.local.myProfile, st = tlStore(me), sl = st && st.slots.find(x=>x.id===id); if(!sl) return;
   const m = tlParse(document.getElementById('tl-sp').value, false);
   if(m==null || m - sl.s < TL_MIN || sl.e - m < TL_MIN){ showToast('Pick a split time at least 15 minutes inside the slot.'); return; }
   const second = {id:uid(), date:sl.date, s:m, e:sl.e, paperId:sl.paperId, note:''};
-  sl.e = m; st.slots.push(second); saveShared(); tlRedraw(); tlOpenSheet(second.id);
+  sl.e = m; st.slots.push(second); tlCommit(); tlRedraw(); tlOpenSheet(second.id);
   showToast('Split in two — change the paper of the second part if you like.');
 }
-function tlToggleTask(tid){ const me = S.local.myProfile; toggleManualTask(me, tid); }
+function tlSheetTasksRefresh(){
+  const D = S._tlDraft, me = S.local.myProfile, box = document.getElementById('tl-sh-tasks'); if(!D || !D.id || !box) return;
+  const sl = tlSlots(me, D.date).find(x=>x.id===D.id); if(sl) box.innerHTML = tlSheetTasksHtml(me, sl);
+}
+function tlToggleTask(tid){
+  const me = S.local.myProfile; toggleManualTask(me, tid);
+  tlSheetTasksRefresh(); if(document.getElementById('tl-root')) tlRedraw();
+}
 function tlMoveTask(tid, val){
   const me = S.local.myProfile, t = manualTasksFor(me).find(x=>x.id===tid); if(!t) return;
   if(val) t.slot = val; else delete t.slot;
-  saveShared(); tlRedraw();
-  const D = S._tlDraft; if(D && D.id) tlOpenSheet(D.id);
+  tlCommit(); tlRedraw(); tlSheetTasksRefresh();
+}
+function tlAddTask(slotId){
+  const me = S.local.myProfile, D = S._tlDraft, inp = document.getElementById('tl-newtask'); if(!inp) return;
+  const title = (inp.value||'').trim(); if(!title){ inp.focus(); return; }
+  const sl = tlSlots(me, D && D.date).find(x=>x.id===slotId); if(!sl) return;
+  if(!S.shared.tasks) S.shared.tasks = {}; if(!S.shared.tasks[me]) S.shared.tasks[me] = [];
+  S.shared.tasks[me].push({id:uid(), title, date:sl.date, done:false, linkType:null, priority:'', notes:'', paperId:sl.paperId, slot:sl.id});
+  saveShared(); inp.value = ''; tlSheetTasksRefresh(); tlRedraw();
+}
+function tlStartTimer(slotId){
+  const me = S.local.myProfile, sl = tlSlots(me, todayStr()).find(x=>x.id===slotId); if(!sl) return;
+  S.local.lastTimerSelection = Object.assign({}, S.local.lastTimerSelection||{}, {paperId: sl.paperId});
+  try{ saveLocal(); }catch(e){}
+  tlCloseSheet(); switchView('timer');
+}
+// ── copy a day ────────────────────────────────────────────────────────────────────────────────────────────────────
+function tlCopySheet(inner, title){
+  tlCloseSheet();
+  const ov = document.createElement('div'); ov.className = 'lec-edit-overlay'; ov.id = 'tl-overlay';
+  ov.innerHTML = `<div class="lec-edit-sheet tl-sheet" id="tl-sheet" role="dialog" aria-label="${title}"><div class="oly-sheet-handle"></div>
+    <div class="lec-edit-header"><span class="lec-edit-title">${title}</span><button class="icon-btn" style="width:28px;height:28px;font-size:13px;flex-shrink:0" onclick="tlCloseSheet()" aria-label="Close">✕</button></div>${inner}</div>`;
+  ov.addEventListener('pointerdown', e=>{ if(e.target===ov) tlCloseSheet(); });
+  document.body.appendChild(ov);
+  if(typeof olyAttachSheetDrag==='function') olyAttachSheetDrag(document.getElementById('tl-sheet'), ov, tlCloseSheet);
+}
+const tlDayLbl = d => new Date(d+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short', day:'numeric', month:'short'});
+function tlOpenCopy(){
+  const me = S.local.myProfile, src = tlAnchor(), slots = tlSlots(me, src);
+  if(!slots.length){ showToast('This day has no slots to copy yet.'); return; }
+  S._tlCopySrc = src;
+  const today = todayStr(), from = src > today ? src : today; const days = [];
+  for(let k=(from===src?1:0); days.length<14; k++){ const d = tgAddDays(from, k); if(d!==src) days.push(d); }
+  tlCopySheet(`<div class="tl-sh-lbl">Copy ${slots.length} slot${slots.length>1?'s':''} from ${tlDayLbl(src)} to</div>
+    <div class="tl-cp-days">${days.map(d=>{ const wd = new Date(d+'T12:00:00').getDay(), has = tlSlots(me,d).length;
+      return `<button type="button" data-d="${d}" data-wd="${wd}" onclick="this.classList.toggle('on')"><b>${new Date(d+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short'})}</b><span>${new Date(d+'T12:00:00').getDate()}</span>${has?`<i title="Already has ${has} slot${has>1?'s':''}"></i>`:''}</button>`; }).join('')}</div>
+    <div class="tl-dchips"><button type="button" onclick="tlCopyPick('all')">All</button><button type="button" onclick="tlCopyPick('wk')">Weekdays</button><button type="button" onclick="tlCopyPick('none')">Clear</button></div>
+    <div class="tl-sh-note">Slots that would overlap something already planned on that day are skipped. Tasks are not copied — they join a slot by paper.</div>
+    <div class="tl-sh-btns"><button class="btn btn-accent" onclick="tlCopyRun()">Copy</button></div>`, 'Copy this day');
+}
+function tlCopyPick(k){
+  document.querySelectorAll('#tl-sheet .tl-cp-days button').forEach(b=>{ const wd = Number(b.dataset.wd); b.classList.toggle('on', k==='all' || (k==='wk' && wd>=1 && wd<=5)); });
+}
+function tlCopyRun(){
+  const me = S.local.myProfile, src = S._tlCopySrc, st = tlStore(me, true); if(!src) return;
+  const targets = [...document.querySelectorAll('#tl-sheet .tl-cp-days button.on')].map(b=>b.dataset.d);
+  if(!targets.length){ showToast('Pick the days to copy to.'); return; }
+  const base = tlSlots(me, src).map(x=>Object.assign({}, x)); let added = 0, skipped = 0;
+  targets.forEach(d=>base.forEach(x=>{
+    if(tlConflict(me, d, x.s, x.e)){ skipped++; return; }
+    st.slots.push({id:uid(), date:d, s:x.s, e:x.e, paperId:x.paperId, note:x.note||''}); added++;
+  }));
+  tlCommit(); tlCloseSheet(); tlRedraw();
+  showToast(added ? `Copied ${added} slot${added>1?'s':''}${skipped?` · ${skipped} skipped (overlap)`:''}.` : 'Nothing copied — those days already have overlapping slots.');
+}
+function tlOpenCopyFrom(){
+  const me = S.local.myProfile, dst = tlAnchor(), st = tlStore(me); if(!st) return;
+  const byDay = new Map(); st.slots.forEach(x=>{ if(x.date!==dst){ let a = byDay.get(x.date); if(!a) byDay.set(x.date, a = []); a.push(x); } });
+  const days = [...byDay.keys()].sort((a,b)=>Math.abs(new Date(a)-new Date(dst)) - Math.abs(new Date(b)-new Date(dst))).slice(0,8).sort();
+  if(!days.length){ showToast('No other day has slots yet.'); return; }
+  S._tlCopyDst = dst;
+  tlCopySheet(`<div class="tl-sh-lbl">Copy into ${tlDayLbl(dst)} from</div>`+days.map(d=>{ const a = byDay.get(d).sort((p,q)=>p.s-q.s);
+    return `<button type="button" class="tl-cf" onclick="tlCopyFromRun('${d}')"><b>${tlDayLbl(d)}</b><span>${a.map(x=>escChat(tlPaperName(x.paperId))+' '+tlClock(x.s).replace(':00','')).join(' · ')}</span></button>`; }).join(''), 'Copy a day');
+}
+function tlCopyFromRun(d){
+  const me = S.local.myProfile, dst = S._tlCopyDst, st = tlStore(me, true); if(!dst) return;
+  let added = 0, skipped = 0;
+  tlSlots(me, d).map(x=>Object.assign({}, x)).forEach(x=>{
+    if(tlConflict(me, dst, x.s, x.e)){ skipped++; return; }
+    st.slots.push({id:uid(), date:dst, s:x.s, e:x.e, paperId:x.paperId, note:x.note||''}); added++;
+  });
+  tlCommit(); tlCloseSheet(); tlRedraw();
+  showToast(added ? `Copied ${added} slot${added>1?'s':''}${skipped?` · ${skipped} skipped (overlap)`:''}.` : 'Nothing copied.');
 }
 // ── drag to move / resize ──────────────────────────────────────────────────────────────────────────────────────────────────────
 function tlSlotKey(ev, id){
@@ -23095,7 +23106,7 @@ function tlSlotKey(ev, id){
   let s = sl.s, e = sl.e; const step = TL_SNAP*dir;
   if(ev.shiftKey) e += step; else { s += step; e += step; }
   if(s < TL_D0 || e > TL_D1 || e - s < TL_MIN || tlConflict(me, sl.date, s, e, id)) return;
-  sl.s = s; sl.e = e; saveShared(); tlRedraw();
+  sl.s = s; sl.e = e; tlCommit(); tlRedraw();
   const el = document.querySelector(`.tl-slot[data-slot="${id}"]`); if(el) el.focus();
 }
 function tlSlotDown(ev, id){
@@ -23117,20 +23128,20 @@ function tlLift(){
   try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
   try{ D.el.setPointerCapture(D.pid); }catch(e){}
   D.tip = document.createElement('div'); D.tip.className = 'tl-tip'; document.body.appendChild(D.tip); tlDragPaint();
-  const loop = ()=>{ if(!_tlDrag) return; const sc = D.sc; if(sc){ const r = sc.getBoundingClientRect(); let v = 0; if(D.y < r.top+48) v = -10; else if(D.y > r.bottom-48) v = 10; if(v){ sc.scrollTop += v; tlDragPaint(); } } D.raf = requestAnimationFrame(loop); };
+  const loop = ()=>{ if(!_tlDrag) return; const sc = D.sc; if(sc){ const r = sc.getBoundingClientRect(); let v = 0; if(D.y < r.top+48) v = -10; else if(D.y > r.bottom-48) v = 10; if(v){ sc.scrollTop += v; D.dirty = true; } } if(D.dirty){ D.dirty = false; tlDragPaint(); } D.raf = requestAnimationFrame(loop); };
   D.raf = requestAnimationFrame(loop);
 }
 function tlDragMove(ev){
   const D = _tlDrag; if(!D) return; D.y = ev.clientY;
   if(!D.lifted){ if(Math.abs(ev.clientY-D.y0) > 8 || Math.abs(ev.clientX-D.x0) > 8) tlDragCancel(); return; }
-  if(ev.cancelable) ev.preventDefault(); tlDragPaint();
+  if(ev.cancelable) ev.preventDefault(); D.dirty = true;
 }
 function tlDragPaint(){
   const D = _tlDrag; if(!D || !D.lifted) return;
-  const dy = (D.y - D.y0) + ((D.sc ? D.sc.scrollTop : 0) - D.sc0), dm = Math.round(dy/TL_H*60/TL_SNAP)*TL_SNAP;
+  const dy = (D.y - D.y0) + ((D.sc ? D.sc.scrollTop : 0) - D.sc0), dm = Math.round(dy/tlH()*60/TL_SNAP)*TL_SNAP;
   if(D.mode==='mv'){ const dur = D.e0 - D.s0; D.s = Math.max(D.lo, Math.min(D.hi-dur, D.s0+dm)); D.e = D.s + dur; }
   else { D.s = D.s0; D.e = Math.max(D.s0+TL_MIN, Math.min(D.hi, D.e0+dm)); }
-  D.el.style.top = (tlY(D.s)+1)+'px'; D.el.style.height = Math.max(14, (D.e-D.s)/60*TL_H-2)+'px';
+  D.el.style.top = (tlY(D.s)+1)+'px'; D.el.style.height = Math.max(14, (D.e-D.s)/60*tlH()-2)+'px';
   if(D.tip){ D.tip.textContent = `${tlClock(D.s)} – ${tlClock(D.e)} · ${tlDur(D.e-D.s)}`; const r = D.el.getBoundingClientRect(); D.tip.style.top = Math.max(8, r.top-30)+'px'; D.tip.style.left = Math.max(8, Math.min(window.innerWidth-190, r.left))+'px'; }
 }
 function tlDragCancel(){ const D = _tlDrag; if(!D) return; tlDragCleanup(); }
@@ -23143,13 +23154,14 @@ function tlDragCleanup(){
 }
 function tlDragEnd(ev){
   const D = _tlDrag; if(!D) return;
+  if(D.lifted && ev && ev.clientY!=null && ev.type!=='pointercancel'){ D.y = ev.clientY; tlDragPaint(); }
   const lifted = D.lifted, changed = D.s!==D.s0 || D.e!==D.e0, cancelled = ev && ev.type==='pointercancel';
   const keep = {id:D.id, s:D.s, e:D.e};
   if(lifted) _tlGuard = performance.now();                       // the tap that ends a drag must not open the sheet
   tlDragCleanup();
   if(lifted && !cancelled && changed){
     const me = S.local.myProfile, sl = tlStore(me).slots.find(x=>x.id===keep.id);
-    if(sl && !tlConflict(me, sl.date, keep.s, keep.e, sl.id)){ sl.s = keep.s; sl.e = keep.e; saveShared(); }
+    if(sl && !tlConflict(me, sl.date, keep.s, keep.e, sl.id)){ sl.s = keep.s; sl.e = keep.e; tlCommit(); }
   }
   if(lifted) tlRedraw();
 }
@@ -25446,7 +25458,7 @@ function settingsSectionNotifications(){
     ${pushPrefToggleRow('nudge', '👋 Timer — partner nudged you')}
     ${pushPrefToggleRow('targetHit', '🎯 Partner hit their daily target')}
     ${pushPrefToggleRow('challengeReminder', '🏁 My challenges (morning kick-off + 9 PM nudge)')}
-    ${pushPrefToggleRow('newMessage', '💬 New chat message')}
+    ${chatFeatureOn() ? pushPrefToggleRow('newMessage', '💬 New chat message') : ''}
     ${pushPrefToggleRow('habitReminder', '✅ Habit reminders (evening + time-linked)')}
     ${pushPrefToggleRow('diaryReminder', '📔 Diary reminder (morning if yesterday is open, 9 PM for today)')}
     ${pushPrefToggleRow('weeklyReview', '📊 Monday weekly review (statistics, ~8 AM)')}
@@ -26749,6 +26761,7 @@ function reconcileOwnSlicesFromRemote(rawRemote, migratedRemote, inSave){
   try{
     const me = S.local && S.local.myProfile;
     if(!me || !rawRemote || !migratedRemote) return false;
+    const _chatWas = chatFeatureOn();
     if(!inSave && (_syncPending || _driveSavePromise)) return false; // something of mine is on its way
     if(!sharedDataHasContent(migratedRemote)) return false;
     const rem = ownSliceDigests(rawRemote), remM = ownSliceDigests(migratedRemote), mine = ownSliceDigests(S.shared), base = S.local.ownBase || null;
@@ -26783,6 +26796,7 @@ function reconcileOwnSlicesFromRemote(rawRemote, migratedRemote, inSave){
     const after = ownSliceDigests(S.shared);
     S.local.ownBase = Object.assign({}, S.local.ownBase || {}, after);
     saveShared(null, {skipDrivePush:true}); // Drive's own data coming in: local only
+    if(chatFeatureOn() !== _chatWas) chatFeatureChanged(); // Umang flipped Chat on his other phone
     console.info('Took in changes made on another device of mine:', take.join(', '));
     try{ if(typeof showToast === 'function') showToast('Updated from your other device'); }catch(e){}
     try{ if(document.getElementById('rv-overlay') && typeof rvPaint === 'function') rvPaint(); }catch(e){}
@@ -28034,6 +28048,7 @@ function checkMinHoursCelebration(profileId, justCelebratedTarget){
 // decided on the RECIPIENT'S device by sw.js, which knows for certain whether she has the chat open on screen
 // (see postSwViewState()). Stickers and forwards notify too -- they used to be silent.
 function notifyPartnerNewMessage(me, text, mid){
+  if(!chatFeatureOn()) return; // Chat is switched off: a message that was still queued must not buzz the other phone
   if(me==='umang' && umangHasBlocked()) return;
   const other = otherProfileId(me);
   if(!pushPrefEnabled(other, 'newMessage')) return;

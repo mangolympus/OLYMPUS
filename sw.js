@@ -364,7 +364,9 @@
 // v243 — Home: date hero, War Countdown card and today's target card put back exactly as in v241 (other v242 changes stay).
 // v244 — Celebrations: new fireworks/confetti engine, richer synthesized sound, premium toast + banner; Timer "Today's Plan" follows Planner order.
 // v245 — Planner Timeline (planned vs performed slots, Umang only); Targets get a start date + target date.
-const CACHE_VERSION = 'olympus-v245';
+// v246 — Timeline: filled colour slot bars, zoom, copy day, move slot to another day, add task to slot, faster redraw; page-swipe switching removed.
+// v247 — Chat on/off switch: the other phone now drops/restores the Chat tab (and leaves Chat) the moment the change syncs; no chat push while off.
+const CACHE_VERSION = 'olympus-v247';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
