@@ -367,7 +367,9 @@
 // v246 — Timeline: filled colour slot bars, zoom, copy day, move slot to another day, add task to slot, faster redraw; page-swipe switching removed.
 // v247 — Chat on/off switch: the other phone now drops/restores the Chat tab (and leaves Chat) the moment the change syncs; no chat push while off.
 // v248 — Timeline: single column (translucent plan, solid studied time over it), pinch ↕ zoom hours / pinch ↔ change days, working-hours setting.
-const CACHE_VERSION = 'olympus-v248';
+// v249 — Timeline: slots open for editing only on a double tap; Split option removed.
+// v250 — Timeline: a new slot needs a double tap on the empty grid (single tap shows a marker only).
+const CACHE_VERSION = 'olympus-v250';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the

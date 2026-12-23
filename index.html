@@ -209,6 +209,9 @@ body.tl-dragging{-webkit-user-select:none;user-select:none}
 .tl-hud.on{opacity:1;transform:translate(-50%,0)}
 .tl-hp{flex-wrap:wrap}
 .tl-legend .tl-lg2{margin-left:auto;color:var(--text-faint);font-weight:600}
+.tl-slot.armed{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 60%,transparent)}
+.tl-tapdot{position:absolute;z-index:5;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--active-accent);background:color-mix(in srgb,var(--active-accent) 25%,transparent);pointer-events:none;animation:tlDot .42s ease-out forwards}
+@keyframes tlDot{from{transform:scale(.4);opacity:1}to{transform:scale(1.5);opacity:0}}
 /* GRAND CELEBRATION (v155, v156: background-only · v244: premium engine) — fireworks + confetti drawn over the app, never blocking it (no taps captured) */
 .grand-celeb{position:fixed;inset:0;z-index:950;pointer-events:none;opacity:0;animation:gcFadeIn .3s ease forwards}
 .grand-celeb.out{animation:gcFadeOut .6s ease forwards}
@@ -22903,7 +22906,7 @@ function tlHtml(pid){
     <div class="tl-bar2"><button type="button" class="tl-today" onclick="tlToday()">Today</button>
       <button type="button" class="tl-hrs" onclick="tlOpenHours()" aria-label="Set the hours shown">🕐 ${tlRangeLabel()}</button>
       <button type="button" class="tl-add" onclick="tlNewDefault()">＋ Slot</button></div>
-    <div class="tl-hint">Pinch ↕ to zoom the hours · pinch ↔ to change days <b>(${tlDaysTxt(n)})</b></div>
+    <div class="tl-hint">Pinch ↕ zoom hours · pinch ↔ days <b>(${tlDaysTxt(n)})</b> · double-tap a slot to edit · double-tap empty space to add</div>
     ${sum}${loose}
     ${head}
     <div class="tl-scroll" id="tl-scroll" style="--tlh:${H}px"><div class="tl-grid" style="height:calc(var(--tlh) * ${((W1-W0)/60).toFixed(4)})">
@@ -22956,10 +22959,19 @@ setInterval(()=>{ try{ tlTick(); }catch(e){} }, 30000);
 function tlTapNew(ev, date){
   if(ev.target.closest('.tl-slot') || ev.target.closest('.tl-sess')) return;
   if(performance.now() - _tlGuard < 500) return;
-  const lane = ev.currentTarget, r = lane.getBoundingClientRect();
+  const lane = ev.currentTarget, r = lane.getBoundingClientRect(), now = performance.now();
+  // a new slot needs a double tap on the empty grid (one tap only leaves a small marker)
+  const again = _tlNewTap.date===date && now - _tlNewTap.t < 380 && Math.abs(ev.clientY - _tlNewTap.y) < 40;
+  if(!again){
+    _tlNewTap = {date, t:now, y:ev.clientY};
+    const dot = document.createElement('i'); dot.className = 'tl-tapdot'; dot.style.top = (ev.clientY - r.top)+'px'; dot.style.left = Math.max(0, Math.min(r.width, ev.clientX - r.left))+'px';
+    lane.appendChild(dot); setTimeout(()=>dot.remove(), 420); return;
+  }
+  _tlNewTap = {date:null, t:0, y:0};
   let s = Math.floor((tlW0() + (ev.clientY - r.top)/tlH()*60)/30)*30; s = Math.max(TL_D0, Math.min(TL_D1-TL_MIN, s));
   tlNewAt(date, s);
 }
+let _tlNewTap = {date:null, t:0, y:0};
 function tlNewAt(date, s, paperId){
   const me = S.local.myProfile; s = Math.max(TL_D0, Math.min(TL_D1-TL_MIN, s));
   if(date < todayStr()){ showToast('Slots are for today and later days.'); return; }
@@ -22979,7 +22991,14 @@ function tlNewForPaper(paperId, date){
   for(let g=0; g<48; g++){ if(!tlConflict(me, date, s, s+60)) break; s += 30; }
   tlNewAt(date, s, paperId);
 }
-function tlSlotClick(ev, id){ ev.stopPropagation(); if(performance.now() - _tlGuard < 500) return; tlOpenSheet(id); }
+// A slot opens for editing only on a double tap (so scrolling, pinching and resting a finger can't pop the sheet open by accident).
+let _tlTap = {id:null, t:0};
+function tlSlotClick(ev, id){
+  ev.stopPropagation(); const now = performance.now(); if(now - _tlGuard < 500) return;
+  if(_tlTap.id===id && now - _tlTap.t < 380){ _tlTap = {id:null, t:0}; tlOpenSheet(id); return; }
+  _tlTap = {id, t:now};
+  const el = ev.currentTarget; if(el && el.classList){ el.classList.add('armed'); setTimeout(()=>el.classList.remove('armed'), 380); }
+}
 function tlCloseSheet(){ const el = document.getElementById('tl-overlay'); if(el) el.remove(); S._tlDraft = null; }
 function tlSheetTasksHtml(pid, sl){
   const tm = tlTaskMap(pid, sl.date), list = tm.by[sl.id] || [], others = tm.slots;
@@ -23015,7 +23034,7 @@ function tlOpenSheet(id, draft){
     ${repeat}
     ${sl ? `<div class="tl-sh-lbl">Planner tasks in this slot</div><div id="tl-sh-tasks">${tlSheetTasksHtml(me, sl)}</div>
       <div class="tl-addt"><input type="text" id="tl-newtask" maxlength="80" placeholder="Add a task to this slot…" onkeydown="if(event.key==='Enter'){event.preventDefault();tlAddTask('${sl.id}')}"><button type="button" class="btn btn-sm" onclick="tlAddTask('${sl.id}')">Add</button></div>
-      <div class="tl-sh-lbl">Split</div><div class="tl-sh-row2"><label>Second part starts <input type="time" id="tl-sp" value="${tlInput(Math.round((d.s+d.e)/2/15)*15)}" step="300"></label><button type="button" class="btn btn-sm" onclick="tlSplit('${sl.id}')">✂ Split</button></div>` : ''}
+` : ''}
     <div class="tl-sh-btns"><button class="btn btn-accent" onclick="tlSave()">${sl?'Save':'Add slot'}</button>${sl && d.date===today0 ? `<button class="btn" onclick="tlStartTimer('${sl.id}')">▶ Timer</button>` : ''}${sl ? `<button class="btn" style="color:var(--bad)" onclick="tlDelete('${sl.id}')">🗑 Delete</button>${sl.rid ? `<button class="btn" style="color:var(--bad)" onclick="tlDelete('${sl.id}',true)">🗑 This + later repeats</button>` : ''}` : ''}</div>
   </div>`;
   ov.addEventListener('pointerdown', e=>{ if(e.target===ov) tlCloseSheet(); });
@@ -23076,14 +23095,6 @@ function tlDelete(id, series){
   st.slots = st.slots.filter(x=>!gone.has(x.id));
   manualTasksFor(me).forEach(t=>{ if(t.slot && gone.has(t.slot)) delete t.slot; });
   tlCommit(); tlCloseSheet(); tlRedraw();
-}
-function tlSplit(id){
-  const me = S.local.myProfile, st = tlStore(me), sl = st && st.slots.find(x=>x.id===id); if(!sl) return;
-  const m = tlParse(document.getElementById('tl-sp').value, false);
-  if(m==null || m - sl.s < TL_MIN || sl.e - m < TL_MIN){ showToast('Pick a split time at least 15 minutes inside the slot.'); return; }
-  const second = {id:uid(), date:sl.date, s:m, e:sl.e, paperId:sl.paperId, note:''};
-  sl.e = m; st.slots.push(second); tlCommit(); tlRedraw(); tlOpenSheet(second.id);
-  showToast('Split in two — change the paper of the second part if you like.');
 }
 function tlSheetTasksRefresh(){
   const D = S._tlDraft, me = S.local.myProfile, box = document.getElementById('tl-sh-tasks'); if(!D || !D.id || !box) return;
