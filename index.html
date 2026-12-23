@@ -116,12 +116,8 @@ html[data-mode="dark"]{--tl-fr:#FF6B6B;--tl-afm:#FF9F43;--tl-audit:#FFD93D;--tl-
 .tl-card{padding:8px 8px 8px;margin-top:0}
 .tl-bar{display:flex;align-items:center;gap:6px;justify-content:space-between;margin-bottom:6px}
 .tl-bar .pl-daywrap{flex:1;display:flex;justify-content:center}
-.tl-bar2{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .tl-today,.tl-add{border:1px solid var(--accent-border,var(--border));background:var(--accent-surface,var(--surface2));color:var(--active-accent);font:inherit;font-size:12px;font-weight:800;padding:7px 12px;border-radius:999px;cursor:pointer}
 .tl-add{margin-left:auto;background:var(--accent-gradient,var(--active-accent));color:var(--on-accent,#fff);border:0}
-.tl-n-seg{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:2px}
-.tl-n-seg button{border:0;background:transparent;color:var(--text-muted);font:inherit;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;cursor:pointer}
-.tl-n-seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm,0 1px 2px rgba(0,0,0,.2))}
 .tl-sum{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--text-muted);margin:0 2px 8px}
 .tl-sum b{color:var(--text);font-weight:800}.tl-sum u{text-decoration:none;color:var(--green,#4FCB92);font-weight:800}
 .tl-sum .k{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--active-accent)}.tl-sum .k.pf{background:var(--active-accent)}
@@ -134,33 +130,14 @@ html[data-mode="dark"]{--tl-fr:#FF6B6B;--tl-afm:#FF9F43;--tl-audit:#FFD93D;--tl-
 .tl-dcell{flex:1;min-width:0;border:0;background:transparent;color:var(--text-muted);font:inherit;text-align:center;padding:2px 0 5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0}
 .tl-dcell small{font-size:10px;font-weight:700}.tl-dcell b{font-size:15px;color:var(--text);font-weight:800;line-height:1.25;min-width:26px;border-radius:999px}.tl-dcell em{font-style:normal;font-size:9.5px;color:var(--text-faint)}
 .tl-dcell.now b{background:var(--active-accent);color:var(--on-accent,#fff)}
-.tl-scroll{height:max(360px,calc(100dvh - 210px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-top:1px solid var(--border);border-radius:0 0 10px 10px}
 .tl-grid{position:relative;display:flex;padding-top:0}
 .tl-axis{position:relative;flex:none;width:46px}
 .tl-axis span{position:absolute;right:6px;transform:translateY(-50%);font-size:10px;font-weight:700;color:var(--text-faint);white-space:nowrap;font-variant-numeric:tabular-nums}
 .tl-axis span:first-child{transform:none}.tl-axis sup{font-size:7.5px;margin-left:1px}
-.tl-cols{position:relative;flex:1;display:flex;min-width:0}
-.tl-col{position:relative;flex:1;min-width:0;display:flex;gap:2px;padding:0 1px;border-left:1px solid var(--border);
-  background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--tl-h) - 1px),color-mix(in srgb,var(--text) 9%,transparent) calc(var(--tl-h) - 1px),color-mix(in srgb,var(--text) 9%,transparent) var(--tl-h))}
-.tl-col.today{background-color:color-mix(in srgb,var(--active-accent) 5%,transparent)}
-.tl-lane{position:relative;min-width:0;flex:1}.tl-lane.pl{flex:1.15}.tl-lane.pf{flex:.85;border-left:1px dashed color-mix(in srgb,var(--text) 14%,transparent)}.tl-lane.off{opacity:.35}
-.tl-slot{position:absolute;left:1px;right:1px;border-radius:9px;border:1.5px solid color-mix(in srgb,var(--c) 72%,#000);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 88%,#fff),var(--c));color:var(--on);box-shadow:0 1px 3px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.28);overflow:hidden;padding:3px 6px 3px 7px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column;gap:0;box-sizing:border-box;transition:box-shadow .2s,transform .15s}
 .tl-slot:focus-visible{outline:2px solid var(--active-accent);outline-offset:1px}
-.tl-slot::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:color-mix(in srgb,var(--c) 70%,#000);opacity:.55}
-.tl-fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 66%,#000),color-mix(in srgb,var(--c) 78%,#000));border-top:2px solid rgba(255,255,255,.55);pointer-events:none;border-radius:0 0 7px 7px;transition:height .5s}
-.tl-slot>*:not(.tl-fill){position:relative}
-.tl-n{font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:.02em}.tl-t,.tl-i{font-size:10.5px;font-weight:600;opacity:.88;line-height:1.25;font-variant-numeric:tabular-nums}
-.tl-b{position:absolute!important;top:3px;right:4px;font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px;background:var(--on);color:var(--c);box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.tl-b.miss{background:var(--bad);color:#fff}.tl-b.live,.tl-b.now{animation:tlPulse 1.6s ease-in-out infinite}
-.tl-slot.s-miss{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 52%,var(--surface)) 0 6px,color-mix(in srgb,var(--c) 34%,var(--surface)) 6px 12px);border-style:dashed;color:var(--text);box-shadow:none}.tl-slot.s-miss .tl-fill{background:color-mix(in srgb,var(--c) 60%,#000)}
-.tl-slot.s-live{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent),0 0 18px color-mix(in srgb,var(--c) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.28)}
-.tl-slot.s-done{box-shadow:0 1px 3px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.25)}
 .tl-slot.lifted{z-index:6;transform:scale(1.025);box-shadow:0 12px 28px rgba(0,0,0,.45);transition:none}
-.tl-slot.tl-sm{padding:2px 3px 2px 5px;border-radius:7px}.tl-slot.tl-sm .tl-n{font-size:10px}.tl-slot.tl-sm .tl-b{font-size:8px;top:2px;right:2px;padding:0 3px}.tl-slot.tl-sm::before{width:3px}.tl-slot.tl-sm .tl-t{font-size:8.5px}
 .tl-rz{position:absolute!important;left:0;right:0;bottom:0;height:16px;touch-action:none;cursor:ns-resize}
 .tl-rz::after{content:'';position:absolute;left:50%;bottom:4px;width:26px;height:3px;margin-left:-13px;border-radius:2px;background:currentColor;opacity:.5}
-.tl-sess{position:absolute;left:1px;right:1px;border-radius:7px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.26) 0 4px,transparent 4px 8px),var(--c);border:1px solid color-mix(in srgb,var(--c) 70%,#000);color:var(--on);padding:2px 5px;overflow:hidden;font-size:10px;font-weight:800;line-height:1.2;cursor:pointer;box-sizing:border-box}
-.tl-sess b{display:block;font-size:10.5px}.tl-sess span{font-weight:700;opacity:.85}
 .tl-sess.live{animation:tlPulse 1.6s ease-in-out infinite;box-shadow:0 0 14px color-mix(in srgb,var(--c) 70%,transparent)}
 .tl-now{position:absolute;height:0;border-top:2px solid var(--bad);z-index:4;pointer-events:none}.tl-now i{position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
 .tl-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 2px 2px;font-size:10.5px;font-weight:700;color:var(--text-muted)}
@@ -190,10 +167,6 @@ body.tl-dragging{-webkit-user-select:none;user-select:none}
 @keyframes tlPulse{50%{opacity:.7}}
 @media (prefers-reduced-motion:reduce){.tl-b.live,.tl-b.now,.tl-sess.live{animation:none}}
 
-.tl-slot .tl-note2{display:block;font-size:10px;font-weight:600;font-style:italic;opacity:.9;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tl-n i{font-style:normal;font-size:10px;font-weight:600;opacity:.85;margin-left:4px;font-variant-numeric:tabular-nums}
-.tl-zoom{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:2px}
-.tl-zoom button{border:0;background:transparent;color:var(--text);font:inherit;font-size:15px;font-weight:800;width:28px;height:26px;border-radius:999px;cursor:pointer;line-height:1}.tl-zoom button:disabled{opacity:.3;cursor:default}
 .tl-empty{font-size:12px;color:var(--text-muted);margin:0 2px 8px;padding:8px 10px;border:1px dashed var(--border);border-radius:10px;line-height:1.45}.tl-empty b{color:var(--text)}
 .tl-empty button{border:0;background:none;color:var(--active-accent);font:inherit;font-weight:800;padding:0;cursor:pointer;text-decoration:underline}
 .tl-actions{display:flex;margin-top:8px}.tl-actions button{flex:1;border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);font:inherit;font-size:12px;font-weight:800;padding:9px;border-radius:12px;cursor:pointer}
@@ -207,8 +180,35 @@ body.tl-dragging{-webkit-user-select:none;user-select:none}
 .tl-cp-days button.on{background:var(--active-accent);border-color:var(--active-accent);color:var(--on-accent,#fff)}.tl-cp-days button.on span{color:var(--on-accent,#fff)}
 .tl-cp-days button i{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--amber,#D9973F)}
 .tl-cf{display:block;width:100%;text-align:left;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;padding:10px 12px;border-radius:12px;margin-bottom:6px;cursor:pointer}.tl-cf b{display:block;font-size:13px}.tl-cf span{font-size:11px;color:var(--text-muted)}
-.tl-legend .tl-lg2{display:inline}
-.tl-bar2{gap:6px}.tl-add{white-space:nowrap;flex:none;padding:7px 11px;border-radius:999px}.tl-today{white-space:nowrap;flex:none;padding:7px 10px}.tl-n-seg button{padding:5px 9px}
+/* v247: ONE column — planned = translucent frame, studied = solid colour underneath it; hours are pinch-zoomed via --tlh */
+.tl-scroll{--tlh:60px;height:max(360px,calc(100dvh - 235px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;border-top:1px solid var(--border);border-radius:0 0 10px 10px}
+.tl-cols{position:relative;flex:1;display:flex;min-width:0;overflow:hidden}
+.tl-col{position:relative;flex:1;min-width:0;border-left:1px solid var(--border);
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--tlh) - 1px),color-mix(in srgb,var(--text) 9%,transparent) calc(var(--tlh) - 1px),color-mix(in srgb,var(--text) 9%,transparent) var(--tlh))}
+.tl-col.today{background-color:color-mix(in srgb,var(--active-accent) 6%,transparent)}
+.tl-lane{position:absolute;inset:0;min-width:0}
+.tl-sess{position:absolute;left:3px;right:3px;z-index:2;border-radius:7px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 90%,#fff),var(--c));border:1px solid color-mix(in srgb,var(--c) 75%,#000);color:var(--on);padding:2px 6px;overflow:hidden;font-size:10px;font-weight:800;line-height:1.2;cursor:pointer;box-sizing:border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.tl-sess b{display:block;font-size:10.5px}.tl-sess span{font-weight:700;opacity:.85}
+.tl-slot{position:absolute;left:1px;right:1px;z-index:3;border-radius:9px;border:1.5px solid color-mix(in srgb,var(--c) 82%,transparent);background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--text);overflow:hidden;padding:2px 3px 2px 4px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;box-sizing:border-box;transition:box-shadow .2s,transform .15s}
+.tl-slot::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c);opacity:.9}
+.tl-lab{position:relative;display:inline-block;max-width:calc(100% - 26px);margin-left:3px;background:color-mix(in srgb,var(--surface) 82%,transparent);border-radius:7px;padding:1px 6px;pointer-events:none;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.tl-n{display:block;font-size:12px;font-weight:800;line-height:1.25;letter-spacing:.02em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:0;border:1px solid rgba(0,0,0,.25)}
+.tl-n .tl-tm{font-style:normal;font-size:10px;font-weight:600;color:var(--text-muted);margin-left:2px;font-variant-numeric:tabular-nums}
+.tl-t,.tl-i{display:block;font-size:10.5px;font-weight:600;color:var(--text-muted);line-height:1.3;font-variant-numeric:tabular-nums}
+.tl-note2{display:block;font-size:10.5px;font-weight:600;font-style:italic;color:var(--text);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-b{position:absolute!important;top:3px;right:4px;font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid color-mix(in srgb,var(--c) 70%,transparent)}
+.tl-b.done{background:var(--green,#4FCB92);color:#04210f;border-color:transparent}.tl-b.miss{background:var(--bad);color:#fff;border-color:transparent}.tl-b.live,.tl-b.now{animation:tlPulse 1.6s ease-in-out infinite}
+.tl-slot.s-miss{border-style:dashed;border-color:color-mix(in srgb,var(--bad) 75%,transparent);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--bad) 13%,transparent) 0 6px,color-mix(in srgb,var(--c) 7%,transparent) 6px 12px)}
+.tl-slot.s-live{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent),0 0 16px color-mix(in srgb,var(--c) 40%,transparent)}
+.tl-slot.tl-sm{padding:1px 1px 1px 3px;border-radius:7px}.tl-slot.tl-sm .tl-lab{margin-left:2px;padding:0 3px;max-width:calc(100% - 4px)}.tl-slot.tl-sm .tl-n{font-size:9.5px}.tl-slot.tl-sm .tl-dot{width:6px;height:6px;margin-right:3px}.tl-slot.tl-sm .tl-b{font-size:8px;top:2px;right:2px;padding:0 3px}.tl-slot.tl-sm::before{width:3px}.tl-slot.tl-sm .tl-t{font-size:8.5px}
+.tl-bar2{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.tl-hrs{flex:1;min-width:0;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-size:12px;font-weight:800;padding:7px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-hint{font-size:10.5px;color:var(--text-faint);margin:0 2px 8px;text-align:center}.tl-hint b{color:var(--text-muted);font-weight:800}
+.tl-hud{position:fixed;left:50%;top:34%;transform:translate(-50%,6px);z-index:1100;pointer-events:none;background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--text);border:1px solid var(--accent-border,var(--border));box-shadow:var(--shadow);border-radius:999px;padding:7px 16px;font-size:13px;font-weight:800;opacity:0;transition:opacity .18s,transform .18s}
+.tl-hud.on{opacity:1;transform:translate(-50%,0)}
+.tl-hp{flex-wrap:wrap}
+.tl-legend .tl-lg2{margin-left:auto;color:var(--text-faint);font-weight:600}
 /* GRAND CELEBRATION (v155, v156: background-only · v244: premium engine) — fireworks + confetti drawn over the app, never blocking it (no taps captured) */
 .grand-celeb{position:fixed;inset:0;z-index:950;pointer-events:none;opacity:0;animation:gcFadeIn .3s ease forwards}
 .grand-celeb.out{animation:gcFadeOut .6s ease forwards}
@@ -22644,8 +22644,16 @@ function plTaskRowHtml(t, vp, isMe, canDrag){
 const TL_ENABLED_FOR = ['umang'];
 const TL_PAPERS = ['fr','afm','audit','dt','idt'];
 const TL_D0 = 300, TL_D1 = 1740, TL_SNAP = 15, TL_MIN = 15;       // study day 5:00 → 5:00 (+24 h), snap 15 min
-const TL_HS = [44, 60, 84, 120];                                  // pixels an hour: the − / ＋ buttons step through these
-function tlH(){ const i = S.local && S.local.tlZoom; return TL_HS[Number.isInteger(i) && i>=0 && i<TL_HS.length ? i : 1]; }
+const TL_HS = [44, 60, 84, 120];                                  // (older versions stored a step index in S.local.tlZoom: still understood)
+const TL_PX_MIN = 34, TL_PX_MAX = 170, TL_PX_DEF = 60, TL_DAYS = [1, 3, 7];
+// pixels an hour: set by pinching the grid up/down (S.local.tlPx)
+function tlH(){
+  const v = S.local && S.local.tlPx; if(Number.isFinite(v)) return Math.max(TL_PX_MIN, Math.min(TL_PX_MAX, v));
+  const i = S.local && S.local.tlZoom; return Number.isInteger(i) && i>=0 && i<TL_HS.length ? TL_HS[i] : TL_PX_DEF;
+}
+// working hours: the part of the study day the grid shows (whole hours, inside 5 am → 5 am)
+function tlRange(){ const r = S.local && S.local.tlRange; return r && Number.isFinite(r.a) && Number.isFinite(r.b) && r.a>=TL_D0 && r.b<=TL_D1 && r.b-r.a>=180 && r.a%60===0 && r.b%60===0 ? r : {a:TL_D0, b:TL_D1}; }
+const tlW0 = () => tlRange().a, tlW1 = () => tlRange().b;
 let _tlDrag = null, _tlGuard = 0, _tlTimer = 0;
 function tlOn(){ const me = S.local && S.local.myProfile; return !!me && TL_ENABLED_FOR.includes(me) && S.viewingProfile===me; }
 function tlMode(){ return tlOn() && S.local.tlMode==='timeline'; }
@@ -22677,7 +22685,8 @@ function tlParse(v, asEnd, startM){ if(!/^\d\d:\d\d$/.test(v||'')) return null; 
 function tlDur(m){ m = Math.max(0, Math.round(m)); const h = Math.floor(m/60), mm = m%60; return h ? (mm ? `${h}h ${String(mm).padStart(2,'0')}m` : `${h}h`) : `${mm}m`; }
 function tlMinOf(iso, date){ return Math.round((new Date(iso) - new Date(date+'T05:00:00'))/60000) + TL_D0; }
 function tlNowM(){ return tlMinOf(new Date().toISOString(), todayStr()); }
-const tlY = m => (m - TL_D0) / 60 * tlH();
+const tlY = m => (m - tlW0()) / 60 * tlH();
+const tlYc = m => `calc(var(--tlh) * ${((m - tlW0())/60).toFixed(4)})`;     // same position as a CSS length, so pinching only has to change --tlh
 let _tlPass = null;   // while the timeline is being drawn: the logs grouped by day once, instead of scanning them for every day
 function tlPassBegin(pid){ const m = new Map(); ((S.shared.logs && S.shared.logs[pid]) || []).forEach(l=>{ if(!l.date) return; let a = m.get(l.date); if(!a) m.set(l.date, a = []); a.push(l); }); _tlPass = {pid, m}; }
 function tlPassEnd(){ _tlPass = null; }
@@ -22754,14 +22763,77 @@ async function tlSetMode(m){
 function tlSetDays(n){ S.local.tlDays = n; S._tlScroll = null; try{ saveLocal(); }catch(e){} tlSyncDay(); tlRedraw(); }
 function tlSyncDay(){ if(tlN()===1) S.plannerDateFilter = tlAnchor(); }          // List and Timeline stay on the same day
 function tlOpenDay(d){ S.local.tlDays = 1; S.tlAnchor = d; S._tlScroll = null; try{ saveLocal(); }catch(e){} tlSyncDay(); tlRedraw(); }
-function tlZoom(dir){
-  const i0 = Number.isInteger(S.local.tlZoom) ? S.local.tlZoom : 1, i1 = Math.max(0, Math.min(TL_HS.length-1, i0+dir)); if(i1===i0) return;
-  const sc = document.getElementById('tl-scroll'), h0 = tlH();
-  const mid = sc ? TL_D0 + (sc.scrollTop + sc.clientHeight/2)/h0*60 : null;       // keep the time in the middle of the screen where it is
-  S.local.tlZoom = i1; try{ saveLocal(); }catch(e){}
-  S._tlScroll = sc ? Math.max(0, (mid-TL_D0)/60*tlH() - sc.clientHeight/2) : null; S._tlForced = true;
+// Zoom the hours: keeps the time under the given screen y where it is.
+function tlApplyPx(px, cy, tAnchor){
+  px = Math.max(TL_PX_MIN, Math.min(TL_PX_MAX, px)); const sc = document.getElementById('tl-scroll'); S.local.tlPx = px; if(!sc) return px;
+  sc.style.setProperty('--tlh', px+'px');
+  const top = sc.getBoundingClientRect().top;
+  sc.scrollTop = Math.max(0, (tAnchor - tlW0())/60*px - (cy - top));
+  return px;
+}
+function tlTimeAt(cy){ const sc = document.getElementById('tl-scroll'); if(!sc) return tlW0(); return tlW0() + (sc.scrollTop + cy - sc.getBoundingClientRect().top)/tlH()*60; }
+function tlZoom(dir){                                               // keyboard / script step; fingers use the pinch below
+  const sc = document.getElementById('tl-scroll'); if(!sc) return; const r = sc.getBoundingClientRect(), cy = r.top + r.height/2;
+  tlApplyPx(tlH() * (dir>0 ? 1.25 : 0.8), cy, tlTimeAt(cy)); tlPinchDone();
+}
+function tlPinchDone(){
+  try{ saveLocal(); }catch(e){}
+  const sc = document.getElementById('tl-scroll'); S._tlScroll = sc ? sc.scrollTop : null; S._tlForced = true;
   tlRedraw();
 }
+let _tlPinch = null, _tlHudT = 0, _tlWheelT = 0;
+function tlHud(txt){
+  let h = document.getElementById('tl-hud'); if(!h){ h = document.createElement('div'); h.id = 'tl-hud'; h.className = 'tl-hud'; document.body.appendChild(h); }
+  h.textContent = txt; h.classList.add('on'); clearTimeout(_tlHudT); _tlHudT = setTimeout(()=>{ h.classList.remove('on'); }, 900);
+}
+const tlDaysTxt = n => n===1 ? '1 day' : n+' days';
+// Step the number of days (1 → 3 → 7) without leaving the gesture: the page redraws, the fingers keep going.
+function tlStepDays(dir){                                           // dir>0: fewer days (zoom in), dir<0: more days
+  const i = TL_DAYS.indexOf(tlN()), j = Math.max(0, Math.min(TL_DAYS.length-1, i - dir)); if(j===i) return false;
+  const sc = document.getElementById('tl-scroll'); S._tlScroll = sc ? sc.scrollTop : null; S._tlForced = true;
+  S.local.tlDays = TL_DAYS[j]; try{ saveLocal(); }catch(e){} tlSyncDay(); tlRedraw(); tlHud(tlDaysTxt(TL_DAYS[j])); return true;
+}
+function tlInScroll(t){ return !!(t && t.closest && t.closest('#tl-scroll')); }
+function tlPinchStart(e){
+  if(e.touches.length!==2 || !tlMode() || ![...e.touches].every(t=>tlInScroll(t.target))) return;
+  if(_tlDrag){ if(_tlDrag.lifted) return; tlDragCleanup(); }
+  const a = e.touches[0], b = e.touches[1], sc = document.getElementById('tl-scroll'), cy = (a.clientY+b.clientY)/2;
+  const dx = Math.abs(a.clientX-b.clientX), dy = Math.abs(a.clientY-b.clientY);
+  _tlPinch = {dx0:dx, dy0:dy, dxB:Math.max(dx,60), px0:tlH(), t:tlTimeAt(cy), axis:null, moved:false};
+  if(e.cancelable) e.preventDefault();
+}
+function tlPinchMove(e){
+  const P = _tlPinch; if(!P) return;
+  if(e.touches.length!==2){ return; }
+  if(e.cancelable) e.preventDefault();
+  const a = e.touches[0], b = e.touches[1], dx = Math.abs(a.clientX-b.clientX), dy = Math.abs(a.clientY-b.clientY), cy = (a.clientY+b.clientY)/2;
+  if(!P.axis){ const ax = Math.abs(dx-P.dx0), ay = Math.abs(dy-P.dy0); if(Math.max(ax,ay) < 10) return; P.axis = ax > ay ? 'x' : 'y'; }
+  P.moved = true;
+  if(P.axis==='y'){
+    const base = Math.max(P.dy0, 60), ratio = Math.max(.3, Math.min(4, (dy - P.dy0 + base)/base));
+    const px = tlApplyPx(P.px0*ratio, cy, P.t); tlHud('×'+(px/TL_PX_DEF).toFixed(1)+' · '+(document.getElementById('tl-scroll').clientHeight/px).toFixed(1)+' h in view');
+  } else {
+    const r = dx / P.dxB;
+    if(r > 1.35){ if(tlStepDays(+1)) P.dxB = Math.max(dx,60); }
+    else if(r < 0.72){ if(tlStepDays(-1)) P.dxB = Math.max(dx,60); }
+  }
+}
+function tlPinchEnd(e){
+  const P = _tlPinch; if(!P || e.touches.length>=2) return; _tlPinch = null; _tlGuard = performance.now();
+  if(P.axis==='y' && P.moved) tlPinchDone();
+}
+document.addEventListener('touchstart', tlPinchStart, {passive:false, capture:true});
+document.addEventListener('touchmove', tlPinchMove, {passive:false, capture:true});
+document.addEventListener('touchend', tlPinchEnd, {capture:true, passive:true}); document.addEventListener('touchcancel', tlPinchEnd, {capture:true, passive:true});
+// trackpad pinch / ctrl + wheel: zoom the hours; ctrl + shift + wheel: change the number of days
+let _tlWheelAcc = 0;
+document.addEventListener('wheel', e=>{
+  if(!e.ctrlKey || !tlMode() || !tlInScroll(e.target)) return;
+  e.preventDefault();
+  if(e.shiftKey){ _tlWheelAcc += e.deltaY; if(Math.abs(_tlWheelAcc) > 60){ tlStepDays(_tlWheelAcc < 0 ? +1 : -1); _tlWheelAcc = 0; } return; }
+  const t = tlTimeAt(e.clientY), px = tlApplyPx(tlH() * Math.exp(-e.deltaY*0.01), e.clientY, t); tlHud('×'+(px/TL_PX_DEF).toFixed(1));
+  clearTimeout(_tlWheelT); _tlWheelT = setTimeout(tlPinchDone, 220);
+}, {passive:false});
 function tlStep(dir){ S.tlAnchor = tgAddDays(tlAnchor(), dir*tlN()); S._tlScroll = null; tlSyncDay(); tlRedraw(); }
 function tlToday(){ S.tlAnchor = todayStr(); S._tlScroll = null; tlSyncDay(); tlRedraw(); }
 function tlGoDate(v){ if(/^\d{4}-\d\d-\d\d$/.test(v||'')){ S.tlAnchor = v; S._tlScroll = null; tlSyncDay(); tlRedraw(); } }
@@ -22775,18 +22847,19 @@ function tlBlockHtml(sl, date, pid, tm, sess, n){
   const tasks = (tm.by[sl.id]||[]), tdone = tasks.filter(t=>t.done).length, h = Math.max(14, (plan/60*H) - 2), one = n===1;
   const name = escChat(tlPaperName(sl.paperId));
   const inline = one && h >= 18 && h < 38;                                  // short slot: name and time share one line
-  const head = h < 18 ? '' : `<b class="tl-n">${name}${inline ? ` <i>${tlClock(sl.s)}–${tlClock(sl.e)}</i>` : ''}</b>`;
-  const sub = (one && h >= 38) ? `<span class="tl-t">${tlClock(sl.s)} – ${tlClock(sl.e)}</span>` : '';
-  const note = (one && sl.note && h >= 62) ? `<span class="tl-note2">${escChat(sl.note)}</span>` : '';
-  const info = (one && h >= 84) ? `<span class="tl-i">${tasks.length ? `${tdone}/${tasks.length} tasks · ` : ''}${st==='na' ? tlDur(plan) : `${tlDur(perf)} of ${tlDur(plan)}`}</span>` : '';
+  const lines = [];
+  if(h >= 18) lines.push(`<b class="tl-n"><i class="tl-dot"></i>${name}${inline ? ` <i class="tl-tm">${tlClock(sl.s)}–${tlClock(sl.e)}</i>` : ''}</b>`);
+  if(one && h >= 38) lines.push(`<span class="tl-t">${tlClock(sl.s)} – ${tlClock(sl.e)}</span>`);
+  if(one && sl.note && h >= 62) lines.push(`<span class="tl-note2">${escChat(sl.note)}</span>`);
+  if(one && h >= 84) lines.push(`<span class="tl-i">${tasks.length ? `${tdone}/${tasks.length} tasks · ` : ''}${st==='na' ? tlDur(plan) : `${tlDur(perf)} of ${tlDur(plan)}`}</span>`);
   const badge = (st==='na' || st==='plan' || h < 18) ? '' : `<em class="tl-b ${st}">${st==='live'||st==='now' ? '●' : (st==='done' ? '✓' : (st==='miss' ? '✕' : pct+'%'))}</em>`;
-  const fill = (st==='na'||st==='plan'||st==='now') ? '' : `<i class="tl-fill" style="height:${Math.min(100,pct)}%"></i>`;
   return `<div class="tl-slot p-${sl.paperId} s-${st}${one?'':' tl-sm'}" role="button" tabindex="0" data-slot="${sl.id}" aria-label="${name} ${tlClock(sl.s)} to ${tlClock(sl.e)}${st!=='na'?', '+TL_STATE_TXT[st]:''}${sl.note?', '+escChat(sl.note):''}"
-    style="top:${tlY(sl.s)+1}px;height:${h}px" onpointerdown="tlSlotDown(event,'${sl.id}')" onclick="tlSlotClick(event,'${sl.id}')" onkeydown="tlSlotKey(event,'${sl.id}')">${fill}${head}${badge}${sub}${note}${info}${h>=40 ? '<span class="tl-rz" aria-hidden="true"></span>' : ''}</div>`;
+    style="top:calc(var(--tlh) * ${((sl.s - tlW0())/60).toFixed(4)} + 1px);height:max(14px, calc(var(--tlh) * ${(plan/60).toFixed(4)} - 2px))" onpointerdown="tlSlotDown(event,'${sl.id}')" onclick="tlSlotClick(event,'${sl.id}')" onkeydown="tlSlotKey(event,'${sl.id}')">${lines.length ? `<span class="tl-lab">${lines.join('')}</span>` : ''}${badge}${h>=40 ? '<span class="tl-rz" aria-hidden="true"></span>' : ''}</div>`;
 }
-function tlSessHtml(x, n){
-  const h = Math.max(6, (x.e-x.s)/60*tlH() - 1), name = tlPaperName(x.paperId), big = h >= 30 && n===1;
-  return `<div class="tl-sess p-${x.paperId||'gen'}${x.live?' live':''}" style="top:${tlY(x.s)}px;height:${h}px" onclick="tlSessInfo('${x.id}','${x.s}','${x.e}','${x.paperId}')" role="button" aria-label="Studied ${escChat(name)} ${tlDur(x.e-x.s)}">${big ? `<b>${escChat(name)}</b><span>${tlDur(x.e-x.s)}</span>` : ''}</div>`;
+// Studied time: solid colour, drawn UNDER the translucent planned slots in the same column, so the plan shows through as a tinted frame
+function tlSessHtml(x, n, slots){
+  const h = Math.max(6, (x.e-x.s)/60*tlH() - 1), name = tlPaperName(x.paperId), alone = !(slots||[]).some(sl=>sl.s < x.e && sl.e > x.s), big = h >= 30 && n===1 && alone;
+  return `<div class="tl-sess p-${x.paperId||'gen'}${x.live?' live':''}" style="top:${tlYc(x.s)};height:max(6px, calc(var(--tlh) * ${((x.e-x.s)/60).toFixed(4)} - 1px))" onclick="tlSessInfo('${x.id}','${x.s}','${x.e}','${x.paperId}')" role="button" aria-label="Studied ${escChat(name)} ${tlDur(x.e-x.s)}">${big ? `<b>${escChat(name)}</b><span>${tlDur(x.e-x.s)}</span>` : ''}</div>`;
 }
 function tlSessInfo(id, s, e, paperId){
   const l = id==='live' ? null : ((S.shared.logs[S.local.myProfile]||[]).find(x=>x.id===id));
@@ -22805,23 +22878,21 @@ function tlHtml(pid){
   const dates = tlDates(), n = dates.length, today = todayStr(), lab = tlHeadLabel(dates), since = tlSince(pid), H = tlH();
   const dayData = dates.map(d=>({d, tm: tlTaskMap(pid, d), st: tlDayStats(pid, d)}));
   const wk = (d)=>new Date(d+'T12:00:00').toLocaleDateString('en-IN',{weekday: n===1?'long':'short'});
-  const hours = []; for(let m = TL_D0; m < TL_D1; m += 60) hours.push(m);
-  const nowM = tlNowM(), showNow = dates.includes(today) && nowM>=TL_D0 && nowM<=TL_D1;
+  const W0 = tlW0(), W1 = tlW1(), hours = []; for(let m = Math.ceil(W0/60)*60; m < W1; m += 60) hours.push(m);
+  const nowM = tlNowM(), showNow = dates.includes(today) && nowM>=W0 && nowM<=W1;
   const head = n===1 ? '' : `<div class="tl-dh"><span class="tl-ax0"></span>${dayData.map(x=>{ const dd = new Date(x.d+'T12:00:00'); return `<button type="button" class="tl-dcell${x.d===today?' now':''}" onclick="tlOpenDay('${x.d}')" aria-label="Open ${x.d}"><small>${wk(x.d)}</small><b>${dd.getDate()}</b><em>${x.st.planned ? tlDur(x.st.planned) : '·'}</em></button>`; }).join('')}</div>`;
   const cols = dayData.map(x=>{
     const sess = x.d>=since ? x.st.sess : [];
     return `<div class="tl-col${x.d===today?' today':''}" data-date="${x.d}">
-      <div class="tl-lane pl" data-date="${x.d}" onclick="tlTapNew(event,'${x.d}')">${x.st.slots.map(sl=>tlBlockHtml(sl, x.d, pid, x.tm, sess, n)).join('')}</div>
-      <div class="tl-lane pf${x.d<since?' off':''}">${sess.map(s=>tlSessHtml(s,n)).join('')}</div>
+      <div class="tl-lane pl" data-date="${x.d}" onclick="tlTapNew(event,'${x.d}')">${sess.map(z=>tlSessHtml(z,n,x.st.slots)).join('')}${x.st.slots.map(sl=>tlBlockHtml(sl, x.d, pid, x.tm, sess, n)).join('')}</div>
     </div>`;
   }).join('');
   const one = dayData[0];
   const sum = n===1 ? (()=>{ const s = one.st, pc = s.planned ? Math.round(s.onPlan/s.planned*100) : 0;
-    const free = s.planned ? Math.max(0, (TL_D1-TL_D0) - s.planned) : 0;
+    const free = 0;
     return `<div class="tl-sum"><span><i class="k pl"></i>Planned <b>${s.planned ? tlDur(s.planned) : '—'}</b>${s.slots.length ? ` <small>· ${s.slots.length} slot${s.slots.length>1?'s':''}</small>` : ''}</span><span><i class="k pf"></i>${one.d<since ? 'Studied <b>—</b>' : `On plan <b>${tlDur(s.onPlan)}</b>${s.planned ? ` <u>${pc}%</u>` : ''}`}</span>${one.d>=since && s.extra>0 ? `<span>Extra <b>${tlDur(s.extra)}</b></span>` : ''}</div>${one.d<since ? '<div class="tl-note">Performed time shows from '+new Date(since+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' onward.</div>' : ''}${!s.slots.length && one.d>=todayStr() ? `<div class="tl-empty"><b>Nothing planned yet.</b> Tap an empty spot on the grid, press ＋ Slot${tlHasAnyBefore(pid, one.d) ? ', or <button type="button" onclick="tlOpenCopyFrom()">copy an earlier day</button>' : ''}.</div>` : ''}`; })() : '';
   const loose = n===1 ? (()=>{ const L = one.tm.loose; if(!L.length) return '';
     return `<div class="tl-loose"><span class="tl-ll">Not in a slot</span>${L.map(t=>{ const ok = TL_PAPERS.includes(t.paperId) && !t.slotOv; return `<button type="button" class="tl-chip p-${t.paperId||'gen'}${t.done?' dn':''}" onclick="${ok?`tlNewForPaper('${t.paperId}','${one.d}')`:`showToast('${t.slotOv==='none' ? 'You kept this task out of the slots. Open a slot to put it back on Auto.' : 'This task has no paper, so it stays outside the slots.'}')`}"><i></i>${escChat(t.title.length>34 ? t.title.slice(0,33)+'…' : t.title)}${ok?'<em>＋ slot</em>':''}</button>`; }).join('')}</div>`; })() : '';
-  const zi = Number.isInteger(S.local.tlZoom) ? S.local.tlZoom : 1;
   const out = `${tlSegHtml()}
   <div class="card tl-card">
     <div class="tl-bar">
@@ -22830,16 +22901,16 @@ function tlHtml(pid){
       <button type="button" class="pl-step" onclick="tlStep(1)" aria-label="Next">›</button>
     </div>
     <div class="tl-bar2"><button type="button" class="tl-today" onclick="tlToday()">Today</button>
-      <div class="tl-n-seg" role="group" aria-label="Days shown">${[1,3,7].map(k=>`<button type="button" class="${tlN()===k?'on':''}" aria-pressed="${tlN()===k}" onclick="tlSetDays(${k})">${k}d</button>`).join('')}</div>
-      <div class="tl-zoom" role="group" aria-label="Zoom"><button type="button" onclick="tlZoom(-1)" aria-label="Zoom out" ${zi===0?'disabled':''}>−</button><button type="button" onclick="tlZoom(1)" aria-label="Zoom in" ${zi===TL_HS.length-1?'disabled':''}>＋</button></div>
+      <button type="button" class="tl-hrs" onclick="tlOpenHours()" aria-label="Set the hours shown">🕐 ${tlRangeLabel()}</button>
       <button type="button" class="tl-add" onclick="tlNewDefault()">＋ Slot</button></div>
+    <div class="tl-hint">Pinch ↕ to zoom the hours · pinch ↔ to change days <b>(${tlDaysTxt(n)})</b></div>
     ${sum}${loose}
     ${head}
-    <div class="tl-scroll" id="tl-scroll"><div class="tl-grid" style="height:${(TL_D1-TL_D0)/60*H}px">
-      <div class="tl-axis">${hours.map(m=>`<span style="top:${tlY(m)}px">${tlClock(m).replace(':00','')}${m>=1440?'<sup>+1</sup>':''}</span>`).join('')}</div>
-      <div class="tl-cols" style="--tl-h:${H}px">${cols}${showNow ? `<div class="tl-now" style="top:${tlY(Math.min(nowM,TL_D1))}px;left:${dates.indexOf(today)/n*100}%;width:${100/n}%"><i></i></div>` : ''}</div>
+    <div class="tl-scroll" id="tl-scroll" style="--tlh:${H}px"><div class="tl-grid" style="height:calc(var(--tlh) * ${((W1-W0)/60).toFixed(4)})">
+      <div class="tl-axis">${hours.map(m=>`<span style="top:${tlYc(m)}">${tlClock(m).replace(':00','')}${m>=1440?'<sup>+1</sup>':''}</span>`).join('')}</div>
+      <div class="tl-cols">${cols}${showNow ? `<div class="tl-now" style="top:${tlYc(nowM)};left:${dates.indexOf(today)/n*100}%;width:${100/n}%"><i></i></div>` : ''}</div>
     </div></div>
-    <div class="tl-legend">${TL_PAPERS.map(id=>`<span class="p-${id}"><i></i>${paperById(id).nick}</span>`).join('')}<span class="tl-lg2">solid = planned · striped = studied</span></div>
+    <div class="tl-legend">${TL_PAPERS.map(id=>`<span class="p-${id}"><i></i>${paperById(id).nick}</span>`).join('')}<span class="tl-lg2">tinted box = planned · solid colour = studied</span></div>
     ${n===1 ? '<div class="tl-actions"><button type="button" onclick="tlOpenCopy()">⧉ Copy this day to other days</button></div>' : tlWeekHtml(dayData)}
   </div>`;
   return out;
@@ -22859,7 +22930,7 @@ function tlPostRender(){
     const me = S.local.myProfile, dates = tlDates(); let m = null;
     if(dates.includes(todayStr())) m = tlNowM() - 90;
     else { const all = dates.flatMap(d=>tlSlots(me,d)); if(all.length) m = Math.min(...all.map(x=>x.s)) - 30; }
-    sc.scrollTop = Math.max(0, tlY(Math.max(TL_D0, m==null ? 480 : m)));
+    sc.scrollTop = Math.max(0, tlY(Math.max(tlW0(), m==null ? Math.max(480, tlW0()) : m)));
     S._tlScroll = sc.scrollTop;
   } else sc.scrollTop = S._tlScroll;
   try{ _tlSigV = tlSig(); }catch(e){}
@@ -22876,17 +22947,17 @@ function tlSig(){
 function tlTick(){
   if(S.view!=='planner' || !tlMode() || _tlDrag || document.hidden || document.getElementById('tl-overlay')) return;
   const nowEl = document.querySelector('#tl-root .tl-now');
-  if(nowEl){ const m = tlNowM(); nowEl.style.top = tlY(Math.min(Math.max(m,TL_D0),TL_D1))+'px'; }
+  if(nowEl){ const m = tlNowM(); nowEl.style.top = tlYc(Math.min(Math.max(m,tlW0()),tlW1())); }
   if(performance.now() - _tlScrollAt < 2000) return;
   const sig = tlSig(); if(sig!==_tlSigV){ _tlSigV = sig; tlRedraw(); }
 }
 setInterval(()=>{ try{ tlTick(); }catch(e){} }, 30000);
 // ── slot sheet ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 function tlTapNew(ev, date){
-  if(ev.target.closest('.tl-slot')) return;
+  if(ev.target.closest('.tl-slot') || ev.target.closest('.tl-sess')) return;
   if(performance.now() - _tlGuard < 500) return;
   const lane = ev.currentTarget, r = lane.getBoundingClientRect();
-  let s = Math.floor((TL_D0 + (ev.clientY - r.top)/tlH()*60)/30)*30; s = Math.max(TL_D0, Math.min(TL_D1-TL_MIN, s));
+  let s = Math.floor((tlW0() + (ev.clientY - r.top)/tlH()*60)/30)*30; s = Math.max(TL_D0, Math.min(TL_D1-TL_MIN, s));
   tlNewAt(date, s);
 }
 function tlNewAt(date, s, paperId){
@@ -22900,11 +22971,11 @@ function tlNewAt(date, s, paperId){
 }
 function tlNewDefault(){
   const me = S.local.myProfile, dates = tlDates(), today = todayStr();
-  const d = dates.find(x=>x>=today) || today, base = d===today ? Math.max(TL_D0, Math.ceil((tlNowM()+10)/30)*30) : 540;
+  const d = dates.find(x=>x>=today) || today, base = d===today ? Math.max(tlW0(), Math.ceil((tlNowM()+10)/30)*30) : Math.max(540, tlW0());
   tlNewAt(d, base);
 }
 function tlNewForPaper(paperId, date){
-  const me = S.local.myProfile; let s = date===todayStr() ? Math.max(TL_D0, Math.ceil((tlNowM()+10)/30)*30) : 540;
+  const me = S.local.myProfile; let s = date===todayStr() ? Math.max(tlW0(), Math.ceil((tlNowM()+10)/30)*30) : Math.max(540, tlW0());
   for(let g=0; g<48; g++){ if(!tlConflict(me, date, s, s+60)) break; s += 30; }
   tlNewAt(date, s, paperId);
 }
@@ -22993,6 +23064,8 @@ function tlSave(){
   tlCommit(); tlCloseSheet();
   if(moved && tlN()===1){ S.tlAnchor = v.date; S._tlScroll = null; tlSyncDay(); }
   tlRedraw();
+  const hid = v.e <= tlW0() || v.s >= tlW1();
+  if(hid && !added){ showToast('Saved — but it is outside your timeline hours, so it is hidden.'); return; }
   showToast(added ? `Saved + ${added} more slot${added>1?'s':''}${skipped?` (${skipped} skipped — already something there)`:''}.` : moved ? 'Slot moved.' : D.id ? 'Slot saved.' : 'Slot added.');
 }
 function tlDelete(id, series){
@@ -23038,6 +23111,32 @@ function tlStartTimer(slotId){
   S.local.lastTimerSelection = Object.assign({}, S.local.lastTimerSelection||{}, {paperId: sl.paperId});
   try{ saveLocal(); }catch(e){}
   tlCloseSheet(); switchView('timer');
+}
+// ── working hours of the timeline ─────────────────────────────────────────────────────────────────────────────────────
+function tlRangeLabel(){ const r = tlRange(); return (r.a===TL_D0 && r.b===TL_D1) ? 'All day' : `${tlClock(r.a)} – ${tlClock(r.b)}`; }
+const TL_HOUR_PRESETS = [['All day',300,1740],['6 am – 10 pm',360,1320],['9 am – 11 pm',540,1380],['12 pm – 5 am',720,1740],['6 pm – 5 am',1080,1740],['5 am – 2 pm',300,840]];
+function tlOpenHours(){
+  const r = tlRange();
+  tlCopySheet(`<div class="tl-sh-lbl">Show these hours</div>
+    <div class="tl-sh-row2"><label>From <input type="time" id="tl-ha" value="${tlInput(r.a)}" step="3600"></label><label>To <input type="time" id="tl-hb" value="${tlInput(r.b)}" step="3600"></label></div>
+    <div class="tl-sh-lbl">Quick picks</div>
+    <div class="tl-dchips tl-hp">${TL_HOUR_PRESETS.map(([l,a,b])=>`<button type="button" onclick="tlHoursPick(${a},${b})">${l}</button>`).join('')}</div>
+    <div class="tl-sh-note">Whole hours. The study day runs 5 am → 5 am, so the latest end is 5 am — anything after that belongs to the next day. Slots and studied time outside these hours are only hidden, never deleted.</div>
+    <div class="tl-sh-btns"><button class="btn btn-accent" onclick="tlHoursSave()">Apply</button></div>`, 'Timeline hours');
+}
+function tlHoursPick(a, b){ document.getElementById('tl-ha').value = tlInput(a); document.getElementById('tl-hb').value = tlInput(b); }
+function tlHoursSave(){
+  const va = (document.getElementById('tl-ha')||{}).value, vb = (document.getElementById('tl-hb')||{}).value;
+  const pa = tlParse(va, false); if(pa==null || !/^\d\d:\d\d$/.test(vb||'')){ showToast('Set the start and end.'); return; }
+  let a = Math.round(pa/60)*60, b = Math.round((Number(vb.slice(0,2))*60 + Number(vb.slice(3)))/60)*60;
+  if(b < TL_D0) b += 1440;                                          // 1 am, 4 am … = early hours of the next day
+  if(b <= a) b += 1440;                                             // "12 pm → 6 am" reads as overnight
+  let clipped = false; if(b > TL_D1){ b = TL_D1; clipped = true; }
+  a = Math.max(TL_D0, Math.min(a, TL_D1)); 
+  if(b - a < 180){ showToast('Show at least 3 hours.'); return; }
+  S.local.tlRange = (a===TL_D0 && b===TL_D1) ? null : {a, b}; try{ saveLocal(); }catch(e){}
+  tlCloseSheet(); S._tlScroll = null; tlRedraw();
+  showToast(clipped ? `Showing ${tlClock(a)} – 5 am (the study day ends at 5 am).` : 'Hours updated.');
 }
 // ── copy a day ────────────────────────────────────────────────────────────────────────────────────────────────────
 function tlCopySheet(inner, title){
@@ -23110,6 +23209,7 @@ function tlSlotKey(ev, id){
   const el = document.querySelector(`.tl-slot[data-slot="${id}"]`); if(el) el.focus();
 }
 function tlSlotDown(ev, id){
+  if(_tlPinch) return;
   if(ev.pointerType==='mouse' && ev.button!==0) return;
   const me = S.local.myProfile, st = tlStore(me), sl = st && st.slots.find(x=>x.id===id); if(!sl) return;
   const el = ev.currentTarget, sc = document.getElementById('tl-scroll');

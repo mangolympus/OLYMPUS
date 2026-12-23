@@ -366,7 +366,8 @@
 // v245 — Planner Timeline (planned vs performed slots, Umang only); Targets get a start date + target date.
 // v246 — Timeline: filled colour slot bars, zoom, copy day, move slot to another day, add task to slot, faster redraw; page-swipe switching removed.
 // v247 — Chat on/off switch: the other phone now drops/restores the Chat tab (and leaves Chat) the moment the change syncs; no chat push while off.
-const CACHE_VERSION = 'olympus-v247';
+// v248 — Timeline: single column (translucent plan, solid studied time over it), pinch ↕ zoom hours / pinch ↔ change days, working-hours setting.
+const CACHE_VERSION = 'olympus-v248';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
