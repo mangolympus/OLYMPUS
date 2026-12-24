@@ -373,7 +373,9 @@
 // v252 — Timeline slot reminders: heads-up 10 min before a slot and a nudge if it has started, only while the timer is off (Home banner + device notification; tap opens Timer).
 // v253 — Timeline audit: day-rollover redraw, delete with Undo, malformed-data guard, per-frame pinch, cached drag preview, 7-day compact labels, dark-mode tint, past shading + now-time pill
 // v254 — Timeline is its own page: new bottom-bar tab right after Planner (Planner no longer has the List/Timeline switch)
-const CACHE_VERSION = 'olympus-v254';
+// v255 — Timeline re-audit: a slot sheet / in-progress drag no longer outlive the Timeline page (tab switch, profile switch, notification tap)
+// v256 — Paper 4 (DT) chapters replaced by the 30-chapter list; progress carried over where a chapter is clearly the same; long chapter names wrap
+const CACHE_VERSION = 'olympus-v256';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the

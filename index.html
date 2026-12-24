@@ -3614,7 +3614,7 @@ body.jy-sheet-open{overflow:hidden}
 .cs-row.done .cs-no{color:var(--green)}
 .cs-name .ch-tag{background:none;border:0;padding:0;margin:0 3px 0 0;font-size:10px;font-weight:700;color:var(--text-muted)}
 .cs-name .ch-tag::after{content:' ·'}
-.cs-name{min-width:0;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;padding:12px 0;display:flex;align-items:center;gap:0}
+.cs-name{min-width:0;font-size:12px;line-height:1.25;font-weight:600;white-space:normal;overflow-wrap:anywhere;overflow:hidden;cursor:pointer;padding:10px 0;display:flex;align-items:center;gap:0}   /* v256: long chapter names wrap (DT's list is long) instead of being cut off */
 .cs-name .ch-tag{flex-shrink:0}
 .cs-name small{margin-left:5px;flex-shrink:0;font-size:9px;font-weight:700;color:var(--text-faint);border:1px solid var(--border);border-radius:8px;padding:0 5px;line-height:14px}
 .cs-st{display:grid;place-items:center;height:44px;background:none;border:0;padding:0;font:inherit;cursor:default}
@@ -4043,17 +4043,15 @@ const DEFAULT_CHAPTERS = {
     'Internal Audit','Due Diligence, Investigation & Forensic Accounting',
     'Sustainable Development Goals (SDG) & ESG Assurance','Professional Ethics & Liabilities of Auditors',
   ],
-  dt: [
-    'Basic Concepts','Incomes which do not form part of Total Income','Profits and Gains of Business or Profession',
-    'Capital Gains','Income from Other Sources',"Income of Other Persons included in Assessee's Total Income",
-    'Aggregation of Income, Set Off or Carry Forward of Losses','Deductions from Gross Total Income',
-    'Assessment of Various Entities','Assessment of Trusts and Institutions, Political Parties and Other Special Entities',
-    'Tax Planning, Tax Avoidance and Tax Evasion','Taxation of Digital Transactions',
-    'Deduction, Collection and Recovery of Tax','Income Tax Authorities','Assessment Procedure','Appeals and Revision',
-    'Dispute Resolution','Miscellaneous Provisions','Provisions to Counteract Unethical Tax Practices',
-    'Tax Audit and Ethical Compliances','Non-Resident Taxation','Double Taxation Relief','Advance Rulings',
-    'Transfer Pricing','Fundamentals of BEPS','Application and Interpretation of Tax Treaties',
-    'Overview of Model Tax Conventions','Latest Developments in International Taxation',
+  dt: [   // v256: the user's own 30-chapter list (see DT_OLD_TO_NEW / migrateDtChapters for how an older list is moved over)
+    'Basics, Tax Rates TY 26-27 & Alternate Taxation Regime','Income from Capital Gains','Income from Other Sources',
+    'Profits & Gains of Business or Profession & ICDS','Taxation of Political Parties, Firm/LLP & AOP/BOI','Clubbing of Income',
+    'Aggregation of Income Set-Off & C/F of Losses','Deduction from GTI U/C VIII','Minimum Alternate Tax & Alternate Minimum Tax [MAT/AMT]',
+    'Business Trust, Investment Fund, Securitisation Trust & VCC/VCF','Tonnage Taxation','Taxation of Registered Non-Profit Organisation',
+    'Income Tax Authorities & their Powers','Return Filing & Assessment Procedure','Appeals & Revisions','Dispute Resolution Committee [DRC]',
+    'Tax Planning, Tax Avoidance, Tax Evasion & GAAR','Miscellaneous Provisions','Fees, Penalties & Prosecutions','Double Taxation Relief (DTAA)',
+    'Transfer Pricing','Advance Ruling (BOAR)','Taxation of VDA','Non-Resident Taxation','Advance Tax, TDS & TCS','Black Money Act, 2025',
+    'Tax Audit & Ethical Compliances','Base Erosion and Profit Shifting [BEPS]','Application and Interpretation of Treaties','Model Tax Conventions [MTC]',
   ],
   idt: [
     'Supply under GST','Charge of GST','Place of Supply','Exemptions from GST','Time of Supply','Value of Supply',
@@ -6576,6 +6574,63 @@ const FR_OLD_BUNDLED = [ // old chapters that bundled several standards (no sing
 ];
 const FR_OLD_ASSETS = FR_OLD_BUNDLED[2];
 function frChapterId(name){ return 'fr2-' + name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+// v256: Paper 4 (DT) moves from ICAI's 28-chapter list to the user's own 30-chapter list (DEFAULT_CHAPTERS.dt). Same approach as the FR move (v150):
+// an old chapter that is clearly the same thing as a new one keeps its id (so ticks, revision dates, study logs and planner tasks stay attached);
+// old chapters that were split or merged (no single new home) are NOT guessed -- they start un-ticked, and the whole old list is kept in
+// shared.dtChaptersLegacy[profile]. Content-based (not a flag) and deterministic (ids derive from the name), so two devices converge.
+const DT_OLD_TO_NEW = {
+  'Basic Concepts':'Basics, Tax Rates TY 26-27 & Alternate Taxation Regime',
+  'Capital Gains':'Income from Capital Gains',
+  'Income from Other Sources':'Income from Other Sources',
+  'Profits and Gains of Business or Profession':'Profits & Gains of Business or Profession & ICDS',
+  "Income of Other Persons included in Assessee's Total Income":'Clubbing of Income',
+  'Aggregation of Income, Set Off or Carry Forward of Losses':'Aggregation of Income Set-Off & C/F of Losses',
+  'Deductions from Gross Total Income':'Deduction from GTI U/C VIII',
+  'Tax Planning, Tax Avoidance and Tax Evasion':'Tax Planning, Tax Avoidance, Tax Evasion & GAAR',
+  'Taxation of Digital Transactions':'Taxation of VDA',
+  'Deduction, Collection and Recovery of Tax':'Advance Tax, TDS & TCS',
+  'Income Tax Authorities':'Income Tax Authorities & their Powers',
+  'Assessment Procedure':'Return Filing & Assessment Procedure',
+  'Appeals and Revision':'Appeals & Revisions',
+  'Dispute Resolution':'Dispute Resolution Committee [DRC]',
+  'Miscellaneous Provisions':'Miscellaneous Provisions',
+  'Tax Audit and Ethical Compliances':'Tax Audit & Ethical Compliances',
+  'Non-Resident Taxation':'Non-Resident Taxation',
+  'Double Taxation Relief':'Double Taxation Relief (DTAA)',
+  'Advance Rulings':'Advance Ruling (BOAR)',
+  'Transfer Pricing':'Transfer Pricing',
+  'Fundamentals of BEPS':'Base Erosion and Profit Shifting [BEPS]',
+  'Application and Interpretation of Tax Treaties':'Application and Interpretation of Treaties',
+  'Overview of Model Tax Conventions':'Model Tax Conventions [MTC]',
+};
+const DT_OLD_UNMAPPED = [ // old chapters that were split / merged / dropped (no single new home)
+  'Incomes which do not form part of Total Income','Assessment of Various Entities',
+  'Assessment of Trusts and Institutions, Political Parties and Other Special Entities',
+  'Provisions to Counteract Unethical Tax Practices','Latest Developments in International Taxation',
+];
+function dtChapterId(name){ return 'dt2-' + name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+function migrateDtChapters(data, profileId){
+  const cur = data.chapters && data.chapters[profileId] && data.chapters[profileId].dt;
+  if(!Array.isArray(cur)) return;
+  const oldKnown = n => DT_OLD_TO_NEW[n] !== undefined || DT_OLD_UNMAPPED.includes(n);
+  if(!cur.some(c=>oldKnown(c.name)) || cur.some(c=>c.name===DEFAULT_CHAPTERS.dt[1])) return;
+  if(!data.dtChaptersLegacy) data.dtChaptersLegacy = {};
+  data.dtChaptersLegacy[profileId] = JSON.parse(JSON.stringify(cur));
+  const newToOld = {}, byOldName = {}; cur.forEach(c=>{ byOldName[c.name] = c; });
+  Object.keys(DT_OLD_TO_NEW).forEach(o=>{ if(byOldName[o]) newToOld[DT_OLD_TO_NEW[o]] = byOldName[o]; });
+  const carriedIds = new Set(Object.values(newToOld).map(c=>c.id));
+  const blank = name => ({id:dtChapterId(name), name, lecDone:false, rev1:false, rev2:false, mock:false, autoRevScheduled:false, topics:[]});
+  const fresh = DEFAULT_CHAPTERS.dt.map(name=>{
+    const old = newToOld[name];
+    return old ? Object.assign({}, old, {name, topics: old.topics||[]}) : blank(name);   // same chapter: keep id, ticks, dates, topics
+  });
+  const custom = cur.filter(c=>!oldKnown(c.name));                                       // chapters added by hand stay, at the end
+  data.chapters[profileId].dt = fresh.concat(custom);
+  const removed = {}; cur.forEach(c=>{ if(!carriedIds.has(c.id) && oldKnown(c.name)) removed[c.id] = c.name; });
+  ((data.logs && data.logs[profileId]) || []).forEach(l=>{
+    if(l.paperId==='dt' && l.chapterId && removed[l.chapterId]){ l.chapterNameLegacy = removed[l.chapterId]; l.chapterId = null; }
+  });
+}
 // v151: AFM (Paper 2) now lists 'Advanced Capital Budgeting Decisions' last instead of third. Same 15 chapters, so nothing is renamed or
 // lost -- only an existing list that still has the old default order (never reordered by hand) is moved, and only once per profile
 // (flag in that profile's own prefs), so a priority order the person sets later with the pen button is never undone.
@@ -6676,6 +6731,7 @@ function migrateShared(data){
     if(!data.tasks[p.id]) data.tasks[p.id] = [];
     if(!data.logs[p.id])  data.logs[p.id]  = [];
     migrateFrChapters(data, p.id);
+    migrateDtChapters(data, p.id);
   });
   if(!data.questions){ data.questions = []; }
   if(!data.qStats){ data.qStats = {}; }
@@ -7729,6 +7785,7 @@ function switchView(v){
   if(enteringChat) S._chatReturnView = (S.view==='workspace' ? 'timer' : S.view) || 'home';
   const leavingChat = S.view==='chat' && v!=='chat';
   if(leavingChat) leaveChatForNav();
+  if(S.view==='timeline' && v!=='timeline' && typeof tlLeavePage==='function') tlLeavePage();   // v255: a slot sheet / drag never outlives the page
   S.view=v;
   if(leavingChat) postSwViewState();
   wsHistLeave(v);
@@ -7753,6 +7810,7 @@ function setViewingProfile(id){
     S.plannerDateFilter = todayStr();
     S.selectedCalDay = todayStr();
   }
+  if(S.view==='timeline' && typeof tlLeavePage==='function') tlLeavePage();
   S.viewingProfile = id;
   S._justNavigated = true;
   renderNav(); renderApp();
@@ -14352,7 +14410,7 @@ function chatStatusInfo(otherId){
 const SINGLE_OWNER_SHARED_KEYS = ['logs','targets','chapters','lectures','mockScores','tasks',
   'profileInfo','dailyTargetOverride','prefs','celebratedMilestones','habits','habitLog',
   'diary','plannerTargets','lectureCompletionTarget','papers','milestoneTargets','pushSubscriptions','pushPrefs',
-  'diaryMood','diaryReflections','dailyChallenges','dcState','frChaptersLegacy','challenges','chl2','journey','paperMocks','chetnasya','releaseSeen','tlSlots'];   // v227: chetnasya = each person's own meditation record
+  'diaryMood','diaryReflections','dailyChallenges','dcState','frChaptersLegacy','dtChaptersLegacy','challenges','chl2','journey','paperMocks','chetnasya','releaseSeen','tlSlots'];   // v227: chetnasya = each person's own meditation record
 // v150: frChaptersLegacy (the pre-Ind AS-wise FR chapter list, kept as a backup per profile) is each person's own slice too.
 // v136: the Diary's reflections (and the mistakes log inside them) and the daily-challenge records are each person's own too, but were
 // never registered here, so a partner's save made from a stale copy could roll back a diary entry you had just written, and her diary
@@ -22777,6 +22835,7 @@ function tlEnterPage(){
   if(!tlOn()) return; S.tlAnchor = todayStr(); S._tlScroll = null;
   if(!tlStore(S.local.myProfile)){ tlStore(S.local.myProfile, true); tlCommit(); }
 }
+function tlLeavePage(){ try{ if(_tlDrag) tlDragCleanup(); }catch(e){} tlCloseSheet(); }
 function viewTimeline(){
   const me = S.local.myProfile;
   if(!me || !TL_ENABLED_FOR.includes(me)) return `<div class="pl-page"><div class="card" style="padding:18px;text-align:center"><b>Timeline</b><p style="color:var(--text-muted);font-size:13px;margin:8px 0 0">Not available on this profile yet.</p></div></div>`;
