@@ -212,6 +212,7 @@ body.tl-dragging{-webkit-user-select:none;user-select:none}
 .tl-slot.armed{box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 60%,transparent)}
 .tl-tapdot{position:absolute;z-index:5;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid var(--active-accent);background:color-mix(in srgb,var(--active-accent) 25%,transparent);pointer-events:none;animation:tlDot .42s ease-out forwards}
 @keyframes tlDot{from{transform:scale(.4);opacity:1}to{transform:scale(1.5);opacity:0}}
+.tl-slot.will-replace{opacity:.45;border-style:dashed;filter:saturate(.5);outline:2px dashed var(--bad);outline-offset:-3px}
 /* GRAND CELEBRATION (v155, v156: background-only · v244: premium engine) — fireworks + confetti drawn over the app, never blocking it (no taps captured) */
 .grand-celeb{position:fixed;inset:0;z-index:950;pointer-events:none;opacity:0;animation:gcFadeIn .3s ease forwards}
 .grand-celeb.out{animation:gcFadeOut .6s ease forwards}
@@ -6533,7 +6534,7 @@ function freshDtLectures(profileId){
 }
 function buildDefaultLocal(){
   return { myProfile:null, palette:null, dark:true, skipIntro:false,
-    notifPrefs:{lectures:true, revision:true, examCountdown:true, dailyTarget:true, countdownNag:true, targets:true, diary:true, weekly:true, challenges:true},
+    notifPrefs:{lectures:true, revision:true, examCountdown:true, dailyTarget:true, countdownNag:true, targets:true, diary:true, weekly:true, challenges:true, slots:true},
     celebratedMilestones:{}, allowedEmails:[], dismissedNotifs:{},
     bgTheme:'snow', bgThemeV176:true, lastArchiveSweepDate:null, lastTaskRolloverDate:null, pushedNotifDate:null, pushedNotifKeys:{} };
 }
@@ -7036,12 +7037,13 @@ async function loadLocal(){
     const res = await storageGet('olympusLocal', false);
     if(res && res.value){
       const parsed = JSON.parse(res.value);
-      if(!parsed.notifPrefs) parsed.notifPrefs = {lectures:true, revision:true, examCountdown:true, dailyTarget:true, countdownNag:true, targets:true, diary:true, weekly:true, challenges:true};
+      if(!parsed.notifPrefs) parsed.notifPrefs = {lectures:true, revision:true, examCountdown:true, dailyTarget:true, countdownNag:true, targets:true, diary:true, weekly:true, challenges:true, slots:true};
       if(parsed.notifPrefs.challenges===undefined) parsed.notifPrefs.challenges = true;
       if(parsed.notifPrefs.countdownNag===undefined) parsed.notifPrefs.countdownNag = true;
       if(parsed.notifPrefs.targets===undefined) parsed.notifPrefs.targets = true;
       if(parsed.notifPrefs.diary===undefined) parsed.notifPrefs.diary = true;
       if(parsed.notifPrefs.weekly===undefined) parsed.notifPrefs.weekly = true;
+      if(parsed.notifPrefs.slots===undefined) parsed.notifPrefs.slots = true;
       // dark was saved (default false) back when it was pure dead code — applyTheme() ignored
       // it and always forced dark mode regardless. Now that it's real, a stored false from
       // that era would wrongly read as "chose Day mode" on the very first load after this
@@ -14882,6 +14884,7 @@ function applyPendingOpenFromUrl(){
     const params = new URLSearchParams(location.search);
     if(params.get('go') === 'stats'){ history.replaceState(null, '', location.pathname); openWeeklyReview(); return; }
     if(params.get('go') === 'challenges'){ history.replaceState(null, '', location.pathname); if(!S.dcPopupOpen) openDailyChallengesPopup(); return; }
+    if(params.get('go') === 'timer'){ history.replaceState(null, '', location.pathname); if(S.appSession && S.local && S.local.myProfile) switchView('timer'); return; }
     if(params.get('go') === 'journey'){ history.replaceState(null, '', location.pathname); if(S.appSession && S.local && S.local.myProfile) switchView('journey'); return; }
     if(params.get('open') !== 'chat') return;
     history.replaceState(null, '', location.pathname);
@@ -16683,6 +16686,9 @@ function computeNotifications(profileId){
   if(prefs.weekly!==false){
     const wn = weeklyReviewNotification(profileId);
     if(wn) out.push(wn);
+  }
+  if(prefs.slots!==false && typeof tlSlotNotifications==='function'){          // v252: Timeline slot about to start / started while the timer is off
+    try{ out.push(...tlSlotNotifications(profileId)); }catch(e){ console.warn('slot reminders failed (non-fatal):', e); }
   }
   return out;
 }
@@ -23226,7 +23232,7 @@ function tlSlotDown(ev, id){
   const el = ev.currentTarget, sc = document.getElementById('tl-scroll');
   const others = tlSlots(me, sl.date).filter(x=>x.id!==id);
   const prevEnd = Math.max(TL_D0, ...others.filter(x=>x.e<=sl.s).map(x=>x.e)), nextS = Math.min(TL_D1, ...others.filter(x=>x.s>=sl.e).map(x=>x.s));
-  _tlDrag = {id, el, sl, sc, y0: ev.clientY, sc0: sc ? sc.scrollTop : 0, y: ev.clientY, s0: sl.s, e0: sl.e, s: sl.s, e: sl.e, lo: prevEnd, hi: nextS,
+  _tlDrag = {id, el, sl, sc, y0: ev.clientY, sc0: sc ? sc.scrollTop : 0, y: ev.clientY, s0: sl.s, e0: sl.e, s: sl.s, e: sl.e, lo: prevEnd, hi: nextS, others,
     mode: ev.target.closest && ev.target.closest('.tl-rz') ? 'rz' : null, lifted: false, x0: ev.clientX, pid: ev.pointerId, raf: 0};
   if(_tlDrag.mode==='rz') tlLift(); else _tlDrag.timer = setTimeout(()=>{ if(_tlDrag && !_tlDrag.lifted){ _tlDrag.mode = 'mv'; tlLift(); } }, 380);
   document.addEventListener('pointermove', tlDragMove, true); document.addEventListener('pointerup', tlDragEnd, true); document.addEventListener('pointercancel', tlDragEnd, true);
@@ -23250,10 +23256,13 @@ function tlDragMove(ev){
 function tlDragPaint(){
   const D = _tlDrag; if(!D || !D.lifted) return;
   const dy = (D.y - D.y0) + ((D.sc ? D.sc.scrollTop : 0) - D.sc0), dm = Math.round(dy/tlH()*60/TL_SNAP)*TL_SNAP;
-  if(D.mode==='mv'){ const dur = D.e0 - D.s0; D.s = Math.max(D.lo, Math.min(D.hi-dur, D.s0+dm)); D.e = D.s + dur; }
+  if(D.mode==='mv'){ const dur = D.e0 - D.s0; D.s = Math.max(TL_D0, Math.min(TL_D1-dur, D.s0+dm)); D.e = D.s + dur; }          // a moved slot may land on others: it replaces them
   else { D.s = D.s0; D.e = Math.max(D.s0+TL_MIN, Math.min(D.hi, D.e0+dm)); }
   D.el.style.top = (tlY(D.s)+1)+'px'; D.el.style.height = Math.max(14, (D.e-D.s)/60*tlH()-2)+'px';
-  if(D.tip){ D.tip.textContent = `${tlClock(D.s)} – ${tlClock(D.e)} · ${tlDur(D.e-D.s)}`; const r = D.el.getBoundingClientRect(); D.tip.style.top = Math.max(8, r.top-30)+'px'; D.tip.style.left = Math.max(8, Math.min(window.innerWidth-190, r.left))+'px'; }
+  const hit = D.mode==='mv' ? D.others.filter(o=>o.s < D.e && o.e > D.s) : [], hitIds = new Set(hit.map(o=>o.id));
+  document.querySelectorAll('.tl-slot.will-replace').forEach(el=>{ if(!hitIds.has(el.dataset.slot)) el.classList.remove('will-replace'); });
+  hit.forEach(o=>{ const el = document.querySelector(`.tl-slot[data-slot="${o.id}"]`); if(el) el.classList.add('will-replace'); });
+  if(D.tip){ D.tip.textContent = `${tlClock(D.s)} – ${tlClock(D.e)} · ${tlDur(D.e-D.s)}` + (hit.length ? ` · replaces ${hit.map(o=>tlPaperName(o.paperId)).join(', ')}` : ''); const r = D.el.getBoundingClientRect(); D.tip.style.top = Math.max(8, r.top-30)+'px'; D.tip.style.left = Math.max(8, Math.min(window.innerWidth-190, r.left))+'px'; }
 }
 function tlDragCancel(){ const D = _tlDrag; if(!D) return; tlDragCleanup(); }
 function tlDragCleanup(){
@@ -23272,9 +23281,55 @@ function tlDragEnd(ev){
   tlDragCleanup();
   if(lifted && !cancelled && changed){
     const me = S.local.myProfile, sl = tlStore(me).slots.find(x=>x.id===keep.id);
-    if(sl && !tlConflict(me, sl.date, keep.s, keep.e, sl.id)){ sl.s = keep.s; sl.e = keep.e; tlCommit(); }
+    if(sl) tlDropReplace(me, sl, keep.s, keep.e);
   }
   if(lifted) tlRedraw();
+}
+// A slot dropped on top of others replaces them: whatever is fully underneath goes, partly covered slots are trimmed (a slot with the
+// new one in its middle keeps its longer side). One Undo brings everything back.
+function tlDropReplace(me, sl, s, e){
+  const st = tlStore(me), before = JSON.parse(JSON.stringify(st.slots)), pinned = manualTasksFor(me).filter(t=>t.slot).map(t=>[t.id, t.slot]);
+  const hit = st.slots.filter(o=>o.id!==sl.id && o.date===sl.date && o.s < e && o.e > s); let gone = [], trimmed = 0;
+  hit.forEach(o=>{
+    let ns = o.s, ne = o.e;
+    if(o.s >= s && o.e <= e){ ns = ne = null; }
+    else if(o.s < s && o.e > e){ if(s - o.s >= o.e - e) ne = s; else ns = e; }
+    else if(o.s < s) ne = s; else ns = e;
+    if(ns==null || ne - ns < TL_MIN) gone.push(o.id); else { o.s = ns; o.e = ne; trimmed++; }
+  });
+  if(gone.length){ const g = new Set(gone); st.slots = st.slots.filter(x=>!g.has(x.id)); manualTasksFor(me).forEach(t=>{ if(t.slot && g.has(t.slot)) delete t.slot; }); }
+  sl.s = s; sl.e = e; tlCommit();
+  if(!hit.length) return;
+  const names = hit.map(o=>tlPaperName(o.paperId)).filter((v,i,a)=>a.indexOf(v)===i).join(', ');
+  showToastAction(`Replaced ${names}${trimmed && !gone.length ? ' (trimmed)' : ''}`, 'Undo', ()=>{
+    const cur = tlStore(me); cur.slots = before; pinned.forEach(([tid, slot])=>{ const t = manualTasksFor(me).find(x=>x.id===tid); if(t) t.slot = slot; });
+    tlCommit(); tlRedraw();
+  }, 7000);
+}
+// ── reminders for planned slots (shown on Home and sent as a device notification by the app's one-minute reminder check) ──────────
+// Only while the timer is OFF: 10 minutes before a slot starts ("get ready"), and again if the slot has started and nothing of that paper
+// has been studied yet ("start the timer"). Works while the app is open or alive in the background; a fully closed app cannot be woken
+// at a slot's time by the server (only the two daily schedules exist), so this is local by design.
+const TL_LEAD = 10;
+function tlSlotNotifications(pid){
+  if(!TL_ENABLED_FOR.includes(pid) || !S.local || pid!==S.local.myProfile) return [];
+  const ts = S.shared.timerState && S.shared.timerState[pid];
+  if(ts && ts.status && ts.status!=='idle') return [];                              // a session is running or on a break
+  const d = todayStr(), slots = tlSlots(pid, d); if(!slots.length) return [];
+  const now = tlNowM(), out = [];
+  tlPassBegin(pid);
+  try{
+    const sess = tlSessions(pid, d), tm = tlTaskMap(pid, d);
+    slots.forEach(sl=>{
+      const name = tlPaperName(sl.paperId), when = `${tlClock(sl.s)} – ${tlClock(sl.e)}`;
+      const nx = ((tm.by[sl.id]||[]).find(t=>!t.done)||{}).title, tail = nx ? ` Next: ${nx.length>40 ? nx.slice(0,39)+'…' : nx}.` : '';
+      if(now >= sl.s - TL_LEAD && now < sl.s)
+        out.push({id:'slot-soon-'+sl.id, type:'info', ic:'clock', go:'timer', tag:'olympus-slot-'+sl.id, title:`${name} slot in ${Math.max(1, Math.ceil(sl.s-now))} min`, text:`${when}. Timer is off — get ready.${tail}`});
+      else if(now >= sl.s && now < Math.min(sl.e-10, sl.s+30) && tlSlotPerf(sl, sess)===0)
+        out.push({id:'slot-now-'+sl.id, type:'warn', ic:'clock', go:'timer', tag:'olympus-slot-'+sl.id, title:`${name} slot has started`, text:`${when}. Timer is off — start it to stay on plan.${tail}`});
+    });
+  } finally { tlPassEnd(); }
+  return out;
 }
 // ── hooks into the rest of the app ────────────────────────────────────────────────────────────────────────────────────
 function tlActiveSlotPaper(pid){
@@ -25585,6 +25640,7 @@ function settingsSectionNotifications(){
     ${notifToggleRow('diary', '📔 Diary not filled (today/yesterday)')}
     ${notifToggleRow('challenges', '🏁 Challenges still open today (evening)')}
     ${notifToggleRow('weekly', '📊 Monday: review last week’s statistics')}
+    ${(typeof TL_ENABLED_FOR!=='undefined' && TL_ENABLED_FOR.includes(S.local.myProfile)) ? notifToggleRow('slots', '▦ Timeline slot starting soon (only while the timer is off)') : ''}
     ${notifToggleRow('examCountdown', '⏳ Countdown — exam milestone banners')}
     ${notifToggleRow('countdownNag', '⏳ Countdown — paused 5+ min nag')}
   </div>`;
@@ -27679,6 +27735,7 @@ if('serviceWorker' in navigator){
     } else if(d.type==='OPEN_GO'){
       if(d.go==='stats') openWeeklyReview(); // tapped the Monday review notification
       else if(d.go==='challenges' && !S.dcPopupOpen && S.local && S.local.myProfile) openDailyChallengesPopup(); // tapped a challenge reminder
+      else if(d.go==='timer' && S.appSession && S.local && S.local.myProfile) switchView('timer'); // v252: tapped a slot reminder
       else if(d.go==='journey' && S.appSession && S.local && S.local.myProfile) switchView('journey'); // v172: tapped a Road-to-1-May reminder
     } else if(d.type==='PUSH_SUB_CHANGED'){
       _pushCheckAt = Date.now(); reconcilePushSubscription();

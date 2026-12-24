@@ -369,7 +369,9 @@
 // v248 — Timeline: single column (translucent plan, solid studied time over it), pinch ↕ zoom hours / pinch ↔ change days, working-hours setting.
 // v249 — Timeline: slots open for editing only on a double tap; Split option removed.
 // v250 — Timeline: a new slot needs a double tap on the empty grid (single tap shows a marker only).
-const CACHE_VERSION = 'olympus-v250';
+// v251 — Timeline: a slot moved onto other slots replaces them (trimmed / removed) with Undo.
+// v252 — Timeline slot reminders: heads-up 10 min before a slot and a nudge if it has started, only while the timer is off (Home banner + device notification; tap opens Timer).
+const CACHE_VERSION = 'olympus-v252';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
