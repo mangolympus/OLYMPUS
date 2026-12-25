@@ -376,7 +376,9 @@
 // v255 — Timeline re-audit: a slot sheet / in-progress drag no longer outlive the Timeline page (tab switch, profile switch, notification tap)
 // v256 — Paper 4 (DT) chapters replaced by the 30-chapter list; progress carried over where a chapter is clearly the same; long chapter names wrap
 // v257 — Timeline: no vertical zoom, chosen hours always fill the screen; one-row top bar; column headings "Dec 25, Fri" + planned hours
-const CACHE_VERSION = 'olympus-v257';
+// v258 — Timeline opens for Chinnu too; slot sheet "Also copy to" = the next six dates as chips (no weekday / weeks repeat)
+// v259 — Timeline: Planned / On plan / Extra summary is a visible one-liner under the top bar (was below the grid, hidden behind the nav); Stats week verdict no longer says "level" when last week had nothing
+const CACHE_VERSION = 'olympus-v259';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the

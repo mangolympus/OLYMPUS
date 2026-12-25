@@ -243,6 +243,13 @@ html[data-mode="dark"] .tl-slot.s-miss{background:repeating-linear-gradient(135d
 .tl-slot.tl-sm .tl-dot{display:none}.tl-slot.tl-sm .tl-b{display:none}.tl-slot.tl-sm .tl-n{font-size:9px;letter-spacing:0}.tl-slot.tl-sm .tl-lab{padding:0 4px}
 .tl-slot.tl-sm .tl-lab{padding:0 2px;margin-left:1px;max-width:calc(100% - 3px)}.tl-slot.tl-sm .tl-n{font-size:8.5px;letter-spacing:-.01em;text-overflow:clip}
 @media (max-width:380px){.tl-bar{gap:4px}.tl-bar .pl-step{width:32px;height:32px}.tl-bar .tl-today,.tl-bar .tl-add{padding:7px 9px;font-size:11.5px}.tl-bar .tl-hrs{font-size:11.5px;padding:7px 4px}}
+.tl-cp-days.n6{grid-template-columns:repeat(6,1fr);gap:5px}.tl-cp-days.n6 button{padding:7px 0 6px}.tl-cp-days button em{font-style:normal;font-size:8.5px;font-weight:700;line-height:1;margin-top:1px;opacity:.8}
+
+/* v259: one-line summary under the top bar */
+.tl-stats{display:flex;justify-content:center;align-items:baseline;gap:4px 12px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;font-size:11.5px;color:var(--text-muted);padding:2px 2px 4px;font-variant-numeric:tabular-nums}
+.tl-stats b{color:var(--text);font-weight:800}.tl-stats small{font-size:10px;opacity:.8}.tl-stats u{text-decoration:none;font-weight:800;color:var(--good)}
+.tl-stats .k{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-0.5px}
+.tl-stats .k{border:1.5px solid var(--active-accent)}.tl-stats .k.pf{background:var(--active-accent)}
 /* GRAND CELEBRATION (v155, v156: background-only · v244: premium engine) — fireworks + confetti drawn over the app, never blocking it (no taps captured) */
 .grand-celeb{position:fixed;inset:0;z-index:950;pointer-events:none;opacity:0;animation:gcFadeIn .3s ease forwards}
 .grand-celeb.out{animation:gcFadeOut .6s ease forwards}
@@ -22741,8 +22748,8 @@ function plTaskRowHtml(t, vp, isMe, canDrag){
 //    1:00 am is 1500). A single-owner key like tasks/logs. `since` = the day the Timeline was first opened: performed time is only shown from then on.
 //  • Task ↔ slot: a Planner task has an optional `slot` (a slot id, or 'none'); without it the task belongs to the first slot of its paper that day.
 //  • Papers 1–5 only (IBS is mocks, not planned here). Colours are for this screen only. Slots on one day can never overlap.
-//  • Who: TL_ENABLED_FOR below. Today only Umang; add 'chetna' there when it should open for both profiles.
-const TL_ENABLED_FOR = ['umang'];
+//  • Who: TL_ENABLED_FOR below. Both profiles since v258 (each person only ever sees and edits their own slots).
+const TL_ENABLED_FOR = ['umang', 'chetna'];
 const TL_PAPERS = ['fr','afm','audit','dt','idt'];
 const TL_D0 = 300, TL_D1 = 1740, TL_SNAP = 15, TL_MIN = 15;       // study day 5:00 → 5:00 (+24 h), snap 15 min
 const TL_DAYS = [1, 3, 7], TL_PX_MIN = 14;
@@ -22979,9 +22986,12 @@ function tlHtml(pid){
     </div>`;
   }).join('');
   const one = dayData[0];
-  const sum = n===1 ? (()=>{ const s = one.st, pc = s.planned ? Math.round(s.onPlan/s.planned*100) : 0;
-    const free = 0;
-    return `<div class="tl-sum"><span><i class="k pl"></i>Planned <b>${s.planned ? tlDur(s.planned) : '—'}</b>${s.slots.length ? ` <small>· ${s.slots.length} slot${s.slots.length>1?'s':''}</small>` : ''}</span><span><i class="k pf"></i>${one.d<since ? 'Studied <b>—</b>' : `On plan <b>${tlDur(s.onPlan)}</b>${s.planned ? ` <u>${pc}%</u>` : ''}`}</span>${one.d>=since && s.extra>0 ? `<span>Extra <b>${tlDur(s.extra)}</b></span>` : ''}</div>${one.d<since ? '<div class="tl-note">Performed time shows from '+new Date(since+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' onward.</div>' : ''}${!s.slots.length && one.d>=todayStr() && tlHasAnyBefore(pid, one.d) ? `<div class="tl-empty">Or <button type="button" onclick="tlOpenCopyFrom()">copy an earlier day</button> into this one.</div>` : ''}`; })() : '';
+  // v259: the day / stretch numbers sit in ONE line right under the top bar (they used to be below the grid, half hidden behind the bottom nav)
+  const tot = dayData.reduce((a,x)=>{ a.planned += x.st.planned; if(x.d>=since){ a.onPlan += x.st.onPlan; a.extra += x.st.extra; a.n++; } a.slots += x.st.slots.length; return a; }, {planned:0, onPlan:0, extra:0, slots:0, n:0});
+  const pcT = tot.planned ? Math.round(tot.onPlan/tot.planned*100) : 0;
+  const stats = `<div class="tl-stats" aria-label="${n===1?'Day':'Stretch'} summary"><span><i class="k pl"></i>Planned <b>${tot.planned ? tlDur(tot.planned) : '—'}</b>${tot.slots ? ` <small>${tot.slots} slot${tot.slots>1?'s':''}</small>` : ''}</span><span><i class="k pf"></i>${tot.n ? `On plan <b>${tlDur(tot.onPlan)}</b>${tot.planned ? ` <u>${pcT}%</u>` : ''}` : 'Studied <b>—</b>'}</span>${tot.extra>0 ? `<span>Extra <b>${tlDur(tot.extra)}</b></span>` : ''}</div>`;
+  const sum = n===1 ? (()=>{ const s = one.st;
+    return `${one.d<since ? '<div class="tl-note">Performed time shows from '+new Date(since+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' onward.</div>' : ''}${!s.slots.length && one.d>=todayStr() && tlHasAnyBefore(pid, one.d) ? `<div class="tl-empty">Or <button type="button" onclick="tlOpenCopyFrom()">copy an earlier day</button> into this one.</div>` : ''}`; })() : '';
   const loose = n===1 ? (()=>{ const L = one.tm.loose; if(!L.length) return '';
     return `<div class="tl-loose"><span class="tl-ll">Not in a slot</span>${L.map(t=>{ const ok = TL_PAPERS.includes(t.paperId) && !t.slotOv; return `<button type="button" class="tl-chip p-${t.paperId||'gen'}${t.done?' dn':''}" onclick="${ok?`tlNewForPaper('${t.paperId}','${one.d}')`:`showToast('${t.slotOv==='none' ? 'You kept this task out of the slots. Open a slot to put it back on Auto.' : 'This task has no paper, so it stays outside the slots.'}')`}"><i></i>${escChat(t.title.length>34 ? t.title.slice(0,33)+'…' : t.title)}${ok?'<em>＋ slot</em>':''}</button>`; }).join('')}</div>`; })() : '';
   const out = `  <div class="card tl-card">
@@ -22992,6 +23002,7 @@ function tlHtml(pid){
       <button type="button" class="tl-hrs" onclick="tlOpenHours()" aria-label="Set the hours shown" title="Hours shown">${tlRangeLabel()}</button>
       <button type="button" class="tl-add" onclick="tlNewDefault()">＋ Slot</button>
     </div>
+    ${stats}
     ${head}
     <div class="tl-scroll" id="tl-scroll" style="--tlh:${H}px"><div class="tl-grid" style="height:calc(var(--tlh) * ${((W1-W0)/60).toFixed(4)})">
       <div class="tl-axis">${hours.filter(m=>(m/60)%(H>=26 ? 1 : H>=18 ? 2 : 3)===0 && !(showNow && Math.abs(m-nowM)/60*H < 9)).map(m=>`<span style="top:${tlYc(m)}">${tlClock(m).replace(':00','')}${m>=1440?'<sup>+1</sup>':''}</span>`).join('')}${showNow ? `<em class="tl-nowpill" style="top:${tlYc(nowM)}">${tlClock(nowM).replace(' am','').replace(' pm','')}</em>` : ''}</div>
@@ -23109,9 +23120,12 @@ function tlOpenSheet(id, draft){
   const dayName = new Date(d.date+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short', day:'numeric', month:'short'});
   const stats = sl && st!=='na' ? `<div class="tl-sh-stat"><div class="tl-sh-bar"><i style="width:${Math.min(100,pct)}%"></i></div><div class="tl-sh-row"><span>Planned <b>${tlDur(plan)}</b></span><span>Studied in this slot <b>${tlDur(perf)}</b> · ${pct}%</span><span class="tl-b2 ${st}">${TL_STATE_TXT[st]}</span></div></div>` : '';
   const today0 = todayStr();
-  const repeat = `<div class="tl-sh-lbl">${sl?'Also copy to':'Also repeat on'} <small>(optional)</small></div>
-    <div class="tl-days">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((n,i)=>`<button type="button" data-wd="${(i+1)%7}" onclick="this.classList.toggle('on')">${n}</button>`).join('')}</div>
-    <div class="tl-sh-row2"><span>for the next</span><select id="tl-weeks"><option value="1">1 week</option><option value="2">2 weeks</option><option value="4" selected>4 weeks</option><option value="8">8 weeks</option></select></div>`;
+  // v258: "also copy to" = the next six days as tappable dates (no weekday + weeks repeat any more). An amber dot = something already overlaps this time that day.
+  const cpFrom = d.date >= today0 ? tgAddDays(d.date, 1) : today0, cpDays = [];
+  for(let k=0; cpDays.length<6; k++) cpDays.push(tgAddDays(cpFrom, k));
+  const repeat = `<div class="tl-sh-lbl">${sl?'Also copy to':'Also add on'} <small>(optional)</small></div>
+    <div class="tl-cp-days n6 tl-cp1">${cpDays.map(x=>{ const dt = new Date(x+'T12:00:00'), clash = tlConflict(me, x, d.s, d.e), one = dt.getDate()===1;
+      return `<button type="button" data-d="${x}" onclick="this.classList.toggle('on')" aria-label="${tlDayLbl(x)}"><b>${dt.toLocaleDateString('en-IN',{weekday:'short'})}</b><span>${dt.getDate()}</span>${one?`<em>${TL_MON[dt.getMonth()]}</em>`:''}${clash?`<i title="Already something at this time"></i>`:''}</button>`; }).join('')}</div>`;
   const ov = document.createElement('div'); ov.className = 'lec-edit-overlay'; ov.id = 'tl-overlay';
   ov.innerHTML = `<div class="lec-edit-sheet tl-sheet" id="tl-sheet" role="dialog" aria-label="${sl?'Slot':'New slot'}">
     <div class="oly-sheet-handle"></div>
@@ -23146,28 +23160,22 @@ function tlRead(){
   if(date !== D.date && date < todayStr()){ showToast('Slots are for today and later days.'); return null; }
   return {s, e, paperId: D.paperId, date, note: (document.getElementById('tl-note').value||'').trim()};
 }
-function tlRepeatDates(from, wds, weeks){
-  const out = [];
-  for(let k=1; k<=weeks*7; k++){ const d = tgAddDays(from, k); if(wds.includes(new Date(d+'T12:00:00').getDay())) out.push(d); }
-  return out;
-}
 function tlSave(){
   const me = S.local.myProfile, D = S._tlDraft, v = tlRead(); if(!v) return;
   const st = tlStore(me, true); let sl = null, moved = false;
   if(D.id){ sl = st.slots.find(x=>x.id===D.id); if(!sl) return tlCloseSheet(); }
   const c = tlConflict(me, v.date, v.s, v.e, sl && sl.id);
   if(c){ showToast(`Overlaps ${tlPaperName(c.paperId)} ${tlClock(c.s)} – ${tlClock(c.e)} on ${new Date(v.date+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}. Slots can't overlap.`); return; }
-  const wds = [...document.querySelectorAll('#tl-sheet .tl-days button.on')].map(b=>Number(b.dataset.wd));
-  const weeks = Number((document.getElementById('tl-weeks')||{}).value) || 1;
+  const copyTo = [...document.querySelectorAll('#tl-sheet .tl-cp1 button.on')].map(b=>b.dataset.d).filter(x=>x!==v.date);
   if(sl){
     moved = sl.date !== v.date;
     if(moved) manualTasksFor(me).forEach(t=>{ if(t.slot===sl.id) delete t.slot; });      // a pinned task would otherwise point at a slot on another day
     Object.assign(sl, {s:v.s, e:v.e, paperId:v.paperId, note:v.note, date:v.date});
   } else { sl = {id:uid(), date:v.date, s:v.s, e:v.e, paperId:v.paperId, note:v.note}; st.slots.push(sl); }
   let added = 0, skipped = 0;
-  if(wds.length){
+  if(copyTo.length){
     const rid = sl.rid || (sl.rid = uid());
-    tlRepeatDates(v.date, wds, weeks).forEach(d=>{
+    copyTo.forEach(d=>{
       if(tlConflict(me, d, v.s, v.e)){ skipped++; return; }
       st.slots.push({id:uid(), date:d, s:v.s, e:v.e, paperId:v.paperId, note:v.note, rid}); added++;
     });
@@ -25009,6 +25017,7 @@ function statsOverview(vp, prof){
   if(wk.elapsed>=2 && like>0 && diff<=-2){ verdict = 'The week is running behind last week.'; vcol='var(--warn)'; }
   else if(wk.elapsed>=2 && like>0 && diff>=2){ verdict = 'A stronger week than last week.'; vcol='var(--good)'; }
   else if(wk.studied===0 && wk.elapsed>=1){ verdict = 'No study logged yet this week.'; vcol='var(--warn)'; }
+  else if(like<=0 && wk.studied>0){ verdict = 'Nothing was logged at this point last week, so there is no comparison yet.'; vcol='var(--text-muted)'; }   // v259
   else { verdict = 'About level with last week.'; vcol='var(--text-muted)'; }
   const tile = (big, label, sub, col)=>`<div style="background:var(--surface2);border-radius:12px;padding:10px 11px;min-width:0"><div class="mono" style="font-size:19px;font-weight:800;color:${col||'var(--text)'}">${big}</div><div style="font-size:10.5px;font-weight:700;color:var(--text-muted);margin-top:1px">${label}</div>${sub?`<div style="font-size:9.5px;color:var(--text-faint);margin-top:2px">${sub}</div>`:''}</div>`;
   const chip = (n,l)=>`<button class="btn btn-sm ${range===n?'btn-accent':''}" style="padding:4px 11px;font-size:11px" onclick="setStatsRange(${n})">${l}</button>`;
