@@ -375,7 +375,8 @@
 // v254 — Timeline is its own page: new bottom-bar tab right after Planner (Planner no longer has the List/Timeline switch)
 // v255 — Timeline re-audit: a slot sheet / in-progress drag no longer outlive the Timeline page (tab switch, profile switch, notification tap)
 // v256 — Paper 4 (DT) chapters replaced by the 30-chapter list; progress carried over where a chapter is clearly the same; long chapter names wrap
-const CACHE_VERSION = 'olympus-v256';
+// v257 — Timeline: no vertical zoom, chosen hours always fill the screen; one-row top bar; column headings "Dec 25, Fri" + planned hours
+const CACHE_VERSION = 'olympus-v257';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the

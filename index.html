@@ -123,10 +123,6 @@ html[data-mode="dark"]{--tl-fr:#FF6B6B;--tl-afm:#FF9F43;--tl-audit:#FFD93D;--tl-
 .tl-ll{font-size:10.5px;font-weight:800;color:var(--text-faint);flex:none;text-transform:uppercase;letter-spacing:.06em}
 .tl-chip{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--c) 55%,var(--border));background:color-mix(in srgb,var(--c) 12%,var(--surface));color:var(--text);font:inherit;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;cursor:pointer}
 .tl-chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}.tl-chip em{font-style:normal;font-weight:800;color:var(--active-accent);font-size:10.5px}.tl-chip.dn{opacity:.55;text-decoration:line-through}
-.tl-dh{display:flex;padding-left:46px}
-.tl-dcell{flex:1;min-width:0;border:0;background:transparent;color:var(--text-muted);font:inherit;text-align:center;padding:2px 0 5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0}
-.tl-dcell small{font-size:10px;font-weight:700}.tl-dcell b{font-size:15px;color:var(--text);font-weight:800;line-height:1.25;min-width:26px;border-radius:999px}.tl-dcell em{font-style:normal;font-size:9.5px;color:var(--text-faint)}
-.tl-dcell.now b{background:var(--active-accent);color:var(--on-accent,#fff)}
 .tl-grid{position:relative;display:flex;padding-top:0}
 .tl-axis{position:relative;flex:none;width:46px}
 .tl-axis span{position:absolute;right:6px;transform:translateY(-50%);font-size:10px;font-weight:700;color:var(--text-faint);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -178,7 +174,7 @@ body.tl-dragging{-webkit-user-select:none;user-select:none}
 .tl-cp-days button i{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--amber,#D9973F)}
 .tl-cf{display:block;width:100%;text-align:left;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;padding:10px 12px;border-radius:12px;margin-bottom:6px;cursor:pointer}.tl-cf b{display:block;font-size:13px}.tl-cf span{font-size:11px;color:var(--text-muted)}
 /* v247: ONE column — planned = translucent frame, studied = solid colour underneath it; hours are pinch-zoomed via --tlh */
-.tl-scroll{--tlh:60px;height:max(360px,calc(100dvh - 235px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;border-top:1px solid var(--border);border-radius:0 0 10px 10px}
+.tl-scroll{--tlh:60px;height:max(300px,calc(100dvh - 290px));overflow-y:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;border-top:1px solid var(--border);border-radius:0 0 10px 10px}
 .tl-cols{position:relative;flex:1;display:flex;min-width:0;overflow:hidden}
 .tl-col{position:relative;flex:1;min-width:0;border-left:1px solid var(--border);
   background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--tlh) - 1px),color-mix(in srgb,var(--text) 9%,transparent) calc(var(--tlh) - 1px),color-mix(in srgb,var(--text) 9%,transparent) var(--tlh))}
@@ -219,11 +215,34 @@ html[data-mode="dark"] .tl-slot.s-miss{background:repeating-linear-gradient(135d
 .tl-sess:active{filter:brightness(1.08)}
 .tl-slot:focus-visible,.tl-sess:focus-visible{outline:2px solid var(--active-accent);outline-offset:1px}
 .tl-hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tl-dcell em{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.tl-b.live,.tl-b.now,.tl-tapdot,.tl-hud{animation:none!important;transition:none!important}}
 .tl-past{position:absolute;top:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--text) 5%,transparent),color-mix(in srgb,var(--text) 8%,transparent))}
 .tl-nowpill{position:absolute;right:2px;transform:translateY(-50%);font-style:normal;font-size:9.5px;font-weight:800;line-height:1;padding:3px 5px;border-radius:999px;background:var(--bad,#E5484D);color:#fff;box-shadow:0 0 8px color-mix(in srgb,var(--bad,#E5484D) 55%,transparent);z-index:3;font-variant-numeric:tabular-nums;pointer-events:none}
 .tl-now{box-shadow:0 0 10px color-mix(in srgb,var(--bad,#E5484D) 45%,transparent)}
+
+/* v257: slim top bar, one heading per column ("Dec 25, Fri" + planned hours), hours always fit the screen */
+.tl-card{padding:8px 8px 6px}
+.tl-bar{gap:6px;justify-content:flex-start;margin-bottom:4px}
+.tl-bar .pl-step{width:36px;height:36px}
+.tl-bar .tl-today,.tl-bar .tl-add{padding:8px 12px}
+.tl-bar .tl-add{margin-left:0}
+.tl-bar .tl-hrs{padding:8px 10px;text-align:center}
+.tl-dh{display:flex;padding-left:46px}
+.tl-dh .pl-daywrap{flex:1;min-width:0}
+.tl-dcell{flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--text-muted);font:inherit;padding:4px 2px 6px;cursor:pointer;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px;text-align:center;border-bottom:2px solid transparent}
+.tl-dcell b{font-size:13px;font-weight:800;color:var(--text);line-height:1.25}
+.tl-dcell em{font-style:normal;font-size:11px;font-weight:700;color:var(--text-faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl-dcell.now{border-bottom-color:var(--active-accent)}.tl-dcell.now b{color:var(--active-accent)}
+.tl-dh.n3 .tl-dcell b{font-size:11.5px}.tl-dh.n3 .tl-dcell em{font-size:10.5px}
+.tl-dh.n7 .tl-dcell{padding:3px 0 5px;gap:0}.tl-dh.n7 .tl-dcell b{font-size:9px;line-height:1.15}.tl-dh.n7 .tl-dcell em{font-size:9px;flex-basis:100%}
+.tl-emptyhint{position:absolute;left:8px;right:8px;top:26%;text-align:center;font-size:12px;font-weight:700;color:var(--text-faint);pointer-events:none;z-index:1}
+.tl-grid .tl-axis span{font-size:9.5px}
+
+.tl-bar .tl-hrs{font-size:12.5px;padding:8px 6px}
+.tl-bar .tl-today{padding:8px 11px}
+.tl-slot.tl-sm .tl-dot{display:none}.tl-slot.tl-sm .tl-b{display:none}.tl-slot.tl-sm .tl-n{font-size:9px;letter-spacing:0}.tl-slot.tl-sm .tl-lab{padding:0 4px}
+.tl-slot.tl-sm .tl-lab{padding:0 2px;margin-left:1px;max-width:calc(100% - 3px)}.tl-slot.tl-sm .tl-n{font-size:8.5px;letter-spacing:-.01em;text-overflow:clip}
+@media (max-width:380px){.tl-bar{gap:4px}.tl-bar .pl-step{width:32px;height:32px}.tl-bar .tl-today,.tl-bar .tl-add{padding:7px 9px;font-size:11.5px}.tl-bar .tl-hrs{font-size:11.5px;padding:7px 4px}}
 /* GRAND CELEBRATION (v155, v156: background-only · v244: premium engine) — fireworks + confetti drawn over the app, never blocking it (no taps captured) */
 .grand-celeb{position:fixed;inset:0;z-index:950;pointer-events:none;opacity:0;animation:gcFadeIn .3s ease forwards}
 .grand-celeb.out{animation:gcFadeOut .6s ease forwards}
@@ -22726,12 +22745,14 @@ function plTaskRowHtml(t, vp, isMe, canDrag){
 const TL_ENABLED_FOR = ['umang'];
 const TL_PAPERS = ['fr','afm','audit','dt','idt'];
 const TL_D0 = 300, TL_D1 = 1740, TL_SNAP = 15, TL_MIN = 15;       // study day 5:00 → 5:00 (+24 h), snap 15 min
-const TL_HS = [44, 60, 84, 120];                                  // (older versions stored a step index in S.local.tlZoom: still understood)
-const TL_PX_MIN = 34, TL_PX_MAX = 170, TL_PX_DEF = 60, TL_DAYS = [1, 3, 7];
-// pixels an hour: set by pinching the grid up/down (S.local.tlPx)
+const TL_DAYS = [1, 3, 7], TL_PX_MIN = 14;
+// v257: no zoom. The hours chosen with the clock button always fill the screen: tlFit() measures the room between the top bar and the bottom nav
+// and sets --tlh (pixels an hour) so the whole range is visible without scrolling. Before the first measurement a guess is used, then one redraw.
+function tlHoursN(){ const r = tlRange(); return (r.b - r.a) / 60; }
+function tlFitKey(){ const r = tlRange(); return r.a+'-'+r.b+'-'+tlN()+'-'+(window.innerHeight||0); }
 function tlH(){
-  const v = S.local && S.local.tlPx; if(Number.isFinite(v)) return Math.max(TL_PX_MIN, Math.min(TL_PX_MAX, v));
-  const i = S.local && S.local.tlZoom; return Number.isInteger(i) && i>=0 && i<TL_HS.length ? TL_HS[i] : TL_PX_DEF;
+  const f = S._tlFit; if(f && f.key===tlFitKey() && Number.isFinite(f.px)) return f.px;
+  return Math.max(TL_PX_MIN, Math.floor(((window.innerHeight||800) - 280 - 74) / tlHoursN() * 10) / 10);
 }
 // working hours: the part of the study day the grid shows (whole hours, inside 5 am → 5 am)
 function tlRange(){ const r = S.local && S.local.tlRange; return r && Number.isFinite(r.a) && Number.isFinite(r.b) && r.a>=TL_D0 && r.b<=TL_D1 && r.b-r.a>=180 && r.a%60===0 && r.b%60===0 ? r : {a:TL_D0, b:TL_D1}; }
@@ -22834,6 +22855,7 @@ function tlDates(){
 function tlEnterPage(){
   if(!tlOn()) return; S.tlAnchor = todayStr(); S._tlScroll = null;
   if(!tlStore(S.local.myProfile)){ tlStore(S.local.myProfile, true); tlCommit(); }
+  if(!S.local.tlTip2){ S.local.tlTip2 = 1; try{ saveLocal(); }catch(e){} setTimeout(()=>{ if(S.view==='timeline') showToast('Double-tap an empty spot to add a slot, a slot to edit it · pinch ↔ for 1 / 3 / 7 days'); }, 700); }
 }
 function tlLeavePage(){ try{ if(_tlDrag) tlDragCleanup(); }catch(e){} tlCloseSheet(); }
 function viewTimeline(){
@@ -22844,25 +22866,23 @@ function viewTimeline(){
 }
 function tlSetDays(n){ S.local.tlDays = n; S._tlScroll = null; try{ saveLocal(); }catch(e){} tlRedraw(); }
 function tlOpenDay(d){ S.local.tlDays = 1; S.tlAnchor = d; S._tlScroll = null; try{ saveLocal(); }catch(e){} tlRedraw(); }
-// Zoom the hours: keeps the time under the given screen y where it is.
-function tlApplyPx(px, cy, tAnchor){
-  px = Math.max(TL_PX_MIN, Math.min(TL_PX_MAX, px)); const sc = document.getElementById('tl-scroll'); S.local.tlPx = px; if(!sc) return px;
+// Fit the chosen hours to the screen: pixels an hour = room left under the top bar / hours shown. Returns true when the px differs from what the
+// current markup was drawn with (the caller then redraws once so label sizes follow).
+function tlFit(){
+  const sc = document.getElementById('tl-scroll'); if(!sc) return false;
+  const nav = document.querySelector('.bottomnav'), navH = nav ? nav.getBoundingClientRect().height : 64;
+  const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  let top = 0; for(let e = sc; e; e = e.offsetParent) top += e.offsetTop;     // layout position, not the painted one (the page slides in with a transform)
+  if(!(top > 0)) top = sc.getBoundingClientRect().top + (window.scrollY || 0);
+  const avail = Math.max(240, vh - top - navH - 10), hrs = tlHoursN();
+  const raw = Math.floor(avail / hrs * 10) / 10, px = Math.max(TL_PX_MIN, raw), clamped = raw < TL_PX_MIN;
+  S._tlFit = {key:tlFitKey(), px};
   sc.style.setProperty('--tlh', px+'px');
-  const top = sc.getBoundingClientRect().top;
-  sc.scrollTop = Math.max(0, (tAnchor - tlW0())/60*px - (cy - top));
-  return px;
+  sc.style.height = (clamped ? avail : Math.ceil(px*hrs) + 1) + 'px';          // exact fit: nothing to scroll unless the hours can't fit even at the minimum size
+  sc.style.overflowY = clamped ? 'auto' : 'hidden';
+  return Math.abs(px - (S._tlRenderPx || 0)) > 0.4;
 }
-function tlTimeAt(cy){ const sc = document.getElementById('tl-scroll'); if(!sc) return tlW0(); return tlW0() + (sc.scrollTop + cy - sc.getBoundingClientRect().top)/tlH()*60; }
-function tlZoom(dir){                                               // keyboard / script step; fingers use the pinch below
-  const sc = document.getElementById('tl-scroll'); if(!sc) return; const r = sc.getBoundingClientRect(), cy = r.top + r.height/2;
-  tlApplyPx(tlH() * (dir>0 ? 1.25 : 0.8), cy, tlTimeAt(cy)); tlPinchDone();
-}
-function tlPinchDone(){
-  try{ saveLocal(); }catch(e){}
-  const sc = document.getElementById('tl-scroll'); S._tlScroll = sc ? sc.scrollTop : null; S._tlForced = true;
-  tlRedraw();
-}
-let _tlPinch = null, _tlHudT = 0, _tlWheelT = 0;
+let _tlPinch = null, _tlHudT = 0;
 function tlHud(txt){
   let h = document.getElementById('tl-hud'); if(!h){ h = document.createElement('div'); h.id = 'tl-hud'; h.className = 'tl-hud'; document.body.appendChild(h); }
   h.textContent = txt; h.classList.add('on'); clearTimeout(_tlHudT); _tlHudT = setTimeout(()=>{ h.classList.remove('on'); }, 900);
@@ -22871,60 +22891,43 @@ const tlDaysTxt = n => n===1 ? '1 day' : n+' days';
 // Step the number of days (1 → 3 → 7) without leaving the gesture: the page redraws, the fingers keep going.
 function tlStepDays(dir){                                           // dir>0: fewer days (zoom in), dir<0: more days
   const i = TL_DAYS.indexOf(tlN()), j = Math.max(0, Math.min(TL_DAYS.length-1, i - dir)); if(j===i) return false;
-  const sc = document.getElementById('tl-scroll'); S._tlScroll = sc ? sc.scrollTop : null; S._tlForced = true;
+  S._tlScroll = null;
   S.local.tlDays = TL_DAYS[j]; try{ saveLocal(); }catch(e){} tlRedraw(); tlHud(tlDaysTxt(TL_DAYS[j])); return true;
 }
 function tlInScroll(t){ return !!(t && t.closest && t.closest('#tl-scroll')); }
 function tlPinchStart(e){
   if(e.touches.length!==2 || !tlMode() || ![...e.touches].every(t=>tlInScroll(t.target))) return;
   if(_tlDrag){ if(_tlDrag.lifted) return; tlDragCleanup(); }
-  const a = e.touches[0], b = e.touches[1], sc = document.getElementById('tl-scroll'), cy = (a.clientY+b.clientY)/2;
-  const dx = Math.abs(a.clientX-b.clientX), dy = Math.abs(a.clientY-b.clientY);
-  _tlPinch = {dx0:dx, dy0:dy, dxB:Math.max(dx,60), px0:tlH(), t:tlTimeAt(cy), axis:null, moved:false};
+  const a = e.touches[0], b = e.touches[1], dx = Math.abs(a.clientX-b.clientX);
+  _tlPinch = {dx0:dx, dxB:Math.max(dx,60)};
   if(e.cancelable) e.preventDefault();
 }
-function tlPinchMove(e){
-  const P = _tlPinch; if(!P) return;
-  if(e.touches.length!==2){ return; }
+function tlPinchMove(e){                                            // pinch ↔ only: 1 / 3 / 7 days (there is no vertical zoom any more)
+  const P = _tlPinch; if(!P || e.touches.length!==2) return;
   if(e.cancelable) e.preventDefault();
-  const a = e.touches[0], b = e.touches[1], dx = Math.abs(a.clientX-b.clientX), dy = Math.abs(a.clientY-b.clientY), cy = (a.clientY+b.clientY)/2;
-  if(!P.axis){ const ax = Math.abs(dx-P.dx0), ay = Math.abs(dy-P.dy0); if(Math.max(ax,ay) < 10) return; P.axis = ax > ay ? 'x' : 'y'; }
-  P.moved = true;
-  if(P.axis==='y'){
-    const base = Math.max(P.dy0, 60), ratio = Math.max(.3, Math.min(4, (dy - P.dy0 + base)/base));
-    P.want = {px:P.px0*ratio, cy};                                     // applied once per frame: several touchmoves can arrive between two paints
-    if(!P.raf) P.raf = requestAnimationFrame(()=>{ P.raf = 0; const w = P.want; if(!w || _tlPinch!==P) return; const px = tlApplyPx(w.px, w.cy, P.t), sc = document.getElementById('tl-scroll'); tlHud('×'+(px/TL_PX_DEF).toFixed(1)+(sc ? ' · '+(sc.clientHeight/px).toFixed(1)+' h in view' : '')); });
-  } else {
-    const r = dx / P.dxB;
-    if(r > 1.35){ if(tlStepDays(+1)) P.dxB = Math.max(dx,60); }
-    else if(r < 0.72){ if(tlStepDays(-1)) P.dxB = Math.max(dx,60); }
-  }
+  const a = e.touches[0], b = e.touches[1], dx = Math.abs(a.clientX-b.clientX), r = dx / P.dxB;
+  if(r > 1.35){ if(tlStepDays(+1)) P.dxB = Math.max(dx,60); }
+  else if(r < 0.72){ if(tlStepDays(-1)) P.dxB = Math.max(dx,60); }
 }
 function tlPinchEnd(e){
   const P = _tlPinch; if(!P || e.touches.length>=2) return; _tlPinch = null; _tlGuard = performance.now();
-  if(P.raf){ cancelAnimationFrame(P.raf); P.raf = 0; if(P.want) tlApplyPx(P.want.px, P.want.cy, P.t); }
-  if(P.axis==='y' && P.moved) tlPinchDone();
 }
 document.addEventListener('touchstart', tlPinchStart, {passive:false, capture:true});
 document.addEventListener('touchmove', tlPinchMove, {passive:false, capture:true});
 document.addEventListener('touchend', tlPinchEnd, {capture:true, passive:true}); document.addEventListener('touchcancel', tlPinchEnd, {capture:true, passive:true});
-// trackpad pinch / ctrl + wheel: zoom the hours; ctrl + shift + wheel: change the number of days
+// trackpad pinch / ctrl + wheel: change the number of days
 let _tlWheelAcc = 0;
 document.addEventListener('wheel', e=>{
   if(!e.ctrlKey || !tlMode() || !tlInScroll(e.target)) return;
   e.preventDefault();
-  if(e.shiftKey){ _tlWheelAcc += e.deltaY; if(Math.abs(_tlWheelAcc) > 60){ tlStepDays(_tlWheelAcc < 0 ? +1 : -1); _tlWheelAcc = 0; } return; }
-  const t = tlTimeAt(e.clientY), px = tlApplyPx(tlH() * Math.exp(-e.deltaY*0.01), e.clientY, t); tlHud('×'+(px/TL_PX_DEF).toFixed(1));
-  clearTimeout(_tlWheelT); _tlWheelT = setTimeout(tlPinchDone, 220);
+  _tlWheelAcc += e.deltaY; if(Math.abs(_tlWheelAcc) > 60){ tlStepDays(_tlWheelAcc < 0 ? +1 : -1); _tlWheelAcc = 0; }
 }, {passive:false});
 function tlStep(dir){ S.tlAnchor = tgAddDays(tlAnchor(), dir*tlN()); S._tlScroll = null; tlRedraw(); }
 function tlToday(){ S.tlAnchor = todayStr(); S._tlScroll = null; tlRedraw(); }
 function tlGoDate(v){ if(/^\d{4}-\d\d-\d\d$/.test(v||'')){ S.tlAnchor = v; S._tlScroll = null; tlRedraw(); } }
-function tlHeadLabel(dates){
-  const f = (d, o)=>new Date(d+'T12:00:00').toLocaleDateString('en-IN', o);
-  if(dates.length===1) return {a:f(dates[0],{weekday:'short', day:'numeric', month:'short'}), b: dates[0]===todayStr() ? 'Today' : (typeof plRelDay==='function' ? plRelDay(dates[0]) : '')};
-  return {a:`${f(dates[0],{day:'numeric', month:'short'})} – ${f(dates[dates.length-1],{day:'numeric', month:'short'})}`, b: dates.includes(todayStr()) ? 'This ' + (dates.length===7?'week':'stretch') : ''};
-}
+const TL_MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], TL_WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function tlDateTxt(d){ const x = new Date(d+'T12:00:00'); return TL_MON[x.getMonth()]+' '+x.getDate()+', '+TL_WD[x.getDay()]; }   // "Dec 25, Fri"
+function tlPlannedTxt(min, n){ return min ? (n>=7 ? (Math.round(min/6)/10)+'h' : tlDur(min)) : '–'; }
 function tlBlockHtml(sl, date, pid, tm, sess, n){
   const perf = tlSlotPerf(sl, sess), st = tlSlotState(sl, date, perf, pid), plan = sl.e - sl.s, pct = Math.round(perf/plan*100), H = tlH();
   const tasks = (tm.by[sl.id]||[]), tdone = tasks.filter(t=>t.done).length, h = Math.max(14, (plan/60*H) - 2), one = n===1;
@@ -22958,12 +22961,17 @@ function tlWeekHtml(dayData){
 function tlHtml(pid){
   tlPassBegin(pid);
   try{
-  const dates = tlDates(), n = dates.length, today = todayStr(), lab = tlHeadLabel(dates), since = tlSince(pid), H = tlH();
+  const dates = tlDates(), n = dates.length, today = todayStr(), since = tlSince(pid), H = tlH();
+  S._tlRenderPx = H;
   const dayData = dates.map(d=>({d, tm: tlTaskMap(pid, d), st: tlDayStats(pid, d)}));
   const wk = (d)=>new Date(d+'T12:00:00').toLocaleDateString('en-IN',{weekday: n===1?'long':'short'});
   const W0 = tlW0(), W1 = tlW1(), hours = []; for(let m = Math.ceil(W0/60)*60; m < W1; m += 60) hours.push(m);
   const nowM = tlNowM(), showNow = dates.includes(today) && nowM>=W0 && nowM<=W1;
-  const head = n===1 ? '' : `<div class="tl-dh"><span class="tl-ax0"></span>${dayData.map(x=>{ const dd = new Date(x.d+'T12:00:00'); return `<button type="button" class="tl-dcell${x.d===today?' now':''}" onclick="tlOpenDay('${x.d}')" aria-label="Open ${x.d}"><small>${wk(x.d)}</small><b>${dd.getDate()}</b><em>${x.st.planned ? (n>=7 ? (Math.round(x.st.planned/6)/10)+'h' : tlDur(x.st.planned)) : '·'}</em></button>`; }).join('')}</div>`;
+  // column headings: "Dec 25, Fri" + that day's planned hours beside it (wraps under it when the column is narrow). One day: tap = pick a date; 3 / 7 days: tap = open that day.
+  const head = `<div class="tl-dh n${n}"><span class="tl-ax0"></span>${dayData.map(x=>{
+    const inner = `<b>${tlDateTxt(x.d)}</b><em>${tlPlannedTxt(x.st.planned, n)}</em>`, cls = 'tl-dcell'+(x.d===today?' now':'');
+    return n===1 ? `<div class="pl-daywrap"><button type="button" class="${cls}" onclick="plPickDate(this)" aria-label="${tlDateTxt(x.d)}, pick a date">${inner}</button><input type="date" class="pl-date-hidden" tabindex="-1" aria-hidden="true" value="${x.d}" onchange="tlGoDate(this.value)"></div>`
+      : `<button type="button" class="${cls}" onclick="tlOpenDay('${x.d}')" aria-label="Open ${tlDateTxt(x.d)}">${inner}</button>`; }).join('')}</div>`;
   const cols = dayData.map(x=>{
     const sess = x.d>=since ? x.st.sess : [];
     return `<div class="tl-col${x.d===today?' today':''}" data-date="${x.d}">
@@ -22973,25 +22981,23 @@ function tlHtml(pid){
   const one = dayData[0];
   const sum = n===1 ? (()=>{ const s = one.st, pc = s.planned ? Math.round(s.onPlan/s.planned*100) : 0;
     const free = 0;
-    return `<div class="tl-sum"><span><i class="k pl"></i>Planned <b>${s.planned ? tlDur(s.planned) : '—'}</b>${s.slots.length ? ` <small>· ${s.slots.length} slot${s.slots.length>1?'s':''}</small>` : ''}</span><span><i class="k pf"></i>${one.d<since ? 'Studied <b>—</b>' : `On plan <b>${tlDur(s.onPlan)}</b>${s.planned ? ` <u>${pc}%</u>` : ''}`}</span>${one.d>=since && s.extra>0 ? `<span>Extra <b>${tlDur(s.extra)}</b></span>` : ''}</div>${one.d<since ? '<div class="tl-note">Performed time shows from '+new Date(since+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' onward.</div>' : ''}${!s.slots.length && one.d>=todayStr() ? `<div class="tl-empty"><b>Nothing planned yet.</b> Tap an empty spot on the grid, press ＋ Slot${tlHasAnyBefore(pid, one.d) ? ', or <button type="button" onclick="tlOpenCopyFrom()">copy an earlier day</button>' : ''}.</div>` : ''}`; })() : '';
+    return `<div class="tl-sum"><span><i class="k pl"></i>Planned <b>${s.planned ? tlDur(s.planned) : '—'}</b>${s.slots.length ? ` <small>· ${s.slots.length} slot${s.slots.length>1?'s':''}</small>` : ''}</span><span><i class="k pf"></i>${one.d<since ? 'Studied <b>—</b>' : `On plan <b>${tlDur(s.onPlan)}</b>${s.planned ? ` <u>${pc}%</u>` : ''}`}</span>${one.d>=since && s.extra>0 ? `<span>Extra <b>${tlDur(s.extra)}</b></span>` : ''}</div>${one.d<since ? '<div class="tl-note">Performed time shows from '+new Date(since+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' onward.</div>' : ''}${!s.slots.length && one.d>=todayStr() && tlHasAnyBefore(pid, one.d) ? `<div class="tl-empty">Or <button type="button" onclick="tlOpenCopyFrom()">copy an earlier day</button> into this one.</div>` : ''}`; })() : '';
   const loose = n===1 ? (()=>{ const L = one.tm.loose; if(!L.length) return '';
     return `<div class="tl-loose"><span class="tl-ll">Not in a slot</span>${L.map(t=>{ const ok = TL_PAPERS.includes(t.paperId) && !t.slotOv; return `<button type="button" class="tl-chip p-${t.paperId||'gen'}${t.done?' dn':''}" onclick="${ok?`tlNewForPaper('${t.paperId}','${one.d}')`:`showToast('${t.slotOv==='none' ? 'You kept this task out of the slots. Open a slot to put it back on Auto.' : 'This task has no paper, so it stays outside the slots.'}')`}"><i></i>${escChat(t.title.length>34 ? t.title.slice(0,33)+'…' : t.title)}${ok?'<em>＋ slot</em>':''}</button>`; }).join('')}</div>`; })() : '';
   const out = `  <div class="card tl-card">
     <div class="tl-bar">
       <button type="button" class="pl-step" onclick="tlStep(-1)" aria-label="Previous">‹</button>
-      <div class="pl-daywrap"><button type="button" class="pl-daylabel" onclick="plPickDate(this)" aria-label="Pick a date"><b>${lab.a}</b>${lab.b?`<em class="${/Today|This/.test(lab.b)?'now':''}">${lab.b}</em>`:''}</button><input type="date" class="pl-date-hidden" tabindex="-1" aria-hidden="true" value="${dates[0]}" onchange="tlGoDate(this.value)"></div>
+      <button type="button" class="tl-today" onclick="tlToday()">Today</button>
       <button type="button" class="pl-step" onclick="tlStep(1)" aria-label="Next">›</button>
+      <button type="button" class="tl-hrs" onclick="tlOpenHours()" aria-label="Set the hours shown" title="Hours shown">${tlRangeLabel()}</button>
+      <button type="button" class="tl-add" onclick="tlNewDefault()">＋ Slot</button>
     </div>
-    <div class="tl-bar2"><button type="button" class="tl-today" onclick="tlToday()">Today</button>
-      <button type="button" class="tl-hrs" onclick="tlOpenHours()" aria-label="Set the hours shown">🕐 ${tlRangeLabel()}</button>
-      <button type="button" class="tl-add" onclick="tlNewDefault()">＋ Slot</button></div>
-    <div class="tl-hint">Pinch ↕ hours · pinch ↔ days <b>(${tlDaysTxt(n)})</b> · double-tap to add / edit</div>
-    ${sum}${loose}
     ${head}
     <div class="tl-scroll" id="tl-scroll" style="--tlh:${H}px"><div class="tl-grid" style="height:calc(var(--tlh) * ${((W1-W0)/60).toFixed(4)})">
-      <div class="tl-axis">${hours.map(m=>`<span style="top:${tlYc(m)}">${tlClock(m).replace(':00','')}${m>=1440?'<sup>+1</sup>':''}</span>`).join('')}${showNow ? `<em class="tl-nowpill" style="top:${tlYc(nowM)}">${tlClock(nowM).replace(' am','').replace(' pm','')}</em>` : ''}</div>
-      <div class="tl-cols">${cols}${showNow ? `<div class="tl-past" style="left:${dates.indexOf(today)/n*100}%;width:${100/n}%;height:${tlYc(nowM)}"></div><div class="tl-now" style="top:${tlYc(nowM)};left:${dates.indexOf(today)/n*100}%;width:${100/n}%"><i></i></div>` : ''}</div>
+      <div class="tl-axis">${hours.filter(m=>(m/60)%(H>=26 ? 1 : H>=18 ? 2 : 3)===0 && !(showNow && Math.abs(m-nowM)/60*H < 9)).map(m=>`<span style="top:${tlYc(m)}">${tlClock(m).replace(':00','')}${m>=1440?'<sup>+1</sup>':''}</span>`).join('')}${showNow ? `<em class="tl-nowpill" style="top:${tlYc(nowM)}">${tlClock(nowM).replace(' am','').replace(' pm','')}</em>` : ''}</div>
+      <div class="tl-cols">${cols}${n===1 && !one.st.slots.length && one.d>=today ? '<div class="tl-emptyhint">Nothing planned · double-tap to add a slot</div>' : ''}${showNow ? `<div class="tl-past" style="left:${dates.indexOf(today)/n*100}%;width:${100/n}%;height:${tlYc(nowM)}"></div><div class="tl-now" style="top:${tlYc(nowM)};left:${dates.indexOf(today)/n*100}%;width:${100/n}%"><i></i></div>` : ''}</div>
     </div></div>
+    ${sum}${loose}
     <div class="tl-legend">${TL_PAPERS.map(id=>`<span class="p-${id}"><i></i>${paperById(id).nick}</span>`).join('')}<span class="tl-lg2">tinted box = planned · solid colour = studied</span></div>
     ${n===1 ? '<div class="tl-actions"><button type="button" onclick="tlOpenCopy()">⧉ Copy this day to other days</button></div>' : tlWeekHtml(dayData)}
   </div>`;
@@ -23008,6 +23014,9 @@ function tlRedraw(){
 }
 function tlPostRender(){
   const sc = document.getElementById('tl-scroll'); if(!sc) return;
+  if(tlFit() && (S._tlFitN = (S._tlFitN||0) + 1) <= 2) return tlRedraw();   // first measurement differs from the guess: draw once more at the real size
+  S._tlFitN = 0;
+  clearTimeout(S._tlFitT); S._tlFitT = setTimeout(()=>{ try{ if(S.view==='timeline' && tlMode() && !_tlDrag && !document.getElementById('tl-overlay') && tlFit()) tlRedraw(); }catch(e){} }, 450);   // late layout shifts (fonts, banners)
   if(S._tlScroll==null){
     const me = S.local.myProfile, dates = tlDates(); let m = null;
     if(dates.includes(todayStr())) m = tlNowM() - 90;
@@ -23036,6 +23045,8 @@ function tlTick(){
   const sig = tlSig(); if(sig!==_tlSigV){ _tlSigV = sig; tlRedraw(); }
 }
 setInterval(()=>{ try{ tlTick(); }catch(e){} }, 30000);
+let _tlResizeT = 0;
+window.addEventListener('resize', ()=>{ clearTimeout(_tlResizeT); _tlResizeT = setTimeout(()=>{ try{ if(S.view==='timeline' && tlMode() && !_tlDrag && !document.getElementById('tl-overlay') && tlFit()) tlRedraw(); }catch(e){} }, 150); });
 // ── slot sheet ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 function tlTapNew(ev, date){
   if(ev.target.closest('.tl-slot') || ev.target.closest('.tl-sess')) return;
