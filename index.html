@@ -1552,6 +1552,7 @@ body.daily-challenges-mode #daily-challenges-root{display:flex}
 .chl-go{margin-top:20px}
 /* Home card */
 .chl-home{padding:14px;cursor:pointer}
+.hl-lite .hl-pp{cursor:pointer}.hl-cnt{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:8px;font-size:11.5px;color:var(--text-muted);font-weight:600}.hl-cnt b{color:var(--text);font-weight:800;font-variant-numeric:tabular-nums}.hl-cnt i{font-style:normal;font-size:10px}
 .chl-hrow{--c1:#FF8A3D;--c2:#FF4D6D;display:flex;align-items:center;gap:11px;padding:9px 0;border-top:1px solid var(--border)}
 .chl-hrow:first-of-type{border-top:none;padding-top:2px}
 .chl-hic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 38px;background:linear-gradient(135deg,var(--c1),var(--c2))}
@@ -3174,7 +3175,7 @@ body.jy-sheet-open{overflow:hidden}
 .jy-prog-r{margin-bottom:12px}.jy-prog-l{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--text-muted);font-weight:700;margin-bottom:5px}
 .jy-prog-l b{font-size:15px;color:var(--text);font-weight:900;font-variant-numeric:tabular-nums}.jy-prog-l b em{font-style:normal;font-size:11.5px;color:var(--text-faint);font-weight:600}
 .jy-prog-n{font-size:11.5px;color:var(--text-faint);margin-top:5px;font-weight:600}.jy-prog-n b{color:var(--text)}.jy-prog-n a{color:var(--active-accent,var(--umang));font-weight:800;cursor:pointer}
-.jy-prog-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.jy-prog-kpis div{background:var(--surface2);border-radius:12px;padding:8px 4px;text-align:center}
+.jy-prog-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.jy-prog-kpis.k4{grid-template-columns:repeat(4,1fr);gap:6px}.jy-prog-kpis div{background:var(--surface2);border-radius:12px;padding:8px 4px;text-align:center}
 .jy-prog-kpis b{display:block;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}.jy-prog-kpis span{font-size:9.5px;color:var(--text-faint);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .jy-week{width:100%;height:auto;display:block}.jy-tgt{stroke:var(--amber);stroke-width:1;stroke-dasharray:3 3}
 .jy-prog-na{margin-top:12px}.jy-prog-nat{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);margin:0 0 8px}
@@ -3884,6 +3885,10 @@ button.rv-c:active{transform:scale(.93)}
 .hm-anim .hp-card{animation:jyPop .55s cubic-bezier(.3,1.4,.5,1) calc(var(--d,0s) + var(--i,0)*.06s) backwards}
 /* features: icon chips, three across when Challenges is already on Home */
 .features-grid.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.features-grid.f4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hm-home .features-grid.f4 .feature-card{height:131px;box-sizing:border-box;padding:22px 8px 10px;justify-content:flex-start;border-radius:20px;gap:10px;font-size:14px;font-weight:800}
+.hm-home .features-grid.f4 .feature-card svg{width:28px;height:28px}
+.features-grid.f4 .fc-sub{font-size:10.5px;margin-top:3px;line-height:1.25}
 .hm-home .features-grid.f3 .feature-card:not(.wide){padding:16px 6px}
 .hm-home .feature-card svg{box-sizing:content-box;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--active-accent,var(--umang)) 13%,transparent)}
 /* study hours: goal line, hit days in green, today marked, week totals */
@@ -11465,12 +11470,21 @@ function exitStatsPopup(){
   if(_statsHistoryActive) history.back();
   else closeStatsPopup();
 }
+// v261: Stats must never come up blank. If a section throws on unusual data, show a message with a Back button
+// (the exit bar is always rendered) instead of an empty page.
+function statsSafeBody(){
+  try{ return viewStats(); }
+  catch(e){
+    try{ console.error('Stats render failed', e); }catch(_){}
+    return '<div style="padding:28px 20px;text-align:center;color:var(--text-muted);font-size:13px;line-height:1.5"><div style="font-size:30px;margin-bottom:8px">📊</div><div style="font-weight:700;color:var(--text);margin-bottom:6px">Statistics could not be drawn</div>Something in the data tripped the page. Tap Back and try again; if it repeats, tell Mangu.<div style="margin-top:14px"><button class="btn btn-sm" onclick="S.statsRange=7;S.statsPaper=null;renderStatsPopup()">Reset to 7 days</button></div></div>';
+  }
+}
 function renderStatsPopup(){
   const root = document.getElementById('stats-root');
   if(!root) return;
   root.innerHTML = `
     <div class="stats-exit-bar"><button onclick="exitStatsPopup()">&larr; <span>Back</span></button><div class="jy-popseg-sp">${jyPopSeg('stats')}</div><span style="width:74px" aria-hidden="true"></span></div>
-    <div class="stats-scroll" id="stats-scroll">${viewStats()}</div>`;
+    <div class="stats-scroll" id="stats-scroll">${statsSafeBody()}</div>`;
   const scroll = document.getElementById('stats-scroll');
   if(scroll){ animateCountUps(scroll); triggerChartAnimations(scroll); }
 }
@@ -16864,7 +16878,7 @@ function homeNeedsAttentionIds(profileId){
   try{
     if(S.view !== 'home') return new Set();
     const lay = homeLayoutFor(S.local.myProfile);
-    if(lay.hidden.targets || jyProgTab() !== 'targets') return new Set();
+    if(lay.hidden.targets) return new Set();   // v262: Targets is its own card now (no Targets | Stats tab any more)
     return new Set(targetsUrgentList(profileId).urgent.map(x=>x.t.id));
   }catch(e){ return new Set(); }
 }
@@ -17983,15 +17997,15 @@ function featuresGridHtml(skipChallenges){
   const icoDiary = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/><path d="M9 7h7M9 11h7"/></svg>';
   const icoTarget = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>';
   const icoLotus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c2.2 2.2 3 4.6 3 7s-1.2 4.6-3 6c-1.8-1.4-3-3.6-3-6s.8-4.8 3-7z"/><path d="M9 12.5C6.2 12 4.2 10.4 3 8c2.6.1 4.6.9 6 2.4M15 12.5c2.8-.5 4.8-2.1 6-4.5-2.6.1-4.6.9-6 2.4"/><path d="M3 18c3 1.6 6 2.2 9 2.2s6-.6 9-2.2"/></svg>';
+  // v262: always four equal tiles in a 2 x 2 grid, each the height of the War Countdown card (Challenges has its own Home card).
   const cards = [
     {label:'Countdown', icon:icoCountdown, onclick:"openStrictCountdownFromHome()"},
-    ...(skipChallenges ? [] : [{label:'Challenges', icon:icoChallenges, onclick:"openDailyChallengesPopup()"}]),
     {label:'Games', icon:icoGames, onclick:"openGamesPopup()"},
     {label:'Diary', icon:icoDiary, onclick:"openDiary()"},
-    {label:'Chetnasya', icon:icoLotus, onclick:"openChetnasya()", wide:true, sub:csTileSub()},
+    {label:'Chetnasya', icon:icoLotus, onclick:"openChetnasya()", sub:csTileSub()},
   ];
-  return `<div class="features-grid${cards.filter(c=>!c.wide).length===3 ? ' f3' : ''}">
-    ${cards.map(c=>`<button class="feature-card${c.wide?' wide':''}" onclick="${c.onclick}">${c.icon}<span>${c.label}${c.wip?' <span style="opacity:.55;font-weight:700;font-size:9px;letter-spacing:.04em">(WIP)</span>':''}${c.sub?`<small class="fc-sub">${c.sub}</small>`:''}</span></button>`).join('')}
+  return `<div class="features-grid f4">
+    ${cards.map(c=>`<button class="feature-card" onclick="${c.onclick}">${c.icon}<span>${c.label}${c.sub?`<small class="fc-sub">${c.sub}</small>`:''}</span></button>`).join('')}
   </div>`;
 }
 // Today's date, spelled out ("September 17, 2026, Thursday") — built manually rather than
@@ -18103,28 +18117,14 @@ function viewHome(){
     timer: ()=> liveRegion('homeLive', isMe ? S.local.myProfile : vp),
     partner: ()=> isMe ? liveRegion('homeLive', otherProfileId(S.local.myProfile)) : '',
     countdown: ()=> jyHomeHtml(vp, isMe, prof, isOverridden),
-    journey: ()=> jyRoadHomeHtml(),
     habits: ()=> isMe ? liveRegion('chlHome', vp) : '',
-    targets: ()=> jyProgressHtml(vp, isMe),
+    stats: ()=> jyStatsHomeHtml(vp, isMe),
+    targets: ()=> jyTargetsHomeHtml(vp, isMe),
     features: ()=> `<div class="section-title"><span>Features</span></div>
   ${featuresGridHtml(isMe && !homeLayoutFor(S.local.myProfile).hidden.habits)}`,
     papers: ()=> `<div class="section-title">Papers</div>
   ${homePaperGridHtml(vp)}`,
     lectures: ()=> homeLectureCompletionBlock(vp),
-    hours: ()=> `
-  <div class="section-title"><span>Study Hours</span>
-    <span style="display:flex;align-items:center;gap:6px;font-weight:600">
-      <button class="icon-btn" style="width:24px;height:24px" onclick="navWeek(-1)">‹</button>
-      <span style="font-size:10px;color:var(--text-muted);white-space:nowrap">${weekRangeLabel(S.homeWeekOffset||0)}</span>
-      <button class="icon-btn" style="width:24px;height:24px;${(S.homeWeekOffset||0)>=0?'opacity:.3;pointer-events:none':''}" onclick="navWeek(1)">›</button>
-    </span>
-  </div>
-  <div class="card">
-    ${liveRegion('homeWeek', vp)}
-    <div class="week-dates">${weekDatesRow(S.homeWeekOffset||0)}</div>
-    ${liveRegion('homeWeekSum', vp)}
-  </div>
-  `,
     compare: ()=> `<div class="section-title"><span>Inter-Profile Comparison</span></div>
   ${comparisonBlock()}`,
   };
@@ -19942,37 +19942,30 @@ function jyWeekChartSvg(vp){
   });
   return o + `</svg>`;
 }
-function jyProgressHtml(vp, isMe){
-  const prof = profileById(vp), tab = jyProgTab(), today = todayStr();
-  const hToday = liveHoursOnDate(vp, today), tg = effectiveTodayTarget(vp) || (Number(S.shared.targets[vp])||4);
-  const pct = tg > 0 ? Math.min(100, hToday/tg*100) : 0;
-  const ph = jyPhase();
-  let sprint = '';
-  if(ph.phase === 'live'){
-    const s = jyStats(vp, ph.idx), g = jyMetricOf(s, 'hours'), p = Math.min(100, g.v/Math.max(0.01, g.g)*100);
-    sprint = `<div class="jy-prog-r"><div class="jy-prog-l"><span>Sprint ${s.i+1} · day ${jyDayIn(s.sp)} of ${s.sp.days}</span><b>${jyH(g.v)}<em>/${jyH(g.g)}</em></b></div><div class="jy-bar"><i style="width:${p}%;background:var(--${prof.color})"></i></div><div class="jy-prog-n">${s.score==null?'':`Tracking <b>${s.letter}</b> · `}${s.hit}/${s.consDays} days on target${s.goalsSet?'':' · <a onclick="switchView(\'journey\')">set goals</a>'}</div></div>`;
-  } else if(ph.phase === 'before'){
-    sprint = `<div class="jy-prog-n" style="margin-top:10px">🛣 The road starts in <b>${ph.toStart} day${ph.toStart===1?'':'s'}</b> — set paper deadlines and Sprint 1 goals in <a onclick="switchView('journey')">Journey</a>.</div>`;
-  }
-  let body;
-  if(tab === 'stats'){
-    const wk = jyWeekTotal(vp), sg = (typeof liveStreak==='function') ? liveStreak(vp) : streak(vp);
-    body = `<div class="card jy-prog">
-      <div class="jy-prog-kpis"><div><b>${jyH(hToday)}</b><span>today</span></div><div><b>${jyH(wk)}</b><span>last 7 days</span></div><div><b>${sg}🔥</b><span>day streak</span></div></div>
+function jyStatsHomeHtml(vp, isMe){   // v262: Statistics is its own Home card (today / 7 days / streak / overall, week chart, "See all statistics")
+  const hToday = liveHoursOnDate(vp, todayStr());
+  const wk = jyWeekTotal(vp), sg = (typeof liveStreak==='function') ? liveStreak(vp) : streak(vp);
+  let ov = null; try{ ov = Math.round(overallPrep(vp).prepScore); }catch(e){}
+  return `<div class="section-title"><span>Statistics</span></div>
+    <div class="card jy-prog">
+      <div class="jy-prog-kpis${ov==null?'':' k4'}"><div><b>${jyH(hToday)}</b><span>today</span></div><div><b>${jyH(wk)}</b><span>last 7 days</span></div><div><b>${sg}🔥</b><span>day streak</span></div>${ov==null?'':`<div><b>${ov}%</b><span>overall</span></div>`}</div>
       ${jyWeekChartSvg(vp)}
       <button type="button" class="btn jy-open" onclick="openStatsPopup()">See all statistics ›</button>
     </div>`;
-  } else {
-    if(isMe) refreshAllTargets(vp);
-    const nA = targetsNeedsAttentionWidgetHtml(vp, isMe);
-    const hasAny = milestoneTargetsFor(vp).length > 0;
-    body = `<div class="card jy-prog${ph.phase === 'before' ? '' : ' solo'}">
-      ${ph.phase === 'before' ? sprint : ''}
-      <button type="button" class="btn jy-open" style="margin-top:${ph.phase === 'before' ? 12 : 0}px" onclick="openTargetsPopup('${vp}')">${hasAny ? 'See all targets ›' : (isMe ? 'Create your first target ›' : 'See targets ›')}</button>
+}
+function jyTargetsHomeHtml(vp, isMe){   // v262: Targets on its own (button + the ones that need attention); sprint progress shows only before the road starts
+  const prof = profileById(vp), ph = jyPhase();
+  let before = '';
+  if(ph.phase === 'before') before = `<div class="jy-prog-n" style="margin-top:2px">🛣 The road starts in <b>${ph.toStart} day${ph.toStart===1?'':'s'}</b> — set paper deadlines and Sprint 1 goals in <a onclick="switchView('journey')">Journey</a>.</div>`;
+  if(isMe) refreshAllTargets(vp);
+  const nA = targetsNeedsAttentionWidgetHtml(vp, isMe);
+  const hasAny = milestoneTargetsFor(vp).length > 0;
+  return `<div class="section-title"><span>Targets</span></div>
+    <div class="card jy-prog solo">
+      ${before}
+      <button type="button" class="btn jy-open" style="margin-top:${before ? 12 : 0}px" onclick="openTargetsPopup('${vp}')">${hasAny ? 'See all targets ›' : (isMe ? 'Create your first target ›' : 'See targets ›')}</button>
     </div>
     ${nA ? `<div class="jy-prog-na">${nA.replace(/<div class="section-title">/, '<div class="jy-prog-nat">')}</div>` : ''}`;
-  }
-  return `<div class="section-title"><span>Progress</span><span class="jy-tabs" role="tablist" aria-label="Progress view"><button type="button" role="tab" aria-selected="${tab==='targets'}" class="${tab==='targets'?'on':''}" onclick="jySetProgTab('targets')">Targets</button><button type="button" role="tab" aria-selected="${tab==='stats'}" class="${tab==='stats'?'on':''}" onclick="jySetProgTab('stats')">Stats</button></span></div>${body}`;
 }
 function jyWeekTotal(pid){ let t = 0; for(let k=0; k<7; k++) t += liveHoursOnDate(pid, jyAdd(todayStr(), -k)); return t; }
 
@@ -20035,39 +20028,17 @@ function homeLecInner(viewedId){
   else if(!a.total || !b.total){ const m = a.total ? b : a; lead = `${m.prof.nick} hasn't added any yet`; }
   else if(P(a) === P(b)) lead = 'Neck and neck 🤝';
   else { const f = P(a) > P(b) ? a : b, t = f===a ? b : a, d = P(f) - P(t); lead = `${f.prof.nick} leads by ${d}% ${f.isMe ? '🏃' : '💪'}`; leadC = `var(--${f.prof.color})`; }
-  const person = r => {
-    const c = `var(--${r.prof.color})`, p = r.total ? P(r) : null, u = hlUnit(r, by);
-    const l1 = r.total ? `${r.done} of ${r.total} lectures` : 'no lectures yet';
-    const l2 = r.timed ? `⏱ ${jyNum(r.hDone)}h of ${jyNum(r.hTotal)}h` : '';
-    const left = !r.total ? 'add some to track' : (!r.pending ? 'all done 🎓' : `${r.pending} to go${r.timed ? ' · '+jyNum(r.hLeft)+'h left' : ''}`);
-    let kv = '';
-    if(r.total && r.pending){
-      const rate = hlRate(r, by), eta = hlEta(r, by), need = hlNeed(r, by);
-      const ok = eta && eta <= r.target;
-      kv += `<div class="hl-kv"><em>Pace</em><b class="${rate > 0 ? '' : 'warn'}">${rate > 0 ? jyNum(rate)+u+'/day' : 'none in 14d'}</b></div>`;
-      if(eta) kv += `<div class="hl-kv"><em>Done by</em><b class="${ok ? 'good' : 'warn'}">${(ok ? '✓ ' : '⚠ ')+hlDate(eta)}</b></div>`;
-      kv += `<div class="hl-kv"><em>Needs</em><b>${r.state==='overdue' ? 'overdue' : jyNum(need)+u+'/day'}</b></div>`;
-    } else if(r.total) kv = `<div class="hl-kv"><em>Finished</em><b class="good">✓ all lectures</b></div>`;
-    return `<div class="hl-p" style="--c:${c}"><div class="hl-pn">${hlWho(r)}</div><b class="hl-big${p===null ? '' : ' cu'}">${p===null ? '–' : p+'<small>%</small>'}</b><span>${l1}</span>${l2 ? `<span>${l2}</span>` : ''}<span class="hl-left${r.pending||!r.total?'':' ok'}">${left}</span>${kv}</div>`;
-  };
-  // one plain sentence on how the two of you compare at today's pace
-  let insight = '';
-  { const ea = hlEta(a, by), eb = hlEta(b, by);
-    if(a.state==='done' && b.state==='done') insight = 'You both finished every lecture 🎓';
-    else if(ea && eb){ const d = daysBetweenDates(ea, eb); insight = Math.abs(d) < 3 ? 'At today\'s pace you both finish around the same time.' : `At today's pace ${d > 0 ? a.prof.nick : b.prof.nick} finishes ${Math.abs(d)} days before ${d > 0 ? b.prof.nick : a.prof.nick}.`; }
-    else { const idle = rows.filter(r=>r.state==='open' && !(hlRate(r, by) > 0)); if(idle.length === 1) insight = `${idle[0].prof.nick} hasn't marked a lecture done in 14 days — one today restarts the pace.`; else if(idle.length === 2) insight = 'No lecture marked done by either of you in 14 days.'; } }
-  const btns = rows.slice().sort((x,y)=> (y.pid===viewedId) - (x.pid===viewedId)).map((r,i)=>
-    `<button class="btn ${i===0?'btn-accent':''}" style="flex:1;min-width:130px" onclick="openWorkspaceFor('${r.pid}','${paperId}','lectures')">${r.total===0 ? (r.isMe ? '+ Add lectures' : '+ Add '+r.prof.nick+"'s") : (r.isMe ? 'My lectures' : r.prof.nick+"'s lectures")} →</button>`).join('');
+  // v262: short card -- the shared performance path, who leads, and one line of counts. (Pace, "done by", needs-per-day, the 14-day analysis and
+  // the buttons are gone; the paper name opens your own lectures list.)
+  const cnt = rows.filter(r=>r.total).map(r=>`<span><i style="color:var(--${r.prof.color})">●</i> ${hlWho(r)} <b>${by==='h' && r.timed ? jyNum(r.hDone)+'h of '+jyNum(r.hTotal)+'h' : r.done+' of '+r.total}</b></span>`).join('');
+  const own = (viewedId && rows.some(r=>r.pid===viewedId)) ? viewedId : (S.local.myProfile || 'umang');
   return `
   <div class="section-title"><span>Lecture Completion</span><span class="jy-tabs" role="tablist" aria-label="Paper">${tabs}</span></div>
-  <div class="card hl">
-    <div class="hl-top"><span class="hl-pp">${paper.code} · ${paper.nick==='AUDIT'?'Audit':paper.nick}</span>${basis}</div>
+  <div class="card hl hl-lite">
+    <div class="hl-top"><span class="hl-pp" role="button" tabindex="0" onclick="openWorkspaceFor('${own}','${paperId}','lectures')">${paper.code} · ${paper.nick==='AUDIT'?'Audit':paper.nick} ›</span>${basis}</div>
     ${hlTrackSVG(rows, paperId, by)}
     <div class="hl-leadrow"><span class="hl-lead" style="color:${leadC}">${lead}</span></div>
-    ${insight ? `<div class="hl-ins">${insight}</div>` : ''}
-    <div class="hl-ppl">${rows.map(person).join('')}</div>
-    ${rows.some(r=>r.total && r.active > 0) ? `<div class="hl-sub">Last 14 days<em>${rows.filter(r=>r.total).map(r=>`<i style="color:var(--${r.prof.color})">●</i> ${r.prof.nick} ${r.active} active day${r.active===1?'':'s'}`).join(' · ')}</em></div>${hlTrendSvg(rows, by)}` : ''}
-    <div class="hl-btns">${btns}</div>
+    ${cnt ? `<div class="hl-cnt">${cnt}</div>` : ''}
   </div>`;
 }
 // ONE path for both of you: the leader's fill is drawn first (underneath), the other's on top, so the shorter bar always shows inside the longer.
@@ -25024,7 +24995,7 @@ function statsOverview(vp, prof){
   const mixTagged = mix.total - mix.untagged;
   const mixLine = (()=>{
     if(mixTagged < 3) return 'Not enough timed sessions with an activity type yet.';
-    const g = id=>mix.rows.find(r=>r.id===id).hours;
+    const g = id=>{ const r = mix.rows.find(r=>r.id===id); return r ? r.hours : 0; };   // v261: 'mock'/'practice'/'rev3' rows only exist once they have hours; a missing row used to throw and blank the Stats popup
     const rev = g('rev1')+g('rev2')+(mix.rows.find(r=>r.id==='rev3')||{hours:0}).hours, pr = g('wmock')+g('icai')+g('pyq')+g('mock'), lec = g('lectures')+g('chapters');
     return `${Math.round(lec/mixTagged*100)}% learning new material (lectures and chapters), ${Math.round(rev/mixTagged*100)}% revising, ${Math.round(pr/mixTagged*100)}% on mock tests.`;
   })();
@@ -26024,14 +25995,14 @@ function notifToggleRow(key, label){
 // Stored per profile in S.shared.prefs[profile] (homeOrder / homeHidden / homeLecturePaper) -- prefs
 // is already a SINGLE_OWNER_SHARED_KEYS entry, so these sync across devices without a new key.
 const HOME_KPIS = [   // v173: this is also the default order (date header first, Settings button last -- both are fixed)
+  // v262: 'journey' (sprint graph) and 'hours' (weekly Study Hours chart) left Home; 'stats' is its own card, apart from Targets.
   {key:'countdown', label:"War Countdown (days to go & today's target)"},
   {key:'timer',     label:'Study timer shortcut',      ownOnly:true},
   {key:'partner',   label:"Partner's live status",     ownOnly:true},
   {key:'papers',    label:'Papers'},
   {key:'habits',    label:'Challenges',                ownOnly:true},
-  {key:'journey',   label:'Journey graph (sprints)'},
-  {key:'targets',   label:'Progress (Targets & Stats)'},
-  {key:'hours',     label:'Study Hours (weekly chart)'},
+  {key:'stats',     label:'Statistics'},
+  {key:'targets',   label:'Targets'},
   {key:'lectures',  label:'Lecture Completion'},
   {key:'features',  label:'Features shortcuts'},
   {key:'compare',   label:'Inter-Profile Comparison'},
@@ -26040,6 +26011,7 @@ function homeLayoutFor(profileId){
   const pr = (S.shared.prefs && S.shared.prefs[profileId]) || {};
   const known = HOME_KPIS.map(k=>k.key);
   const saved = Array.isArray(pr.homeOrder) ? pr.homeOrder.filter(k=>known.includes(k)) : [];
+  if(!saved.includes('stats')){ const ti = saved.indexOf('targets'); if(ti >= 0) saved.splice(ti, 0, 'stats'); }   // v262: Statistics sits right above Targets for layouts saved before it existed
   const order = saved.concat(known.filter(k=>!saved.includes(k))); // new cards added later land at the end
   return {order, hidden: pr.homeHidden || {}};
 }
@@ -29025,14 +28997,30 @@ function renderDailyChallengesPopup(){
 }
 
 // ── HOME CARD ──────────────────────────────────────────────────────────────
+// v262: Home's Challenges card is deliberately short: "n of N done today", one dot per challenge, and ONE plain line --
+// what is left (max 3 names), or that the day is clean. A streak warning is added only when a long streak is on the line.
+function homeChallengesLine(p){
+  const ids = c2Ids(p), today = todayStr(), open = c2Open(p);
+  const lost = ids.filter(id=>c2State(p, id, today)==='miss');
+  if(!open.length) return lost.length
+    ? {tone:'bad', text:`${lost.map(id=>c2Name(p, id)).join(', ')} slipped today`}
+    : {tone:'good', text:'All done — perfect day 🎉'};
+  const names = open.map(id=>c2Name(p, id));
+  const shown = names.slice(0, 3).join(', ') + (names.length > 3 ? ` +${names.length-3} more` : '');
+  let text = `Left: ${shown}`;
+  const risk = open.map(id=>({id, n:c2Streak(p, id)})).sort((a,b)=>b.n-a.n)[0];
+  if(risk && risk.n >= 3) text += ` · 🔥 ${risk.n}-day ${c2Name(p, risk.id)} streak at risk`;
+  return {tone: new Date().getHours() >= 18 ? 'warn' : 'info', text};
+}
 function homeDailyChallengesCard(p){
   chlSync(p);
   const ids = c2Ids(p), today = todayStr();
-  const done = ids.filter(id=>c2State(p, id, today)==='hit').length, push = c2PushLine(p);
+  const done = ids.filter(id=>c2State(p, id, today)==='hit').length, line = homeChallengesLine(p), pst = c2PerfectStreak(p);
   const dots = ids.map(id=>{ const def = c2Def(id), s = c2State(p, id, today);
     return `<div class="c2-hd ${s}" title="${def.name}"><span>${def.icon}</span>${s==='hit'?'<em>✓</em>':''}</div>`; }).join('');
+  const pend = (p===(S.local && S.local.myProfile)) ? c2Pending(p) : [];
   return `<div class="section-title">Challenges</div>
-  <div class="card chl-home" onclick="openDailyChallengesPopup()"><div class="c2-hhead"><b>${done} of ${ids.length} done today</b><span>🔥 ${c2PerfectStreak(p)} perfect days</span></div><div class="c2-hdots">${dots}</div><div class="c2-hpush ${push.tone}">${escChat(push.text)}</div>${(p===(S.local && S.local.myProfile) && c2Pending(p).length) ? `<div class="c2-hask">🕘 Confirm ${c2DayLabel(c2Pending(p)[0].day)}'s ${c2Pending(p).length} unticked — tap to answer</div>` : ''}</div>`;
+  <div class="card chl-home" onclick="openDailyChallengesPopup()"><div class="c2-hhead"><b>${done} of ${ids.length} done today</b>${pst>0?`<span>🔥 ${pst}-day perfect streak</span>`:''}</div><div class="c2-hdots">${dots}</div><div class="c2-hpush ${line.tone}">${escChat(line.text)}</div>${pend.length ? `<div class="c2-hask">🕘 Confirm ${c2DayLabel(pend[0].day)}'s ${pend.length} unticked — tap to answer</div>` : ''}</div>`;
 }
 
 // ── open / close (full-screen overlay; the phone's back button closes it) ───
