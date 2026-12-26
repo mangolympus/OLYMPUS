@@ -3178,6 +3178,11 @@ body.jy-sheet-open{overflow:hidden}
 .jy-prog-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.jy-prog-kpis.k4{grid-template-columns:repeat(4,1fr);gap:6px}.jy-prog-kpis div{background:var(--surface2);border-radius:12px;padding:8px 4px;text-align:center}
 .jy-prog-kpis b{display:block;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}.jy-prog-kpis span{font-size:9.5px;color:var(--text-faint);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .jy-week{width:100%;height:auto;display:block}.jy-tgt{stroke:var(--amber);stroke-width:1;stroke-dasharray:3 3}
+.na-h{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);margin:0 0 4px}.na-h b{background:color-mix(in srgb,var(--amber) 22%,transparent);color:var(--amber);border-radius:9px;padding:1px 7px;font-size:10.5px;letter-spacing:0}
+.na-r{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--text) 7%,transparent);cursor:pointer}.na-r:first-child{border-top:0}.na-r>i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--na)}
+.na-t{flex:1;min-width:0}.na-t b{display:block;font-size:13.5px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.na-t small{display:block;font-size:11.5px;color:var(--text-muted);margin-top:1px}
+.na-d{flex:none;font-size:12px;font-weight:800;color:var(--na);font-variant-numeric:tabular-nums}.na-ok{font-size:12.5px;color:var(--text-muted);padding:6px 0 2px}
+.na-r:active{opacity:.7}
 .jy-prog-na{margin-top:12px}.jy-prog-nat{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-faint);margin:0 0 8px}
 .jy-popseg{display:inline-flex;margin:0 auto;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:2px}
 #stats-root .stats-exit-bar .jy-popseg button,#targets-root .stats-exit-bar .jy-popseg button{font-size:12.5px;font-weight:800;padding:5px 14px;border-radius:999px;color:var(--text-muted)}
@@ -12670,19 +12675,25 @@ function targetsUrgentList(profileId){
     .sort((a,b)=>{
       const rank = {OVERDUE:0, CRITICAL:1, AT_RISK:2, ON_TRACK:3};
       return (rank[a.sd.status]-rank[b.sd.status]) || (a.sd.daysLeft-b.sd.daysLeft);
-    }).slice(0,4);
+    }).slice(0,3);   // v262: Home shows at most three, one line each
   return {all, urgent};
 }
+// v262: rebuilt from scratch for Home -- short and precise. One compact line per target that needs attention: a status dot, the title,
+// what is left, and the days to the deadline. Nothing else (no bars, pace, advice or cards); tap a line for the full detail.
 function targetsNeedsAttentionWidgetHtml(profileId, isMe){
   if(isMe) refreshAllTargets(profileId); // v134: the other person's are shown too, but only their own phone updates them
   const {all, urgent} = targetsUrgentList(profileId);
   if(all.length===0) return ''; // nothing to show at all if no targets exist yet — page-level empty state covers onboarding
-  return `
-  <div class="section-title">${isMe ? 'Needs Attention' : profileById(profileId).nick+"'s Needs Attention"}</div>
-  <div style="margin-bottom:4px">
-    ${urgent.length ? urgent.map(x=>mtCardHtml(profileId, x.t, {compact:true})).join('')
-      : `<div class="card" style="padding:16px;text-align:center;font-size:12px;color:var(--text-faint)">All ${isMe?'':profileById(profileId).nick+"'s "}targets on track. 🎯</div>`}
-  </div>`;
+  const who = isMe ? '' : profileById(profileId).nick+"'s ";
+  const head = `<div class="na-h"><span>${who}Needs attention</span>${urgent.length ? `<b>${urgent.length}</b>` : ''}</div>`;
+  if(!urgent.length) return `${head}<div class="na-ok">${who}targets are on track 🎯</div>`;
+  const rows = urgent.map(x=>{
+    const t = x.t, b = targetBrief(profileId, t), c = x.sd.meta.color;
+    const when = b.overdue ? `${-b.dl}d overdue` : (b.dl===0 ? 'Due today' : `${b.dl}d left`);
+    const left = b.toGoTxt ? `${b.toGoTxt} to go` : '';
+    return `<div class="na-r" style="--na:${c}" onclick="openTargetDetail('${t.id}'${isMe?'':`,'${profileId}'`})"><i></i><div class="na-t"><b>${escChat(t.title)}</b>${left ? `<small>${escChat(left)}</small>` : ''}</div><span class="na-d">${when}</span></div>`;
+  }).join('');
+  return `${head}<div class="na-list">${rows}</div>`;
 }
 
 // ── Planner integration — read-only "due this day" list (replaces the old per-day
@@ -19953,19 +19964,18 @@ function jyStatsHomeHtml(vp, isMe){   // v262: Statistics is its own Home card (
       <button type="button" class="btn jy-open" onclick="openStatsPopup()">See all statistics ›</button>
     </div>`;
 }
-function jyTargetsHomeHtml(vp, isMe){   // v262: Targets on its own (button + the ones that need attention); sprint progress shows only before the road starts
-  const prof = profileById(vp), ph = jyPhase();
+function jyTargetsHomeHtml(vp, isMe){   // v262: ONE Targets card -- the few that need attention, then the button to all of them
+  const ph = jyPhase();
   let before = '';
-  if(ph.phase === 'before') before = `<div class="jy-prog-n" style="margin-top:2px">🛣 The road starts in <b>${ph.toStart} day${ph.toStart===1?'':'s'}</b> — set paper deadlines and Sprint 1 goals in <a onclick="switchView('journey')">Journey</a>.</div>`;
+  if(ph.phase === 'before') before = `<div class="jy-prog-n" style="margin:0 0 10px">🛣 The road starts in <b>${ph.toStart} day${ph.toStart===1?'':'s'}</b> — set paper deadlines and Sprint 1 goals in <a onclick="switchView('journey')">Journey</a>.</div>`;
   if(isMe) refreshAllTargets(vp);
   const nA = targetsNeedsAttentionWidgetHtml(vp, isMe);
   const hasAny = milestoneTargetsFor(vp).length > 0;
   return `<div class="section-title"><span>Targets</span></div>
-    <div class="card jy-prog solo">
-      ${before}
-      <button type="button" class="btn jy-open" style="margin-top:${before ? 12 : 0}px" onclick="openTargetsPopup('${vp}')">${hasAny ? 'See all targets ›' : (isMe ? 'Create your first target ›' : 'See targets ›')}</button>
-    </div>
-    ${nA ? `<div class="jy-prog-na">${nA.replace(/<div class="section-title">/, '<div class="jy-prog-nat">')}</div>` : ''}`;
+    <div class="card jy-prog na-card">
+      ${before}${nA}
+      <button type="button" class="btn jy-open" style="margin-top:${nA ? 10 : 0}px" onclick="openTargetsPopup('${vp}')">${hasAny ? 'See all targets ›' : (isMe ? 'Create your first target ›' : 'See targets ›')}</button>
+    </div>`;
 }
 function jyWeekTotal(pid){ let t = 0; for(let k=0; k<7; k++) t += liveHoursOnDate(pid, jyAdd(todayStr(), -k)); return t; }
 

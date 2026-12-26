@@ -381,7 +381,8 @@
 // v260 — Home Progress: overall stats (today / 7 days / streak / overall %, week chart) and targets shown together, no Targets | Stats switch
 // v261 — Stats popup no longer blank: Activity-mix line crashed when no Mock hours existed; Stats now shows a fallback instead of an empty page
 // v262 — Home: Journey box and Study Hours removed; Statistics its own card (apart from Targets); shorter Challenges and Lecture Completion (performance path only); Features as four equal 2×2 tiles
-const CACHE_VERSION = 'olympus-v262';
+// v263 — Home: Needs Attention rebuilt as one compact list (title, what is left, days to deadline; max 3) inside a single Targets card
+const CACHE_VERSION = 'olympus-v263';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
