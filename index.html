@@ -129,7 +129,7 @@ html[data-mode="dark"]{--tl-fr:#FF6B6B;--tl-afm:#FF9F43;--tl-audit:#FFD93D;--tl-
 .tl-axis span:first-child{transform:none}.tl-axis sup{font-size:7.5px;margin-left:1px}
 .tl-slot:focus-visible{outline:2px solid var(--active-accent);outline-offset:1px}
 .tl-slot.lifted{z-index:6;transform:scale(1.025);box-shadow:0 12px 28px rgba(0,0,0,.45);transition:none}
-.tl-rz{position:absolute!important;left:0;right:0;bottom:0;height:16px;touch-action:none;cursor:ns-resize}
+.tl-rz{position:absolute!important;left:0;right:0;bottom:0;height:min(16px,38%);touch-action:none;cursor:ns-resize}
 .tl-rz::after{content:'';position:absolute;left:50%;bottom:4px;width:26px;height:3px;margin-left:-13px;border-radius:2px;background:currentColor;opacity:.5}
 .tl-sess.live{animation:tlPulse 1.6s ease-in-out infinite;box-shadow:0 0 14px color-mix(in srgb,var(--c) 70%,transparent)}
 .tl-now{position:absolute;height:0;border-top:2px solid var(--bad);z-index:4;pointer-events:none}.tl-now i{position:absolute;left:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
@@ -163,8 +163,6 @@ body.tl-dragging{-webkit-user-select:none;user-select:none}
 .tl-empty{font-size:12px;color:var(--text-muted);margin:0 2px 8px;padding:8px 10px;border:1px dashed var(--border);border-radius:10px;line-height:1.45}.tl-empty b{color:var(--text)}
 .tl-empty button{border:0;background:none;color:var(--active-accent);font:inherit;font-weight:800;padding:0;cursor:pointer;text-decoration:underline}
 .tl-actions{display:flex;margin-top:8px}.tl-actions button{flex:1;border:1px solid var(--border);background:var(--surface2);color:var(--text-muted);font:inherit;font-size:12px;font-weight:800;padding:9px;border-radius:12px;cursor:pointer}
-.tl-wk{margin:10px 2px 2px}.tl-wkh{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--text-faint);margin-bottom:6px}.tl-wkh b{color:var(--text);font-size:12px}
-.tl-wkrow{display:flex;align-items:center;gap:8px;font-size:11.5px;margin:4px 0}.tl-wkrow>b{width:44px;font-weight:800}.tl-wkrow .bar{flex:1;height:8px;border-radius:5px;background:var(--surface2);overflow:hidden}.tl-wkrow .bar i{display:block;height:100%;background:var(--c);border-radius:5px}.tl-wkrow>span{color:var(--text-muted);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
 .tl-addt{display:flex;gap:8px;margin-top:8px}.tl-addt input{flex:1;font:inherit;font-size:13px}
 .tl-sh-note{font-size:11px;color:var(--text-faint);margin-top:10px;line-height:1.4}
 .tl-cp-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
@@ -250,6 +248,8 @@ html[data-mode="dark"] .tl-slot.s-miss{background:repeating-linear-gradient(135d
 .tl-stats b{color:var(--text);font-weight:800}.tl-stats small{font-size:10px;opacity:.8}.tl-stats u{text-decoration:none;font-weight:800;color:var(--good)}
 .tl-stats .k{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-0.5px}
 .tl-stats .k{border:1.5px solid var(--active-accent)}.tl-stats .k.pf{background:var(--active-accent)}
+html.tl-fixed,html.tl-fixed body{overflow:hidden;overscroll-behavior:none}   /* v267: the Timeline is one fixed page */
+.tl-ro{margin-left:auto;font-size:12px;font-weight:800;padding:7px 12px;border-radius:999px;border:1px solid var(--accent-border,var(--border));background:var(--accent-surface,var(--surface2));color:var(--text-muted);white-space:nowrap}
 /* GRAND CELEBRATION (v155, v156: background-only · v244: premium engine) — fireworks + confetti drawn over the app, never blocking it (no taps captured) */
 .grand-celeb{position:fixed;inset:0;z-index:950;pointer-events:none;opacity:0;animation:gcFadeIn .3s ease forwards}
 .grand-celeb.out{animation:gcFadeOut .6s ease forwards}
@@ -1778,7 +1778,7 @@ body.fullscreen-timer-mode #fullscreen-timer-root{display:flex}
   transform:translate(-50%,-50%) rotate(90deg);
 }
 /* v265 -- full-screen clock, redesigned: true black, white thin digits, NO glow. A quiet status line on top (what is happening + the time of day),
-   the subject on two lines, big light-weight digits with dimmed colons, one hairline that fills as the minute passes (or as a Countdown runs down),
+   the subject on two lines, big light-weight digits with dimmed colons, one hairline that fills as the hour passes (or as a Countdown runs down),
    and a white primary button with ghost buttons beside it. After 5 s without a touch the buttons fade to almost nothing (the first tap only wakes them). */
 #fullscreen-timer-root{background:#000;color:#fff;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #fullscreen-timer-root .fs-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:calc(20px + env(safe-area-inset-top)) 26px 0;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);transition:opacity .8s}
@@ -3917,9 +3917,11 @@ button.rv-c:active{transform:scale(.93)}
 /* features: icon chips, three across when Challenges is already on Home */
 .features-grid.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .features-grid.f4{grid-template-columns:repeat(2,minmax(0,1fr))}
-.hm-home .features-grid.f4 .feature-card{height:131px;box-sizing:border-box;padding:22px 8px 10px;justify-content:flex-start;border-radius:20px;gap:10px;font-size:14px;font-weight:800}
+.hm-home .features-grid.f4 .feature-card{height:131px;box-sizing:border-box;padding:12px 8px;justify-content:center;border-radius:20px;gap:10px;font-size:14px;font-weight:800}
 .hm-home .features-grid.f4 .feature-card svg{width:28px;height:28px}
-.features-grid.f4 .fc-sub{font-size:10.5px;margin-top:3px;line-height:1.25}
+.hm-home .features-grid.f4 .feature-card.fc-logo{position:relative;overflow:hidden;padding:0;background:#2c224e;border:1px solid rgba(255,255,255,.14)}
+.features-grid.f4 .fc-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;pointer-events:none;transition:transform .5s cubic-bezier(.22,.8,.4,1)}
+.features-grid.f4 .fc-logo:active img{transform:scale(1.06)}
 .hm-home .features-grid.f3 .feature-card:not(.wide){padding:16px 6px}
 .hm-home .feature-card svg{box-sizing:content-box;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--active-accent,var(--umang)) 13%,transparent)}
 /* study hours: goal line, hit days in green, today marked, week totals */
@@ -7941,7 +7943,7 @@ function _renderAppImpl(){
   if(S.fullscreenTimerOpen && typeof renderFullscreenTimer === 'function') renderFullscreenTimer();
   ensureTimerTickIfLive();
   jyPostRender();
-  if(S.view==='timeline' && tlMode()){ try{ tlPostRender(); }catch(e){} }
+  if(S.view==='timeline' && tlMode()){ try{ tlPostRender(); }catch(e){} } else { try{ document.documentElement.classList.remove('tl-fixed'); }catch(e){} }   // v267: the page lock belongs to the Timeline only
   if(S.view==='home') hmPauseOffscreen();
 }
 // v123: whatever redraws the screen (poll, push, visibility, navigation), a live session on either phone must have the
@@ -14013,7 +14015,7 @@ function fsClockHtml(text){
   const neg = text.charAt(0) === '-', t = neg ? text.slice(1) : text;
   return (neg ? '<i>-</i>' : '') + t.split(':').map(x=>`<span>${x}</span>`).join('<i>:</i>');
 }
-// Fed once a second by startTimerTick(): the digits (only rewritten when they change), the hairline (fills over a minute, or over a whole Countdown),
+// Fed once a second by startTimerTick(): the digits (only rewritten when they change), the hairline (fills over an hour, or over a whole Countdown),
 // and the time of day in the corner.
 function fsPaintClock(ts, text){
   const el = document.getElementById('fs-time-display'); if(!el) return;
@@ -14022,7 +14024,7 @@ function fsPaintClock(ts, text){
   if(bar && ts){
     let pct = 0;
     if(ts.countdownTargetMs > 0) pct = Math.min(100, computeElapsedSeconds(ts) / (ts.countdownTargetMs/1000) * 100);
-    else if(ts.startTime) pct = ((ts.status==='break' ? computeBreakSeconds(ts) : computeElapsedSeconds(ts)) % 60) / 60 * 100;
+    else if(ts.startTime) pct = ((ts.status==='break' ? computeBreakSeconds(ts) : computeElapsedSeconds(ts)) % 3600) / 3600 * 100;   // one full hour
     const prev = +bar.dataset.p || 0;
     bar.style.transition = pct < prev ? 'none' : '';
     bar.style.width = pct.toFixed(2) + '%'; bar.dataset.p = pct;
@@ -18075,6 +18077,8 @@ function openStrictCountdownFromHome(){
   S._showCountdownPicker = true;
   switchView('timer');
 }
+// v266: the Chetnasya tile is only its logo (no label, no sub-line)
+const CHETNASYA_LOGO = 'data:image/jpeg;base64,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';
 function featuresGridHtml(skipChallenges){
   const icoCountdown = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12M6 22h12M8 2c0 4 3 6 4 8 1-2 4-4 4-8M8 22c0-4 3-6 4-8 1 2 4 4 4 8"/></svg>';
   const icoChallenges = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M17 5h3a2 2 0 01-2 4M7 5H4a2 2 0 002 4"/></svg>';
@@ -18087,10 +18091,12 @@ function featuresGridHtml(skipChallenges){
     {label:'Countdown', icon:icoCountdown, onclick:"openStrictCountdownFromHome()"},
     {label:'Games', icon:icoGames, onclick:"openGamesPopup()"},
     {label:'Diary', icon:icoDiary, onclick:"openDiary()"},
-    {label:'Chetnasya', icon:icoLotus, onclick:"openChetnasya()", sub:csTileSub()},
+    {label:'Chetnasya', logo:true, onclick:"openChetnasya()"},
   ];
   return `<div class="features-grid f4">
-    ${cards.map(c=>`<button class="feature-card" onclick="${c.onclick}">${c.icon}<span>${c.label}${c.sub?`<small class="fc-sub">${c.sub}</small>`:''}</span></button>`).join('')}
+    ${cards.map(c=> c.logo
+      ? `<button class="feature-card fc-logo" aria-label="${c.label}" onclick="${c.onclick}"><img src="${CHETNASYA_LOGO}" alt="" draggable="false"></button>`
+      : `<button class="feature-card" onclick="${c.onclick}">${c.icon}<span>${c.label}</span></button>`).join('')}
   </div>`;
 }
 // Today's date, spelled out ("September 17, 2026, Thursday") — built manually rather than
@@ -18216,7 +18222,8 @@ function viewHome(){
   // Which cards show, and in what order, is the VIEWER's own choice (Settings → Display), so it
   // stays the same while peeking at the partner's Home.
   const lay = homeLayoutFor(S.local.myProfile);
-  const body = lay.order.filter(k=>!lay.hidden[k]).map(k=>{ const h = blocks[k] ? blocks[k]() : ''; return (h && String(h).trim()) ? `<section class="hm-blk" data-blk="${k}">${h}</section>` : ''; }).join('\n');
+  const body = lay.order.filter(k=>!lay.hidden[k] || (k==='stats' && !isMe)).map(k=>{   // v267: the other's Statistics is always reachable from their profile, even when you hid that card on your own Home
+    const h = blocks[k] ? blocks[k]() : ''; return (h && String(h).trim()) ? `<section class="hm-blk" data-blk="${k}">${h}</section>` : ''; }).join('\n');
   return `<div class="hm-home">
   ${adminAnnouncementBannerHtml()}
   ${isMe ? renderNotifBanners(vp) : ''}
@@ -22807,7 +22814,7 @@ function plTaskRowHtml(t, vp, isMe, canDrag){
 const TL_ENABLED_FOR = ['umang', 'chetna'];
 const TL_PAPERS = ['fr','afm','audit','dt','idt'];
 const TL_D0 = 300, TL_D1 = 1740, TL_SNAP = 15, TL_MIN = 15;       // study day 5:00 → 5:00 (+24 h), snap 15 min
-const TL_DAYS = [1, 3, 7], TL_PX_MIN = 14;
+const TL_DAYS = [1, 3, 7], TL_PX_MIN = 6;                 // v267: the floor is low on purpose -- the Timeline is one fixed page, it must never need a scroller
 // v257: no zoom. The hours chosen with the clock button always fill the screen: tlFit() measures the room between the top bar and the bottom nav
 // and sets --tlh (pixels an hour) so the whole range is visible without scrolling. Before the first measurement a guess is used, then one redraw.
 function tlHoursN(){ const r = tlRange(); return (r.b - r.a) / 60; }
@@ -22821,7 +22828,11 @@ function tlRange(){ const r = S.local && S.local.tlRange; return r && Number.isF
 const tlW0 = () => tlRange().a, tlW1 = () => tlRange().b;
 let _tlDrag = null, _tlGuard = 0, _tlTimer = 0;
 function tlOn(){ const me = S.local && S.local.myProfile; return !!me && TL_ENABLED_FOR.includes(me) && S.viewingProfile===me; }
-function tlMode(){ return tlOn() && S.view==='timeline'; }                           // v254: Timeline is its own page (bottom bar, next to Planner)
+// v267: each of you can open the OTHER's Timeline by tapping their name in the header pill -- read-only (their slots and what they studied; no adding, editing, dragging or copying).
+function tlPid(){ const me = S.local && S.local.myProfile, v = S.viewingProfile; return (v && v!==me && TL_ENABLED_FOR.includes(v)) ? v : me; }   // whose timeline is on screen
+function tlRO(){ const me = S.local && S.local.myProfile; return !!me && tlPid()!==me; }
+function tlBlocked(){ return S.viewingProfile==='umang' && typeof isUmangBlockedForViewer==='function' && isUmangBlockedForViewer(); }   // Umang's "blocked for her" switch also hides his Timeline from her
+function tlMode(){ const me = S.local && S.local.myProfile; return !!me && TL_ENABLED_FOR.includes(me) && S.view==='timeline' && !tlBlocked(); }                           // v254: Timeline is its own page (bottom bar, next to Planner)
 function tlN(){ return [1,3,7].includes(S.local && S.local.tlDays) ? S.local.tlDays : 1; }
 function tlStore(pid, create){
   if(!S.shared.tlSlots || typeof S.shared.tlSlots!=='object') S.shared.tlSlots = {};
@@ -22915,16 +22926,17 @@ function tlDates(){
 }
 // v254: entering the Timeline page (switchView): opens on today and makes sure this profile's slot store exists.
 function tlEnterPage(){
-  if(!tlOn()) return; S.tlAnchor = todayStr(); S._tlScroll = null;
+  const me0 = S.local && S.local.myProfile; if(!me0 || !TL_ENABLED_FOR.includes(me0)) return; S.tlAnchor = todayStr(); S._tlScroll = null;
+  if(!tlOn()) return;                                                       // looking at the other's timeline: nothing of yours to create, no tip
   if(!tlStore(S.local.myProfile)){ tlStore(S.local.myProfile, true); tlCommit(); }
   if(!S.local.tlTip2){ S.local.tlTip2 = 1; try{ saveLocal(); }catch(e){} setTimeout(()=>{ if(S.view==='timeline') showToast('Double-tap an empty spot to add a slot, a slot to edit it · pinch ↔ for 1 / 3 / 7 days'); }, 700); }
 }
-function tlLeavePage(){ try{ if(_tlDrag) tlDragCleanup(); }catch(e){} tlCloseSheet(); }
+function tlLeavePage(){ try{ if(_tlDrag) tlDragCleanup(); }catch(e){} tlCloseSheet(); S._tlScroll = null; try{ document.documentElement.classList.remove('tl-fixed'); }catch(e){} }
 function viewTimeline(){
   const me = S.local.myProfile;
   if(!me || !TL_ENABLED_FOR.includes(me)) return `<div class="pl-page"><div class="card" style="padding:18px;text-align:center"><b>Timeline</b><p style="color:var(--text-muted);font-size:13px;margin:8px 0 0">Not available on this profile yet.</p></div></div>`;
-  if(!tlOn()) return `<div class="pl-page"><div class="card" style="padding:18px;text-align:center"><b>Timeline is a personal plan</b><p style="color:var(--text-muted);font-size:13px;margin:8px 0 12px">It only shows your own slots.</p><button class="btn" onclick="setViewingProfile('${me}')">Back to my Timeline</button></div></div>`;
-  return `<div class="pl-page"><div id="tl-root">${tlHtml(me)}</div></div>`;
+  if(tlBlocked()) return blockedScreenHtml();
+  return `<div class="pl-page"><div id="tl-root">${tlHtml(tlPid())}</div></div>`;
 }
 function tlSetDays(n){ S.local.tlDays = n; S._tlScroll = null; try{ saveLocal(); }catch(e){} tlRedraw(); }
 function tlOpenDay(d){ S.local.tlDays = 1; S.tlAnchor = d; S._tlScroll = null; try{ saveLocal(); }catch(e){} tlRedraw(); }
@@ -22936,12 +22948,18 @@ function tlFit(){
   const vh = window.innerHeight || document.documentElement.clientHeight || 800;
   let top = 0; for(let e = sc; e; e = e.offsetParent) top += e.offsetTop;     // layout position, not the painted one (the page slides in with a transform)
   if(!(top > 0)) top = sc.getBoundingClientRect().top + (window.scrollY || 0);
-  const avail = Math.max(240, vh - top - navH - 10), hrs = tlHoursN();
+  // v267: ONE rigid page. Everything under the grid (note, chips, legend, copy button) is measured too, so the grid gets exactly what is left and
+  // the whole Timeline sits between the top bar and the bottom nav with nothing to scroll -- the page itself is locked (html.tl-fixed).
+  const card = sc.closest ? sc.closest('.tl-card') : null; let below = 0;
+  for(let e = sc.nextElementSibling; e; e = e.nextElementSibling){ const cs = getComputedStyle(e); below += e.getBoundingClientRect().height + (parseFloat(cs.marginTop)||0) + (parseFloat(cs.marginBottom)||0); }
+  if(card){ const cs = getComputedStyle(card); below += (parseFloat(cs.paddingBottom)||0) + (parseFloat(cs.borderBottomWidth)||0); }
+  const avail = Math.max(60, vh - top - navH - below - 12), hrs = tlHoursN();
   const raw = Math.floor(avail / hrs * 10) / 10, px = Math.max(TL_PX_MIN, raw), clamped = raw < TL_PX_MIN;
   S._tlFit = {key:tlFitKey(), px};
   sc.style.setProperty('--tlh', px+'px');
-  sc.style.height = (clamped ? avail : Math.ceil(px*hrs) + 1) + 'px';          // exact fit: nothing to scroll unless the hours can't fit even at the minimum size
+  sc.style.height = (clamped ? avail : Math.ceil(px*hrs) + 1) + 'px';          // exact fit; only a window too short for even 6 px an hour falls back to scrolling
   sc.style.overflowY = clamped ? 'auto' : 'hidden';
+  try{ const de = document.documentElement; if(!de.classList.contains('tl-fixed')){ de.classList.add('tl-fixed'); if(window.scrollY) window.scrollTo(0, 0); } }catch(e){}
   return Math.abs(px - (S._tlRenderPx || 0)) > 0.4;
 }
 let _tlPinch = null, _tlHudT = 0;
@@ -22961,12 +22979,13 @@ function tlPinchStart(e){
   if(e.touches.length!==2 || !tlMode() || ![...e.touches].every(t=>tlInScroll(t.target))) return;
   if(_tlDrag){ if(_tlDrag.lifted) return; tlDragCleanup(); }
   const a = e.touches[0], b = e.touches[1], dx = Math.abs(a.clientX-b.clientX);
-  _tlPinch = {dx0:dx, dxB:Math.max(dx,60)};
+  _tlPinch = {dx0:dx, dxB:Math.max(dx,60), vert: dx < Math.abs(a.clientY-b.clientY)};   // fingers stacked up/down = not a ↔ pinch (there is no vertical zoom)
   if(e.cancelable) e.preventDefault();
 }
 function tlPinchMove(e){                                            // pinch ↔ only: 1 / 3 / 7 days (there is no vertical zoom any more)
   const P = _tlPinch; if(!P || e.touches.length!==2) return;
   if(e.cancelable) e.preventDefault();
+  if(P.vert) return;
   const a = e.touches[0], b = e.touches[1], dx = Math.abs(a.clientX-b.clientX), r = dx / P.dxB;
   if(r > 1.35){ if(tlStepDays(+1)) P.dxB = Math.max(dx,60); }
   else if(r < 0.72){ if(tlStepDays(-1)) P.dxB = Math.max(dx,60); }
@@ -22994,7 +23013,7 @@ function tlBlockHtml(sl, date, pid, tm, sess, n){
   const perf = tlSlotPerf(sl, sess), st = tlSlotState(sl, date, perf, pid), plan = sl.e - sl.s, pct = Math.round(perf/plan*100), H = tlH();
   const tasks = (tm.by[sl.id]||[]), tdone = tasks.filter(t=>t.done).length, h = Math.max(14, (plan/60*H) - 2), one = n===1;
   const name = escChat(tlPaperName(sl.paperId)), short = n>=7 ? escChat(tlPaperName(sl.paperId).slice(0,3)) : name;
-  const inline = one && h >= 18 && h < 38;                                  // short slot: name and time share one line
+  const ro = tlRO(), inline = one && h >= 18 && h < 38;                                  // short slot: name and time share one line
   const lines = [];
   if(h >= 18) lines.push(`<b class="tl-n"><i class="tl-dot"></i>${short}${inline ? ` <i class="tl-tm">${tlClock(sl.s)}–${tlClock(sl.e)}</i>` : ''}</b>`);
   if(one && h >= 38) lines.push(`<span class="tl-t">${tlClock(sl.s)} – ${tlClock(sl.e)}</span>`);
@@ -23002,7 +23021,7 @@ function tlBlockHtml(sl, date, pid, tm, sess, n){
   if(one && h >= 84) lines.push(`<span class="tl-i">${tasks.length ? `${tdone}/${tasks.length} tasks · ` : ''}${st==='na' ? tlDur(plan) : `${tlDur(perf)} of ${tlDur(plan)}`}</span>`);
   const badge = (st==='na' || st==='plan' || h < 18) ? '' : `<em class="tl-b ${st}">${st==='live'||st==='now' ? '●' : (st==='done' ? '✓' : (st==='miss' ? '✕' : pct+'%'))}</em>`;
   return `<div class="tl-slot p-${sl.paperId} s-${st}${one?'':' tl-sm'}" role="button" tabindex="0" data-slot="${sl.id}" aria-label="${name} ${tlClock(sl.s)} to ${tlClock(sl.e)}${st!=='na'?', '+TL_STATE_TXT[st]:''}${sl.note?', '+escChat(sl.note):''}"
-    style="top:calc(var(--tlh) * ${((sl.s - tlW0())/60).toFixed(4)} + 1px);height:max(14px, calc(var(--tlh) * ${(plan/60).toFixed(4)} - 2px))" onpointerdown="tlSlotDown(event,'${sl.id}')" onclick="tlSlotClick(event,'${sl.id}')" onkeydown="tlSlotKey(event,'${sl.id}')">${lines.length ? `<span class="tl-lab">${lines.join('')}</span>` : ''}${badge}${h>=40 ? '<span class="tl-rz" aria-hidden="true"></span>' : ''}</div>`;
+    style="top:calc(var(--tlh) * ${((sl.s - tlW0())/60).toFixed(4)} + 1px);height:max(14px, calc(var(--tlh) * ${(plan/60).toFixed(4)} - 2px))" ${ro ? '' : ` onpointerdown="tlSlotDown(event,'${sl.id}')"`} onclick="tlSlotClick(event,'${sl.id}')" onkeydown="tlSlotKey(event,'${sl.id}')">${lines.length ? `<span class="tl-lab">${lines.join('')}</span>` : ''}${badge}${h>=34 && !ro ? '<span class="tl-rz" aria-hidden="true"></span>' : ''}</div>`;
 }
 // Studied time: solid colour, drawn UNDER the translucent planned slots in the same column, so the plan shows through as a tinted frame
 function tlSessHtml(x, n, slots){
@@ -23010,20 +23029,13 @@ function tlSessHtml(x, n, slots){
   return `<div class="tl-sess p-${x.paperId||'gen'}${x.live?' live':''}" style="top:${tlYc(x.s)};height:max(6px, calc(var(--tlh) * ${((x.e-x.s)/60).toFixed(4)} - 1px))" onclick="tlSessInfo('${x.id}','${x.s}','${x.e}','${x.paperId}')" role="button" aria-label="Studied ${escChat(name)} ${tlDur(x.e-x.s)}">${big ? `<b>${escChat(name)}</b><span>${tlDur(x.e-x.s)}</span>` : ''}</div>`;
 }
 function tlSessInfo(id, s, e, paperId){
-  const l = id==='live' ? null : ((S.shared.logs[S.local.myProfile]||[]).find(x=>x.id===id));
+  const l = id==='live' ? null : (((S.shared.logs||{})[tlPid()]||[]).find(x=>x.id===id));
   showToast(`${tlPaperName(paperId)} · ${tlClock(+s)} – ${tlClock(+e)} · ${tlDur(e-s)}${l && l.itemLabel ? ' · '+l.itemLabel : (id==='live' ? ' · running now' : '')}`);
-}
-function tlWeekHtml(dayData){
-  const by = {}; TL_PAPERS.forEach(id=>{ by[id] = {plan:0, done:0}; });
-  dayData.forEach(x=>{ const sess = x.st.sess; x.st.slots.forEach(sl=>{ const b = by[sl.paperId]; if(!b) return; b.plan += sl.e-sl.s; b.done += tlSlotPerf(sl, sess); }); });
-  const rows = TL_PAPERS.filter(id=>by[id].plan>0); if(!rows.length) return '';
-  const tp = rows.reduce((a,id)=>a+by[id].plan,0), td = rows.reduce((a,id)=>a+by[id].done,0);
-  return `<div class="tl-wk"><div class="tl-wkh"><b>By paper</b><span>studied in slots / planned · ${tlDur(td)} / ${tlDur(tp)}</span></div>${rows.map(id=>{ const b = by[id], pc = Math.min(100, Math.round(b.done/b.plan*100)); return `<div class="tl-wkrow p-${id}"><b>${paperById(id).nick}</b><div class="bar"><i style="width:${pc}%"></i></div><span>${tlDur(b.done)} / ${tlDur(b.plan)}</span></div>`; }).join('')}</div>`;
 }
 function tlHtml(pid){
   tlPassBegin(pid);
   try{
-  const dates = tlDates(), n = dates.length, today = todayStr(), since = tlSince(pid), H = tlH();
+  const dates = tlDates(), n = dates.length, today = todayStr(), since = tlSince(pid), H = tlH(), ro = tlRO();
   S._tlRenderPx = H;
   const dayData = dates.map(d=>({d, tm: tlTaskMap(pid, d), st: tlDayStats(pid, d)}));
   const wk = (d)=>new Date(d+'T12:00:00').toLocaleDateString('en-IN',{weekday: n===1?'long':'short'});
@@ -23037,7 +23049,7 @@ function tlHtml(pid){
   const cols = dayData.map(x=>{
     const sess = x.d>=since ? x.st.sess : [];
     return `<div class="tl-col${x.d===today?' today':''}" data-date="${x.d}">
-      <div class="tl-lane pl" data-date="${x.d}" onclick="tlTapNew(event,'${x.d}')">${sess.map(z=>tlSessHtml(z,n,x.st.slots)).join('')}${x.st.slots.map(sl=>tlBlockHtml(sl, x.d, pid, x.tm, sess, n)).join('')}</div>
+      <div class="tl-lane pl" data-date="${x.d}"${ro ? '' : ` onclick="tlTapNew(event,'${x.d}')"`}>${sess.map(z=>tlSessHtml(z,n,x.st.slots)).join('')}${x.st.slots.map(sl=>tlBlockHtml(sl, x.d, pid, x.tm, sess, n)).join('')}</div>
     </div>`;
   }).join('');
   const one = dayData[0];
@@ -23046,8 +23058,8 @@ function tlHtml(pid){
   const pcT = tot.planned ? Math.round(tot.onPlan/tot.planned*100) : 0;
   const stats = `<div class="tl-stats" aria-label="${n===1?'Day':'Stretch'} summary"><span><i class="k pl"></i>Planned <b>${tot.planned ? tlDur(tot.planned) : '—'}</b>${tot.slots ? ` <small>${tot.slots} slot${tot.slots>1?'s':''}</small>` : ''}</span><span><i class="k pf"></i>${tot.n ? `On plan <b>${tlDur(tot.onPlan)}</b>${tot.planned ? ` <u>${pcT}%</u>` : ''}` : 'Studied <b>—</b>'}</span>${tot.extra>0 ? `<span>Extra <b>${tlDur(tot.extra)}</b></span>` : ''}</div>`;
   const sum = n===1 ? (()=>{ const s = one.st;
-    return `${one.d<since ? '<div class="tl-note">Performed time shows from '+new Date(since+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' onward.</div>' : ''}${!s.slots.length && one.d>=todayStr() && tlHasAnyBefore(pid, one.d) ? `<div class="tl-empty">Or <button type="button" onclick="tlOpenCopyFrom()">copy an earlier day</button> into this one.</div>` : ''}`; })() : '';
-  const loose = n===1 ? (()=>{ const L = one.tm.loose; if(!L.length) return '';
+    return `${one.d<since ? '<div class="tl-note">Performed time shows from '+new Date(since+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' onward.</div>' : ''}${!ro && !s.slots.length && one.d>=todayStr() && tlHasAnyBefore(pid, one.d) ? `<div class="tl-empty">Or <button type="button" onclick="tlOpenCopyFrom()">copy an earlier day</button> into this one.</div>` : ''}`; })() : '';
+  const loose = n===1 && !ro ? (()=>{ const L = one.tm.loose; if(!L.length) return '';
     return `<div class="tl-loose"><span class="tl-ll">Not in a slot</span>${L.map(t=>{ const ok = TL_PAPERS.includes(t.paperId) && !t.slotOv; return `<button type="button" class="tl-chip p-${t.paperId||'gen'}${t.done?' dn':''}" onclick="${ok?`tlNewForPaper('${t.paperId}','${one.d}')`:`showToast('${t.slotOv==='none' ? 'You kept this task out of the slots. Open a slot to put it back on Auto.' : 'This task has no paper, so it stays outside the slots.'}')`}"><i></i>${escChat(t.title.length>34 ? t.title.slice(0,33)+'…' : t.title)}${ok?'<em>＋ slot</em>':''}</button>`; }).join('')}</div>`; })() : '';
   const out = `  <div class="card tl-card">
     <div class="tl-bar">
@@ -23055,17 +23067,17 @@ function tlHtml(pid){
       <button type="button" class="tl-today" onclick="tlToday()">Today</button>
       <button type="button" class="pl-step" onclick="tlStep(1)" aria-label="Next">›</button>
       <button type="button" class="tl-hrs" onclick="tlOpenHours()" aria-label="Set the hours shown" title="Hours shown">${tlRangeLabel()}</button>
-      <button type="button" class="tl-add" onclick="tlNewDefault()">＋ Slot</button>
+      ${ro ? `<span class="tl-ro" title="View only">👀 ${escChat((profileById(pid)||{}).nick||'')}</span>` : `<button type="button" class="tl-add" onclick="tlNewDefault()">＋ Slot</button>`}
     </div>
     ${stats}
     ${head}
     <div class="tl-scroll" id="tl-scroll" style="--tlh:${H}px"><div class="tl-grid" style="height:calc(var(--tlh) * ${((W1-W0)/60).toFixed(4)})">
       <div class="tl-axis">${hours.filter(m=>(m/60)%(H>=26 ? 1 : H>=18 ? 2 : 3)===0 && !(showNow && Math.abs(m-nowM)/60*H < 9)).map(m=>`<span style="top:${tlYc(m)}">${tlClock(m).replace(':00','')}${m>=1440?'<sup>+1</sup>':''}</span>`).join('')}${showNow ? `<em class="tl-nowpill" style="top:${tlYc(nowM)}">${tlClock(nowM).replace(' am','').replace(' pm','')}</em>` : ''}</div>
-      <div class="tl-cols">${cols}${n===1 && !one.st.slots.length && one.d>=today ? '<div class="tl-emptyhint">Nothing planned · double-tap to add a slot</div>' : ''}${showNow ? `<div class="tl-past" style="left:${dates.indexOf(today)/n*100}%;width:${100/n}%;height:${tlYc(nowM)}"></div><div class="tl-now" style="top:${tlYc(nowM)};left:${dates.indexOf(today)/n*100}%;width:${100/n}%"><i></i></div>` : ''}</div>
+      <div class="tl-cols">${cols}${n===1 && !one.st.slots.length && one.d>=today ? `<div class="tl-emptyhint">Nothing planned${ro ? '' : ' · double-tap to add a slot'}</div>` : ''}${showNow ? `<div class="tl-past" style="left:${dates.indexOf(today)/n*100}%;width:${100/n}%;height:${tlYc(nowM)}"></div><div class="tl-now" style="top:${tlYc(nowM)};left:${dates.indexOf(today)/n*100}%;width:${100/n}%"><i></i></div>` : ''}</div>
     </div></div>
     ${sum}${loose}
     <div class="tl-legend">${TL_PAPERS.map(id=>`<span class="p-${id}"><i></i>${paperById(id).nick}</span>`).join('')}<span class="tl-lg2">tinted box = planned · solid colour = studied</span></div>
-    ${n===1 ? '<div class="tl-actions"><button type="button" onclick="tlOpenCopy()">⧉ Copy this day to other days</button></div>' : tlWeekHtml(dayData)}
+    ${n===1 && !ro ? '<div class="tl-actions"><button type="button" onclick="tlOpenCopy()">⧉ Copy this day to other days</button></div>' : ''}
   </div>`;
   return out;
   } finally { tlPassEnd(); }
@@ -23075,7 +23087,7 @@ function tlRedraw(){
   const root = document.getElementById('tl-root'); if(!root || !tlMode()) return renderApp();
   const sc = document.getElementById('tl-scroll'); if(sc && S._tlScroll!=null && !S._tlForced) S._tlScroll = sc.scrollTop;
   S._tlForced = false;
-  root.innerHTML = tlHtml(S.local.myProfile);
+  root.innerHTML = tlHtml(tlPid());
   tlPostRender();
 }
 function tlPostRender(){
@@ -23084,7 +23096,7 @@ function tlPostRender(){
   S._tlFitN = 0;
   clearTimeout(S._tlFitT); S._tlFitT = setTimeout(()=>{ try{ if(S.view==='timeline' && tlMode() && !_tlDrag && !document.getElementById('tl-overlay') && tlFit()) tlRedraw(); }catch(e){} }, 450);   // late layout shifts (fonts, banners)
   if(S._tlScroll==null){
-    const me = S.local.myProfile, dates = tlDates(); let m = null;
+    const me = tlPid(), dates = tlDates(); let m = null;
     if(dates.includes(todayStr())) m = tlNowM() - 90;
     else { const all = dates.flatMap(d=>tlSlots(me,d)); if(all.length) m = Math.min(...all.map(x=>x.s)) - 30; }
     sc.scrollTop = Math.max(0, tlY(Math.max(tlW0(), m==null ? Math.max(480, tlW0()) : m)));
@@ -23096,7 +23108,7 @@ function tlPostRender(){
 let _tlScrollAt = 0, _tlSigV = '';
 document.addEventListener('scroll', e=>{ if(e.target && e.target.id==='tl-scroll'){ _tlScrollAt = performance.now(); S._tlScroll = e.target.scrollTop; } }, {capture:true, passive:true});
 function tlSig(){
-  const me = S.local.myProfile, dates = tlDates(); tlPassBegin(me);
+  const me = tlPid(), dates = tlDates(); tlPassBegin(me);
   try{ return todayStr()+'#'+dates.map(d=>{ const sess = d>=tlSince(me) ? tlSessions(me,d) : []; return tlSlots(me,d).map(sl=>sl.id+tlSlotState(sl,d,tlSlotPerf(sl,sess),me)+Math.round(tlSlotPerf(sl,sess)/5)).join(',')+'|'+sess.map(x=>Math.round(x.e)).join(','); }).join(';'); }
   finally { tlPassEnd(); }
 }
@@ -23115,6 +23127,7 @@ let _tlResizeT = 0;
 window.addEventListener('resize', ()=>{ clearTimeout(_tlResizeT); _tlResizeT = setTimeout(()=>{ try{ if(S.view==='timeline' && tlMode() && !_tlDrag && !document.getElementById('tl-overlay') && tlFit()) tlRedraw(); }catch(e){} }, 150); });
 // ── slot sheet ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 function tlTapNew(ev, date){
+  if(!tlOn()) return;
   if(ev.target.closest('.tl-slot') || ev.target.closest('.tl-sess')) return;
   if(performance.now() - _tlGuard < 500) return;
   const lane = ev.currentTarget, r = lane.getBoundingClientRect(), now = performance.now();
@@ -23131,6 +23144,7 @@ function tlTapNew(ev, date){
 }
 let _tlNewTap = {date:null, t:0, y:0};
 function tlNewAt(date, s, paperId){
+  if(!tlOn()) return;
   const me = S.local.myProfile; s = Math.max(TL_D0, Math.min(TL_D1-TL_MIN, s));
   if(date < todayStr()){ showToast('Slots are for today and later days.'); return; }
   let hit = tlSlots(me,date).find(x=>s>=x.s && s<x.e); if(hit) s = hit.e;
@@ -23140,19 +23154,27 @@ function tlNewAt(date, s, paperId){
   tlOpenSheet(null, {date, s, e, paperId: paperId || '', note:''});
 }
 function tlNewDefault(){
+  if(!tlOn()) return;
   const me = S.local.myProfile, dates = tlDates(), today = todayStr();
   const d = dates.find(x=>x>=today) || today, base = d===today ? Math.max(tlW0(), Math.ceil((tlNowM()+10)/30)*30) : Math.max(540, tlW0());
   tlNewAt(d, base);
 }
 function tlNewForPaper(paperId, date){
+  if(!tlOn()) return;
   const me = S.local.myProfile; let s = date===todayStr() ? Math.max(tlW0(), Math.ceil((tlNowM()+10)/30)*30) : Math.max(540, tlW0());
   for(let g=0; g<48; g++){ if(!tlConflict(me, date, s, s+60)) break; s += 30; }
   tlNewAt(date, s, paperId);
 }
 // A slot opens for editing only on a double tap (so scrolling, pinching and resting a finger can't pop the sheet open by accident).
 let _tlTap = {id:null, t:0};
+function tlSlotInfo(id){                                                  // read-only view of the other's slot: one line, no sheet
+  const pid = tlPid(), sl = ((tlStore(pid)||{}).slots||[]).find(x=>x.id===id); if(!sl) return;
+  const sess = sl.date >= tlSince(pid) ? tlSessions(pid, sl.date) : [], perf = tlSlotPerf(sl, sess), st = tlSlotState(sl, sl.date, perf, pid);
+  showToast(`${tlPaperName(sl.paperId)} · ${tlClock(sl.s)} – ${tlClock(sl.e)}${st!=='na' && TL_STATE_TXT[st] ? ' · '+TL_STATE_TXT[st] : ''}${st!=='na' && st!=='plan' ? ' · '+tlDur(perf)+' of '+tlDur(sl.e-sl.s) : ''}${sl.note ? ' · '+sl.note : ''}`);
+}
 function tlSlotClick(ev, id){
   ev.stopPropagation(); const now = performance.now(); if(now - _tlGuard < 500) return;
+  if(tlRO()){ tlSlotInfo(id); return; }
   if(_tlTap.id===id && now - _tlTap.t < 380){ _tlTap = {id:null, t:0}; tlOpenSheet(id); return; }
   _tlTap = {id, t:now};
   const el = ev.currentTarget; if(el && el.classList){ el.classList.add('armed'); setTimeout(()=>el.classList.remove('armed'), 380); }
@@ -23166,6 +23188,7 @@ function tlSheetTasksHtml(pid, sl){
     <select aria-label="Move task" onchange="tlMoveTask('${t.id}',this.value)"><option value="">Auto</option>${others.map(o=>`<option value="${o.id}" ${(manualTasksFor(pid).find(x=>x.id===t.id)||{}).slot===o.id?'selected':''}>${escChat(tlPaperName(o.paperId))} ${tlClock(o.s)}</option>`).join('')}<option value="none" ${(manualTasksFor(pid).find(x=>x.id===t.id)||{}).slot==='none'?'selected':''}>No slot</option></select></div>`).join('');
 }
 function tlOpenSheet(id, draft){
+  if(!tlOn()) return;
   const me = S.local.myProfile; tlCloseSheet();
   const sl = id ? tlSlots(me, (tlStore(me).slots.find(x=>x.id===id)||{}).date).find(x=>x.id===id) : null;
   if(id && !sl) return;
@@ -23319,6 +23342,7 @@ function tlCopySheet(inner, title){
 }
 const tlDayLbl = d => new Date(d+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short', day:'numeric', month:'short'});
 function tlOpenCopy(){
+  if(!tlOn()) return;
   const me = S.local.myProfile, src = tlAnchor(), slots = tlSlots(me, src);
   if(!slots.length){ showToast('This day has no slots to copy yet.'); return; }
   S._tlCopySrc = src;
@@ -23347,6 +23371,7 @@ function tlCopyRun(){
   showToast(added ? `Copied ${added} slot${added>1?'s':''}${skipped?` · ${skipped} skipped (overlap)`:''}.` : 'Nothing copied — those days already have overlapping slots.');
 }
 function tlOpenCopyFrom(){
+  if(!tlOn()) return;
   const me = S.local.myProfile, dst = tlAnchor(), st = tlStore(me); if(!st) return;
   const byDay = new Map(); st.slots.forEach(x=>{ if(x.date!==dst){ let a = byDay.get(x.date); if(!a) byDay.set(x.date, a = []); a.push(x); } });
   const days = [...byDay.keys()].sort((a,b)=>Math.abs(new Date(a)-new Date(dst)) - Math.abs(new Date(b)-new Date(dst))).slice(0,8).sort();
@@ -23367,6 +23392,7 @@ function tlCopyFromRun(d){
 }
 // ── drag to move / resize ──────────────────────────────────────────────────────────────────────────────────────────────────────
 function tlSlotKey(ev, id){
+  if(tlRO()){ if(ev.key==='Enter' || ev.key===' '){ ev.preventDefault(); tlSlotInfo(id); } return; }
   if(ev.key==='Enter' || ev.key===' '){ ev.preventDefault(); tlOpenSheet(id); return; }
   const dir = ev.key==='ArrowUp' ? -1 : ev.key==='ArrowDown' ? 1 : 0; if(!dir) return;
   ev.preventDefault();
@@ -23378,7 +23404,7 @@ function tlSlotKey(ev, id){
   const el = document.querySelector(`.tl-slot[data-slot="${id}"]`); if(el) el.focus();
 }
 function tlSlotDown(ev, id){
-  if(_tlPinch) return;
+  if(_tlPinch || !tlOn()) return;
   if(_tlDrag) tlDragCleanup();
   if(ev.pointerType==='mouse' && ev.button!==0) return;
   const me = S.local.myProfile, st = tlStore(me), sl = st && st.slots.find(x=>x.id===id); if(!sl) return;
@@ -24476,6 +24502,7 @@ function habitFormHtml(){
 // ═══════════════════════════════════════════════════════════
 function viewStats(){
   const vp = S.viewingProfile;
+  if(vp==='umang' && isUmangBlockedForViewer()) return blockedScreenHtml();   // v267: his "blocked for her" switch covers his Statistics too
   const prof = profileById(vp);
   if(S.statsPaper && !PAPERS.some(p=>p.id===S.statsPaper)) S.statsPaper = null;
   const heading = S.statsPaper
@@ -28418,7 +28445,11 @@ const C2_MILES = [1, 3, 7, 14, 21, 30, 45, 60, 90, 120, 180, 365];
 
 // ── data ───────────────────────────────────────────────────────────────────
 function c2Def(id){ return C2.find(c=>c.id===id); }
-function c2Ids(p, viewer){ return C2.filter(c=>c.shared || (c.only===p && (!viewer || viewer===p))).map(c=>c.id); }   // viewer: someone else's list never shows a private challenge
+// v267: one-way visibility. Chetna's Meditation can be seen by Umang (partner view, Compare); Umang's Meditation is NOT shown to Chetna anywhere -- her view of his list,
+// his day ring, her Compare and her streak line all leave it out (same filter, so the numbers she sees add up without it).
+const C2_HIDE = [{id:'med', owner:'umang', from:'chetna'}];
+function c2Hidden(p, viewer, id){ return !!viewer && viewer!==p && C2_HIDE.some(h=>h.id===id && h.owner===p && h.from===viewer); }
+function c2Ids(p, viewer){ return C2.filter(c=>(c.shared || (c.only===p && (!viewer || viewer===p))) && !c2Hidden(p, viewer, c.id)).map(c=>c.id); }   // viewer: someone else's list never shows a private challenge
 function c2Begin(p, id){ const d = c2Read(p), a = d.since || todayStr(), b = C2_INTRO[id] || ''; return b > a ? b : a; }
 function c2SharedIds(){ return C2.filter(c=>c.shared).map(c=>c.id); }
 function c2Add(ds, n){ const d = new Date(ds+'T00:00:00'); d.setDate(d.getDate()+n); return localDateStr(d); }

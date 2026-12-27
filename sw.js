@@ -384,7 +384,9 @@
 // v263 — Home: Needs Attention rebuilt as one compact list (title, what is left, days to deadline; max 3) inside a single Targets card
 // v264 — Home audit: Inter-Profile Comparison period chips no longer cut off the first chip on narrow phones
 // v265 — Full-screen timer redesigned: pure black, thin white digits, no glow; two-line subject, hairline progress, white primary button, controls fade when idle
-const CACHE_VERSION = 'olympus-v265';
+// v266 — Full-screen timer line now fills over an hour; Chetnasya Features tile is just its logo
+// v267 — Timeline: each of you can open the other's (view-only), "By paper" removed, one fixed page with nothing to scroll; Meditation one-way (Umang sees Chetna's)
+const CACHE_VERSION = 'olympus-v267';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
