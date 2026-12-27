@@ -382,7 +382,9 @@
 // v261 — Stats popup no longer blank: Activity-mix line crashed when no Mock hours existed; Stats now shows a fallback instead of an empty page
 // v262 — Home: Journey box and Study Hours removed; Statistics its own card (apart from Targets); shorter Challenges and Lecture Completion (performance path only); Features as four equal 2×2 tiles
 // v263 — Home: Needs Attention rebuilt as one compact list (title, what is left, days to deadline; max 3) inside a single Targets card
-const CACHE_VERSION = 'olympus-v263';
+// v264 — Home audit: Inter-Profile Comparison period chips no longer cut off the first chip on narrow phones
+// v265 — Full-screen timer redesigned: pure black, thin white digits, no glow; two-line subject, hairline progress, white primary button, controls fade when idle
+const CACHE_VERSION = 'olympus-v265';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the

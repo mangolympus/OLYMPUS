@@ -1762,8 +1762,6 @@ body.fullscreen-timer-mode{padding-bottom:0;overflow:hidden}
   transition:transform .25s ease;
   contain:strict}
 body.fullscreen-timer-mode #fullscreen-timer-root{display:flex}
-#fullscreen-timer-root .fs-timer-body{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center}
-#fs-time-display{font-size:min(20vw,96px);font-weight:800;font-variant-numeric:tabular-nums;color:#fff;letter-spacing:.01em;user-select:none}
 /* Fallback "fake landscape" for when screen.orientation.lock() isn't available (common outside
    an installed/standalone PWA — see toggleFullscreenOrientation()'s comment) and the phone is
    still physically in portrait. Rotating the whole root box (with width/height swapped to
@@ -1779,28 +1777,54 @@ body.fullscreen-timer-mode #fullscreen-timer-root{display:flex}
   width:100vh; height:100vw;
   transform:translate(-50%,-50%) rotate(90deg);
 }
-/* In CSS-rotated mode the visual "width" is the portrait viewport height, so font-size must
-   be relative to vh (not vw) to fill that axis correctly after the 90° software rotation. */
-#fullscreen-timer-root.fs-rotated #fs-time-display{font-size:clamp(40px,18vh,96px)}
-#fs-subject-display{font-size:14px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
-/* Sub-line shown during a break: "STUDY SO FAR: hh:mm:ss" */
-#fs-break-sub{font-size:12px;color:rgba(255,165,0,.7);font-weight:700;letter-spacing:.04em;margin-top:4px}
-#fullscreen-timer-root .fs-control-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:center;
-  gap:10px;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
-#fullscreen-timer-root .fs-control-bar button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:13px;font-weight:700;
-  display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:20px;cursor:pointer}
-/* Accent variant for Resume button — mirrors btn-accent green tint on dark bg */
-#fullscreen-timer-root .fs-control-bar button.fs-btn-accent{background:rgba(79,203,146,.18);border-color:rgba(79,203,146,.45);color:#7FDCB0}
-#fullscreen-timer-root .fs-control-bar button:active{background:rgba(255,255,255,.18)}
-/* v215: full-screen clock -- a soft breathing glow behind the digits (green while studying, amber on a break), digits that glow a little, and buttons that press */
-#fullscreen-timer-root .fs-timer-body{position:relative;overflow:hidden}
-#fullscreen-timer-root .fs-timer-body::before{content:'';position:absolute;left:50%;top:50%;width:min(130vw,820px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(79,203,146,.22),transparent 72%);pointer-events:none;animation:fsBreath 6s ease-in-out infinite}
-#fullscreen-timer-root .fs-timer-body:has(#fs-break-sub)::before{background:radial-gradient(closest-side,rgba(255,170,40,.2),transparent 72%)}
-@keyframes fsBreath{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
-#fullscreen-timer-root #fs-time-display{position:relative;text-shadow:0 0 28px rgba(255,255,255,.22),0 0 70px rgba(79,203,146,.25)}
-#fullscreen-timer-root #fs-subject-display,#fullscreen-timer-root #fs-break-sub{position:relative}
-#fullscreen-timer-root .fs-control-bar button{border-radius:18px;padding:12px 20px;min-height:48px;transition:transform .16s cubic-bezier(.3,1.3,.5,1),background .2s;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(8px)}
-#fullscreen-timer-root .fs-control-bar button:active{transform:scale(.94)}
+/* v265 -- full-screen clock, redesigned: true black, white thin digits, NO glow. A quiet status line on top (what is happening + the time of day),
+   the subject on two lines, big light-weight digits with dimmed colons, one hairline that fills as the minute passes (or as a Countdown runs down),
+   and a white primary button with ghost buttons beside it. After 5 s without a touch the buttons fade to almost nothing (the first tap only wakes them). */
+#fullscreen-timer-root{background:#000;color:#fff;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#fullscreen-timer-root .fs-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:calc(20px + env(safe-area-inset-top)) 26px 0;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);transition:opacity .8s}
+#fullscreen-timer-root .fs-state{display:flex;align-items:center;gap:10px}
+#fullscreen-timer-root .fs-dot{width:7px;height:7px;border-radius:50%;background:#fff;animation:fsPulse 2.6s ease-in-out infinite}
+#fullscreen-timer-root .fs-brk .fs-dot{background:#ffb347;animation:none}
+#fullscreen-timer-root #fs-now{letter-spacing:.1em;font-variant-numeric:tabular-nums}
+@keyframes fsPulse{0%,100%{opacity:.2}50%{opacity:1}}
+#fullscreen-timer-root .fs-timer-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 18px;text-align:center}
+#fullscreen-timer-root #fs-subject-display{margin-bottom:5vh;max-width:92%}
+#fullscreen-timer-root .fs-sub1{font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+#fullscreen-timer-root .fs-sub2{margin-top:8px;font-size:18px;font-weight:500;line-height:1.3;color:rgba(255,255,255,.9);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#fs-time-display{display:flex;align-items:baseline;justify-content:center;font-family:system-ui,'Roboto','Helvetica Neue',Arial,sans-serif;font-weight:300;font-size:min(19.5vw,108px);line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap;touch-action:manipulation}
+#fs-time-display{position:relative}
+#fs-time-display.fs-neg{font-size:min(17.6vw,98px)}   /* the Countdown's minus sign hangs off the left edge of the digits so they stay centred */
+#fs-time-display.fs-neg>i:first-child{position:absolute;right:100%;margin:0 .1em 0 0;top:0;font-size:.6em;opacity:.4}
+#fs-time-display i{font-style:normal;opacity:.26;margin:0 .03em;position:relative;top:-.05em}
+#fullscreen-timer-root .fs-brk-on #fs-time-display{color:rgba(255,255,255,.78)}
+#fullscreen-timer-root .fs-bar{width:min(70vw,340px);height:2px;margin-top:5vh;border-radius:2px;background:rgba(255,255,255,.13);overflow:hidden}
+#fullscreen-timer-root .fs-bar b{display:block;height:100%;width:0;border-radius:2px;background:#fff;transition:width 1s linear}
+#fullscreen-timer-root #fs-break-sub{margin-top:20px;font-size:11.5px;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
+#fullscreen-timer-root .fs-control-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 16px calc(28px + env(safe-area-inset-bottom));transition:opacity .8s}
+#fullscreen-timer-root .fs-control-bar button{display:flex;align-items:center;justify-content:center;gap:7px;height:50px;padding:0 17px;border-radius:25px;background:transparent;border:1px solid rgba(255,255,255,.22);color:#fff;font:inherit;font-size:14px;font-weight:600;min-height:0;cursor:pointer;backdrop-filter:none;transition:transform .16s cubic-bezier(.3,1.3,.5,1),background .2s,opacity .2s}
+#fullscreen-timer-root .fs-control-bar button svg{width:18px;height:18px;flex:none}
+#fullscreen-timer-root .fs-control-bar button:active{transform:scale(.94);background:rgba(255,255,255,.12)}
+#fullscreen-timer-root .fs-control-bar button.fs-primary{background:#fff;border-color:#fff;color:#000;font-weight:700;font-size:15px;padding:0 24px}
+#fullscreen-timer-root .fs-control-bar button.fs-primary:active{background:rgba(255,255,255,.8)}
+#fullscreen-timer-root .fs-control-bar button.fs-round{width:46px;height:46px;padding:0;border-radius:50%}
+#fullscreen-timer-root.fs-idle .fs-control-bar{opacity:.14}
+#fullscreen-timer-root.fs-idle .fs-top{opacity:.55}
+@media (orientation:landscape){
+  #fs-time-display{font-size:min(17vw,40vh,190px)}
+  #fs-time-display.fs-neg{font-size:min(15.5vw,40vh,175px)}
+  #fullscreen-timer-root #fs-subject-display{margin-bottom:3vh}
+  #fullscreen-timer-root .fs-bar{margin-top:3.5vh}
+  #fullscreen-timer-root .fs-top{padding-top:calc(12px + env(safe-area-inset-top))}
+  #fullscreen-timer-root .fs-control-bar{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+/* In CSS-rotated mode the box is the portrait viewport turned on its side, so "width" is 100vh and "height" is 100vw */
+#fullscreen-timer-root.fs-rotated #fs-time-display{font-size:min(17vh,40vw,190px)}
+#fullscreen-timer-root.fs-rotated #fs-time-display.fs-neg{font-size:min(15.5vh,40vw,175px)}
+#fullscreen-timer-root.fs-rotated #fs-subject-display{margin-bottom:3vw}
+#fullscreen-timer-root.fs-rotated .fs-bar{margin-top:3.5vw}
+#fullscreen-timer-root.fs-rotated .fs-top{padding-top:14px}
+#fullscreen-timer-root.fs-rotated .fs-control-bar{padding-bottom:18px}
+@media (prefers-reduced-motion:reduce){#fullscreen-timer-root .fs-dot{animation:none}#fullscreen-timer-root .fs-bar b{transition:none}}
 
 .chat-page{
   position:relative;  /* NOT fixed/z-indexed: a stacking context here would trap the message sheets under the bottom nav */
@@ -3581,7 +3605,9 @@ body.jy-sheet-open{overflow:hidden}
 .hl-btns{display:flex;gap:8px;flex-wrap:wrap}
 /* v173 head-to-head comparison */
 .hh-card{padding:14px 14px 12px}
-.hh-seg{justify-content:center;margin-bottom:6px}
+.hh-seg{justify-content:flex-start;margin-bottom:6px;padding-right:0;-webkit-mask-image:none;mask-image:none}   /* v264: centred flex rows cut off their first chip on narrow phones (unreachable by scrolling); auto margins centre them only when they fit */
+.hh-seg button:first-child{margin-left:auto}.hh-seg button:last-child{margin-right:auto}
+@media (max-width:350px){.hh-seg{gap:4px}.hh-seg button{padding:5px 8px}}
 .hh-hero{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;padding:6px 0 4px}
 .hh-p{text-align:center}.hh-p svg{display:block;margin:0 auto 4px}
 .hh-name{font-size:13px;font-weight:900}.hh-sub{font-size:11px;color:var(--text-faint);font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
@@ -13894,6 +13920,9 @@ function openFullscreenTimer(){
   startTimerTick(); // idempotent — ensures #fs-time-display actually gets fed even if nothing else already started it
   requestNativeFullscreen(document.documentElement);
   fsAcquireWakeLock(); // v140
+  if(root){ root.removeEventListener('pointerdown', fsRootDown, true); root.removeEventListener('click', fsRootClick, true);
+    root.addEventListener('pointerdown', fsRootDown, true); root.addEventListener('click', fsRootClick, true); }
+  fsWake();
 }
 // v140: keep the screen awake while the full-screen clock is on show (it is meant to be glanced at from the desk; the phone used to dim
 // and lock after 30 s, which also froze the page). Released when the overlay closes; re-requested when the page comes back to the
@@ -13910,6 +13939,7 @@ function fsReleaseWakeLock(){ try{ if(_fsWakeLock) _fsWakeLock.release(); }catch
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && S.fullscreenTimerOpen) fsAcquireWakeLock(); });
 function closeFullscreenTimer(){
   fsReleaseWakeLock();
+  clearTimeout(_fsIdleT);
   if(_fsTimerHistoryActive){
     window.removeEventListener('popstate', onFullscreenTimerBackButton);
     _fsTimerHistoryActive = false;
@@ -13917,7 +13947,7 @@ function closeFullscreenTimer(){
   S.fullscreenTimerOpen = false;
   document.body.classList.remove('fullscreen-timer-mode');
   const el = document.getElementById('fullscreen-timer-root');
-  if(el){ el.innerHTML = ''; el.classList.remove('fs-rotated'); }
+  if(el){ el.innerHTML = ''; el.classList.remove('fs-rotated', 'fs-idle'); el.removeEventListener('pointerdown', fsRootDown, true); el.removeEventListener('click', fsRootClick, true); }
   _fsWantsLandscape = false;
   exitNativeFullscreen();
   try{ screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); }catch(e){}
@@ -13945,29 +13975,74 @@ function renderFullscreenTimer(){
   const abortHold = (isCountdown && !isOnBreak)
     ? `onpointerdown="startAbortHold()" onpointerup="cancelAbortHold()" onpointerleave="cancelAbortHold()" onpointercancel="cancelAbortHold()"`
     : '';
-  // Action buttons mirror the main timer card so users never need to exit fullscreen to
-  // pause, resume, or stop — previously there were NO action buttons here at all.
+  // v265: subject on two lines ("Paper 5 · IDT" over "Revision 1 · Charge of GST"); buttons are SVG icons, the primary one is solid white
+  const parts = String(ts.subject || '').split(' \u2014 ').map(x=>x.trim()).filter(Boolean);
+  const sub1 = parts.length ? (parts.length>1 ? parts.slice(0,2).join(' \u00b7 ') : parts[0]) : 'Study Timer';
+  const sub2 = parts.length>2 ? parts.slice(2).join(' \u00b7 ') : '';
+  const stateTxt = !ts.startTime ? 'Timer' : isOnBreak ? 'On break' : isCountdown ? 'Countdown' : 'Studying';
+  const IC = FS_ICONS;
+  // Action buttons mirror the main timer card so users never need to exit fullscreen to pause, resume, or stop.
   let actionBtns = '';
   if(ts.startTime){
     if(isOnBreak){
-      actionBtns = `<button class="fs-btn-accent" onclick="timerResume()">▶ Resume</button>`
-                 + (isCountdown ? `<button onclick="countdownEnd()">⏹ End</button>` : `<button onclick="timerStop()">⏹ Stop</button>`);
+      actionBtns = `<button class="fs-primary fs-btn-accent" onclick="timerResume()">${IC.play}Resume</button>`
+                 + (isCountdown ? `<button onclick="countdownEnd()">${IC.stop}End</button>` : `<button onclick="timerStop()">${IC.stop}Stop</button>`);
     } else {
-      actionBtns = `<button onclick="timerPause()">⏸ Pause</button>` + (isCountdown ? `<button onclick="countdownEnd()">⏹ End</button>` : '');
+      actionBtns = `<button class="fs-primary" onclick="timerPause()">${IC.pause}Pause</button>` + (isCountdown ? `<button onclick="countdownEnd()">${IC.stop}End</button>` : '');
     }
   }
   root.innerHTML = `
-    <div class="fs-timer-body">
-      <div id="fs-subject-display">${escChat(ts.subject || 'Study Timer')}${isOnBreak?' · On Break':''}</div>
-      <div id="fs-time-display" ${abortHold}>${displayText}</div>
+    <div class="fs-top"><span class="fs-state ${isOnBreak?'fs-brk':''}"><span class="fs-dot"></span>${stateTxt}</span><span id="fs-now"></span></div>
+    <div class="fs-timer-body ${isOnBreak?'fs-brk-on':''}">
+      <div id="fs-subject-display"><div class="fs-sub1">${escChat(sub1)}</div>${sub2 ? `<div class="fs-sub2">${escChat(sub2)}</div>` : ''}</div>
+      <div id="fs-time-display" class="${displayText.charAt(0)==='-'?'fs-neg':''}" ${abortHold}>${fsClockHtml(displayText)}</div>
+      <div class="fs-bar"><b id="fs-bar-fill"></b></div>
       ${isOnBreak ? `<div id="fs-break-sub">STUDY SO FAR: ${fmtHMS(computeElapsedSeconds(ts))}</div>` : ''}
     </div>
     <div class="fs-control-bar">
+      <button class="fs-round" aria-label="Rotate" title="Rotate" onclick="toggleFullscreenOrientation()">${IC.rot}</button>
       ${actionBtns}
-      <button onclick="toggleFullscreenOrientation()">⤢ Rotate</button>
-      <button onclick="exitFullscreenTimer()">✕ Exit</button>
+      <button class="fs-round" aria-label="Exit" title="Exit" onclick="exitFullscreenTimer()">${IC.x}</button>
     </div>`;
+  const _t = document.getElementById('fs-time-display'); if(_t) _t.dataset.t = displayText;
+  fsPaintClock(ts, displayText);
 }
+const FS_ICONS = {pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>',play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a1 1 0 001.5.86l11-6.8a1 1 0 000-1.72l-11-6.8A1 1 0 008 5.2z"/></svg>',stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.4"/></svg>',rot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+// v265: the clock is drawn as grouped spans so the colons can be dimmed; textContent is still exactly "00:07:02" (or "-00:07:02" for a Countdown)
+function fsClockHtml(text){
+  const neg = text.charAt(0) === '-', t = neg ? text.slice(1) : text;
+  return (neg ? '<i>-</i>' : '') + t.split(':').map(x=>`<span>${x}</span>`).join('<i>:</i>');
+}
+// Fed once a second by startTimerTick(): the digits (only rewritten when they change), the hairline (fills over a minute, or over a whole Countdown),
+// and the time of day in the corner.
+function fsPaintClock(ts, text){
+  const el = document.getElementById('fs-time-display'); if(!el) return;
+  if(el.dataset.t !== text){ el.dataset.t = text; el.innerHTML = fsClockHtml(text); el.classList.toggle('fs-neg', text.charAt(0) === '-'); }
+  const bar = document.getElementById('fs-bar-fill');
+  if(bar && ts){
+    let pct = 0;
+    if(ts.countdownTargetMs > 0) pct = Math.min(100, computeElapsedSeconds(ts) / (ts.countdownTargetMs/1000) * 100);
+    else if(ts.startTime) pct = ((ts.status==='break' ? computeBreakSeconds(ts) : computeElapsedSeconds(ts)) % 60) / 60 * 100;
+    const prev = +bar.dataset.p || 0;
+    bar.style.transition = pct < prev ? 'none' : '';
+    bar.style.width = pct.toFixed(2) + '%'; bar.dataset.p = pct;
+  }
+  const now = document.getElementById('fs-now');
+  if(now){ let t = ''; try{ t = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); }catch(e){} if(now.textContent !== t) now.textContent = t; }
+}
+// v265: after 5 s without a touch the buttons fade out (desk-clock mode); the first touch only wakes them so nothing is hit by accident
+let _fsIdleT = 0, _fsSwallowUntil = 0;
+function fsWake(){
+  const root = document.getElementById('fullscreen-timer-root'); if(!root) return;
+  root.classList.remove('fs-idle'); clearTimeout(_fsIdleT);
+  _fsIdleT = setTimeout(()=>{ if(S.fullscreenTimerOpen) root.classList.add('fs-idle'); }, 5000);
+}
+function fsRootDown(e){
+  const root = document.getElementById('fullscreen-timer-root'); if(!root) return;
+  if(root.classList.contains('fs-idle') && e.target.closest && e.target.closest('.fs-control-bar')) _fsSwallowUntil = Date.now() + 700;
+  fsWake();
+}
+function fsRootClick(e){ if(Date.now() < _fsSwallowUntil){ e.stopPropagation(); e.preventDefault(); _fsSwallowUntil = 0; } }
 // Tries the real Screen Orientation lock first; if the API's missing or the lock request is
 // rejected (both common — it's frequently unavailable outside an installed/standalone PWA),
 // falls back to visually rotating the entire overlay via the fs-rotated CSS class.
@@ -17351,8 +17426,7 @@ function timerTickBody(){
     // FS overlay shows break time as the primary clock (study elapsed goes to #fs-break-sub)
     // — so we need the break-specific formula here too, matching renderFullscreenTimer().
     tmDialTick(ts);
-    const fsEl = document.getElementById('fs-time-display');
-    if(fsEl) fsEl.textContent = (ts.status==='break' && !isCountdown) ? fmtHMS(computeBreakSeconds(ts)) : displayText;
+    fsPaintClock(ts, (ts.status==='break' && !isCountdown) ? fmtHMS(computeBreakSeconds(ts)) : displayText);
     // "STUDY SO FAR" sub-line only exists in the DOM while on break (rendered by renderFullscreenTimer).
     const fsSubEl = document.getElementById('fs-break-sub');
     if(fsSubEl) fsSubEl.textContent = 'STUDY SO FAR: '+fmtHMS(computeElapsedSeconds(ts));
