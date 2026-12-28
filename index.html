@@ -3919,9 +3919,6 @@ button.rv-c:active{transform:scale(.93)}
 .features-grid.f4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .hm-home .features-grid.f4 .feature-card{height:131px;box-sizing:border-box;padding:12px 8px;justify-content:center;border-radius:20px;gap:10px;font-size:14px;font-weight:800}
 .hm-home .features-grid.f4 .feature-card svg{width:28px;height:28px}
-.hm-home .features-grid.f4 .feature-card.fc-logo{position:relative;overflow:hidden;padding:0;background:#2c224e;border:1px solid rgba(255,255,255,.14)}
-.features-grid.f4 .fc-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;pointer-events:none;transition:transform .5s cubic-bezier(.22,.8,.4,1)}
-.features-grid.f4 .fc-logo:active img{transform:scale(1.06)}
 .hm-home .features-grid.f3 .feature-card:not(.wide){padding:16px 6px}
 .hm-home .feature-card svg{box-sizing:content-box;padding:8px;border-radius:14px;background:color-mix(in srgb,var(--active-accent,var(--umang)) 13%,transparent)}
 /* study hours: goal line, hit days in green, today marked, week totals */
@@ -6607,7 +6604,7 @@ function freshDtLectures(profileId){
 }
 function buildDefaultLocal(){
   return { myProfile:null, palette:null, dark:true, skipIntro:false,
-    notifPrefs:{lectures:true, revision:true, examCountdown:true, dailyTarget:true, countdownNag:true, targets:true, diary:true, weekly:true, challenges:true, slots:true},
+    notifPrefs:{lectures:true, revision:true, examCountdown:true, dailyTarget:true, countdownNag:true, targets:true, diary:true, weekly:true, challenges:true, slots:true, meditation:true},
     celebratedMilestones:{}, allowedEmails:[], dismissedNotifs:{},
     bgTheme:'snow', bgThemeV176:true, lastArchiveSweepDate:null, lastTaskRolloverDate:null, pushedNotifDate:null, pushedNotifKeys:{} };
 }
@@ -7168,13 +7165,14 @@ async function loadLocal(){
     const res = await storageGet('olympusLocal', false);
     if(res && res.value){
       const parsed = JSON.parse(res.value);
-      if(!parsed.notifPrefs) parsed.notifPrefs = {lectures:true, revision:true, examCountdown:true, dailyTarget:true, countdownNag:true, targets:true, diary:true, weekly:true, challenges:true, slots:true};
+      if(!parsed.notifPrefs) parsed.notifPrefs = {lectures:true, revision:true, examCountdown:true, dailyTarget:true, countdownNag:true, targets:true, diary:true, weekly:true, challenges:true, slots:true, meditation:true};
       if(parsed.notifPrefs.challenges===undefined) parsed.notifPrefs.challenges = true;
       if(parsed.notifPrefs.countdownNag===undefined) parsed.notifPrefs.countdownNag = true;
       if(parsed.notifPrefs.targets===undefined) parsed.notifPrefs.targets = true;
       if(parsed.notifPrefs.diary===undefined) parsed.notifPrefs.diary = true;
       if(parsed.notifPrefs.weekly===undefined) parsed.notifPrefs.weekly = true;
       if(parsed.notifPrefs.slots===undefined) parsed.notifPrefs.slots = true;
+      if(parsed.notifPrefs.meditation===undefined) parsed.notifPrefs.meditation = true;   // v268
       // dark was saved (default false) back when it was pure dead code — applyTheme() ignored
       // it and always forced dark mode regardless. Now that it's real, a stored false from
       // that era would wrongly read as "chose Day mode" on the very first load after this
@@ -15087,6 +15085,7 @@ function applyPendingOpenFromUrl(){
     if(params.get('go') === 'challenges'){ history.replaceState(null, '', location.pathname); if(!S.dcPopupOpen) openDailyChallengesPopup(); return; }
     if(params.get('go') === 'timer'){ history.replaceState(null, '', location.pathname); if(S.appSession && S.local && S.local.myProfile) switchView('timer'); return; }
     if(params.get('go') === 'journey'){ history.replaceState(null, '', location.pathname); if(S.appSession && S.local && S.local.myProfile) switchView('journey'); return; }
+    if(params.get('go') === 'chetnasya'){ history.replaceState(null, '', location.pathname); if(S.appSession && S.local && S.local.myProfile) openChetnasya(); return; }   // v268: tapped a meditation reminder
     if(params.get('open') !== 'chat') return;
     history.replaceState(null, '', location.pathname);
     openChatFromNotification();
@@ -16825,7 +16824,7 @@ function computeNotifications(profileId){
   const out = [];
   if(prefs.lectures){
     const overdue = autoTasksFor(profileId).length;
-    if(overdue>0) out.push({id:'lectures-overdue', type:'warn', ic:'book', title:`${overdue} lecture${overdue>1?'s':''} past target date`, text:'Check the Planner tab to mark them done or reschedule.'});
+    if(overdue>0) out.push({id:'lectures-overdue', nopush:true, type:'warn', ic:'book', title:`${overdue} lecture${overdue>1?'s':''} past target date`, text:'Check the Planner tab to mark them done or reschedule.'});
   }
   if(prefs.revision){
     let awaitingR1=0, awaitingR2=0;
@@ -16835,8 +16834,8 @@ function computeNotifications(profileId){
         if(c.rev1 && !c.rev2) awaitingR2++;
       });
     });
-    if(awaitingR1>0) out.push({id:'rev1', type:'info', ic:'clock', title:`${awaitingR1} chapter${awaitingR1>1?'s':''} awaiting 1st revision`, text:'Lecture done, revision not started yet.'});
-    if(awaitingR2>0) out.push({id:'rev2', type:'info', ic:'clock', title:`${awaitingR2} chapter${awaitingR2>1?'s':''} awaiting 2nd revision`, text:'First revision done — keep the cycle going.'});
+    if(awaitingR1>0) out.push({id:'rev1', nopush:true, type:'info', ic:'clock', title:`${awaitingR1} chapter${awaitingR1>1?'s':''} awaiting 1st revision`, text:'Lecture done, revision not started yet.'});
+    if(awaitingR2>0) out.push({id:'rev2', nopush:true, type:'info', ic:'clock', title:`${awaitingR2} chapter${awaitingR2>1?'s':''} awaiting 2nd revision`, text:'First revision done — keep the cycle going.'});
   }
   if(prefs.dailyTarget){
     const target = effectiveTodayTarget(profileId);
@@ -16852,7 +16851,7 @@ function computeNotifications(profileId){
   }
   if(prefs.examCountdown){
     const d = daysUntilExam();
-    if(d<=30 && d>=0) out.push({id:'exam-countdown', type:'warn', ic:'flag', title:`${d} days to the exam`, text:'Final stretch — prioritise revision and mocks.'});
+    if(d<=30 && d>=0) out.push({id:'exam-countdown', nopush:[30,21,14,10,7,5,3,2,1,0].includes(d) ? false : true, type:'warn', ic:'flag', title:`${d} days to the exam`, text:'Final stretch — prioritise revision and mocks.'});
   }
   if(prefs.targets){
     out.push(...computeTargetNotifications(profileId));
@@ -16884,6 +16883,10 @@ function computeNotifications(profileId){
     const cf = chlConfirmNotification(profileId);
     if(cf) out.push(cf);
   }
+  if(prefs.meditation!==false && S.local && profileId===S.local.myProfile){
+    const mn = medReminderNotification(profileId);
+    if(mn) out.push(mn);
+  }
   if(prefs.weekly!==false){
     const wn = weeklyReviewNotification(profileId);
     if(wn) out.push(wn);
@@ -16892,6 +16895,27 @@ function computeNotifications(profileId){
     try{ out.push(...tlSlotNotifications(profileId)); }catch(e){ console.warn('slot reminders failed (non-fatal):', e); }
   }
   return out;
+}
+// v268: Meditation reminders through the day. The server's 8 AM challenge push and 9 PM nudge already name Meditation while it is open; between them
+// the app itself reminds at 11:30, 3:00 and 6:30 PM (3½ hours apart) -- as a Home banner and a device notification. These run in the app (open or in
+// the background): Web Push has no scheduled delivery and the server only wakes twice a day, so a fully closed app cannot be reminded in between.
+// One reminder per slot per day, only while today's goal is not reached, never while a study timer or a meditation session is running, and a slot is
+// still announced for 90 minutes after it was due (so opening the app at 4 PM catches the 3 PM one, opening it at 5:30 PM does not).
+const MED_SLOTS = [[690,'11:30 AM'], [900,'3:00 PM'], [1110,'6:30 PM']];
+function medReminderNotification(p){
+  try{
+    if(!(S.local && p===S.local.myProfile) || !c2Def('med') || !c2Ids(p).includes('med')) return null;
+    const today = todayStr();
+    if(c2State(p, 'med', today)==='hit') return null;
+    if(document.body.classList.contains('chetnasya-mode')) return null;
+    const ts = S.shared.timerState && S.shared.timerState[p]; if(ts && (ts.status==='running' || ts.status==='break') && !(Date.now() - Number(ts.startTime) > 14*3600e3)) return null;   // studying right now (a timer left on for 14 h+ is just forgotten)
+    const now = new Date(), m = now.getHours()*60 + now.getMinutes();
+    let slot = null; MED_SLOTS.forEach(x=>{ if(m>=x[0] && m<x[0]+90) slot = x; });
+    if(!slot) return null;
+    const mins = c2Mins(p, 'med', today), goal = c2MedTarget(p, today), left = Math.max(1, Math.ceil(goal - mins));
+    const text = mins>0 ? `${Math.floor(mins)} of ${goal} min done today — ${left} min to go. Tap to open Chetnasya.` : `Nothing yet today — ${goal} min is the goal. Tap to open Chetnasya.`;
+    return {id:'med-'+today+'-'+slot[0], tag:'olympus-med-'+today, type:'info', ic:'clock', title:`🧘 Meditation break · ${slot[1]}`, text, act:'openChetnasya()', go:'chetnasya'};
+  }catch(e){ return null; }
 }
 // v139: every Monday (study day) a card + a device notification: "last week in numbers -- go and look at the statistics". Built from the same
 // numbers as the Statistics page. It stays until dismissed or until Tuesday 5 AM; one per Monday (the id carries the date).
@@ -16976,20 +17000,32 @@ function homeNeedsAttentionIds(profileId){
 // looking at Home to see. Deduped per key per day via S.local (device-local — each device
 // escalates its own owner's reminders once, same scope as dismissedNotifs above) so this
 // never re-fires on every render just because renderNotifBanners() re-runs.
+function notifPlain(h){ try{ const t = document.createElement('textarea'); t.innerHTML = String(h==null?'':h); return t.value; }catch(e){ return String(h||''); } }   // banner titles are HTML-escaped; a device notification shows plain text
 function escalateNotifsToPush(notifs){
   if(!S.local) return;
   if(!('Notification' in window) || Notification.permission!=='granted') return; // v139: don't use up today's one-time slot while it cannot be shown
   const today = todayStr();
   if(S.local.pushedNotifDate !== today){ S.local.pushedNotifDate = today; S.local.pushedNotifKeys = {}; }
   if(!S.local.pushedNotifKeys) S.local.pushedNotifKeys = {};
-  let changed = false;
+  const fresh = [];
   notifs.forEach(n=>{
+    if(n.nopush) return;                                   // v268: standing backlog (overdue lectures, revisions waiting, exam days) stays a Home banner -- it is true every day, so it is not worth a buzz every day
     if(S.local.pushedNotifKeys[n.key]) return;
     S.local.pushedNotifKeys[n.key] = true;
-    changed = true;
-    fireLocalPushNotification(n.title, n.text, {tag:n.tag || ('olympus-notif-'+n.key), requireInteraction:true, data:{url:n.go?('./?go='+n.go):n.act?'./?go=stats':'./', go:n.go||(n.act?'stats':undefined)}});
+    fresh.push(n);
   });
-  if(changed) saveLocal();
+  if(!fresh.length) return;
+  const single = n=>fireLocalPushNotification(notifPlain(n.title), notifPlain(n.text), {tag:n.tag || ('olympus-notif-'+n.key), requireInteraction:true, data:{url:n.go?('./?go='+n.go):n.act?'./?go=stats':'./', go:n.go||(n.act?'stats':undefined)}});
+  // v268: Timeline slot reminders are about the next few minutes, so they always go out on their own. Anything else that comes due in the same minute (typically
+  // when the app is opened in the evening: target, diary, challenges ...) is folded into ONE notification when there are three or more -- the banners on Home still
+  // list each one -- instead of a stack of lock-screen cards.
+  const urgent = fresh.filter(n=>/^slot-/.test(n.id||'')), rest = fresh.filter(n=>!urgent.includes(n));
+  urgent.forEach(single);
+  if(rest.length >= 3){
+    const lines = rest.slice(0, 5).map(n=>'• '+notifPlain(n.title)); if(rest.length > 5) lines.push(`+ ${rest.length-5} more`);
+    fireLocalPushNotification(`${rest.length} reminders for today`, lines.join('\n'), {tag:'olympus-digest-'+today, requireInteraction:true, data:{url:'./'}});
+  } else rest.forEach(single);
+  saveLocal();
 }
 // v139: THE reason reminders arrived late. They were only evaluated when the Home screen happened to draw, so a reminder that became due at
 // 6 PM waited until the app was next opened and Home redrawn (and nothing at all if the phone sat on another screen). Now the open app
@@ -17877,7 +17913,13 @@ function pendingItemsFor(profileId){
   [...new Set(items.map(it=>it.date))].forEach(d=>{ const m = {}; combinedTaskList(profileId, d).forEach((t,i)=>{ m[t.id] = i; }); pos[d] = m; });
   // v191: a revision planned on several dates shows once (its earliest due date) — doing it closes that one date
   const seen = new Set();
-  return items.sort((a,b)=>a.date.localeCompare(b.date) || ((pos[a.date][a.tid]??999)-(pos[b.date][b.tid]??999))).filter(it=>{ const k = it.paperId+'|'+it.category+'|'+it.itemId; if(seen.has(k)) return false; seen.add(k); return true; }).slice(0,8);
+  // v269: when today has Timeline slots, the list follows them -- the paper of the first slot first (AFM first → Paper 2's tasks on top), then the next slot's paper,
+  // then papers with no slot today in paper order. Inside one paper it is still older day first, then the Planner order. If today's Planner was dragged by hand,
+  // that order is respected instead (old behaviour), and with no slots today nothing changes.
+  const _today = todayStr(), _rank = tlPaperOrder(profileId, _today);
+  const _bySlots = Object.keys(_rank).length>0 && !combinedTaskList(profileId, _today).some(t=>t.ord!=null);
+  const grp = it=>{ if(!_bySlots) return 0; if(_rank[it.paperId]!==undefined) return _rank[it.paperId]; const i = PAPERS.findIndex(p=>p.id===it.paperId); return 100 + (i<0 ? PAPERS.length : i); };
+  return items.sort((a,b)=>(grp(a)-grp(b)) || a.date.localeCompare(b.date) || ((pos[a.date][a.tid]??999)-(pos[b.date][b.tid]??999))).filter(it=>{ const k = it.paperId+'|'+it.category+'|'+it.itemId; if(seen.has(k)) return false; seen.add(k); return true; }).slice(0,8);
 }
 function pendingPlanSection(){
   const me = S.local.myProfile;
@@ -18078,25 +18120,22 @@ function openStrictCountdownFromHome(){
   switchView('timer');
 }
 // v266: the Chetnasya tile is only its logo (no label, no sub-line)
-const CHETNASYA_LOGO = 'data:image/jpeg;base64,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';
 function featuresGridHtml(skipChallenges){
   const icoCountdown = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12M6 22h12M8 2c0 4 3 6 4 8 1-2 4-4 4-8M8 22c0-4 3-6 4-8 1 2 4 4 4 8"/></svg>';
   const icoChallenges = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M17 5h3a2 2 0 01-2 4M7 5H4a2 2 0 002 4"/></svg>';
   const icoGames = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="12" r="1" fill="currentColor"/><circle cx="18" cy="15" r="1" fill="currentColor"/></svg>';
   const icoDiary = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/><path d="M9 7h7M9 11h7"/></svg>';
   const icoTarget = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>';
-  const icoLotus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c2.2 2.2 3 4.6 3 7s-1.2 4.6-3 6c-1.8-1.4-3-3.6-3-6s.8-4.8 3-7z"/><path d="M9 12.5C6.2 12 4.2 10.4 3 8c2.6.1 4.6.9 6 2.4M15 12.5c2.8-.5 4.8-2.1 6-4.5-2.6.1-4.6.9-6 2.4"/><path d="M3 18c3 1.6 6 2.2 9 2.2s6-.6 9-2.2"/></svg>';
+  const icoLotus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.3" r="1.9" fill="currentColor" stroke="none"/><path d="M12 8.6c-2 0-3.2 1.5-3.5 4h7c-.3-2.5-1.5-4-3.5-4z"/><path d="M5.5 15.2c2-1 4.3-1.4 6.5-1.4s4.5.4 6.5 1.4c-1.2 1.6-3.7 2.2-6.5 2.2s-5.3-.6-6.5-2.2z"/><path d="M3 19.4c3 .6 5 1.7 6.2 3M21 19.4c-3 .6-5 1.7-6.2 3M9.5 22.2c1.5-.8 3.5-.8 5 0"/></svg>';   // v268: the Chetnasya mark (meditator on a lotus) as a line icon like the other tiles -- theme colour, replaces the golden photo tile
   // v262: always four equal tiles in a 2 x 2 grid, each the height of the War Countdown card (Challenges has its own Home card).
   const cards = [
     {label:'Countdown', icon:icoCountdown, onclick:"openStrictCountdownFromHome()"},
     {label:'Games', icon:icoGames, onclick:"openGamesPopup()"},
     {label:'Diary', icon:icoDiary, onclick:"openDiary()"},
-    {label:'Chetnasya', logo:true, onclick:"openChetnasya()"},
+    {label:'Chetnasya', icon:icoLotus, onclick:"openChetnasya()"},
   ];
   return `<div class="features-grid f4">
-    ${cards.map(c=> c.logo
-      ? `<button class="feature-card fc-logo" aria-label="${c.label}" onclick="${c.onclick}"><img src="${CHETNASYA_LOGO}" alt="" draggable="false"></button>`
-      : `<button class="feature-card" onclick="${c.onclick}">${c.icon}<span>${c.label}</span></button>`).join('')}
+    ${cards.map(c=>`<button class="feature-card" onclick="${c.onclick}">${c.icon}<span>${c.label}</span></button>`).join('')}
   </div>`;
 }
 // Today's date, spelled out ("September 17, 2026, Thursday") — built manually rather than
@@ -22744,9 +22783,12 @@ function combinedTaskList(profileId, dateFilter){
   const pIdx = t=>{ const i = PAPERS.findIndex(p=>p.id===t.paperId); return i<0 ? PAPERS.length : i; };
   all.forEach((t,i)=>{ t._i = i; });
   const ranked = all.some(t=>t.ord!=null);
+  // v269: ... and the default is now the order of the day's Timeline slots (first slot's paper first); papers without a slot that day come after, in paper order.
+  const slotRank = (typeof tlPaperOrder==='function') ? tlPaperOrder(profileId, dateFilter) : {};
+  const dflt = t=>slotRank[t.paperId]!==undefined ? slotRank[t.paperId] : 100 + pIdx(t);
   all.sort((a,b)=>{
     if(ranked){ if(a.ord!=null && b.ord!=null) return a.ord-b.ord; if(a.ord!=null) return -1; if(b.ord!=null) return 1; }
-    return (pIdx(a)-pIdx(b)) || (a._i-b._i);
+    return (dflt(a)-dflt(b)) || (a._i-b._i);
   });
   return all;
 }
@@ -22759,7 +22801,7 @@ function plCommitOrder(profileId, ids, date){
 function plResetOrder(){
   const me = S.local.myProfile, d = S.plannerDateFilter; if(!d) return;
   manualTasksFor(me).forEach(t=>{ if(t.date===d){ delete t.ord; delete t.ordDate; } });
-  saveShared(); showToast('Back to paper order.'); renderApp();
+  saveShared(); showToast(Object.keys(tlPaperOrder(me, d)).length ? 'Back to Timeline order.' : 'Back to paper order.'); renderApp();
 }
 // Keyboard / screen-reader route: focus the grip, Arrow Up / Down moves the task one place.
 function plGripKey(ev, pid, tid){
@@ -22829,6 +22871,14 @@ const tlW0 = () => tlRange().a, tlW1 = () => tlRange().b;
 let _tlDrag = null, _tlGuard = 0, _tlTimer = 0;
 function tlOn(){ const me = S.local && S.local.myProfile; return !!me && TL_ENABLED_FOR.includes(me) && S.viewingProfile===me; }
 // v267: each of you can open the OTHER's Timeline by tapping their name in the header pill -- read-only (their slots and what they studied; no adding, editing, dragging or copying).
+// v269: the day's papers in the order their slots START on the Timeline (first slot first). The Planner's To-Do list and the Timer's Today's Plan use it as their
+// default order: if the first slot is AFM, Paper 2's tasks come up first. Hand-dragged orders still win; papers with no slot that day follow in paper order.
+function tlPaperOrder(pid, date){
+  const st = tlStore(pid), m = {}, seen = [];
+  if(!st || !date) return m;
+  st.slots.filter(x=>x && x.date===date && x.paperId).sort((a,b)=>(a.s-b.s) || (a.e-b.e)).forEach(x=>{ if(m[x.paperId]===undefined){ m[x.paperId] = seen.length; seen.push(x.paperId); } });
+  return m;
+}
 function tlPid(){ const me = S.local && S.local.myProfile, v = S.viewingProfile; return (v && v!==me && TL_ENABLED_FOR.includes(v)) ? v : me; }   // whose timeline is on screen
 function tlRO(){ const me = S.local && S.local.myProfile; return !!me && tlPid()!==me; }
 function tlBlocked(){ return S.viewingProfile==='umang' && typeof isUmangBlockedForViewer==='function' && isUmangBlockedForViewer(); }   // Umang's "blocked for her" switch also hides his Timeline from her
@@ -23565,7 +23615,7 @@ function viewPlanner(){
     <div class="pl-prog"><i style="width:${pct}%"></i></div>
     ${total===0 ? `<div class="pl-empty"><div class="ic">📋</div><div>${dateFilter?'Nothing due on this day.':'Pick a day to see its tasks.'}</div>${isMe?`<button class="btn btn-sm" onclick="openAddTask()">+ Add a task</button>`:''}</div>`
       : combined.map(t=>plTaskRowHtml(t, vp, isMe, total>1)).join('')}
-    ${isMe && total ? `<div class="pl-foot"><span>${total>1?'Hold &amp; drag to reorder<br>':''}Tap the circle to complete · ⋯ edit, move, delete</span>${combined.some(t=>t.ord!=null)?`<button type="button" class="pl-reset" onclick="plResetOrder()">↺ Paper order</button>`:''}</div>` : ''}
+    ${isMe && total ? `<div class="pl-foot"><span>${total>1?'Hold &amp; drag to reorder<br>':''}Tap the circle to complete · ⋯ edit, move, delete</span>${combined.some(t=>t.ord!=null)?`<button type="button" class="pl-reset" onclick="plResetOrder()">↺ ${Object.keys(tlPaperOrder(vp, S.plannerDateFilter)).length ? 'Timeline order' : 'Paper order'}</button>`:''}</div>` : ''}
   </div>`;
   const cal = `
   <div class="section-title">Calendar — ${nick}</div>
@@ -25816,7 +25866,7 @@ function settingsSectionNotifications(){
     ${pushPrefToggleRow('targetHit', '🎯 Partner hit their daily target')}
     ${pushPrefToggleRow('challengeReminder', '🏁 My challenges (morning kick-off + 9 PM nudge)')}
     ${chatFeatureOn() ? pushPrefToggleRow('newMessage', '💬 New chat message') : ''}
-    ${pushPrefToggleRow('habitReminder', '✅ Habit reminders (evening + time-linked)')}
+    ${pushPrefToggleRow('eveningReminder', '🌙 9 PM reminder — today’s target, Sunday backlog, exam milestones')}
     ${pushPrefToggleRow('diaryReminder', '📔 Diary reminder (morning if yesterday is open, 9 PM for today)')}
     ${pushPrefToggleRow('weeklyReview', '📊 Monday weekly review (statistics, ~8 AM)')}
     ${pushPrefToggleRow('journey', '🛣 Road to 1 May — sprint starts, check-ins & partner milestones')}
@@ -25830,6 +25880,7 @@ function settingsSectionNotifications(){
     ${notifToggleRow('targets', '📅 Target deadline alerts')}
     ${notifToggleRow('diary', '📔 Diary not filled (today/yesterday)')}
     ${notifToggleRow('challenges', '🏁 Challenges still open today (evening)')}
+    ${notifToggleRow('meditation', '🧘 Meditation break — 11:30 AM, 3:00 PM, 6:30 PM while today’s goal is open')}
     ${notifToggleRow('weekly', '📊 Monday: review last week’s statistics')}
     ${(typeof TL_ENABLED_FOR!=='undefined' && TL_ENABLED_FOR.includes(S.local.myProfile)) ? notifToggleRow('slots', '▦ Timeline slot starting soon (only while the timer is off)') : ''}
     ${notifToggleRow('examCountdown', '⏳ Countdown — exam milestone banners')}
@@ -27929,6 +27980,7 @@ if('serviceWorker' in navigator){
       else if(d.go==='challenges' && !S.dcPopupOpen && S.local && S.local.myProfile) openDailyChallengesPopup(); // tapped a challenge reminder
       else if(d.go==='timer' && S.appSession && S.local && S.local.myProfile) switchView('timer'); // v252: tapped a slot reminder
       else if(d.go==='journey' && S.appSession && S.local && S.local.myProfile) switchView('journey'); // v172: tapped a Road-to-1-May reminder
+      else if(d.go==='chetnasya' && S.appSession && S.local && S.local.myProfile) openChetnasya(); // v268: tapped a meditation reminder
     } else if(d.type==='PUSH_SUB_CHANGED'){
       _pushCheckAt = Date.now(); reconcilePushSubscription();
     } else if(d.type==='PUSH_RECEIVED'){
