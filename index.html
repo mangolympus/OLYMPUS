@@ -18247,7 +18247,7 @@ function viewHome(){
     timer: ()=> liveRegion('homeLive', isMe ? S.local.myProfile : vp),
     partner: ()=> isMe ? liveRegion('homeLive', otherProfileId(S.local.myProfile)) : '',
     countdown: ()=> jyHomeHtml(vp, isMe, prof, isOverridden),
-    habits: ()=> isMe ? liveRegion('chlHome', vp) : '',
+    habits: ()=> liveRegion('chlHome', vp),   // v270: also on the other person's Home (read-only; tapping opens their tab of Challenges)
     stats: ()=> jyStatsHomeHtml(vp, isMe),
     targets: ()=> jyTargetsHomeHtml(vp, isMe),
     features: ()=> `<div class="section-title"><span>Features</span></div>
@@ -18261,7 +18261,7 @@ function viewHome(){
   // Which cards show, and in what order, is the VIEWER's own choice (Settings → Display), so it
   // stays the same while peeking at the partner's Home.
   const lay = homeLayoutFor(S.local.myProfile);
-  const body = lay.order.filter(k=>!lay.hidden[k] || (k==='stats' && !isMe)).map(k=>{   // v267: the other's Statistics is always reachable from their profile, even when you hid that card on your own Home
+  const body = lay.order.filter(k=>!lay.hidden[k] || ((k==='stats' || k==='habits') && !isMe)).map(k=>{   // v267/v270: the other's Statistics and Challenges are always reachable from their profile, even when you hid those cards on your own Home
     const h = blocks[k] ? blocks[k]() : ''; return (h && String(h).trim()) ? `<section class="hm-blk" data-blk="${k}">${h}</section>` : ''; }).join('\n');
   return `<div class="hm-home">
   ${adminAnnouncementBannerHtml()}
@@ -28851,7 +28851,7 @@ function c2NfLine(n, hour){
 }
 
 // ── pushing: what is still open, said firmly ───────────────────────────────
-function c2Open(p){ return c2Ids(p).filter(id=>c2State(p, id, todayStr())==='open'); }
+function c2Open(p, ids){ return (ids || c2Ids(p)).filter(id=>c2State(p, id, todayStr())==='open'); }
 function c2Name(p, id){ return id==='nf' ? 'Daily check-in 🛡' : c2Def(id).name; }          // private challenge: neutral name on anything that could show on a lock screen
 function c2PushLine(p){
   const hour = new Date().getHours(), open = c2Open(p), ids = c2Ids(p);
@@ -29030,6 +29030,7 @@ function c2ProgressHtml(p, viewer){
 }
 function c2Roll(days, k){ return days.map((_, i)=>{ let h = 0, t = 0; days.slice(Math.max(0, i-k+1), i+1).forEach(x=>{ if(x.o===0){ h += x.h; t += x.t; } }); return t ? h/t : null; }); }
 function c2TogetherHtml(me){
+  if(isUmangBlockedForViewer()) return `<div class="card" style="padding:18px;text-align:center;font-size:12.5px;color:var(--text-faint)">Comparison isn't available right now.</div>`;
   const a = me, b = otherProfileId(me), ids = c2Ids(b, me), A = c2Series(a, ids, 30), B = c2Series(b, ids, 30);
   const ra = c2Roll(A, 7), rb = c2Roll(B, 7), aa = c2Avg(A), ab = c2Avg(B);
   const W = 320, H = 150, L = 26, R = 8, T = 10, Bt = 22, iw = W-L-R, ih = H-T-Bt, n = A.length;
@@ -29128,17 +29129,18 @@ function renderDailyChallengesPopup(){
   chlSync(me);
   let first = false;
   if(!root.querySelector('#c2-scroll')){
-    first = true; _c2Html = {}; _c2Done = null; S._c2Who = 'me'; root.innerHTML = c2Shell();
+    first = true; _c2Html = {}; _c2Done = null; S._c2Who = (S._c2OpenWho==='partner' && !isUmangBlockedForViewer()) ? 'partner' : 'me'; S._c2OpenWho = null; root.innerHTML = c2Shell();
     root.classList.add('c2-enter'); clearTimeout(_c2EnterT); _c2EnterT = setTimeout(()=>root.classList.remove('c2-enter'), 1500);
   }
   S._chAnim = false;
+  const blk = isUmangBlockedForViewer(); if(blk) S._c2Who = 'me';   // v270: his "blocked for her" switch covers his challenges too
   const other = otherProfileId(me), who = S._c2Who==='partner' ? other : me, ro = who!==me;
   const ids = c2Ids(who, me), today = todayStr(), scroll = root.querySelector('#c2-scroll'), list = root.querySelector('#c2-list');
   if(S._c2Reset){ S._c2Reset = false; Object.keys(_c2Html).forEach(k=>{ if(k.slice(0, 2)==='r:' || k==='hero' || k==='extra') delete _c2Html[k]; }); list.innerHTML = ''; _c2Done = null; }
   // the whole screen takes the colours of whoever's day is shown
   scroll.style.cssText = ro ? `--active-accent:var(--${profileById(who).color});--active-accent-2:var(--${profileById(who).color}-2)` : '';
   const pn = profileById(who).nick;
-  c2Put(root.querySelector('#c2-who'), 'who', `<button type="button" role="tab" class="${ro?'':'on'}" aria-selected="${!ro}" onclick="c2WhoSet('me')"><i style="background:var(--${profileById(me).color})"></i>${profileById(me).nick}</button><button type="button" role="tab" class="${ro?'on':''}" aria-selected="${ro}" onclick="c2WhoSet('partner')"><i style="background:var(--${profileById(other).color})"></i>${profileById(other).nick}</button>`);
+  c2Put(root.querySelector('#c2-who'), 'who', blk ? '' : `<button type="button" role="tab" class="${ro?'':'on'}" aria-selected="${!ro}" onclick="c2WhoSet('me')"><i style="background:var(--${profileById(me).color})"></i>${profileById(me).nick}</button><button type="button" role="tab" class="${ro?'on':''}" aria-selected="${ro}" onclick="c2WhoSet('partner')"><i style="background:var(--${profileById(other).color})"></i>${profileById(other).nick}</button>`);
   c2Put(root.querySelector('#c2-ask'), 'ask', ro ? '' : c2AskHtml(me));
   const done = ids.filter(id=>c2State(who, id, today)==='hit').length;
   const bump = !first && _c2Done!=null && done>_c2Done; _c2Done = done;
@@ -29166,8 +29168,8 @@ function renderDailyChallengesPopup(){
 // ── HOME CARD ──────────────────────────────────────────────────────────────
 // v262: Home's Challenges card is deliberately short: "n of N done today", one dot per challenge, and ONE plain line --
 // what is left (max 3 names), or that the day is clean. A streak warning is added only when a long streak is on the line.
-function homeChallengesLine(p){
-  const ids = c2Ids(p), today = todayStr(), open = c2Open(p);
+function homeChallengesLine(p, ids){
+  const today = todayStr(), open = c2Open(p, ids);
   const lost = ids.filter(id=>c2State(p, id, today)==='miss');
   if(!open.length) return lost.length
     ? {tone:'bad', text:`${lost.map(id=>c2Name(p, id)).join(', ')} slipped today`}
@@ -29181,18 +29183,21 @@ function homeChallengesLine(p){
 }
 function homeDailyChallengesCard(p){
   chlSync(p);
-  const ids = c2Ids(p), today = todayStr();
-  const done = ids.filter(id=>c2State(p, id, today)==='hit').length, line = homeChallengesLine(p), pst = c2PerfectStreak(p);
+  const me = S.local && S.local.myProfile, mine = p===me;
+  if(!mine && p==='umang' && typeof isUmangBlockedForViewer==='function' && isUmangBlockedForViewer()) return '';   // his "blocked for her" switch
+  const ids = c2Ids(p, me), today = todayStr();   // v270: filtered for the viewer -- his private No Fap and his Meditation never reach her
+  const done = ids.filter(id=>c2State(p, id, today)==='hit').length, line = homeChallengesLine(p, ids), pst = c2PerfectStreak(p, ids);
   const dots = ids.map(id=>{ const def = c2Def(id), s = c2State(p, id, today);
     return `<div class="c2-hd ${s}" title="${def.name}"><span>${def.icon}</span>${s==='hit'?'<em>✓</em>':''}</div>`; }).join('');
-  const pend = (p===(S.local && S.local.myProfile)) ? c2Pending(p) : [];
-  return `<div class="section-title">Challenges</div>
-  <div class="card chl-home" onclick="openDailyChallengesPopup()"><div class="c2-hhead"><b>${done} of ${ids.length} done today</b>${pst>0?`<span>🔥 ${pst}-day perfect streak</span>`:''}</div><div class="c2-hdots">${dots}</div><div class="c2-hpush ${line.tone}">${escChat(line.text)}</div>${pend.length ? `<div class="c2-hask">🕘 Confirm ${c2DayLabel(pend[0].day)}'s ${pend.length} unticked — tap to answer</div>` : ''}</div>`;
+  const pend = mine ? c2Pending(p) : [];
+  return `<div class="section-title">${mine ? 'Challenges' : profileById(p).nick+"'s Challenges"}</div>
+  <div class="card chl-home" onclick="openDailyChallengesPopup(${mine ? '' : "'partner'"})"><div class="c2-hhead"><b>${done} of ${ids.length} done today</b>${pst>0?`<span>🔥 ${pst}-day perfect streak</span>`:''}</div><div class="c2-hdots">${dots}</div><div class="c2-hpush ${line.tone}">${escChat(line.text)}</div>${pend.length ? `<div class="c2-hask">🕘 Confirm ${c2DayLabel(pend[0].day)}'s ${pend.length} unticked — tap to answer</div>` : ''}</div>`;
 }
 
 // ── open / close (full-screen overlay; the phone's back button closes it) ───
 let _dcHistoryActive = false;
-function openDailyChallengesPopup(){
+function openDailyChallengesPopup(who){
+  S._c2OpenWho = who==='partner' ? 'partner' : null;
   if(!_dcHistoryActive){
     try{ history.pushState({olympusDC:true},'',location.href); }catch(e){}
     _dcHistoryActive = true; window.addEventListener('popstate', _onDCBackButton);

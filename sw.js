@@ -388,7 +388,8 @@
 // v267 — Timeline: each of you can open the other's (view-only), "By paper" removed, one fixed page with nothing to scroll; Meditation one-way (Umang sees Chetna's)
 // v268 — quieter notifications (standing backlog no longer buzzes daily, several due at once = one digest), Meditation breaks 11:30/3:00/6:30, Chetnasya tile restyled like the others
 // v269 — Planner list + Timer's Today's Plan default to the order of today's Timeline slots
-const CACHE_VERSION = 'olympus-v269';
+// v270 — the other profile's Challenges card (incl. Meditation) is on their Home; one-way Meditation / private No Fap / blocked switch kept
+const CACHE_VERSION = 'olympus-v270';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
