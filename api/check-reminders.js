@@ -15,12 +15,10 @@
 // auth check below — Vercel sends it automatically as a Bearer token on cron-triggered
 // requests once the env var exists).
 //
-// Covers the same five reminder types as computeNotifications() client-side (daily target,
-// overdue lectures, revision awaiting, exam countdown, incomplete habits) so a device that
-// never opens the PWA still gets pushed the same things an open tab would show as in-app
-// banners — see buildReminderReasons() below. notifPrefs (the per-type on/off toggles) lives
-// in S.local, which never syncs to Drive, so this job has no way to see it and always checks
-// the first four; habit reminders are the exception (see the habitReminder check below).
+// What it sends (v268 -- see buildReminderReasons() below): ONE combined push a night with whatever is about tonight -- today's target (not while a timer
+// is running), today's diary, open challenges (Meditation included) -- plus, only on Sundays, the standing backlog (overdue lectures, chapters awaiting
+// revision) and, only at milestone days, the exam countdown. notifPrefs (the in-app banner toggles) lives in S.local, which never syncs to Drive, so this
+// job cannot see it; the switches it CAN honour are pushPrefs entries (eveningReminder, diaryReminder, challengeReminder).
 import crypto from 'crypto';
 import webpush from 'web-push';
 
@@ -106,30 +104,16 @@ function daysUntilExam(data, todayStr) {
   const exam = new Date(data.examDate + 'T00:00:00Z');
   return Math.round((exam - today) / msPerDay);
 }
-// Added alongside the habit tracker (formerly a placeholder page, now "Challenges" on Home).
-// Mirrors isHabitDoneOn()/activeHabitsFor() in index.html: 'auto-target' habits are
-// live-derived from logged hours vs the daily target (same effectiveTodayTarget() port
-// above), everything else reads the manually-toggled habitLog entry.
-function activeHabits(data, profileId) {
-  return ((data.habits && data.habits[profileId]) || []).filter((h) => h.active !== false);
+// v268: a running study timer. The 9 PM "target not met" line is pointless (and a little annoying) when the person is studying right now.
+// A timer that was simply left on overnight (started more than 14 hours ago) does not count, so it can never silence the reminder for good.
+function timerLive(data, profileId, nowMs) {
+  const ts = data.timerState && data.timerState[profileId];
+  if (!ts || (ts.status !== 'running' && ts.status !== 'break')) return false;
+  const st = Number(ts.startTime);
+  return !(st > 0) || nowMs - st < 14 * 3600 * 1000;
 }
-function isHabitDoneToday(data, profileId, habit, todayStr) {
-  if (habit.type === 'auto-target') {
-    return hoursOnDate(data, profileId, todayStr) >= effectiveTodayTarget(data, profileId, todayStr);
-  }
-  const day = data.habitLog && data.habitLog[profileId] && data.habitLog[profileId][todayStr];
-  return !!(day && day[habit.id] && day[habit.id].completed);
-}
-function habitsIncompleteReasons(data, profileId, todayStr) {
-  const habits = activeHabits(data, profileId);
-  if (!habits.length) return [];
-  const undone = habits.filter((h) => !isHabitDoneToday(data, profileId, h, todayStr));
-  if (!undone.length) return [];
-  return [{
-    title: `${undone.length} habit${undone.length > 1 ? 's' : ''} not checked off today`,
-    body: undone.slice(0, 3).map((h) => h.name).join(', ') + (undone.length > 3 ? '…' : ''),
-  }];
-}
+// v268: the legacy Habits reminder ("N habits not checked off today") is gone -- the Habits screen no longer exists in the app (Challenges replaced it),
+// so the old habits could be neither ticked nor switched off, and the push nagged about something nobody could act on.
 
 // v204: Challenges (rebuilt, six fixed daily challenges -- see CHALLENGES in index.html). A trimmed port of the app's evaluation: what is still open today,
 // what has lapsed (Wake Up window closed) and each challenge's running streak. Data: data.chl2[profileId]. A profile that has never opened the new
@@ -153,6 +137,7 @@ function challengeSnapshot(data, profileId, todayStr, hoursFn, targetToday) {
     if (id === 'med') return mins('med', day) >= 30;
     if (id === 'hrs') return !!(d.hz && d.hz[day]) || hoursFn(day) >= (day === todayStr ? targetToday : baseTarget) - 0.005;
     if (id === 'dtx') return !!(d.dt && d.dt[day]);
+    if (id === 'bth') return !!(d.bt && d.bt[day]);
     if (id === 'nf') return !!(d.nf && d.nf[day]) && !(d.sl && d.sl[day]);
     return false;
   };
@@ -162,6 +147,7 @@ function challengeSnapshot(data, profileId, todayStr, hoursFn, targetToday) {
     { id: 'med', icon: '🧘', name: 'Meditation', goal: '30 min of meditation' },
     { id: 'hrs', icon: '🔥', name: 'Daily Hours', goal: `reach today's target (${fmtH(targetToday)})` },
     { id: 'dtx', icon: '🧹', name: 'Detox Junk', goal: 'tick Detox Junk' },
+    { id: 'bth', icon: '🛁', name: 'Daily Bath', goal: 'tick Daily Bath' },
   ];
   if (profileId === 'umang') defs.push({ id: 'nf', icon: '🛡', name: 'Daily check-in', goal: 'tick your daily check-in' });
   return defs.filter((c) => !(c.id === 'wake' && todayStr < (d.wf || todayStr))).map((c) => {
@@ -169,53 +155,62 @@ function challengeSnapshot(data, profileId, todayStr, hoursFn, targetToday) {
     const lapsed = !todayHit && ((c.id === 'wake' && wakeClosed) || (c.id === 'nf' && !!(d.sl && d.sl[todayStr])));
     let streak = todayHit ? 1 : 0;
     if (!lapsed) for (let i = 1, day = addDays(todayStr, -1); i < 400 && day >= d.since; i++, day = addDays(day, -1)) { if (hit(c.id, day)) streak++; else break; }
-    return { id: c.id, name: c.name, icon: c.icon, goalText: c.goal, todayHit, lapsed, streak };
+    // v209: yesterday missed + never answered ("count it / let it lapse" in the app) — only the items that can be confirmed after the fact; Daily Bath never judges days before it began.
+    const yd = addDays(todayStr, -1), from = c.id === 'bth' ? (d.since > '2026-12-11' ? d.since : '2026-12-11') : d.since;
+    const ask = ['dtx', 'bth', 'nf', 'ex', 'med'].includes(c.id) && yd >= from && !hit(c.id, yd) && !(d.rv && d.rv[yd] && d.rv[yd][c.id]) && !(c.id === 'nf' && d.sl && d.sl[yd]);
+    return { id: c.id, name: c.name, icon: c.icon, goalText: c.goal, todayHit, lapsed, streak, askYesterday: ask };
   });
 }
 
 // Builds the full list of reasons a profile should be reminded today — same conditions as
 // computeNotifications() client-side, so a device that never opens the PWA still gets
 // pushed the same things an open tab would show as in-app banners.
+// v268: what the 9 PM push is FOR. It used to repeat the same standing backlog every single night (81 chapters awaiting revision, lectures past their date,
+// "27 days to the exam") next to the one thing that is actually about tonight. Now: tonight's target (unless a timer is running), the diary, open
+// challenges -- and the standing backlog only on Sundays, the exam countdown only at milestones. Turn the study lines off with pushPrefs.eveningReminder.
+const EXAM_PUSH_DAYS = [30, 21, 14, 10, 7, 5, 3, 2, 1, 0];
 function buildReminderReasons(data, profileId, todayIST) {
   const reasons = [];
   const target = effectiveTodayTarget(data, profileId, todayIST);
   const done = hoursOnDate(data, profileId, todayIST);
-  if (done < target) {
-    reasons.push({
-      title: `⏰ ${done.toFixed(1)}h of ${target}h logged today`,
-      body: "Today's target isn't met yet — still time to log a session.",
-    });
+  const studyOn = !(data.pushPrefs && data.pushPrefs[profileId] && data.pushPrefs[profileId].eveningReminder === false);
+  if (studyOn) {
+    if (done < target && !timerLive(data, profileId, Date.now())) {
+      reasons.push({
+        title: `⏰ ${done.toFixed(1)}h of ${target}h logged today`,
+        body: "Today's target isn't met yet — still time to log a session.",
+      });
+    }
+    if (new Date(todayIST + 'T00:00:00Z').getUTCDay() === 0) {   // Sunday: the weekly look at what is piling up
+      const overdueLectures = lecturesOverdueCount(data, profileId, todayIST);
+      if (overdueLectures > 0) {
+        reasons.push({
+          title: `${overdueLectures} lecture${overdueLectures > 1 ? 's' : ''} past target date`,
+          body: 'Check the Planner tab to mark them done or reschedule.',
+        });
+      }
+      const { r1, r2 } = revisionAwaitingCounts(data, profileId);
+      if (r1 > 0) {
+        reasons.push({
+          title: `${r1} chapter${r1 > 1 ? 's' : ''} awaiting 1st revision`,
+          body: 'Lecture done, revision not started yet.',
+        });
+      }
+      if (r2 > 0) {
+        reasons.push({
+          title: `${r2} chapter${r2 > 1 ? 's' : ''} awaiting 2nd revision`,
+          body: 'First revision done — keep the cycle going.',
+        });
+      }
+    }
+    const examDays = daysUntilExam(data, todayIST);
+    if (examDays !== null && EXAM_PUSH_DAYS.includes(examDays)) {
+      reasons.push({
+        title: examDays === 0 ? 'Exam day' : `${examDays} day${examDays > 1 ? 's' : ''} to the exam`,
+        body: 'Final stretch — prioritise revision and mocks.',
+      });
+    }
   }
-  const overdueLectures = lecturesOverdueCount(data, profileId, todayIST);
-  if (overdueLectures > 0) {
-    reasons.push({
-      title: `${overdueLectures} lecture${overdueLectures > 1 ? 's' : ''} past target date`,
-      body: 'Check the Planner tab to mark them done or reschedule.',
-    });
-  }
-  const { r1, r2 } = revisionAwaitingCounts(data, profileId);
-  if (r1 > 0) {
-    reasons.push({
-      title: `${r1} chapter${r1 > 1 ? 's' : ''} awaiting 1st revision`,
-      body: 'Lecture done, revision not started yet.',
-    });
-  }
-  if (r2 > 0) {
-    reasons.push({
-      title: `${r2} chapter${r2 > 1 ? 's' : ''} awaiting 2nd revision`,
-      body: 'First revision done — keep the cycle going.',
-    });
-  }
-  const examDays = daysUntilExam(data, todayIST);
-  if (examDays !== null && examDays >= 0 && examDays <= 30) {
-    reasons.push({
-      title: `${examDays} days to the exam`,
-      body: 'Final stretch — prioritise revision and mocks.',
-    });
-  }
-  // Unlike the four reasons above (whose in-app-banner toggles live client-side only and
-  // never reach this job), habit reminders are a pushPrefs entry, which DOES sync to Drive —
-  // so this is the one reason here that can actually honour an off switch.
   // v139: today's diary is reminded here (9 PM, while there's still time to write it) now that the midnight diary cron's slot is the
   // morning job (check-morning.js). Same strictness as the app: only a CLOSED day counts as filled; honours the diaryReminder switch.
   const diaryPrefOff = data.pushPrefs && data.pushPrefs[profileId] && data.pushPrefs[profileId].diaryReminder === false;
@@ -228,18 +223,17 @@ function buildReminderReasons(data, profileId, todayIST) {
   if (!chlPrefOff) {
     const open = challengeSnapshot(data, profileId, todayIST, (d) => hoursOnDate(data, profileId, d), target).filter((c) => !c.todayHit && !c.lapsed);
     if (open.length) {
-      const detox = open.find((c) => c.id === 'dtx');
-      const rest = open.filter((c) => c !== detox);
+      const manual = open.filter((c) => c.id === 'dtx' || c.id === 'bth');
+      const detox = manual.length ? manual : null;
+      const rest = open.filter((c) => !manual.includes(c));
       const risky = open.filter((c) => c.streak >= 2).sort((a, b) => b.streak - a.streak)[0];
       const warn = risky ? ` 🔥 ${risky.streak}-day ${risky.name} streak ends tonight if you skip it.` : '';
       reasons.push(detox
-        ? { title: '🧹 Tick Detox Junk before you sleep', body: (rest.length ? `Still open: ${rest.map((c) => c.name).join(', ')}. ` : '') + 'The day closes at 5 AM — no extensions.' + warn }
+        ? { title: `${detox.map((c) => c.icon).join('')} Tick ${detox.map((c) => c.name).join(' & ')} before you sleep`, body: (rest.length ? `Still open: ${rest.map((c) => c.name).join(', ')}. ` : '') + 'The day closes at 5 AM — no extensions.' + warn }
         : { title: open.length === 1 ? `${open[0].icon} ${open[0].name} isn't done yet` : `🏁 ${open.length} challenges still open today`,
             body: open.map((c) => c.name).join(', ') + '. The day closes at 5 AM — no extensions.' + warn });
     }
   }
-  const habitPrefOff = data.pushPrefs && data.pushPrefs[profileId] && data.pushPrefs[profileId].habitReminder === false;
-  if (!habitPrefOff) reasons.push(...habitsIncompleteReasons(data, profileId, todayIST));
   return reasons;
 }
 
