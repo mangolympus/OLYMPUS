@@ -2942,8 +2942,10 @@ html[data-mode="light"] .pl-page .card{background:linear-gradient(180deg,var(--s
 .pl-todo .task-text{font-size:13.5px;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
 .pl-todo .task-prio{margin-left:8px;transform:translateY(-1px)}
 .pl-todo .task-meta.roll{color:var(--amber);font-size:10.5px;margin-top:3px;font-weight:600}
-.pl-todo .task-meta.slot{margin-top:2px;font-size:10.5px;font-weight:600;letter-spacing:.01em}
-.pl-todo .task-meta.slot.none{opacity:.7;font-weight:500}
+.pl-todo .task-slotcol{flex:none;align-self:stretch;min-width:52px;max-width:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;line-height:1.25;padding:0 0 0 10px;border-left:1px solid color-mix(in srgb,var(--text) 10%,var(--border))}
+.pl-todo .task-slotcol b{font-size:11.5px;font-weight:700;color:var(--active-accent,var(--text));white-space:nowrap}
+.pl-todo .task-slotcol span{font-size:10.5px;font-weight:600;color:var(--text-faint);white-space:nowrap}
+.pl-todo .task-slotcol.none b{font-size:10.5px;font-weight:500;color:var(--text-faint)}
 .pl-todo .task-notes{font-size:11.5px;line-height:1.5;color:var(--text-muted);margin-top:3px;overflow-wrap:anywhere}
 .task-more{border:0;background:transparent;color:var(--text-faint);font:inherit;font-size:20px;line-height:1;letter-spacing:1px;width:32px;height:32px;margin:-4px -6px -4px 0;border-radius:50%;cursor:pointer;flex-shrink:0;display:grid;place-items:center}
 .task-more:hover,.task-more:active{background:var(--surface2);color:var(--text)}
@@ -22838,19 +22840,30 @@ function plPickDate(btn){
   try{ if(inp.showPicker){ inp.showPicker(); return; } }catch(e){}
   try{ inp.focus(); inp.click(); }catch(e){}
 }
+// v273: the Planner shows a task as "<Paper> <what>" -- the paper's name first instead of "Paper 3 — Lectures: …" ("Audit Lecture 23.1 — Audit EOB",
+// "FR Revision 1: Ind AS 16 — Property, Plant & Equipment"). Display only: the stored title (what edit / search / Timer use) is unchanged.
+function plTaskTitle(t){
+  const raw = String((t && t.title) || '');
+  const m = raw.match(/^Paper (\d) — ([^:]{1,24}): ([\s\S]+)$/); if(!m) return raw;
+  const p = PAPERS.find(x=>x.code==='Paper '+m[1]); if(!p) return raw;
+  const word = p.id==='audit' ? 'Audit' : p.nick, cat = m[2].trim(), rest = m[3];
+  // "Lectures: Lecture 23.1 …" / "Chapters: Chapter 4 …": the item already says what it is, so the category word is not repeated
+  const same = /^(lecture|chapter)s?$/i.test(cat) && new RegExp('^'+cat.replace(/s$/i,''), 'i').test(rest);
+  return same ? `${word} ${rest}` : `${word} ${cat}: ${rest}`;
+}
 function plTaskRowHtml(t, vp, isMe, canDrag){
-  // v272: on a day that has Timeline slots every task says which slot it sits under (that is why the list is in this order), or that it has none
+  // v273: on a day that has Timeline slots each task has its own column saying which slot it sits in ("Slot 1 · 3 pm"; "No slot" = after the slots) -- that is why
+  // the list is in this order. Reordering is press-and-hold-and-drag on the row (the ⋮⋮ grip button is gone).
   const _sl = tlSlots(vp, t.date), _slot = _sl.length ? tlSlotFor({slot:t.slot}, t.paperId, _sl) : null;
-  const slotLine = !_sl.length ? '' : (_slot ? `<div class="task-meta slot">🕘 ${escChat(tlPaperName(_slot.paperId))} slot · ${tlClock(_slot.s)}</div>` : `<div class="task-meta slot none">No slot · after the slots</div>`);
+  const slotCol = !_sl.length ? '' : (_slot ? `<div class="task-slotcol" aria-label="Slot ${_sl.indexOf(_slot)+1}, ${tlClock(_slot.s)}"><b>Slot ${_sl.indexOf(_slot)+1}</b><span>${tlClock(_slot.s)}</span></div>` : `<div class="task-slotcol none" aria-label="No slot"><b>No slot</b></div>`);
   return `<div class="task-row${t.done?' is-done':''}" data-task-id="${t.id}" data-profile="${vp}" data-editable="${isMe?'1':'0'}"${t.priority?` data-prio="${t.priority}"`:''}>
     <div class="task-check ${t.done?'on':''}" role="checkbox" aria-checked="${t.done?'true':'false'}" ${isMe?`onclick="toggleManualTask('${vp}','${t.id}')"`:''} style="cursor:${isMe?'pointer':'default'}">${t.done?'✓':''}</div>
     <div class="task-body">
-      <div class="task-text ${t.done?'done':''}">${escChat(t.title)}${t.priority?`<span class="task-prio ${t.priority}">${t.priority}</span>`:''}</div>
+      <div class="task-text ${t.done?'done':''}">${escChat(plTaskTitle(t))}${t.priority?`<span class="task-prio ${t.priority}">${t.priority}</span>`:''}</div>
       ${t.rolledFrom?`<div class="task-meta roll">↷ Moved from ${new Date(t.rolledFrom+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})} — wasn't done that day</div>`:''}
-      ${slotLine}
       ${t.notes?`<div class="task-notes">${escChat(t.notes)}</div>`:''}
     </div>
-    ${isMe && canDrag?`<button type="button" class="task-grip" aria-label="Reorder task. Drag, or press arrow up or down" onkeydown="plGripKey(event,'${vp}','${t.id}')"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></button>`:''}
+    ${slotCol}
     ${isMe?`<button type="button" class="task-more" aria-label="Task actions" onclick="openTaskActionSheet('${vp}','${t.id}')">⋯</button>`:''}
   </div>`;
 }
@@ -25813,7 +25826,7 @@ function toggleSettingsSection(key){
   renderApp();
 }
 // Shown at the foot of Settings: which build this device is running (bump with sw.js CACHE_VERSION on every delivery).
-const APP_VERSION = 'v272';
+const APP_VERSION = 'v273';
 function viewSettings(){
   const me = S.local.myProfile;
   const rows = SETTINGS_SECTIONS.filter(s=>!s.umangOnly || me==='umang');
