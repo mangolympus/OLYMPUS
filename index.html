@@ -17908,7 +17908,7 @@ function pendingItemsFor(profileId){
   const items = [];
   (S.shared.tasks[profileId]||[]).forEach(t=>{
     if((t.linkType==='lecture' || t.linkType==='chapter') && !t.done && t.date && t.date<=todayStr()){
-      items.push({paperId:t.paperId, itemId:t.refId, label:t.title, date:t.date, category:t.linkType==='lecture'?'lectures':t.linkCategory, tid:t.id, slot:t.date===todayStr() ? (t.slot||'') : ''});
+      items.push({paperId:t.paperId, itemId:t.refId, label:t.title, date:t.date, category:t.linkType==='lecture'?'lectures':t.linkCategory, tid:t.id, slot:t.date===todayStr() ? tlPin(t) : ''});
     }
   });
   // v244: the list follows the Planner. Older days first (as before), and inside each day the same order the Planner shows -- Paper 1 → 6 by default,
@@ -17936,10 +17936,13 @@ function pendingPlanSection(){
     ${items.map(it=>{
       const paper = paperById(it.paperId);
       const overdue = it.date < todayStr();
+      // v274: same wording as the Planner ("Audit Lecture 23.1 — …") and, when today has Timeline slots, the slot the item sits in instead of the paper code
+      const _tsl = tlSlots(me, todayStr()), _s1 = _tsl.length ? tlSlotFor({slot:it.slot}, it.paperId, _tsl) : null;
+      const where = !_tsl.length ? (paper?paper.code:'') : (_s1 ? `Slot ${_tsl.indexOf(_s1)+1} · ${tlClock(_s1.s)}` : 'No slot');
       return `<div style="display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border);cursor:pointer" onclick="quickStartFromPlan('${it.paperId}','${it.category}','${it.itemId}')">
         <div style="flex:1;min-width:0">
-          <div style="font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escChat(it.label)}</div>
-          <div style="font-size:10px;color:${overdue?'var(--bad)':'var(--text-faint)'}">${overdue?'Overdue':'Due today'} · ${paper?paper.code:''}</div>
+          <div style="font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escChat(plTaskTitle({title:it.label}))}</div>
+          <div style="font-size:10px;color:${overdue?'var(--bad)':'var(--text-faint)'}">${overdue?'Overdue':'Due today'}${where?' · '+where:''}</div>
         </div>
         <span style="font-size:10px;color:var(--good);font-weight:700;flex-shrink:0">▶ Start</span>
       </div>`;
@@ -22775,7 +22778,7 @@ function combinedTaskList(profileId, dateFilter){
   let all = manualTasksFor(profileId).map(t=>({
     id:t.id, title:t.title, done:t.done, notes:t.notes||'', priority:t.priority||'',
     meta:t.date||'', date:t.date||'', rolledFrom:t.rolledFrom||'',
-    editable:true, isManual:true, paperId:t.paperId||'', slot:t.slot||'',
+    editable:true, isManual:true, paperId:t.paperId||'', slot:tlPin(t),
     // v242: a hand-set position only counts for the day it was set on (a task moved to another day starts from the default again)
     ord:(typeof t.ord==='number' && t.ordDate===t.date && (t.ordSig||'')===_sig) ? t.ord : null,
     del:`deleteManualTask('${profileId}','${t.id}')`,
@@ -22899,8 +22902,11 @@ function tlOn(){ const me = S.local && S.local.myProfile; return !!me && TL_ENAB
 //  • Tasks are ordered by the START of their slot: first slot's tasks first (first slot AFM → Paper 2's tasks on top). Tasks with no slot come last, in paper order.
 //  • Inside one slot: the order they were added -- or dragged. A hand-dragged order is remembered together with the slot layout it was made under (tlOrderSig)
 //    and only counts while that layout is unchanged; change the slots (or move a task to another slot) and the Timeline order is back.
+// A task's pin (`slot`) only counts on the day it was set (`slotDate`); move or roll the task to another day and the pin is simply ignored there, so a "No slot"
+// pin made on Monday cannot follow the task to Tuesday. (Pins set before v274 have no slotDate and count as before.)
+function tlPin(t){ const v = t && t.slot; if(!v) return ''; return (t.slotDate && t.slotDate!==t.date) ? '' : v; }
 function tlSlotFor(raw, paperId, slots){
-  const ov = raw && raw.slot;
+  const ov = tlPin(raw);
   if(ov==='none') return null;
   if(ov){ const o = slots.find(x=>x.id===ov); if(o) return o; }
   return paperId ? (slots.find(x=>x.paperId===paperId) || null) : null;
@@ -22913,7 +22919,7 @@ function tlSlotRank(pid, date, raw, paperId){
 function tlHasSlots(pid, date){ return !!date && tlSlots(pid, date).length > 0; }
 function tlOrderSig(pid, date){
   const sl = date ? tlSlots(pid, date) : []; if(!sl.length) return '';
-  return sl.map(x=>x.id+':'+(x.paperId||'')).join('|') + '#' + manualTasksFor(pid).filter(t=>t.date===date && t.slot).map(t=>t.id+'>'+t.slot).sort().join(',');
+  return sl.map(x=>x.id+':'+(x.paperId||'')).join('|') + '#' + manualTasksFor(pid).filter(t=>t.date===date && tlPin(t)).map(t=>t.id+'>'+tlPin(t)).sort().join(',');
 }
 function tlPid(){ const me = S.local && S.local.myProfile, v = S.viewingProfile; return (v && v!==me && TL_ENABLED_FOR.includes(v)) ? v : me; }   // whose timeline is on screen
 function tlRO(){ const me = S.local && S.local.myProfile; return !!me && tlPid()!==me; }
@@ -22986,7 +22992,7 @@ function tlTaskMap(pid, date){
   const slots = tlSlots(pid, date), by = {}, loose = [], raw = new Map(manualTasksFor(pid).map(t=>[t.id, t]));
   slots.forEach(s=>{ by[s.id] = []; });
   combinedTaskList(pid, date).forEach(t=>{
-    const r = raw.get(t.id), ov = r && r.slot, sl = tlSlotFor(r, t.paperId, slots);
+    const r = raw.get(t.id), ov = tlPin(r), sl = tlSlotFor(r, t.paperId, slots);
     t.slotOv = ov || '';
     if(sl) by[sl.id].push(t); else loose.push(t);
   });
@@ -23142,7 +23148,7 @@ function tlHtml(pid){
   const sum = n===1 ? (()=>{ const s = one.st;
     return `${one.d<since ? '<div class="tl-note">Performed time shows from '+new Date(since+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' onward.</div>' : ''}${!ro && !s.slots.length && one.d>=todayStr() && tlHasAnyBefore(pid, one.d) ? `<div class="tl-empty">Or <button type="button" onclick="tlOpenCopyFrom()">copy an earlier day</button> into this one.</div>` : ''}`; })() : '';
   const loose = n===1 && !ro ? (()=>{ const L = one.tm.loose; if(!L.length) return '';
-    return `<div class="tl-loose"><span class="tl-ll">Not in a slot</span>${L.map(t=>{ const ok = TL_PAPERS.includes(t.paperId) && !t.slotOv; return `<button type="button" class="tl-chip p-${t.paperId||'gen'}${t.done?' dn':''}" onclick="${ok?`tlNewForPaper('${t.paperId}','${one.d}')`:`showToast('${t.slotOv==='none' ? 'You kept this task out of the slots. Open a slot to put it back on Auto.' : 'This task has no paper, so it stays outside the slots.'}')`}"><i></i>${escChat(t.title.length>34 ? t.title.slice(0,33)+'…' : t.title)}${ok?'<em>＋ slot</em>':''}</button>`; }).join('')}</div>`; })() : '';
+    return `<div class="tl-loose"><span class="tl-ll">Not in a slot</span>${L.map(t=>{ const ok = TL_PAPERS.includes(t.paperId) && !t.slotOv; return `<button type="button" class="tl-chip p-${t.paperId||'gen'}${t.done?' dn':''}" onclick="${ok?`tlNewForPaper('${t.paperId}','${one.d}')`:`showToast('${t.slotOv==='none' ? 'You kept this task out of the slots. Open a slot to put it back on Auto.' : 'This task has no paper, so it stays outside the slots.'}')`}"><i></i>${escChat((tt=>tt.length>34 ? tt.slice(0,33)+'…' : tt)(plTaskTitle(t)))}${ok?'<em>＋ slot</em>':''}</button>`; }).join('')}</div>`; })() : '';
   const out = `  <div class="card tl-card">
     <div class="tl-bar">
       <button type="button" class="pl-step" onclick="tlStep(-1)" aria-label="Previous">‹</button>
@@ -23266,8 +23272,8 @@ function tlSheetTasksHtml(pid, sl){
   const tm = tlTaskMap(pid, sl.date), list = tm.by[sl.id] || [], others = tm.slots;
   if(!list.length) return `<div class="tl-sh-empty">No Planner tasks in this slot. Tasks for ${escChat(tlPaperName(sl.paperId))} on this day attach here by themselves.</div>`;
   return list.map(t=>`<div class="tl-task${t.done?' dn':''}"><div class="task-check ${t.done?'on':''}" role="checkbox" aria-checked="${t.done}" onclick="tlToggleTask('${t.id}')">${t.done?'✓':''}</div>
-    <span>${escChat(t.title)}</span>
-    <select aria-label="Move task" onchange="tlMoveTask('${t.id}',this.value)"><option value="">Auto</option>${others.map(o=>`<option value="${o.id}" ${(manualTasksFor(pid).find(x=>x.id===t.id)||{}).slot===o.id?'selected':''}>${escChat(tlPaperName(o.paperId))} ${tlClock(o.s)}</option>`).join('')}<option value="none" ${(manualTasksFor(pid).find(x=>x.id===t.id)||{}).slot==='none'?'selected':''}>No slot</option></select></div>`).join('');
+    <span>${escChat(plTaskTitle(t))}</span>
+    <select aria-label="Move task" onchange="tlMoveTask('${t.id}',this.value)"><option value="">Auto</option>${others.map(o=>`<option value="${o.id}" ${tlPin(manualTasksFor(pid).find(x=>x.id===t.id))===o.id?'selected':''}>${escChat(tlPaperName(o.paperId))} ${tlClock(o.s)}</option>`).join('')}<option value="none" ${tlPin(manualTasksFor(pid).find(x=>x.id===t.id))==='none'?'selected':''}>No slot</option></select></div>`).join('');
 }
 function tlOpenSheet(id, draft){
   if(!tlOn()) return;
@@ -23329,7 +23335,7 @@ function tlSave(){
   const copyTo = [...document.querySelectorAll('#tl-sheet .tl-cp1 button.on')].map(b=>b.dataset.d).filter(x=>x!==v.date);
   if(sl){
     moved = sl.date !== v.date;
-    if(moved) manualTasksFor(me).forEach(t=>{ if(t.slot===sl.id) delete t.slot; });      // a pinned task would otherwise point at a slot on another day
+    if(moved) manualTasksFor(me).forEach(t=>{ if(t.slot===sl.id){ delete t.slot; delete t.slotDate; } });      // a pinned task would otherwise point at a slot on another day
     Object.assign(sl, {s:v.s, e:v.e, paperId:v.paperId, note:v.note, date:v.date});
   } else { sl = {id:uid(), date:v.date, s:v.s, e:v.e, paperId:v.paperId, note:v.note}; st.slots.push(sl); }
   let added = 0, skipped = 0;
@@ -23355,7 +23361,7 @@ function tlDelete(id, series){
   tlCloseSheet();
   tlUndoable(me, gone.size>1 ? `Deleted ${gone.size} slots` : `Deleted ${tlPaperName(sl.paperId)} ${tlClock(sl.s)} – ${tlClock(sl.e)}`, ()=>{
     st.slots = st.slots.filter(x=>!gone.has(x.id));
-    manualTasksFor(me).forEach(t=>{ if(t.slot && gone.has(t.slot)) delete t.slot; });
+    manualTasksFor(me).forEach(t=>{ if(t.slot && gone.has(t.slot)){ delete t.slot; delete t.slotDate; } });
   });
   tlRedraw();
 }
@@ -23369,7 +23375,7 @@ function tlToggleTask(tid){
 }
 function tlMoveTask(tid, val){
   const me = S.local.myProfile, t = manualTasksFor(me).find(x=>x.id===tid); if(!t) return;
-  if(val) t.slot = val; else delete t.slot;
+  if(val){ t.slot = val; t.slotDate = t.date; } else { delete t.slot; delete t.slotDate; }
   tlCommit(); tlRedraw(); tlSheetTasksRefresh();
 }
 function tlAddTask(slotId){
@@ -23549,18 +23555,18 @@ function tlDragEnd(ev){
 }
 // Run a change to the slots and offer Undo for it (slots + which tasks were pinned to them are restored exactly).
 function tlUndoable(me, msg, mutate){
-  const st = tlStore(me), before = JSON.parse(JSON.stringify(st.slots)), pinned = manualTasksFor(me).filter(t=>t.slot).map(t=>[t.id, t.slot]);
+  const st = tlStore(me), before = JSON.parse(JSON.stringify(st.slots)), pinned = manualTasksFor(me).filter(t=>t.slot).map(t=>[t.id, t.slot, t.slotDate]);
   mutate();
   tlCommit();
   showToastAction(msg, 'Undo', ()=>{
-    const cur = tlStore(me); cur.slots = before; pinned.forEach(([tid, slot])=>{ const t = manualTasksFor(me).find(x=>x.id===tid); if(t) t.slot = slot; });
+    const cur = tlStore(me); cur.slots = before; pinned.forEach(([tid, slot, sd])=>{ const t = manualTasksFor(me).find(x=>x.id===tid); if(t){ t.slot = slot; if(sd) t.slotDate = sd; } });
     tlCommit(); tlRedraw();
   }, 7000);
 }
 // A slot dropped on top of others replaces them: whatever is fully underneath goes, partly covered slots are trimmed (a slot with the
 // new one in its middle keeps its longer side). One Undo brings everything back.
 function tlDropReplace(me, sl, s, e){
-  const st = tlStore(me), before = JSON.parse(JSON.stringify(st.slots)), pinned = manualTasksFor(me).filter(t=>t.slot).map(t=>[t.id, t.slot]);
+  const st = tlStore(me), before = JSON.parse(JSON.stringify(st.slots)), pinned = manualTasksFor(me).filter(t=>t.slot).map(t=>[t.id, t.slot, t.slotDate]);
   const hit = st.slots.filter(o=>o.id!==sl.id && o.date===sl.date && o.s < e && o.e > s); let gone = [], trimmed = 0;
   hit.forEach(o=>{
     let ns = o.s, ne = o.e;
@@ -23569,12 +23575,12 @@ function tlDropReplace(me, sl, s, e){
     else if(o.s < s) ne = s; else ns = e;
     if(ns==null || ne - ns < TL_MIN) gone.push(o.id); else { o.s = ns; o.e = ne; trimmed++; }
   });
-  if(gone.length){ const g = new Set(gone); st.slots = st.slots.filter(x=>!g.has(x.id)); manualTasksFor(me).forEach(t=>{ if(t.slot && g.has(t.slot)) delete t.slot; }); }
+  if(gone.length){ const g = new Set(gone); st.slots = st.slots.filter(x=>!g.has(x.id)); manualTasksFor(me).forEach(t=>{ if(t.slot && g.has(t.slot)){ delete t.slot; delete t.slotDate; } }); }
   sl.s = s; sl.e = e; tlCommit();
   if(!hit.length) return;
   const names = hit.map(o=>tlPaperName(o.paperId)).filter((v,i,a)=>a.indexOf(v)===i).join(', ');
   showToastAction(`Replaced ${names}${trimmed && !gone.length ? ' (trimmed)' : ''}`, 'Undo', ()=>{
-    const cur = tlStore(me); cur.slots = before; pinned.forEach(([tid, slot])=>{ const t = manualTasksFor(me).find(x=>x.id===tid); if(t) t.slot = slot; });
+    const cur = tlStore(me); cur.slots = before; pinned.forEach(([tid, slot, sd])=>{ const t = manualTasksFor(me).find(x=>x.id===tid); if(t){ t.slot = slot; if(sd) t.slotDate = sd; } });
     tlCommit(); tlRedraw();
   }, 7000);
 }
@@ -25826,7 +25832,7 @@ function toggleSettingsSection(key){
   renderApp();
 }
 // Shown at the foot of Settings: which build this device is running (bump with sw.js CACHE_VERSION on every delivery).
-const APP_VERSION = 'v273';
+const APP_VERSION = 'v274';
 function viewSettings(){
   const me = S.local.myProfile;
   const rows = SETTINGS_SECTIONS.filter(s=>!s.umangOnly || me==='umang');

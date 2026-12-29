@@ -392,7 +392,8 @@
 // v271 — Chetnasya tile on the other profile opens THEIR page view-only (sessions, performance, progress); Umang's Chetnasya is hidden from Chetna
 // v272 — one slot-order rule for Planner / Today's Plan / Timeline sheets (pins honoured, stale hand order ignored); slot line on Planner tasks; version tag in Settings
 // v273 — Planner rows: slot in its own column ("Slot 1 · 3 pm"), reorder grip removed (hold & drag stays), titles start with the paper name
-const CACHE_VERSION = 'olympus-v273';
+// v274 — audit: a task's "No slot" pin only counts on the day it was set; Today's Plan + Timeline sheet use the paper-first wording and Today's Plan shows each item's slot
+const CACHE_VERSION = 'olympus-v274';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
