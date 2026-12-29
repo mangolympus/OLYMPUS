@@ -390,7 +390,8 @@
 // v269 — Planner list + Timer's Today's Plan default to the order of today's Timeline slots
 // v270 — the other profile's Challenges card (incl. Meditation) is on their Home; one-way Meditation / private No Fap / blocked switch kept
 // v271 — Chetnasya tile on the other profile opens THEIR page view-only (sessions, performance, progress); Umang's Chetnasya is hidden from Chetna
-const CACHE_VERSION = 'olympus-v271';
+// v272 — one slot-order rule for Planner / Today's Plan / Timeline sheets (pins honoured, stale hand order ignored); slot line on Planner tasks; version tag in Settings
+const CACHE_VERSION = 'olympus-v272';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
