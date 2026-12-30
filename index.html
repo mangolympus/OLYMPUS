@@ -250,6 +250,7 @@ html[data-mode="dark"] .tl-slot.s-miss{background:repeating-linear-gradient(135d
 .tl-stats .k{border:1.5px solid var(--active-accent)}.tl-stats .k.pf{background:var(--active-accent)}
 html.tl-fixed,html.tl-fixed body{overflow:hidden;overscroll-behavior:none}   /* v267: the Timeline is one fixed page */
 .tl-ro{margin-left:auto;font-size:12px;font-weight:800;padding:7px 12px;border-radius:999px;border:1px solid var(--accent-border,var(--border));background:var(--accent-surface,var(--surface2));color:var(--text-muted);white-space:nowrap}
+.tl-bar .tl-hrs.ro{cursor:default;pointer-events:none}   /* v275: the other profile's hours are shown, not editable */
 /* GRAND CELEBRATION (v155, v156: background-only · v244: premium engine) — fireworks + confetti drawn over the app, never blocking it (no taps captured) */
 .grand-celeb{position:fixed;inset:0;z-index:950;pointer-events:none;opacity:0;animation:gcFadeIn .3s ease forwards}
 .grand-celeb.out{animation:gcFadeOut .6s ease forwards}
@@ -3756,6 +3757,7 @@ button.rv-c:active{transform:scale(.93)}
 .rv-s-ck.on{background:var(--green);border-color:var(--green)}
 .rv-s-d{flex:1;min-width:0}
 .rv-s-d b{display:block;font-size:13.5px}
+.rv-s-d b em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--c,var(--text-muted));background:color-mix(in srgb,var(--c,var(--text-muted)) 14%,transparent);border-radius:999px;padding:1px 7px;margin-right:6px;vertical-align:1px}
 .rv-s-d small{font-size:11px;color:var(--text-muted);font-weight:600}
 .rv-s-d small.bad{color:var(--red,#e5484d)}
 .rv-s.done .rv-s-d b{text-decoration:line-through;opacity:.6}
@@ -17941,7 +17943,7 @@ function pendingPlanSection(){
       const where = !_tsl.length ? (paper?paper.code:'') : (_s1 ? `Slot ${_tsl.indexOf(_s1)+1} · ${tlClock(_s1.s)}` : 'No slot');
       return `<div style="display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--border);cursor:pointer" onclick="quickStartFromPlan('${it.paperId}','${it.category}','${it.itemId}')">
         <div style="flex:1;min-width:0">
-          <div style="font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escChat(plTaskTitle({title:it.label}))}</div>
+          <div style="font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escChat(plTaskTitle({title:it.label, tid:it.tid}, me))}</div>
           <div style="font-size:10px;color:${overdue?'var(--bad)':'var(--text-faint)'}">${overdue?'Overdue':'Due today'}${where?' · '+where:''}</div>
         </div>
         <span style="font-size:10px;color:var(--good);font-weight:700;flex-shrink:0">▶ Start</span>
@@ -21497,6 +21499,16 @@ function revMarkSession(pid, paperId, cat, chId){
   else { const c = chapterById(pid, paperId, chId), flag = CATEGORY_FLAG[cat]; if(c && flag) c[flag] = true; }
   saveShared(); checkMilestones(pid, paperId, chId); renderApp(); checkPlannerDayCelebration(pid);
 }
+// v275: a revision planned on several days: which sitting is this date? ("2/3" = the second of three, counted by date over ALL its dates, done ones included,
+// so ticking one off never renumbers the rest). null for a single date and for anything that is not a chapter revision (the paper mocks keep their own names).
+function rvSitting(pid, id){
+  if(!pid || !id) return null;
+  const all = manualTasksFor(pid), t = all.find(x=>x.id===id);
+  if(!t || t.linkType!=='chapter' || !['rev1','rev2','rev3'].includes(t.linkCategory)) return null;
+  const sib = all.filter(x=>x.linkType==='chapter' && x.linkCategory===t.linkCategory && x.paperId===t.paperId && x.refId===t.refId)
+                 .sort((a,b)=>(a.date||'').localeCompare(b.date||'') || String(a.id).localeCompare(String(b.id)));
+  return sib.length>1 ? {n:sib.indexOf(t)+1, of:sib.length} : null;
+}
 function revTasksOf(pid, paperId, chId, cat){ return manualTasksFor(pid).filter(t=>t.linkType==='chapter' && t.linkCategory===cat && t.paperId===paperId && t.refId===chId); }
 
 // ── the tab ───────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -21608,9 +21620,9 @@ function rvCellHtml(){
     <div class="rv-sec">Tap dates to plan them</div>
     ${rvCalendar(cell, c)}
     <div class="rv-sec">${sessions.length ? `Planned (${sessions.length})` : 'Planned dates'}</div>
-    ${sessions.length ? sessions.map(t=>{ const d = t.date, diff = daysBetweenDates(today, d); return `<div class="rv-s${t.done?' done':''}">
+    ${sessions.length ? sessions.map((t,i)=>{ const d = t.date, diff = daysBetweenDates(today, d); return `<div class="rv-s${t.done?' done':''}" style="--c:${col.color}">
       <button type="button" class="rv-s-ck${t.done?' on':''}" aria-label="${t.done?'Mark not done':'Mark this date done'}" onclick="rvToggleSession('${t.id}')">${t.done?'✓':''}</button>
-      <div class="rv-s-d"><b>${revLong(d)}</b><small class="${!t.done && diff<0?'bad':''}">${t.done ? 'done' : plRelDay(d)}${d>exam?' · after the exam':''}${t.rolledFrom && !t.done ? ' · moved from '+revShort(t.rolledFrom) : ''}</small></div>
+      <div class="rv-s-d"><b>${sessions.length>1?`<em>${i+1}/${sessions.length}</em>`:''}${revLong(d)}</b><small class="${!t.done && diff<0?'bad':''}">${t.done ? 'done' : plRelDay(d)}${d>exam?' · after the exam':''}${t.rolledFrom && !t.done ? ' · moved from '+revShort(t.rolledFrom) : ''}</small></div>
       <button type="button" class="rv-s-x" aria-label="Remove this date" onclick="rvRemoveDate('${t.id}')">✕</button></div>`; }).join('')
       : `<div class="rv-none">No date yet — tap days on the calendar.</div>`}
     <div class="rv-foot">Pick as many days as you like. Each becomes a task in your Planner and shows in the Timer’s Today’s Plan on that day. A revision with several dates is done when the last one is ticked.</div>
@@ -22845,14 +22857,20 @@ function plPickDate(btn){
 }
 // v273: the Planner shows a task as "<Paper> <what>" -- the paper's name first instead of "Paper 3 — Lectures: …" ("Audit Lecture 23.1 — Audit EOB",
 // "FR Revision 1: Ind AS 16 — Property, Plant & Equipment"). Display only: the stored title (what edit / search / Timer use) is unchanged.
-function plTaskTitle(t){
+function plTaskTitle(t, pid){
   const raw = String((t && t.title) || '');
-  const m = raw.match(/^Paper (\d) — ([^:]{1,24}): ([\s\S]+)$/); if(!m) return raw;
+  const m = raw.match(/^Paper (\d) — ([^:]{1,24}): ([\s\S]+)$/);
+  if(!m){   // a title with no colon ("Paper 1 — Written Mock Test 1") just gets the paper name first
+    const m2 = raw.match(/^Paper (\d) — ([^:]{1,60})$/), p2 = m2 && PAPERS.find(x=>x.code==='Paper '+m2[1]);
+    return p2 ? `${p2.id==='audit' ? 'Audit' : p2.nick} ${m2[2].trim()}` : raw;
+  }
   const p = PAPERS.find(x=>x.code==='Paper '+m[1]); if(!p) return raw;
   const word = p.id==='audit' ? 'Audit' : p.nick, cat = m[2].trim(), rest = m[3];
   // "Lectures: Lecture 23.1 …" / "Chapters: Chapter 4 …": the item already says what it is, so the category word is not repeated
   const same = /^(lecture|chapter)s?$/i.test(cat) && new RegExp('^'+cat.replace(/s$/i,''), 'i').test(rest);
-  return same ? `${word} ${rest}` : `${word} ${cat}: ${rest}`;
+  // v275: "FR Revision 1 (2/3): Ind AS 16" -- a revision planned on several days says which sitting each date is (the column number stays, so Rev 1 and Rev 2 can't be mixed up)
+  const sit = same ? null : rvSitting(pid || (S.local && S.local.myProfile), t.id || t.tid);
+  return same ? `${word} ${rest}` : `${word} ${cat}${sit ? ` (${sit.n}/${sit.of})` : ''}: ${rest}`;
 }
 function plTaskRowHtml(t, vp, isMe, canDrag){
   // v273: on a day that has Timeline slots each task has its own column saying which slot it sits in ("Slot 1 · 3 pm"; "No slot" = after the slots) -- that is why
@@ -22862,7 +22880,7 @@ function plTaskRowHtml(t, vp, isMe, canDrag){
   return `<div class="task-row${t.done?' is-done':''}" data-task-id="${t.id}" data-profile="${vp}" data-editable="${isMe?'1':'0'}"${t.priority?` data-prio="${t.priority}"`:''}>
     <div class="task-check ${t.done?'on':''}" role="checkbox" aria-checked="${t.done?'true':'false'}" ${isMe?`onclick="toggleManualTask('${vp}','${t.id}')"`:''} style="cursor:${isMe?'pointer':'default'}">${t.done?'✓':''}</div>
     <div class="task-body">
-      <div class="task-text ${t.done?'done':''}">${escChat(plTaskTitle(t))}${t.priority?`<span class="task-prio ${t.priority}">${t.priority}</span>`:''}</div>
+      <div class="task-text ${t.done?'done':''}">${escChat(plTaskTitle(t, vp))}${t.priority?`<span class="task-prio ${t.priority}">${t.priority}</span>`:''}</div>
       ${t.rolledFrom?`<div class="task-meta roll">↷ Moved from ${new Date(t.rolledFrom+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})} — wasn't done that day</div>`:''}
       ${t.notes?`<div class="task-notes">${escChat(t.notes)}</div>`:''}
     </div>
@@ -22892,7 +22910,23 @@ function tlH(){
   return Math.max(TL_PX_MIN, Math.floor(((window.innerHeight||800) - 280 - 74) / tlHoursN() * 10) / 10);
 }
 // working hours: the part of the study day the grid shows (whole hours, inside 5 am → 5 am)
-function tlRange(){ const r = S.local && S.local.tlRange; return r && Number.isFinite(r.a) && Number.isFinite(r.b) && r.a>=TL_D0 && r.b<=TL_D1 && r.b-r.a>=180 && r.a%60===0 && r.b%60===0 ? r : {a:TL_D0, b:TL_D1}; }
+// v275: the hours belong to the PROFILE (S.shared.tlSlots[pid].range, synced like the slots), so Chetna's Timeline opens in her hours and mine in mine. Before v275 they were one
+// setting kept on this phone (S.local.tlRange) and applied to whoever's Timeline was on screen; that value is still used for your own timeline until you set the hours again.
+function tlRangeOk(r){ return !!r && Number.isFinite(r.a) && Number.isFinite(r.b) && r.a>=TL_D0 && r.b<=TL_D1 && r.b-r.a>=180 && r.a%60===0 && r.b%60===0; }
+function tlRangeOf(pid){
+  const st = tlStore(pid), me = S.local && S.local.myProfile;
+  if(st && tlRangeOk(st.range)) return st.range;
+  if(pid===me && tlRangeOk(S.local && S.local.tlRange)) return S.local.tlRange;
+  return {a:TL_D0, b:TL_D1};
+}
+function tlRange(){ return tlRangeOf(tlPid()); }
+// One-time, at app start: this person's old on-phone hours go into their synced timeline data so the other profile sees them too.
+function tlMigrateRange(){
+  try{
+    const me = S.local && S.local.myProfile, st = me && TL_ENABLED_FOR.includes(me) ? tlStore(me) : null;
+    if(st && !tlRangeOk(st.range) && tlRangeOk(S.local.tlRange)){ st.range = {a:S.local.tlRange.a, b:S.local.tlRange.b}; saveShared(); }
+  }catch(e){}
+}
 const tlW0 = () => tlRange().a, tlW1 = () => tlRange().b;
 let _tlDrag = null, _tlGuard = 0, _tlTimer = 0;
 function tlOn(){ const me = S.local && S.local.myProfile; return !!me && TL_ENABLED_FOR.includes(me) && S.viewingProfile===me; }
@@ -23148,13 +23182,13 @@ function tlHtml(pid){
   const sum = n===1 ? (()=>{ const s = one.st;
     return `${one.d<since ? '<div class="tl-note">Performed time shows from '+new Date(since+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' onward.</div>' : ''}${!ro && !s.slots.length && one.d>=todayStr() && tlHasAnyBefore(pid, one.d) ? `<div class="tl-empty">Or <button type="button" onclick="tlOpenCopyFrom()">copy an earlier day</button> into this one.</div>` : ''}`; })() : '';
   const loose = n===1 && !ro ? (()=>{ const L = one.tm.loose; if(!L.length) return '';
-    return `<div class="tl-loose"><span class="tl-ll">Not in a slot</span>${L.map(t=>{ const ok = TL_PAPERS.includes(t.paperId) && !t.slotOv; return `<button type="button" class="tl-chip p-${t.paperId||'gen'}${t.done?' dn':''}" onclick="${ok?`tlNewForPaper('${t.paperId}','${one.d}')`:`showToast('${t.slotOv==='none' ? 'You kept this task out of the slots. Open a slot to put it back on Auto.' : 'This task has no paper, so it stays outside the slots.'}')`}"><i></i>${escChat((tt=>tt.length>34 ? tt.slice(0,33)+'…' : tt)(plTaskTitle(t)))}${ok?'<em>＋ slot</em>':''}</button>`; }).join('')}</div>`; })() : '';
+    return `<div class="tl-loose"><span class="tl-ll">Not in a slot</span>${L.map(t=>{ const ok = TL_PAPERS.includes(t.paperId) && !t.slotOv; return `<button type="button" class="tl-chip p-${t.paperId||'gen'}${t.done?' dn':''}" onclick="${ok?`tlNewForPaper('${t.paperId}','${one.d}')`:`showToast('${t.slotOv==='none' ? 'You kept this task out of the slots. Open a slot to put it back on Auto.' : 'This task has no paper, so it stays outside the slots.'}')`}"><i></i>${escChat((tt=>tt.length>34 ? tt.slice(0,33)+'…' : tt)(plTaskTitle(t, pid)))}${ok?'<em>＋ slot</em>':''}</button>`; }).join('')}</div>`; })() : '';
   const out = `  <div class="card tl-card">
     <div class="tl-bar">
       <button type="button" class="pl-step" onclick="tlStep(-1)" aria-label="Previous">‹</button>
       <button type="button" class="tl-today" onclick="tlToday()">Today</button>
       <button type="button" class="pl-step" onclick="tlStep(1)" aria-label="Next">›</button>
-      <button type="button" class="tl-hrs" onclick="tlOpenHours()" aria-label="Set the hours shown" title="Hours shown">${tlRangeLabel()}</button>
+      <button type="button" class="tl-hrs${ro?' ro':''}" ${ro ? 'tabindex="-1" aria-label="Hours this timeline shows"' : 'onclick="tlOpenHours()" aria-label="Set the hours shown" title="Hours shown"'}>${tlRangeLabel()}</button>
       ${ro ? `<span class="tl-ro" title="View only">👀 ${escChat((profileById(pid)||{}).nick||'')}</span>` : `<button type="button" class="tl-add" onclick="tlNewDefault()">＋ Slot</button>`}
     </div>
     ${stats}
@@ -23272,7 +23306,7 @@ function tlSheetTasksHtml(pid, sl){
   const tm = tlTaskMap(pid, sl.date), list = tm.by[sl.id] || [], others = tm.slots;
   if(!list.length) return `<div class="tl-sh-empty">No Planner tasks in this slot. Tasks for ${escChat(tlPaperName(sl.paperId))} on this day attach here by themselves.</div>`;
   return list.map(t=>`<div class="tl-task${t.done?' dn':''}"><div class="task-check ${t.done?'on':''}" role="checkbox" aria-checked="${t.done}" onclick="tlToggleTask('${t.id}')">${t.done?'✓':''}</div>
-    <span>${escChat(plTaskTitle(t))}</span>
+    <span>${escChat(plTaskTitle(t, pid))}</span>
     <select aria-label="Move task" onchange="tlMoveTask('${t.id}',this.value)"><option value="">Auto</option>${others.map(o=>`<option value="${o.id}" ${tlPin(manualTasksFor(pid).find(x=>x.id===t.id))===o.id?'selected':''}>${escChat(tlPaperName(o.paperId))} ${tlClock(o.s)}</option>`).join('')}<option value="none" ${tlPin(manualTasksFor(pid).find(x=>x.id===t.id))==='none'?'selected':''}>No slot</option></select></div>`).join('');
 }
 function tlOpenSheet(id, draft){
@@ -23396,6 +23430,7 @@ function tlStartTimer(slotId){
 function tlRangeLabel(){ const r = tlRange(); return (r.a===TL_D0 && r.b===TL_D1) ? 'All day' : `${tlClock(r.a)} – ${tlClock(r.b)}`; }
 const TL_HOUR_PRESETS = [['All day',300,1740],['6 am – 10 pm',360,1320],['9 am – 11 pm',540,1380],['12 pm – 5 am',720,1740],['6 pm – 5 am',1080,1740],['5 am – 2 pm',300,840]];
 function tlOpenHours(){
+  if(tlRO()) return;
   const r = tlRange();
   tlCopySheet(`<div class="tl-sh-lbl">Show these hours</div>
     <div class="tl-sh-row2"><label>From <input type="time" id="tl-ha" value="${tlInput(r.a)}" step="3600"></label><label>To <input type="time" id="tl-hb" value="${tlInput(r.b)}" step="3600"></label></div>
@@ -23414,7 +23449,8 @@ function tlHoursSave(){
   let clipped = false; if(b > TL_D1){ b = TL_D1; clipped = true; }
   a = Math.max(TL_D0, Math.min(a, TL_D1)); 
   if(b - a < 180){ showToast('Show at least 3 hours.'); return; }
-  S.local.tlRange = (a===TL_D0 && b===TL_D1) ? null : {a, b}; try{ saveLocal(); }catch(e){}
+  const me = S.local.myProfile; if(tlPid()!==me){ tlCloseSheet(); return; }          // someone else's timeline is view-only: its hours are theirs to set
+  const store = tlStore(me, true); store.range = {a, b}; delete S.local.tlRange; try{ saveLocal(); }catch(e){} saveShared();
   tlCloseSheet(); S._tlScroll = null; tlRedraw();
   showToast(clipped ? `Showing ${tlClock(a)} – 5 am (the study day ends at 5 am).` : 'Hours updated.');
 }
@@ -25832,7 +25868,7 @@ function toggleSettingsSection(key){
   renderApp();
 }
 // Shown at the foot of Settings: which build this device is running (bump with sw.js CACHE_VERSION on every delivery).
-const APP_VERSION = 'v274';
+const APP_VERSION = 'v275';
 function viewSettings(){
   const me = S.local.myProfile;
   const rows = SETTINGS_SECTIONS.filter(s=>!s.umangOnly || me==='umang');
@@ -27570,6 +27606,7 @@ function bootStartBackgroundWork(){
   }, 3000);
   removeAutoRevisionTasksOnce(); // v191
   maybeRolloverOverdueTasks(); // same convention — rolls overdue incomplete tasks onto today
+  if(typeof tlMigrateRange==='function') tlMigrateRange(); // v275: Timeline hours are per profile now (synced); copies this phone's old setting into the profile's own timeline data once
   refreshAllTargets(S.local.myProfile); // snapshots progress + fires completion celebrations on every load (own targets only -- see checkTargetCompletion)
   applyPendingTimerActionFromUrl();
 }

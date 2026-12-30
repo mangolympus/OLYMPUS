@@ -393,7 +393,8 @@
 // v272 — one slot-order rule for Planner / Today's Plan / Timeline sheets (pins honoured, stale hand order ignored); slot line on Planner tasks; version tag in Settings
 // v273 — Planner rows: slot in its own column ("Slot 1 · 3 pm"), reorder grip removed (hold & drag stays), titles start with the paper name
 // v274 — audit: a task's "No slot" pin only counts on the day it was set; Today's Plan + Timeline sheet use the paper-first wording and Today's Plan shows each item's slot
-const CACHE_VERSION = 'olympus-v274';
+// v275 — Timeline hours are per profile (synced; the other profile's Timeline shows their hours, view-only); a revision planned on several days is numbered (1/3), (2/3)…
+const CACHE_VERSION = 'olympus-v275';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
