@@ -24126,13 +24126,14 @@ function calendarGrid(profileId, isMe){
   PAPERS.forEach(p=> mockScoresFor(profileId,p.id).forEach(s=>{ if(s.date) mockDates.add(s.date); }));
 
   const taskDates = new Set(); manualTasksFor(profileId).forEach(t=>{ if(t.date && !t.done) taskDates.add(t.date); });
-  let monthHours = 0, activeDays = 0, bestH = 0, bestD = 0;
+  let monthHours = 0, activeDays = 0, bestH = 0, bestD = 0, elapsedDays = 0;   // v277: elapsedDays = days of this month up to and including today (all of them for a past month, none for a future one)
   const doneMap = calDoneMap(profileId, year, month); let doneLec = 0, doneTask = 0;
   let cells = '';
   for(let i=0;i<startDow;i++) cells += `<div class="cal-cell blank"></div>`;
   for(let d=1; d<=daysInMonth; d++){
     const iso = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const hrs = iso===todayIso ? liveHoursOnDate(profileId, iso) : hoursOnDate(profileId, iso); // v199: the Timer's own figure (a running session counts)
+    if(iso <= todayIso) elapsedDays++;
     if(hrs>0){ monthHours += hrs; activeDays++; if(hrs > bestH){ bestH = hrs; bestD = d; } }
     const dn = doneMap[iso]; if(dn){ doneLec += dn.lec; doneTask += dn.task; }
     const act = !(hrs>0) && dn ? dn.lec+dn.task : 0;
@@ -24170,7 +24171,7 @@ function calendarGrid(profileId, isMe){
   ${archNote}
   <div class="cal-stats">
     <div><b>${tcFmtH(monthHours)}</b><span>studied</span></div>
-    <div><b>${activeDays}<i>/${daysInMonth}</i></b><span>active days</span></div>
+    <div title="${elapsedDays ? 'Average hours studied per day over the '+elapsedDays+' day'+(elapsedDays===1?'':'s')+' so far' : 'Nothing to average yet'}"><b>${elapsedDays ? tcFmtH(monthHours/elapsedDays) : '—'}</b><span>${elapsedDays ? 'avg · '+elapsedDays+' day'+(elapsedDays===1?'':'s') : 'avg / day'}</span></div>
     <div><b>${bestH>0 ? bestH.toFixed(1)+'h' : '—'}</b><span>${bestH>0 ? 'best · '+bestD+' '+first.toLocaleDateString('en-IN',{month:'short'}) : 'best day'}</span></div>
   </div>
   <div class="cal-grid">
@@ -25878,7 +25879,7 @@ function toggleSettingsSection(key){
   renderApp();
 }
 // Shown at the foot of Settings: which build this device is running (bump with sw.js CACHE_VERSION on every delivery).
-const APP_VERSION = 'v276';
+const APP_VERSION = 'v277';
 function viewSettings(){
   const me = S.local.myProfile;
   const rows = SETTINGS_SECTIONS.filter(s=>!s.umangOnly || me==='umang');

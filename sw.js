@@ -395,7 +395,8 @@
 // v274 — audit: a task's "No slot" pin only counts on the day it was set; Today's Plan + Timeline sheet use the paper-first wording and Today's Plan shows each item's slot
 // v275 — Timeline hours are per profile (synced; the other profile's Timeline shows their hours, view-only); a revision planned on several days is numbered (1/3), (2/3)…
 // v276 — Timer: Mangu vs Chinnu chart 1.5x taller, dashed lines = each person's average; hang hardening (sync download now time-limited, login time-limited, day-walk loops capped)
-const CACHE_VERSION = 'olympus-v276';
+// v277 — Planner calendar: the "active days" tile is now the average hours studied per day, counted over the days elapsed so far in the month
+const CACHE_VERSION = 'olympus-v277';
 
 // NOTE: intro.mp4 is deliberately NOT in APP_SHELL below. It is ~1.7 MB and only ever
 // played by the "Replay Intro" button in Settings > About, so precaching it would put the
