@@ -2725,7 +2725,11 @@ html[data-mode="light"] .tm-page .card{background:linear-gradient(180deg,var(--s
 .tc-verdict{text-align:center;font-size:12px;margin:10px 0 4px;color:var(--text-muted)}.tc-verdict b{font-weight:800}
 .tc-svg{display:block;width:100%;height:auto;max-width:620px;margin:0 auto;overflow:visible}
 .tc-grid{stroke:var(--border);stroke-width:.7;stroke-dasharray:2 4;opacity:.8}.tc-grid.base{stroke-dasharray:none;opacity:1;stroke-width:1}
-.tc-tgt{stroke-width:1.1;stroke-dasharray:4 3;opacity:.75}
+.tc-avg{stroke-width:1.3;stroke-dasharray:4.5 4.5;opacity:.9;animation:tcAvgIn .7s .45s both}
+.tc-avgl{font-size:8.2px;font-weight:800;animation:tcAvgIn .7s .6s both}
+@keyframes tcAvgIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tc-avg,.tc-avgl{animation:none}}
+.tc-vs{flex-basis:100%;display:flex;justify-content:center;gap:14px;font-size:10.5px;font-weight:700;margin-top:1px}
 .tc-ax{font-size:8px;fill:var(--text-faint)}.tc-ax.tgt{fill:var(--text-muted);font-weight:700}
 .tc-lbl{font-size:8.6px;font-weight:700;fill:var(--text-faint)}.tc-lbl.sm{font-size:8px;font-weight:600}.tc-lbl.on{fill:var(--text);font-weight:800}
 .tc-svg{touch-action:pan-y;-webkit-tap-highlight-color:transparent;cursor:crosshair;outline:none;border-radius:12px;user-select:none;-webkit-user-select:none}
@@ -7372,7 +7376,7 @@ function liveStreak(profileId){
   const L = liveSessionInfo(profileId);
   if(L) dates.add(L.date);
   let n=0; let d = new Date(todayStr()+'T00:00:00');
-  while(dates.has(localDateStr(d))){ n++; d.setDate(d.getDate()-1); }
+  while(n < 3700 && dates.has(localDateStr(d))){ n++; d.setDate(d.getDate()-1); }
   return n;
 }
 function totalHours(profileId){ return logsFor(profileId).reduce((s,l)=>s+Number(l.hours||0),0); }
@@ -7382,7 +7386,7 @@ function streak(profileId){
   // this would show a broken streak during the 12 AM–5 AM tail end of a study day that
   // already has hours logged (just dated to the day it started, per the 5 AM boundary).
   let n=0; let d = new Date(todayStr()+'T00:00:00');
-  while(dates.has(localDateStr(d))){ n++; d.setDate(d.getDate()-1); }
+  while(n < 3700 && dates.has(localDateStr(d))){ n++; d.setDate(d.getDate()-1); }
   return n;
 }
 function activeDaysCount(profileId){ return new Set(logsFor(profileId).map(l=>l.date)).size; }
@@ -7476,14 +7480,14 @@ function habitStreak(profileId, habitId){
   const createdDate = h && h.createdAt ? studyDayOf(h.createdAt) : null;
   let n=0; let d = new Date(todayStr()+'T00:00:00');
   if(h && h.type==='auto-target'){
-    while((!createdDate || localDateStr(d)>=createdDate) && isHabitDoneOn(profileId, localDateStr(d), habitId)){
+    while(n < 3700 && (!createdDate || localDateStr(d)>=createdDate) && isHabitDoneOn(profileId, localDateStr(d), habitId)){
       n++; d.setDate(d.getDate()-1);
     }
     return n;
   }
   const log = (S.shared.habitLog && S.shared.habitLog[profileId]) || {};
   const dates = new Set(Object.keys(log).filter(dd=> log[dd][habitId] && log[dd][habitId].completed));
-  while(dates.has(localDateStr(d))){ n++; d.setDate(d.getDate()-1); }
+  while(n < 3700 && dates.has(localDateStr(d))){ n++; d.setDate(d.getDate()-1); }
   return n;
 }
 // A "perfect day" = every eligible habit checked. Streak of consecutive perfect days,
@@ -11777,7 +11781,7 @@ function diaryStreakInfo(profileId){
   const by = (S.shared.diaryReflections && S.shared.diaryReflections[profileId]) || {};
   const closed = new Set(Object.keys(by).filter(d=>by[d] && by[d].closedAt));
   const today = todayStr(), yest = tgAddDays(today, -1);
-  let cur = 0; { let d = closed.has(today) ? today : yest; while(closed.has(d)){ cur++; d = tgAddDays(d, -1); } }
+  let cur = 0; { let d = closed.has(today) ? today : yest; while(cur < 3700 && closed.has(d)){ cur++; d = tgAddDays(d, -1); } }
   const sorted = Array.from(closed).sort();
   let best = 0, run = 0, prev = null;
   sorted.forEach(d=>{ run = (prev && tgAddDays(prev, 1) === d) ? run+1 : 1; if(run > best) best = run; prev = d; });
@@ -13323,7 +13327,7 @@ function targetPerformance(profileId, t){
   const hoursByDay = {}; logs.forEach(l=>{ if(l.date) hoursByDay[l.date] = (hoursByDay[l.date]||0) + Number(l.hours||0); });
   let hours = 0, studyDays = 0;
   Object.keys(hoursByDay).forEach(d=>{ if(d >= start && d <= last && hoursByDay[d] > 0){ hours += hoursByDay[d]; studyDays++; } });
-  let streak = 0; { let d = (hoursByDay[last] > 0) ? last : tgAddDays(last, -1); while(hoursByDay[d] > 0){ streak++; d = tgAddDays(d, -1); } }
+  let streak = 0; { let d = (hoursByDay[last] > 0) ? last : tgAddDays(last, -1); while(streak < 3700 && hoursByDay[d] > 0){ streak++; d = tgAddDays(d, -1); } }
   const gained = cur - startV;
   return {b, s, u, start, last, totalDays, elapsed, timePct, startV, goal, cur, workPct, expected, gap, map, days14, week1, week0, best,
     hours, studyDays, streak, hoursByDay, hoursPerUnit: (gained > 0 && hours > 0) ? hours/gained : null,
@@ -20673,10 +20677,13 @@ function tcDateOf(i, n, offset){
   return new Date(end.getTime() - (n-1-i)*86400000);
 }
 function tcFmtH(h){ const t = Math.round((h||0)*60), H = Math.floor(t/60), M = t%60; return H ? (M ? `${H}h ${M}m` : `${H}h`) : (M ? `${M}m` : '0h'); }
-function tcStep(max){ for(const st of [0.5,1,2,3,4,5,10,20,25,50,100]) if(max/st <= 4) return st; return Math.ceil(max/4); }
-function tcDetailHtml(label, hA, hB, a, b){
+function tcStep(max){ for(const st of [0.5,1,2,3,4,5,10,20,25,50,100]) if(max/st <= 5) return st; return Math.ceil(max/5); }   // v276: the chart is 1.5x taller, so one more guide line fits
+// v276: avgA/avgB (each person's average over the window, the same number as the "/day avg" in the cards and the dashed lines) add a second line: how far that day was above or below it.
+function tcVs(h, avg){ const d = h - avg; return Math.abs(d) < 1/120 ? 'on avg' : (d > 0 ? '▲ ' : '▼ ') + tcFmtH(Math.abs(d)) + (d > 0 ? ' above avg' : ' below avg'); }
+function tcDetailHtml(label, hA, hB, a, b, avgA, avgB){
   const lv = Math.abs(hA-hB) < 1/120;
-  return `<b>${label}</b><span style="color:var(--umang)">${a} <b>${tcFmtH(hA)}</b></span><span style="color:var(--chetna)">${b} <b>${tcFmtH(hB)}</b></span><em>${lv ? (hA||hB ? 'Level' : 'Rest day') : (hA > hB ? a : b)+' +'+tcFmtH(Math.abs(hA-hB))}</em>`;
+  const vs = Number.isFinite(avgA) && Number.isFinite(avgB) ? `<div class="tc-vs"><span style="color:var(--umang)">${tcVs(hA, avgA)}</span><span style="color:var(--chetna)">${tcVs(hB, avgB)}</span></div>` : '';
+  return `<b>${label}</b><span style="color:var(--umang)">${a} <b>${tcFmtH(hA)}</b></span><span style="color:var(--chetna)">${b} <b>${tcFmtH(hB)}</b></span><em>${lv ? (hA||hB ? 'Level' : 'Rest day') : (hA > hB ? a : b)+' +'+tcFmtH(Math.abs(hA-hB))}</em>${vs}`;
 }
 // Select a day. In-place DOM update (no rebuild) so dragging a finger across the chart stays smooth and never loses the pointer.
 function timerChartSelect(i, svg){
@@ -20689,7 +20696,7 @@ function timerChartSelect(i, svg){
   q('.tc-sa', e=>{ e.setAttribute('cx', p[0]); e.setAttribute('cy', p[1]); });
   q('.tc-sb', e=>{ e.setAttribute('cx', p[0]); e.setAttribute('cy', p[2]); });
   svg.querySelectorAll('.tc-lbl').forEach(e=> e.classList.toggle('on', e.getAttribute('data-i')==String(i)));
-  const det = svg.parentNode.querySelector('.tc-detail'); if(det) det.innerHTML = tcDetailHtml(p[3], p[4], p[5], svg.getAttribute('data-na'), svg.getAttribute('data-nb'));
+  const det = svg.parentNode.querySelector('.tc-detail'); if(det) det.innerHTML = tcDetailHtml(p[3], p[4], p[5], svg.getAttribute('data-na'), svg.getAttribute('data-nb'), parseFloat(svg.getAttribute('data-avga')), parseFloat(svg.getAttribute('data-avgb')));
 }
 function timerChartScrub(ev){
   const svg = ev.currentTarget; if(ev.type==='pointermove' && ev.pointerType==='mouse' && ev.buttons===0) return; // mouse: hover doesn't select, press/drag does — avoids flicker while the cursor just passes over
@@ -20727,10 +20734,10 @@ function timerTrendSection(){
   let ledA = 0, ledB = 0; for(let i=0;i<n;i++){ if(Math.abs(hA[i]-hB[i]) < 1/120) continue; if(hA[i] > hB[i]) ledA++; else ledB++; }
   const diff = sumA - sumB, lead = Math.abs(diff) < 1/60 ? null : (diff > 0 ? a : b);
   // geometry — true aspect ratio, scales uniformly
-  const W = 340, H = isMonth ? 190 : 200, L = 30, R = 10, T = 18, B = 30, pw = W-L-R, ph = H-T-B;
-  const tgtA = S.shared.targets && S.shared.targets[a.id] || 4, tgtB = S.shared.targets && S.shared.targets[b.id] || 4;
+  const W = 340, H = isMonth ? 285 : 300, L = 30, R = 36, T = 20, B = 30, pw = W-L-R, ph = H-T-B;   // v276: 1.5x taller (was 190 / 200); R leaves a gutter for the two average figures
+  const avgA = sumA/n, avgB = sumB/n;   // v276: the two dashed lines are each person's average per day over this window (same figure as the cards)
   const dataMax = Math.max(1, ...hA, ...hB);
-  const rawMax = Math.max(dataMax, Math.min(Math.max(tgtA, tgtB), dataMax*1.35));
+  const rawMax = dataMax;
   const step = tcStep(rawMax), maxY = Math.ceil(rawMax/step - 1e-9)*step || step;
   const X = i => L + (n===1 ? pw/2 : pw*i/(n-1)), Y = v => T + ph - (v/maxY)*ph;
   const ptsA = hA.map((v,i)=>[X(i), Y(v)]), ptsB = hB.map((v,i)=>[X(i), Y(v)]);
@@ -20747,12 +20754,15 @@ function timerTrendSection(){
   const area = pts => path(pts) + ` L${pts[pts.length-1][0].toFixed(1)},${T+ph} L${pts[0][0].toFixed(1)},${T+ph} Z`;
   const gid = 'tc'+liveHash(JSON.stringify([hA.map(v=>Math.round(v*60)), hB.map(v=>Math.round(v*60)), mode, offset])); // deterministic: an unchanged chart is recognised as unchanged by the live-region patcher (selection is applied separately)
   const todayIdx = offset===0 ? n-1 : -1;
-  const same = Math.abs(tgtA-tgtB) < 0.01;
   let g = `<defs>
     <linearGradient id="${gid}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--umang)" stop-opacity=".22"/><stop offset="1" stop-color="var(--umang)" stop-opacity="0"/></linearGradient>
     <linearGradient id="${gid}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--chetna)" stop-opacity=".22"/><stop offset="1" stop-color="var(--chetna)" stop-opacity="0"/></linearGradient></defs>`;
   for(let v=0; v<=maxY+1e-9; v+=step){ const yy = Y(v); g += `<line x1="${L}" x2="${W-R}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" class="tc-grid${v===0?' base':''}"/><text x="${L-5}" y="${(yy+2.8).toFixed(1)}" text-anchor="end" class="tc-ax">${v===0?'0':(step<1?v.toFixed(1):v)+'h'}</text>`; }
-  [[tgtA,'var(--umang)'],[tgtB,'var(--chetna)']].forEach(([t,c],k)=>{ if(t > maxY || (same && k===1)) return; g += `<line x1="${L}" x2="${W-R}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}" class="tc-tgt" style="stroke:${same?'var(--text-muted)':c}"/>`; });
+  // average lines: dashes of the two colours interleave if they land on top of each other. Each line's figure sits in the gutter to the right of the plot (never on top of the curves);
+  // if the two lines are closer than a label's height, the labels move apart symmetrically while the lines stay exact.
+  { const it = [[avgA,'var(--umang)',0],[avgB,'var(--chetna)',4.5]].filter(x=>x[0] > 0.02).map(([v,c,off])=>({v,c,off,y:Y(v),ly:Y(v)}));
+    if(it.length===2){ const lo = it[0].y <= it[1].y ? it[0] : it[1], hi = lo===it[0] ? it[1] : it[0], gap = hi.y-lo.y; if(gap < 10){ lo.ly = lo.y-(10-gap)/2; hi.ly = hi.y+(10-gap)/2; } }
+    it.forEach(o=>{ g += `<line x1="${L}" x2="${W-R}" y1="${o.y.toFixed(1)}" y2="${o.y.toFixed(1)}" class="tc-avg" style="stroke:${o.c};stroke-dashoffset:${o.off}"/><text x="${W-R+4}" y="${(o.ly+2.8).toFixed(1)}" class="tc-avgl" style="fill:${o.c}">${tcFmtH(o.v)}</text>`; }); }
     if(todayIdx >= 0) g += `<line x1="${X(todayIdx).toFixed(1)}" x2="${X(todayIdx).toFixed(1)}" y1="${T}" y2="${T+ph}" class="tc-today"/>`;
   g += `<path d="${area(ptsB)}" fill="url(#${gid}b)" class="chart-animate trend-area"/><path d="${area(ptsA)}" fill="url(#${gid}a)" class="chart-animate trend-area"/>`;
   [[ptsB,'var(--chetna)'],[ptsA,'var(--umang)']].forEach(([pts,c])=>{ const len = plen(pts);
@@ -20785,11 +20795,11 @@ function timerTrendSection(){
     </div>
     <div class="tc-stats">${sc(a, sumA, hA, bA, 'umang')}${sc(b, sumB, hB, bB, 'chetna')}</div>
     <div class="tc-verdict" style="${lead ? 'color:var(--'+lead.color+')' : ''}">${lead ? `<b>${lead.nick} +${tcFmtH(Math.abs(diff))}</b> · led ${lead.id===a.id?ledA:ledB} of ${n} days` : `<b>Level overall</b> · ${a.nick} led ${ledA} days, ${b.nick} ${ledB}`}</div>
-    <svg class="tc-svg" viewBox="0 0 ${W} ${H}" tabindex="0" role="img" data-pts='${data}' data-sel="${sel}" data-n="${n}" data-l="${L}" data-pw="${pw}" data-na="${a.nick}" data-nb="${b.nick}"
+    <svg class="tc-svg" viewBox="0 0 ${W} ${H}" tabindex="0" role="img" data-pts='${data}' data-sel="${sel}" data-n="${n}" data-l="${L}" data-pw="${pw}" data-na="${a.nick}" data-nb="${b.nick}" data-avga="${avgA.toFixed(4)}" data-avgb="${avgB.toFixed(4)}"
       aria-label="Study hours per day, ${a.nick} versus ${b.nick}, ${rangeLabel}. Use left and right arrows to read each day."
       onpointerdown="timerChartScrub(event)" onpointermove="timerChartScrub(event)" onkeydown="timerChartKey(event)">${g}</svg>
-    <div class="tc-detail" aria-live="polite">${tcDetailHtml(dayName(sel), hA[sel], hB[sel], a.nick, b.nick)}</div>
-    <div class="tc-legend"><span><i style="background:var(--umang)"></i>${a.nick}</span><span><i style="background:var(--chetna)"></i>${b.nick}</span><span><i class="dash"></i>Daily target${same ? ' '+tcFmtH(tgtA) : ''}</span></div>
+    <div class="tc-detail" aria-live="polite">${tcDetailHtml(dayName(sel), hA[sel], hB[sel], a.nick, b.nick, avgA, avgB)}</div>
+    <div class="tc-legend"><span><i style="background:var(--umang)"></i>${a.nick}</span><span><i style="background:var(--chetna)"></i>${b.nick}</span><span><i class="dash" style="border-top-color:var(--umang)"></i><i class="dash" style="border-top-color:var(--chetna)"></i>Average</span></div>
   </div>`;
 }
 
@@ -25868,7 +25878,7 @@ function toggleSettingsSection(key){
   renderApp();
 }
 // Shown at the foot of Settings: which build this device is running (bump with sw.js CACHE_VERSION on every delivery).
-const APP_VERSION = 'v275';
+const APP_VERSION = 'v276';
 function viewSettings(){
   const me = S.local.myProfile;
   const rows = SETTINGS_SECTIONS.filter(s=>!s.umangOnly || me==='umang');
@@ -27009,7 +27019,7 @@ async function appSyncRequest(method, fileName, payload, opts){
   // to its own file (below) is the real fix for the main data blob's size — this wider margin
   // is just headroom against the same thing happening again as any one file grows.
   const controller = new AbortController();
-  const timeoutId = setTimeout(()=>controller.abort(), 20000);
+  let timeoutId = setTimeout(()=>controller.abort(), 20000);
   let r;
   try{
     r = await fetch(url, {
@@ -27019,11 +27029,15 @@ async function appSyncRequest(method, fileName, payload, opts){
       // stale cached response would look exactly like "the partner's live status never updates."
     });
   } catch(e){
+    clearTimeout(timeoutId);
     if(e.name === 'AbortError') throw new Error('Sync timed out');
     throw e;
-  } finally {
-    clearTimeout(timeoutId);
   }
+  // v276: the 20 s wait above only covered the ANSWER starting to arrive. The body (the whole data file, several MB) was then read with no limit at all, so on a weak
+  // connection that stalled half-way the request never finished -- the spinner never stopped and every later save queued up behind it. The same abort signal now also
+  // covers reading the body, with a longer allowance (45 s) because a big file on a slow line is genuinely slow, not stuck.
+  clearTimeout(timeoutId); timeoutId = setTimeout(()=>controller.abort(), 45000);
+  try{
   if(r.status === 401){
     // Token expired or was rejected server-side — drop the local session so the next render
     // shows the login screen again, rather than silently failing sync forever with no
@@ -27034,7 +27048,13 @@ async function appSyncRequest(method, fileName, payload, opts){
   }
   if(r.status === 400 && usedGzip){ _gzipOk = false; return appSyncRequest(method, fileName, payload, opts); } // server predates compressed uploads
   if(!r.ok){ const err = new Error(`Sync ${r.status}`); err.status = r.status; throw err; }
-  return r.json();
+  return await r.json();
+  }catch(e){
+    if(e && (e.name === 'AbortError' || controller.signal.aborted)) throw new Error('Sync timed out');
+    throw e;
+  }finally{
+    clearTimeout(timeoutId);
+  }
 }
 // Thin compatibility wrappers so the photos/archive call sites (loadChatPhotos,
 // saveChatPhotos, loadArchive, saveArchive — all pre-existing, unrelated to this
@@ -27670,15 +27690,21 @@ function appLogout(){
 }
 
 async function attemptPasswordLogin(profile, password){
-  const res = await fetch('/api/auth', {
-    method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({ profile, password })
-  });
-  if(!res.ok){
-    const err = await res.json().catch(()=>({}));
-    throw new Error(err.error || 'Login failed');
-  }
-  const { token, expiresAt } = await res.json();
+  // v276: bounded wait (a stalled connection used to leave the login button spinning forever)
+  const _ac = new AbortController(), _at = setTimeout(()=>_ac.abort(), 20000);
+  let res, data;
+  try{
+    res = await fetch('/api/auth', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ profile, password }), signal: _ac.signal
+    });
+    data = await res.json().catch(()=>({}));
+  }catch(e){
+    if(_ac.signal.aborted) throw new Error('Login timed out — check your connection and try again');
+    throw e;
+  }finally{ clearTimeout(_at); }
+  if(!res.ok) throw new Error(data.error || 'Login failed');
+  const { token, expiresAt } = data;
   S.appSession = { profile, token, expiresAt };
   saveAppSession(S.appSession);
   S.local.myProfile = profile; // identity is fixed by which password was entered, same principle as the old email-mapping, just simpler
