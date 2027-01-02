@@ -2725,10 +2725,7 @@ html[data-mode="light"] .tm-page .card{background:linear-gradient(180deg,var(--s
 .tc-verdict{text-align:center;font-size:12px;margin:10px 0 4px;color:var(--text-muted)}.tc-verdict b{font-weight:800}
 .tc-svg{display:block;width:100%;height:auto;max-width:620px;margin:0 auto;overflow:visible}
 .tc-grid{stroke:var(--border);stroke-width:.7;stroke-dasharray:2 4;opacity:.8}.tc-grid.base{stroke-dasharray:none;opacity:1;stroke-width:1}
-.tc-avg{stroke-width:1.3;stroke-dasharray:4.5 4.5;opacity:.9;animation:tcAvgIn .7s .45s both}
-.tc-avgl{font-size:8.2px;font-weight:800;animation:tcAvgIn .7s .6s both}
-@keyframes tcAvgIn{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.tc-avg,.tc-avgl{animation:none}}
+.tc-avg{opacity:.95}
 .tc-vs{flex-basis:100%;display:flex;justify-content:center;gap:14px;font-size:10.5px;font-weight:700;margin-top:1px}
 .tc-ax{font-size:8px;fill:var(--text-faint)}.tc-ax.tgt{fill:var(--text-muted);font-weight:700}
 .tc-lbl{font-size:8.6px;font-weight:700;fill:var(--text-faint)}.tc-lbl.sm{font-size:8px;font-weight:600}.tc-lbl.on{fill:var(--text);font-weight:800}
@@ -2740,8 +2737,8 @@ html[data-mode="light"] .tm-page .card{background:linear-gradient(180deg,var(--s
 .tc-mom{font-weight:800;margin-top:1px}.tc-mom.up{color:var(--green)}.tc-mom.dn{color:var(--red,#e5584f)}
 .tc-detail{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 12px;margin:8px 0 0;padding:9px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);font-size:11.5px}
 .tc-detail>b{color:var(--text);font-weight:800}.tc-detail span b{font-weight:800}.tc-detail em{font-style:normal;color:var(--text-muted);font-weight:700;font-size:11px}
-.tc-legend{display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:11px;color:var(--text-muted)}
-.tc-legend span{display:flex;align-items:center;gap:6px}.tc-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}.tc-legend i.dash{width:14px;height:0;border-top:1.5px dashed var(--text-muted);border-radius:0}
+.tc-legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:10px;font-size:11px;color:var(--text-muted)}
+.tc-legend em{font-style:normal;font-weight:700;color:var(--text)}.tc-legend span{display:flex;align-items:center;gap:6px}.tc-legend i{width:9px;height:9px;border-radius:3px;display:inline-block}.tc-legend i.dash{width:14px;height:0;border-top:1.5px dashed var(--text-muted);border-radius:0}
 /* ═══ v215 — STUDY TIMER: live dial, press-feedback buttons, today's-hours card ═══════════════════════════════════ */
 .tm-card{position:relative;overflow:hidden;padding:18px 14px 14px!important;transition:border-color .4s,box-shadow .4s}
 .tm-card[data-st="running"]{border-color:color-mix(in srgb,var(--good) 55%,var(--border))!important;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 6%,transparent),0 0 0 1px color-mix(in srgb,var(--good) 18%,transparent),0 18px 40px -22px color-mix(in srgb,var(--good) 55%,transparent)}
@@ -20734,7 +20731,7 @@ function timerTrendSection(){
   let ledA = 0, ledB = 0; for(let i=0;i<n;i++){ if(Math.abs(hA[i]-hB[i]) < 1/120) continue; if(hA[i] > hB[i]) ledA++; else ledB++; }
   const diff = sumA - sumB, lead = Math.abs(diff) < 1/60 ? null : (diff > 0 ? a : b);
   // geometry — true aspect ratio, scales uniformly
-  const W = 340, H = isMonth ? 285 : 300, L = 30, R = 36, T = 20, B = 30, pw = W-L-R, ph = H-T-B;   // v276: 1.5x taller (was 190 / 200); R leaves a gutter for the two average figures
+  const W = 340, H = isMonth ? 228 : 240, L = 22, R = 14, T = 20, B = 30, pw = W-L-R, ph = H-T-B;   // v278: plot fills the card (tight left/right margins: just room for the hour labels and the 'Today' label); height = v276's 1.5x minus 20% (240 / 228; originally 200 / 190)
   const avgA = sumA/n, avgB = sumB/n;   // v276: the two dashed lines are each person's average per day over this window (same figure as the cards)
   const dataMax = Math.max(1, ...hA, ...hB);
   const rawMax = dataMax;
@@ -20758,11 +20755,10 @@ function timerTrendSection(){
     <linearGradient id="${gid}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--umang)" stop-opacity=".22"/><stop offset="1" stop-color="var(--umang)" stop-opacity="0"/></linearGradient>
     <linearGradient id="${gid}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--chetna)" stop-opacity=".22"/><stop offset="1" stop-color="var(--chetna)" stop-opacity="0"/></linearGradient></defs>`;
   for(let v=0; v<=maxY+1e-9; v+=step){ const yy = Y(v); g += `<line x1="${L}" x2="${W-R}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" class="tc-grid${v===0?' base':''}"/><text x="${L-5}" y="${(yy+2.8).toFixed(1)}" text-anchor="end" class="tc-ax">${v===0?'0':(step<1?v.toFixed(1):v)+'h'}</text>`; }
-  // average lines: dashes of the two colours interleave if they land on top of each other. Each line's figure sits in the gutter to the right of the plot (never on top of the curves);
-  // if the two lines are closer than a label's height, the labels move apart symmetrically while the lines stay exact.
-  { const it = [[avgA,'var(--umang)',0],[avgB,'var(--chetna)',4.5]].filter(x=>x[0] > 0.02).map(([v,c,off])=>({v,c,off,y:Y(v),ly:Y(v)}));
-    if(it.length===2){ const lo = it[0].y <= it[1].y ? it[0] : it[1], hi = lo===it[0] ? it[1] : it[0], gap = hi.y-lo.y; if(gap < 10){ lo.ly = lo.y-(10-gap)/2; hi.ly = hi.y+(10-gap)/2; } }
-    it.forEach(o=>{ g += `<line x1="${L}" x2="${W-R}" y1="${o.y.toFixed(1)}" y2="${o.y.toFixed(1)}" class="tc-avg" style="stroke:${o.c};stroke-dashoffset:${o.off}"/><text x="${W-R+4}" y="${(o.ly+2.8).toFixed(1)}" class="tc-avgl" style="fill:${o.c}">${tcFmtH(o.v)}</text>`; }); }
+  // average lines: one dashed line per person at their average per day for this window. Drawn exactly like the curves (colour as an attribute, no animation) so they always show;
+  // the dashes of the two colours interleave when the averages coincide. The figures are in the legend under the chart.
+  [[avgA,'var(--umang)',0],[avgB,'var(--chetna)',4.5]].forEach(([v,c,off])=>{ if(!(v > 0.02)) return; const yy = Y(v).toFixed(1);
+    g += `<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" class="tc-avg" stroke="${c}" stroke-width="1.3" stroke-dasharray="4.5 4.5" stroke-dashoffset="${off}"/>`; });
     if(todayIdx >= 0) g += `<line x1="${X(todayIdx).toFixed(1)}" x2="${X(todayIdx).toFixed(1)}" y1="${T}" y2="${T+ph}" class="tc-today"/>`;
   g += `<path d="${area(ptsB)}" fill="url(#${gid}b)" class="chart-animate trend-area"/><path d="${area(ptsA)}" fill="url(#${gid}a)" class="chart-animate trend-area"/>`;
   [[ptsB,'var(--chetna)'],[ptsA,'var(--umang)']].forEach(([pts,c])=>{ const len = plen(pts);
@@ -20799,7 +20795,7 @@ function timerTrendSection(){
       aria-label="Study hours per day, ${a.nick} versus ${b.nick}, ${rangeLabel}. Use left and right arrows to read each day."
       onpointerdown="timerChartScrub(event)" onpointermove="timerChartScrub(event)" onkeydown="timerChartKey(event)">${g}</svg>
     <div class="tc-detail" aria-live="polite">${tcDetailHtml(dayName(sel), hA[sel], hB[sel], a.nick, b.nick, avgA, avgB)}</div>
-    <div class="tc-legend"><span><i style="background:var(--umang)"></i>${a.nick}</span><span><i style="background:var(--chetna)"></i>${b.nick}</span><span><i class="dash" style="border-top-color:var(--umang)"></i><i class="dash" style="border-top-color:var(--chetna)"></i>Average</span></div>
+    <div class="tc-legend"><span><i style="background:var(--umang)"></i>${a.nick}<i class="dash" style="border-top-color:var(--umang)"></i><em>avg ${tcFmtH(avgA)}</em></span><span><i style="background:var(--chetna)"></i>${b.nick}<i class="dash" style="border-top-color:var(--chetna)"></i><em>avg ${tcFmtH(avgB)}</em></span></div>
   </div>`;
 }
 
@@ -25879,7 +25875,7 @@ function toggleSettingsSection(key){
   renderApp();
 }
 // Shown at the foot of Settings: which build this device is running (bump with sw.js CACHE_VERSION on every delivery).
-const APP_VERSION = 'v277';
+const APP_VERSION = 'v278';
 function viewSettings(){
   const me = S.local.myProfile;
   const rows = SETTINGS_SECTIONS.filter(s=>!s.umangOnly || me==='umang');
