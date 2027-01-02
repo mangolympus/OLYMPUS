@@ -3608,7 +3608,7 @@ body.jy-sheet-open{overflow:hidden}
 .hl-today{fill:color-mix(in srgb,var(--text) 6%,transparent)}
 .hl>svg,.hl .hl-track{max-width:440px;margin-left:auto;margin-right:auto}
 .hl-note{margin:6px 2px 12px;font-size:10px;line-height:1.45;color:var(--text-faint)}
-.hl-btns{display:flex;gap:8px;flex-wrap:wrap}
+.hl-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 /* v173 head-to-head comparison */
 .hh-card{padding:14px 14px 12px}
 .hh-seg{justify-content:flex-start;margin-bottom:6px;padding-right:0;-webkit-mask-image:none;mask-image:none}   /* v264: centred flex rows cut off their first chip on narrow phones (unreachable by scrolling); auto margins centre them only when they fit */
@@ -20174,6 +20174,10 @@ function homeLecInner(viewedId){
   // the buttons are gone; the paper name opens your own lectures list.)
   const cnt = rows.filter(r=>r.total).map(r=>`<span><i style="color:var(--${r.prof.color})">●</i> ${hlWho(r)} <b>${by==='h' && r.timed ? jyNum(r.hDone)+'h of '+jyNum(r.hTotal)+'h' : r.done+' of '+r.total}</b></span>`).join('');
   const own = (viewedId && rows.some(r=>r.pid===viewedId)) ? viewedId : (S.local.myProfile || 'umang');
+  // v279: the buttons are back under the card -- "My lectures →" / "Chinnu's lectures →" open that person's Lectures list for this paper (the viewed
+  // profile's first, in the accent colour). Umang's button is left out while his "blocked for her" switch is on for the viewer.
+  const btns = rows.filter(r=> !(r.pid==='umang' && !r.isMe && isUmangBlockedForViewer())).sort((x,y)=> (y.pid===own) - (x.pid===own)).map((r,i)=>
+    `<button type="button" class="btn ${i===0?'btn-accent':''} hl-btn" style="flex:1;min-width:130px" onclick="openWorkspaceFor('${r.pid}','${paperId}','lectures')">${r.isMe ? (r.total ? 'My lectures' : '+ Add lectures') : r.prof.nick+"'s lectures"} →</button>`).join('');
   return `
   <div class="section-title"><span>Lecture Completion</span><span class="jy-tabs" role="tablist" aria-label="Paper">${tabs}</span></div>
   <div class="card hl hl-lite">
@@ -20181,6 +20185,7 @@ function homeLecInner(viewedId){
     ${hlTrackSVG(rows, paperId, by)}
     <div class="hl-leadrow"><span class="hl-lead" style="color:${leadC}">${lead}</span></div>
     ${cnt ? `<div class="hl-cnt">${cnt}</div>` : ''}
+    ${btns ? `<div class="hl-btns">${btns}</div>` : ''}
   </div>`;
 }
 // ONE path for both of you: the leader's fill is drawn first (underneath), the other's on top, so the shorter bar always shows inside the longer.
@@ -25875,7 +25880,7 @@ function toggleSettingsSection(key){
   renderApp();
 }
 // Shown at the foot of Settings: which build this device is running (bump with sw.js CACHE_VERSION on every delivery).
-const APP_VERSION = 'v278';
+const APP_VERSION = 'v279';
 function viewSettings(){
   const me = S.local.myProfile;
   const rows = SETTINGS_SECTIONS.filter(s=>!s.umangOnly || me==='umang');
